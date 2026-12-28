@@ -1,0 +1,125 @@
+{
+  "Bases": "Bases",
+  "Sort by": "Sortieren nach",
+  "Changes": "Änderungen",
+  "Details of {name}": "Einzelheiten zu {name}",
+  "Records": "Datensätze",
+  "Data": "Daten",
+  "Files": "Dateien",
+  "Last change": "Letzte Änderung",
+  "None yet": "Noch keine",
+  "{day}: {changes}": "{day}: {changes}",
+  "In the trash": "Im Papierkorb",
+  "People with a role": "Personen mit einer Rolle",
+  "Interfaces": "Interfaces",
+  "Automations on": "Aktive Automatisierungen",
+  "Runs in {count} days": {
+    "one": "Läufe in {count} Tag",
+    "other": "Läufe in {count} Tagen"
+  },
+  ", {count} failed": {
+    "one": ", {count} fehlgeschlagen",
+    "other": ", {count} fehlgeschlagen"
+  },
+  "Comments in {count} days": {
+    "one": "Kommentare in {count} Tag",
+    "other": "Kommentare in {count} Tagen"
+  },
+  "This base has no tables yet.": "Diese Base hat noch keine Tabellen.",
+  "Tables of {base}": "Tabellen von {base}",
+  "Table": "Tabelle",
+  "Overview": "Übersicht",
+  "Loading the overview": "Übersicht wird geladen",
+  "Workspace": "Arbeitsbereich",
+  "All workspaces": "Alle Arbeitsbereiche",
+  "“Data” is what stands in the cells. The database file is larger, because it holds the history and indexes too.": "„Daten“ ist, was in den Zellen steht. Die Datenbankdatei ist größer, weil sie auch den Verlauf und Indexe enthält.",
+  "Nothing to show here": "Hier gibt es nichts zu zeigen",
+  "Here are the bases that you manage and in which nothing is hidden from you.": "Hier stehen die Bases, die du verwaltest und in denen dir nichts verborgen ist.",
+  "{workspace}: {count} more bases that you don’t see completely, so their numbers aren’t here.": {
+    "one": "{workspace}: {count} weitere Base, die du nicht vollständig siehst. Ihre Zahlen fehlen deshalb hier.",
+    "other": "{workspace}: {count} weitere Bases, die du nicht vollständig siehst. Ihre Zahlen fehlen deshalb hier."
+  },
+  "Still counting. Numbers appear as soon as they are known.": "Es wird noch gezählt. Die Zahlen erscheinen, sobald sie bekannt sind.",
+  "Not everything could be counted. ShareTable tries again soon.": "Nicht alles ließ sich zählen. ShareTable versucht es bald noch einmal.",
+  "Counted {when}": "Gezählt {when}",
+  "{names} and {count} more": {
+    "one": "{names} und {count} weitere",
+    "other": "{names} und {count} weitere"
+  },
+  "Who changed something": "Wer etwas geändert hat",
+  "Who changed something in the last {count} days": {
+    "one": "Wer am letzten Tag etwas geändert hat",
+    "other": "Wer in den letzten {count} Tagen etwas geändert hat"
+  },
+  "Show fewer": "Weniger zeigen",
+  "Show all {count}": "Alle {count} zeigen",
+  "Nobody did.": "Niemand.",
+  "Still being counted.": "Wird noch gezählt.",
+  "All together": "Alles zusammen",
+  "and {count} in the trash": "und {count} im Papierkorb",
+  "{count} files": {
+    "one": "{count} Datei",
+    "other": "{count} Dateien"
+  },
+  "in {count} days": {
+    "one": "in {count} Tag",
+    "other": "in {count} Tagen"
+  },
+  "Still being counted": "Wird noch gezählt",
+  "Whole server": "Ganzer Server",
+  "This server": "Dieser Server",
+  "Database file": "Datenbankdatei",
+  "All files": "Alle Dateien",
+  "Free on the disk": "Frei auf dem Laufwerk",
+  "The system doesn’t say": "Das System sagt es nicht",
+  "Last good backup": "Letzte einwandfreie Sicherung",
+  "{count} bases that you can’t open, together {records}, {data} of data and {files} of files.": {
+    "one": "{count} Base, die du nicht öffnen kannst: {records}, {data} Daten und {files} Dateien.",
+    "other": "{count} Bases, die du nicht öffnen kannst, zusammen {records}, {data} Daten und {files} Dateien."
+  },
+  "{count} bases that you can’t open.": {
+    "one": "{count} Base, die du nicht öffnen kannst.",
+    "other": "{count} Bases, die du nicht öffnen kannst."
+  },
+  "{count} changes": {
+    "one": "{count} Änderung",
+    "other": "{count} Änderungen"
+  },
+  "{count} records": {
+    "one": "{count} Datensatz",
+    "other": "{count} Datensätze"
+  },
+  "{count} tables": {
+    "one": "{count} Tabelle",
+    "other": "{count} Tabellen"
+  },
+  "Name": "Name",
+  "Someone": "Jemand",
+  "The API": "Die API",
+  "An AI": "Eine KI",
+  "A form": "Ein Formular",
+  "An import": "Ein Import",
+  "Automations": "Automatisierungen",
+  "Syncs": "Syncs",
+  "No changes in the last {count} days": {
+    "one": "Keine Änderungen am letzten Tag",
+    "other": "Keine Änderungen in den letzten {count} Tagen"
+  },
+  "{changes} in the last {count} days, most on {day} with {most}": {
+    "one": "{changes} am letzten Tag, die meisten am {day} mit {most}",
+    "other": "{changes} in den letzten {count} Tagen, die meisten am {day} mit {most}"
+  },
+  "Changes, comments and runs: the last {count} days.": {
+    "one": "Änderungen, Kommentare und Läufe: der letzte Tag.",
+    "other": "Änderungen, Kommentare und Läufe: die letzten {count} Tage."
+  },
+  "Changes and comments: the last {count} days.": {
+    "one": "Änderungen und Kommentare: der letzte Tag.",
+    "other": "Änderungen und Kommentare: die letzten {count} Tage."
+  },
+  "Runs of automations: the last {count} days.": {
+    "one": "Läufe von Automatisierungen: der letzte Tag.",
+    "other": "Läufe von Automatisierungen: die letzten {count} Tage."
+  },
+  "The server keeps them no longer.": "Länger hebt der Server sie nicht auf."
+}

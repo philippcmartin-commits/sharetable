@@ -1,0 +1,11 @@
+.head { flex: none; border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); min-height: 3rem; padding: var(--s1) var(--s3); padding-inline-start: calc(var(--s4) + var(--beside-button, 0rem)); }
+.bar > :is(h1, p) { min-width: 0; font-size: var(--text-l); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.about { max-width: 46rem; max-height: 30vh; padding: 0 var(--s4) var(--s3); color: var(--ink-soft); overflow: auto; }
+@media (max-width: 599px) {
+  /* Only the name stands beside the buttons for the sidebar. Everything else has the whole width. */
+  .bar { padding-inline-start: var(--s4); }
+  .bar > :is(h1, p) { width: 100%; margin-inline-start: var(--beside-button, 0rem); line-height: 2.5rem; }
+  /* While a record is open, it needs the room more. */
+  .head:has(+ :not([data-page]) aside) :is(.about, .bar > :not(h1)) { display: none; }
+}

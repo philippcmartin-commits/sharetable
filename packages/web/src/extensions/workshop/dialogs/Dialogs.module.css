@@ -1,0 +1,15 @@
+.wish, .answer { width: 100%; padding: var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); resize: vertical; }
+.answer { min-height: 9rem; max-height: 40vh; font-family: var(--font-code); font-size: var(--text-s); }
+.text { max-height: 30vh; margin: var(--s2) 0 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round); background: var(--sunken);
+  font-family: var(--font-code); font-size: var(--text-s); white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; }
+.found { display: grid; gap: var(--s2); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round); }
+.warn { color: var(--warn); }
+.soft { color: var(--ink-soft); }
+.part { display: grid; gap: var(--s2); }
+.part h3, .versions h3 { font-size: var(--text-m); }
+.part ul, .found ul { display: grid; gap: var(--s1); padding-inline-start: 1.25rem; list-style: disc; }
+.part .needs { padding: var(--s2) var(--s3) var(--s2) 2rem; border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.versions { display: grid; gap: var(--s3); }
+.versions li { display: flex; flex-wrap: wrap; align-items: start; gap: var(--s2) var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.versions li > div { flex: 1 1 16rem; min-width: 0; }
+.note { white-space: pre-wrap; overflow-wrap: anywhere; }

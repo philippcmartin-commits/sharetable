@@ -1,0 +1,38 @@
+.page { display: grid; align-content: start; gap: var(--s6); width: min(64rem, 100%); margin: 0 auto; padding: var(--page-top) var(--s5) var(--s6); }
+.page h1 { font-size: var(--text-xxl); letter-spacing: -0.01em; }
+.page h2 { font-size: var(--text-l); }
+.header { display: grid; gap: var(--s3); }
+.header p { max-width: 60ch; }
+.header code, td code, th code { font-family: var(--font-code); font-size: var(--text-s); overflow-wrap: anywhere; }
+.download {
+  display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: var(--control);
+  padding: 0 var(--s3); border-radius: var(--round); background: var(--accent); color: var(--on-accent);
+  font-weight: 500; text-decoration: none;
+}
+.download:hover { background: var(--accent-hover); }
+.fields { display: grid; gap: var(--s4); }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); color: var(--ink-soft); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--round-l); }
+.scroll table { border-collapse: collapse; width: 100%; }
+.scroll th, .scroll td { padding: var(--s2) var(--s4); border-block-start: 1px solid var(--line); text-align: start; vertical-align: top; }
+.scroll td:nth-child(2), .scroll td:nth-child(3) { white-space: nowrap; }
+.scroll thead th { border-block-start: 0; color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+.scroll tbody th { font-weight: 500; white-space: nowrap; }
+.scroll tbody tr:hover { background: var(--hover); }
+.examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.languages { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.languages button {
+  padding: var(--s1) var(--s3); border: 1px solid var(--line-control); border-radius: var(--round); color: var(--ink-soft);
+}
+.languages button:hover { background: var(--hover); color: var(--ink); }
+.languages button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
+.example { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+.example h3 { font-size: var(--text-m); font-weight: 600; }
+.note { color: var(--ink-soft); max-width: 60ch; }
+/* The button stands in the corner of the code. Long lines scroll below it. */
+.code { position: relative; min-width: 0; }
+.code button { position: absolute; inset-block-start: var(--s2); inset-inline-end: var(--s2); margin: 0; background: var(--sunken); }
+.code pre {
+  overflow: auto; padding: var(--s4); padding-block-start: var(--s5); border-radius: var(--round-l);
+  background: var(--sunken); font: 400 var(--text-s) / 1.5 var(--font-code); white-space: pre;
+}

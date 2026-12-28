@@ -1,0 +1,27 @@
+.editor { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 24rem; min-height: 0; background: var(--ground); }
+.form { min-height: 0; padding: var(--s5) var(--s4) var(--s6); overflow: auto; }
+.form > * { width: min(42rem, 100%); margin-inline: auto; }
+.form > ol { display: grid; gap: var(--s2); margin-block: var(--s2); padding: 0; list-style: none; }
+.form [data-drop='above'] { box-shadow: 0 -3px 0 var(--accent); }
+.form [data-drop='below'] { box-shadow: 0 3px 0 var(--accent); }
+.head { display: grid; justify-items: start; gap: var(--s3); padding: var(--s4);
+  border: 1px solid var(--line); border-radius: var(--round-l); background: var(--surface); font-size: var(--text-l); overflow-wrap: anywhere; cursor: pointer; }
+.head h2 { font-size: var(--text-xxl); letter-spacing: -0.01em; }
+.head > button { padding: var(--s1) 0; border: 0; background: none; color: var(--accent-ink); font-size: var(--text-m); text-decoration: underline; cursor: pointer; }
+.head[data-chosen] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.empty { padding: var(--s4) 0; color: var(--ink-soft); }
+.beside { min-height: 0; padding: var(--s5) var(--s4) var(--s6); overflow: auto; border-inline-start: 1px solid var(--line); background: var(--surface); }
+.add { display: grid; gap: var(--s3); padding-top: var(--s5); }
+.add header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+.add h2 { font-size: var(--text-l); }
+.add h3 { color: var(--ink-soft); font-size: var(--text-m); font-weight: 500; }
+.free { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.free li { max-width: 100%; }
+.others { display: grid; gap: var(--s2); color: var(--ink-soft); }
+.others li { display: grid; grid-template-columns: auto minmax(0, max-content) minmax(0, 1fr); align-items: baseline; gap: var(--s2); }
+.others span { overflow-wrap: anywhere; }
+.others small { font-size: var(--text-s); }
+/* The settings open below what they belong to. */
+.inside { margin-top: var(--s2); padding: var(--s4); border: 1px solid var(--accent); border-radius: var(--round-l); background: var(--surface); }
+@media (max-width: 999px) { .editor { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) { .form { padding: var(--s3) var(--s2) var(--s6); } }

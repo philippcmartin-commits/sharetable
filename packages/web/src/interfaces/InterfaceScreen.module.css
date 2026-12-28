@@ -1,0 +1,14 @@
+.choice { display: grid; align-content: start; gap: var(--s5); width: min(64rem, 100%); margin: 0 auto; padding: var(--s6) var(--s5); overflow: auto; }
+.choice h1 { font-size: var(--text-xxl); letter-spacing: -0.01em; }
+/* Above the page, so the buttons for the sidebar stand here and no longer beside its name. */
+.above ~ * { --beside-button: 0rem; }
+div.above { padding-inline-start: calc(var(--s4) + var(--beside-button, 0rem)); }
+.builders { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-height: 3rem; padding: var(--s1) var(--s3) var(--s1) calc(var(--s4) + var(--beside-button, 0rem));
+  border-bottom: 1px solid var(--line); background: var(--ground); color: var(--ink-soft); font-size: var(--text-s); }
+.builders p { flex: 1 1 9rem; min-width: 0; }
+.builders ~ * { --beside-button: 0rem; }
+.outside { flex: none; display: none; align-items: center; gap: var(--s2); min-width: 0; min-height: 3rem;
+  padding: var(--s1) var(--s3) var(--s1) calc(var(--s4) + var(--beside-button, 0rem)); border-bottom: 1px solid var(--line); background: var(--ground); }
+.outside strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:global([data-sidebar='closed']) .outside { display: flex; }
+:global([data-sidebar='closed']) .outside ~ * { --beside-button: 0rem; }

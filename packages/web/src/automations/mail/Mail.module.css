@@ -1,0 +1,12 @@
+.mail { display: grid; min-width: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); overflow-wrap: anywhere; }
+.mail dl { display: grid; gap: var(--s1); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
+.mail dl > div { display: flex; flex-wrap: wrap; gap: 0 var(--s2); }
+.mail dt { min-width: 6rem; color: var(--ink-soft); }
+.mail dd { flex: 1; min-width: 10rem; margin: 0; }
+.body { padding: var(--s3); }
+.receivers { display: grid; gap: var(--s1); }
+.receivers h4 { margin: 0; color: var(--ink-soft); font-size: var(--text-s); font-weight: 600; }
+.receivers ul { margin: 0; }
+.receivers li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s3); padding: var(--s1) 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.receivers li > span:last-child { color: var(--ink-soft); }
+.receivers li[data-state='failed'] > span:last-child { color: var(--danger); }

@@ -1,0 +1,9 @@
+.overview { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s5); min-height: 0; padding: var(--s5) var(--s4); overflow: auto; }
+.text { max-width: 46rem; overflow-wrap: anywhere; }
+.overview ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--s3); max-width: 64rem; }
+.overview li a { display: flex; align-items: center; gap: var(--s3); min-height: 3.5rem; padding: var(--s3) var(--s4); border: 1px solid var(--line);
+  border-radius: var(--round-l); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.overview li a:hover { border-color: var(--line-control); background: var(--hover); }
+.overview li svg { flex: none; color: var(--accent); }
+.overview li span { min-width: 0; overflow-wrap: anywhere; }
+.nothing { color: var(--ink-soft); }

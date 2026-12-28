@@ -1,0 +1,14 @@
+.console { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--ground); }
+.console > header { display: flex; align-items: center; gap: var(--s3); min-height: 2.25rem; padding: 0 var(--s2) 0 var(--s4); }
+.console h3 { font-size: var(--text-m); font-weight: 600; }
+.console header > p { flex: 1; color: var(--ink-soft); font-size: var(--text-s); }
+.console header > p[data-stage='worked'] { color: var(--accent-ink); }
+.console header > p[data-stage='failed'] { color: var(--danger); font-weight: 600; }
+.lines { flex: 1; min-height: 0; padding: var(--s1) var(--s4) var(--s3); overflow: auto; font-family: var(--font-code); font-size: var(--text-s); line-height: 1.6; }
+.lines:focus-visible { outline-offset: -2px; }
+.lines > p { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1lh; }
+.lines > p[data-level='warning'] { color: var(--warn); }
+.lines > p[data-level='error'] { color: var(--danger); }
+.lines > p[data-level='note'], .lines > .empty { color: var(--ink-soft); font-family: var(--font); }
+.problem { display: grid; justify-items: start; gap: var(--s2); margin-top: var(--s2); padding: var(--s2) var(--s3); border-left: 3px solid var(--danger); background: var(--danger-soft); }
+.problem p { white-space: pre-wrap; overflow-wrap: anywhere; }

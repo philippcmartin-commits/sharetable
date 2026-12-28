@@ -1,0 +1,35 @@
+.bases { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); container-type: inline-size; }
+.bases > header { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.narrow { display: none; align-items: center; gap: var(--s2); color: var(--ink-soft); }
+.table { width: 100%; border-collapse: collapse; }
+.table > * > tr > * { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); text-align: end; vertical-align: middle; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table > * > tr > :first-child, .table > * > tr > :nth-child(5), .table > * > tr > :nth-child(6) { text-align: start; }
+.table > * > tr > :first-child { padding-inline-start: 0; white-space: normal; }
+.table > * > tr > :last-child { padding-inline-end: 0; }
+.table > thead th { color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+.table > thead button { display: inline-flex; align-items: center; gap: var(--s1); min-height: 1.5rem; border-radius: var(--round); color: inherit; font-weight: inherit; }
+.table > thead svg { flex: none; }
+.table > thead button:hover, .table > thead [aria-sort] { color: var(--ink); }
+.table > tbody[data-open] > tr:first-child > * { border-bottom-color: transparent; }
+.table small { display: block; color: var(--ink-soft); font-size: var(--text-s); font-weight: 400; }
+.name { display: flex; align-items: center; gap: var(--s2); min-width: 0; overflow-wrap: anywhere; }
+.name a { color: var(--ink); font-weight: 500; text-decoration: none; }
+.name a:hover { text-decoration: underline; }
+.name button { flex: none; }
+.change { display: block; }
+.table > tbody > tr > .inside { padding: 0 0 var(--s4) calc(var(--control) + var(--s2)); }
+/* How much room there is depends on the sidebar too, so the width of the list counts and not that of the window. */
+@container (max-width: 43rem) {
+  .narrow { display: flex; }
+  .table, .table > tbody { display: block; }
+  .table > thead { display: none; }
+  .table > tbody { padding: var(--s3) 0; border-top: 1px solid var(--line); }
+  .table > tbody > tr:first-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) var(--s3); }
+  .table > * > tr > *, .table > * > tr > :nth-child(n) { padding: 0; border: 0; text-align: start; }
+  .table > tbody > tr:first-child > th { grid-column: 1 / -1; }
+  .table > tbody > tr > [data-name]::before { content: attr(data-name); display: block; color: var(--ink-soft); font-size: var(--text-s); }
+  .table > tbody > tr > .wide { grid-column: span 2; }
+  .table > tbody > tr > .wide + .wide { grid-column: span 1; }
+  .table > tbody > tr:nth-child(2) { display: block; margin-top: var(--s4); }
+  .table > tbody > tr > .inside { display: block; padding: 0; }
+}

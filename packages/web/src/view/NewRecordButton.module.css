@@ -1,0 +1,9 @@
+/* These words are longer than the English ones, and would push the search into a second line. */
+@container (max-width: 73rem) {
+  :global(html:not([lang|='en'])) .new button { gap: 0; padding: 0 var(--s2); }
+  :global(html:not([lang|='en'])) .new button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 599px) {
+  .new button { gap: 0; padding: 0 var(--s2); }
+  .new button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

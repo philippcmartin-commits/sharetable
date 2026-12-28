@@ -1,0 +1,11 @@
+.all { display: grid; gap: var(--s3); }
+.card { display: grid; gap: var(--s2); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); background: var(--raised); overflow-wrap: anywhere; }
+.card h3 { display: flex; align-items: flex-start; gap: var(--s2); font-size: var(--text-m); }
+.card h3 svg { flex: none; margin-top: 0.1rem; }
+.card h3 span { min-width: 0; unicode-bidi: isolate; }
+.card progress { width: 100%; accent-color: var(--accent); }
+.card[data-status='ready'] h3 svg { color: var(--accent); }
+.card[data-status='failed'] h3 svg { color: var(--danger); }
+.now { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s4); }
+.count { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }

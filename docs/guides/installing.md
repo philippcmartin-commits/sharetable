@@ -1,0 +1,122 @@
+# Installing ShareTable
+
+ShareTable runs on one computer. Everybody else only needs a browser. You need Windows 10 or 11, Linux or a Mac with Apple's own chip, 1 GB of free space and no administrator rights. Only letting others through the firewall needs them.
+
+> Linux and Mac were written without such a computer at hand. Nobody has tried them yet.
+
+## With questions, in a window
+
+1. Double-click `ShareTable-Setup.exe`. On a Mac open `ShareTable.dmg` and then ShareTable in it. On Linux: `sh ShareTable-Setup.run`.
+2. Windows says that it doesn't know the publisher, because the file isn't signed by a company: **More info**, **Run anyway**. A Mac says the same: **System Settings**, **Privacy & Security**, **Open Anyway**.
+3. A window asks what you want.
+
+**Create a new ShareTable:** say what this computer is and where your tables go. After about a minute ShareTable opens in your usual browser and asks for your name and password: you are the first admin. If others shall join, Windows asks for an administrator once, for the firewall. Whoever says no goes on and reads what somebody has to do later. The firewall then lets others in at one single port, and only in networks that Windows calls **private**. If nobody gets through, look there: Settings, Network & internet, your network, **Private network**. Do that only at home or in your office.
+
+**Connect to one that exists:** paste the link that you got. ShareTable compares the certificate of the other computer with the link and asks before it installs it, for your account only. Windows shows a warning of its own; choose **Yes**. On Linux you do this step in your browser, and the window says how.
+
+Afterwards **ShareTable** is in the start menu, and on the desktop if you leave that box ticked. It shows whether yours is running and since when, who can come in, the last good backup, the free space, the link for others, and every ShareTable you are connected to. It never stores a password. Opening a newer setup file updates what is there.
+
+- **Copies of your tables** shows the last backups and snapshots. Nothing can be brought back or deleted there: its buttons open ShareTable, where people sign in.
+- **Something isn't right** has one button for each of the usual troubles, and says before it disturbs others. A new password can be made there without the old one, because whoever sits at this computer with this account can read the data anyway.
+
+**Which browser:** ShareTable opens in the one that your computer uses for websites. In the app, **Open ShareTable with** takes another one, only for ShareTable. It was tried in Chrome and Edge, not in Firefox or Safari. If nothing appears within 20 seconds, the window says so and offers your other browsers and an address to copy.
+
+> On Linux it asks `xdg-settings` and opens with `xdg-open`; browsers from Snap and Flatpak are found, too. On a Mac it reads the list of the system and uses `open`. If the name can't be read, the window says "your browser". None of this was ever tried on a real Mac or Linux.
+
+**Starting with the computer** is a box in the setup and a switch in the app, on unless you change it. Off means: after the next start of the computer nobody can work with ShareTable until somebody starts it, and automations and backups wait. Switching doesn't stop what runs. An update and a repair keep your choice. Only the server starts, without a window.
+
+| | Starts when you sign in | If the computer is always on | Icon |
+|---|---|---|---|
+| Windows | A task | Sign in once and lock the screen. Starting before that needs an administrator, in the Task Scheduler | On the desktop |
+| Linux | A unit of systemd for your account | `loginctl enable-linger <your user name>`, once. Then it runs without anybody signed in | On the desktop, where `xdg-user-dir` says it is. GNOME shows none without an extension, and some desktops ask once whether you trust it |
+| Mac | launchd | Sign in once and lock the screen, or let the Mac sign in by itself, which doesn't work with FileVault | Only you can put it into the Dock: pull it there from "Applications" in your user folder |
+
+> Never tried on a real Linux or Mac. On Windows, switching a real task off while it runs was not tried either; if that ever ended ShareTable, the app would start it again.
+
+**Repairing it:** if ShareTable no longer starts or a part of it is missing, open the setup file of the **same version** again and choose **Repair**. It
+
+- stops ShareTable and copies the tables into `before-update` in their folder. Nothing in them is changed, moved or deleted;
+- puts back the program files, what starts them, the entry in the menu, and the icon on the desktop if you had one;
+- starts ShareTable, looks whether it answers, and says what it did.
+
+If the settings are lost, it asks for the folder of your tables. Whether ShareTable shall start by itself is only asked if it doesn't now: maybe somebody switched that off on purpose. A newer setup file updates instead, also if the installed one is damaged. An older one does neither. If it still doesn't start, the page says why. If something else already starts under the name ShareTable, that stays as it is. It can be stopped or cut off at any moment and done again.
+
+| | What it does about starting by itself and the firewall |
+|---|---|
+| Windows | A task that is there stays as it is, also one that is switched off. The rule in the firewall is only looked at; if it is missing, a page leads to it |
+| Linux | If the unit of systemd is lost but was switched on, it is made again. One that is switched off stays so. It can't look into the firewall |
+| Mac | A damaged file for launchd is made again, one that is switched off stays so. If that file is gone, it asks. The Mac itself asks about its firewall |
+
+Repairing was never tried on a real Linux or Mac.
+
+**If your tables are missing or damaged,** ShareTable doesn't start, because it would look as if you had none. If they are on a disk that isn't connected yet, it waits five minutes for it. Then open **ShareTable** in the start menu: it asks where the tables are, or shows how to bring back a backup. It only begins with empty tables if you choose that. A copy in `before-update` isn't taken as it is: copy it to another place first.
+
+**Removing it:** in the app, **Remove ShareTable from this computer**, or on Windows in Settings, Apps. Your tables stay, and the last page says where. The certificates of others and the opening in the firewall are taken back as well.
+
+The rest of this page is for whoever prefers commands.
+
+## Windows
+
+1. Unpack the folder you downloaded.
+2. Double-click `install.cmd`. Windows may ask whether you trust it, because the file isn't signed by a company.
+3. After a few seconds an address appears. Open it, choose your name and password: you are the first admin.
+
+The program is now in `%LOCALAPPDATA%\Programs\ShareTable`, your data in the folder `ShareTable data` in your user folder. ShareTable starts whenever you sign in to Windows; `--no-autostart` leaves that out.
+
+Other places, or a second one on the same computer:
+
+```
+install.cmd --to "D:\Programs\ShareTable" --data "D:\ShareTable data" --port 4400 --name ShareTable2
+```
+
+The data can't be on a network drive or in a folder that is copied to a cloud (OneDrive, Google Drive, Dropbox and others): both damage databases. Backups may go there. If the folder has tables of a ShareTable from before, they are copied into `before-update` in it first.
+
+## Linux and Mac
+
+`./install.sh`, with the same options. On Linux, type once `loginctl enable-linger <your user name>`, so that it also runs while you are signed out.
+
+## Every day
+
+The command is `ShareTable.cmd` (`sharetable` on Linux and Mac) in the folder of the program:
+
+| | |
+|---|---|
+| `status` | Whether it runs, and where |
+| `stop`, `start` | |
+| `start --data <folder>` | Where the tables are now, if ShareTable doesn't find them any more. With `--empty` it begins with empty ones in that folder |
+| `reset-password <email>` | A code for somebody who forgot the password, if no admin can make one in the app |
+| `restore --from <folder>` | Puts a backup in place of the data, see below |
+| `remove` | Takes the program away. **Your data stays** in its folder until you delete it yourself. Names the certificates of others that this account still trusts |
+
+## Updating
+
+Unpack the new version and start its `install.cmd` with the same `--to` as before, or without if you never gave one. The database is copied first. If the new version doesn't start, the old one runs again with the old data, and you see the reason.
+
+**What’s new**, in the menu at your name, says what each version brought. Whether there is a newer one, ShareTable can look up once a day: in the admin area, on the page **This server**, under **Newer versions**. It is off until somebody switches it on, and it never downloads or installs anything. The part is missing in a copy that doesn't know where the project lies.
+
+## Repairing
+
+Out of the unpacked folder of the same version, with the same `--to` and `--name` as when it was installed:
+
+| Windows | `program\node.exe program\manage.js repair` |
+|---|---|
+| Linux, Mac | `program/node program/manage.js repair` |
+
+`--data <folder>` says where the tables are, if ShareTable has lost that; with `--empty` it begins with empty ones there. `--autostart` lets it start with the computer from now on; without it, that stays as it is.
+
+## Bringing a backup back
+
+`restore --from <folder with the backups>` shows the copies it finds, asks which one, and asks for its password. Everybody can go on working until the copy is checked and whole. Then it takes the place of the data, and what was there before stays beside it in a folder with `-before-` in its name. Delete that yourself when you don't need it any more.
+
+- **On a new computer:** install ShareTable first, then restore into it.
+- Everyone has to sign in again. API tokens, open invitations and links to forms are ended.
+- Automations, emails and backups wait until somebody who manages the settings says that this copy is the one to go on with. Say so only when the old one doesn't run any more, or both send the same emails.
+- Only this computer can reach it at first. [Let other devices in](other-devices.md) again. If the copy had a password, they still trust the certificate.
+- A copy without a password doesn't hold the key: secrets of scripts and the password of the mail server have to be entered again, and authenticator apps set up again. The command names them.
+
+## Before others work with it
+
+- **Backups:** choose a folder in the admin area, best on another disk, and a password for them. Without the password nobody can open them, you included. Write it down somewhere else.
+- **Your Windows account:** whoever can open it can read the data folder. Use a password or PIN, and switch on device encryption or BitLocker, so that a stolen laptop gives nothing away (Settings, Privacy & security, Device encryption).
+- If an administrator **resets** the password of your Windows account, secrets of scripts and authenticator apps can no longer be opened. A backup with a password brings them back.
+- [Letting other devices in](other-devices.md)

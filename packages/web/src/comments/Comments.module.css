@@ -1,0 +1,3 @@
+.comments { display: grid; gap: var(--s4); }
+.threads { display: grid; gap: var(--s4); }
+.none { color: var(--ink-soft); }

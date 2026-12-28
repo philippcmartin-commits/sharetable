@@ -1,0 +1,5 @@
+.scroll { flex: 1; min-width: 0; padding: var(--s4); background: var(--ground); overflow: auto; container: dashboard / inline-size; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); }
+/* The window of a record stands in it as if it weren't there. */
+.host { display: contents; }
+@media (max-width: 599px) { .scroll { padding: var(--s2); } .grid { gap: var(--s2); } }

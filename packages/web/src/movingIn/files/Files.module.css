@@ -1,0 +1,16 @@
+.uploads, .sheets { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+.uploads li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); background: var(--raised); }
+.uploads li > div { display: grid; flex: 1 1 14rem; gap: var(--s1); min-width: 0; }
+.uploads progress { width: 100%; accent-color: var(--accent); }
+.uploads li[data-state='failed'] .small { color: var(--danger); }
+.foreign { overflow-wrap: anywhere; unicode-bidi: isolate; }
+.small { color: var(--ink-soft); font-size: var(--text-s); overflow-wrap: anywhere; }
+.sheets > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); background: var(--raised); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.head > div:first-child { display: grid; flex: 1 1 14rem; gap: var(--s1); min-width: 0; }
+.head h4 { font-size: var(--text-m); overflow-wrap: anywhere; }
+.buttons { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.wrong { color: var(--danger); }
+.note { padding: var(--s2) var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); overflow-wrap: anywhere; }
+.how { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); }
+.columns { max-height: 32rem; overflow: auto; }

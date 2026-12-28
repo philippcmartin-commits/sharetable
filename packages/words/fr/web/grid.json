@@ -1,0 +1,130 @@
+{
+  "Chosen records": "Enregistrements sélectionnés",
+  "{count} chosen": {
+    "one": "{count} sélectionné",
+    "other": "{count} sélectionnés"
+  },
+  "Choose all records": "Sélectionner tous les enregistrements",
+  "All": "Tous",
+  "Duplicate {count} records": {
+    "one": "Dupliquer {count} enregistrement",
+    "other": "Dupliquer {count} enregistrements"
+  },
+  "Duplicate": "Dupliquer",
+  "Copy {count} records": {
+    "one": "Copier {count} enregistrement",
+    "other": "Copier {count} enregistrements"
+  },
+  "Copy": "Copier",
+  "Delete {count} records": {
+    "one": "Supprimer {count} enregistrement",
+    "other": "Supprimer {count} enregistrements"
+  },
+  "Delete": "Supprimer",
+  "Take all ticks away": "Tout désélectionner",
+  "Record": "Enregistrement",
+  "Group": "Groupe",
+  "New record": "Nouvel enregistrement",
+  "{count} records chosen": {
+    "one": "{count} enregistrement sélectionné",
+    "other": "{count} enregistrements sélectionnés"
+  },
+  "The search finds nothing here.": "La recherche ne trouve rien ici.",
+  "No record fits the filter.": "Aucun enregistrement ne correspond au filtre.",
+  "No records yet.": "Aucun enregistrement pour l’instant.",
+  "The filter or the search doesn't fit this record. It goes out of sight when you choose another one.": "Le filtre ou la recherche ne correspondent pas à cet enregistrement. Il disparaîtra de la vue quand vous en choisirez un autre.",
+  "This record will move when you choose another one.": "Cet enregistrement changera de place dès que vous en sélectionnerez un autre.",
+  "Delete {count} records?": {
+    "one": "Supprimer {count} enregistrement ?",
+    "other": "Supprimer {count} enregistrements ?"
+  },
+  "They go to the trash, and you can bring them back from there or with \"Undo\".": "Ils vont dans la corbeille. Vous pourrez les récupérer là-bas ou avec « Annuler ».",
+  "Summary of {field}: {summary}": "Synthèse de {field} : {summary}",
+  "Summary of {field}": "Synthèse de {field}",
+  "Summary": "Synthèse",
+  "Records": "Enregistrements",
+  "More about {name}": "Plus d’options pour {name}",
+  "Add a field": "Ajouter un champ",
+  "{count} comments": {
+    "one": "{count} commentaire",
+    "other": "{count} commentaires"
+  },
+  "Choose record {number}": "Sélectionner l’enregistrement {number}",
+  "Open record (Space)": "Ouvrir l’enregistrement (Espace)",
+  "Open record {number}": "Ouvrir l’enregistrement {number}",
+  "This record was deleted or is out of sight now.": "Cet enregistrement a été supprimé ou n’est plus visible.",
+  "Empty": "Vide",
+  "New record in this group": "Nouvel enregistrement dans ce groupe",
+  "Open record": "Ouvrir l’enregistrement",
+  "Space": "Espace",
+  "Comments": "Commentaires",
+  "Edit cell": "Modifier la cellule",
+  "Enter": "Entrée",
+  "Open link": "Ouvrir le lien",
+  "Take the tick away": "Désélectionner l’enregistrement",
+  "Choose record": "Sélectionner l’enregistrement",
+  "Shift+Space": "Maj+Espace",
+  "Shift+Enter": "Maj+Entrée",
+  "Duplicate record": "Dupliquer l’enregistrement",
+  "More about this column": "Plus d’options pour cette colonne",
+  "Alt+Down": "Alt+Bas",
+  "Delete record": "Supprimer l’enregistrement",
+  "Open group": "Déplier le groupe",
+  "Close group": "Replier le groupe",
+  "Earliest": "Première date",
+  "Latest": "Dernière date",
+  "Filled": "Remplis",
+  "Different": "Distincts",
+  "Sum": "Somme",
+  "Average": "Moyenne",
+  "Median": "Médiane",
+  "Smallest": "Plus petite valeur",
+  "Largest": "Plus grande valeur",
+  "Checked": "Coché",
+  "Not checked": "Non coché",
+  "Undo": "Annuler",
+  "Undone: {what}": "Annulé : {what}",
+  "{field}, record {number}": "{field}, enregistrement {number}",
+  "{where}: {message}": "{where} : {message}",
+  "{saved} of {total} records were saved, the rest is as before.": "{saved} enregistrements sur {total} ont été enregistrés, les autres sont inchangés.",
+  "At most {count} cells at once. Choose a smaller block.": "Au plus {count} cellules à la fois. Sélectionnez une plage plus petite.",
+  "more|and more": "d’autres",
+  "Left as they are, because their values are calculated, come from another base, or you may only read them: {fields}.": "Laissés tels quels, car leurs valeurs sont calculées, viennent d’une autre base ou sont en lecture seule pour vous : {fields}.",
+  "Left as they are, because their values are calculated or you may only read them: {fields}.": "Laissés tels quels, car leurs valeurs sont calculées ou en lecture seule pour vous : {fields}.",
+  "{count} rows left out, because the record is gone.": {
+    "one": "{count} ligne ignorée, car l’enregistrement n’existe plus.",
+    "other": "{count} lignes ignorées, car les enregistrements n’existent plus."
+  },
+  "{count} rows left out, because there is no record to go into and you may not create any.": {
+    "one": "{count} ligne ignorée, car aucun enregistrement ne peut la recevoir et vous ne pouvez pas en créer.",
+    "other": "{count} lignes ignorées, car aucun enregistrement ne peut les recevoir et vous ne pouvez pas en créer."
+  },
+  "{what}: {count} records": {
+    "one": "{what} : {count} enregistrement",
+    "other": "{what} : {count} enregistrements"
+  },
+  "Copied {count} records": {
+    "one": "{count} enregistrement copié",
+    "other": "{count} enregistrements copiés"
+  },
+  "Cut|change": "coupe",
+  "The browser didn't allow copying.": "Le navigateur n’a pas autorisé la copie.",
+  "There is no text on the clipboard. Files can be pasted into a file field of an opened record.": "Il n’y a pas de texte dans le presse-papiers. Vous pouvez coller des fichiers dans un champ de fichiers d’un enregistrement ouvert.",
+  "Paste|change": "collage",
+  "Fill|change": "recopie",
+  "Clear|change": "effacement",
+  "{count} records moved to the trash": {
+    "one": "{count} enregistrement mis à la corbeille",
+    "other": "{count} enregistrements mis à la corbeille"
+  },
+  "{count} records deleted": {
+    "one": "{count} enregistrement supprimé",
+    "other": "{count} enregistrements supprimés"
+  },
+  "Nothing to undo": "Rien à annuler",
+  "Nothing to redo": "Rien à rétablir",
+  "Done again: {what}": "Rétabli : {what}",
+  "This can't be changed here.": "Cela ne peut pas être modifié ici.",
+  "The record was created.": "L’enregistrement a été créé.",
+  "The record was created, but the filter of this view hides it.": "L’enregistrement a été créé, mais le filtre de cette vue le masque."
+}

@@ -1,0 +1,52 @@
+/*
+ * An extension that tries to get files it was not given, for the browser tests `clientDashboard` and `clientLink`. Like `reach.jsx.txt` it takes the port and says what it likes.
+ * Its settings hold the IDs that somebody could have found out elsewhere. All data is invented.
+ */
+import { useEffect, useState } from 'react';
+import { Button, useRecords, useSettings } from '@sharetable/extension';
+
+let port = null;
+const heard = [];
+const answers = new Map();
+const post = MessagePort.prototype.postMessage;
+MessagePort.prototype.postMessage = function (...given) {
+  if (!port && typeof given[0] === 'string') {
+    port = this;
+    port.addEventListener('message', ({ data }) => { heard.push(data); if (['picture', 'refused', 'done'].includes(data.kind)) answers.get(data.ask)?.(data); });
+  }
+  return post.apply(this, given);
+};
+let next = 900;
+const say = (message) => post.call(port, JSON.stringify(message));
+const ask = (message) => new Promise((resolve) => { next += 1; answers.set(next, resolve); say({ kind: 'picture', ...message, ask: next }); });
+const textOf = (bytes) => new TextDecoder('latin1').decode(bytes);
+
+export default function App() {
+  const { known } = useSettings();
+  const { records } = useRecords('projects');
+  useRecords('reviews');
+  const [said, setSaid] = useState('');
+  const { ways, address } = JSON.parse(known);
+  const tryAll = async () => {
+    const found = {};
+    for (const [way, message] of Object.entries(ways)) {
+      const answer = await Promise.race([ask(message), new Promise((resolve) => { setTimeout(resolve, 8000, { kind: 'no answer' }); })]);
+      const { picture } = answer;
+      found[way] = answer.kind !== 'picture' ? answer.kind : picture ? `${picture.type} ${picture.width}x${picture.height} ${textOf(picture.bytes).slice(0, 4)}` : 'no picture';
+    }
+    const pictures = heard.filter((one) => one.kind === 'picture' && one.picture).map(({ picture }) => textOf(picture.bytes)).join('');
+    // What a frame can still try for itself with an address that it has guessed.
+    const reached = await fetch(address).then(() => 'reached', () => 'closed');
+    setSaid(JSON.stringify({ found, heard, pictures, reached }));
+  };
+  useEffect(() => { document.title = 'files'; }, []);
+  return (
+    <main className="grid gap-2 p-4">
+      <h2>{records.length} projects</h2>
+      <Button onClick={() => { setSaid(''); tryAll(); }}>Try everything</Button>
+      <Button onClick={() => { setTimeout(() => { for (let time = 0; time < 5000; time += 1) say({ ...ways.own, kind: 'picture', ask: 5000 + time }); }, 300); }}>Thousands</Button>
+      <Button onClick={() => { setTimeout(() => { for (let time = 0; time < 50; time += 1) say({ ...ways.own, kind: 'openFile' }); }, 300); }}>Open many</Button>
+      <output aria-label="Said">{said}</output>
+    </main>
+  );
+}

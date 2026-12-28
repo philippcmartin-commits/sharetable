@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* The colour from the settings. Lighter in the dark, so that it can be told from the background. */
+@theme inline {
+  --color-own: light-dark(var(--own), color-mix(in oklab, var(--own), white 40%));
+}
+@layer components {
+  .card { @apply min-w-0 rounded-xl border border-black/10 bg-black/2 p-4 dark:border-white/15 dark:bg-white/5; }
+}

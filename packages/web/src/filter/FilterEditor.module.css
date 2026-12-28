@@ -1,0 +1,11 @@
+.top, .group { display: grid; gap: var(--s2); min-width: 0; }
+.group { flex: 1; padding: var(--s2); border: 1px solid var(--line); border-radius: var(--round); background: var(--ground); }
+.none { color: var(--ink-soft); }
+.row { display: flex; align-items: flex-start; gap: var(--s2); }
+.match { flex: none; width: 4rem; min-height: var(--control); display: flex; align-items: center; justify-content: flex-end; color: var(--ink-soft); }
+.condition { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s1); min-width: 0; }
+.condition > p { flex: 1; line-height: var(--control); color: var(--ink-soft); }
+.adds { display: flex; gap: var(--s1); }
+.value { display: contents; }
+.condition > .problem, .problem { flex-basis: 100%; color: var(--danger); font-size: var(--text-s); line-height: inherit; }
+@media (max-width: 599px) { .row { display: grid; } .match { width: auto; justify-content: flex-start; } }

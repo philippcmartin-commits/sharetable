@@ -1,0 +1,18 @@
+.record { position: relative; border-bottom: 1px solid var(--line); }
+.record:last-child { border-bottom: 0; }
+.open { display: grid; gap: var(--s1); width: 100%; padding: var(--s3) var(--s4) var(--s3) var(--s5); text-align: start; }
+.open:hover { background: var(--hover); }
+.open:focus-visible { outline-offset: -2px; }
+.name { padding-inline-end: 4rem; font-weight: 500; overflow-wrap: anywhere; }
+.unread .name { font-weight: 650; }
+.where { color: var(--ink-soft); font-size: var(--text-s); }
+.entry { position: relative; display: grid; gap: 1px; margin-top: var(--s1); color: var(--ink-soft); }
+.entry strong { font-weight: 400; }
+.entry time { font-size: var(--text-s); }
+.entry q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; quotes: none; }
+.new { color: var(--ink); }
+.new strong { font-weight: 500; }
+.new::before { content: ''; position: absolute; top: 0.4375rem; left: -0.875rem; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--accent); }
+.actions { position: absolute; top: var(--s2); right: var(--s2); display: flex; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; }

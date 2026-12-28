@@ -1,0 +1,37 @@
+.frame { position: relative; flex: 1; display: flex; min-height: 0; }
+.dragging { cursor: grabbing; }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
+.tools h2 { font-size: var(--text-l); font-variant-numeric: tabular-nums; }
+.state { flex: 1; color: var(--ink-soft); font-size: var(--text-s); }
+
+.scroller { --names: 13rem; flex: 1; min-height: 0; overflow: auto; overflow-anchor: none; overscroll-behavior-x: contain; contain: strict; }
+/* 48 pixels high, the same as in Timeline.tsx. */
+.top { position: sticky; top: 0; z-index: 6; display: flex; height: 48px; border-bottom: 1px solid var(--line-control); background: var(--surface); }
+.corner { position: sticky; left: 0; z-index: 1; flex: none; width: var(--names); padding: 26px var(--s3) 0;
+  border-inline-end: 1px solid var(--line-control); background: var(--surface); color: var(--ink-soft); font-size: var(--text-s); }
+.head { position: relative; flex: 1; color: var(--ink-soft); font-size: var(--text-s); }
+.head > div { position: relative; height: 24px; }
+.head span { position: absolute; top: 0; bottom: 0; border-inline-start: 1px solid var(--line); line-height: 24px; white-space: nowrap; }
+.head b { position: sticky; left: var(--names); display: inline-block; max-width: 100%; padding: 0 var(--s2); overflow: hidden; font-weight: 500; text-overflow: ellipsis; vertical-align: top; }
+.head > div:first-child b { color: var(--ink); font-weight: 600; }
+
+.body { position: relative; display: flex; min-height: calc(100% - 48px); }
+.names { position: sticky; left: 0; z-index: 5; flex: none; width: var(--names); border-inline-end: 1px solid var(--line-control); background: var(--surface); }
+.record, .group { position: absolute; inset-inline: 0; overflow: clip; border-bottom: 1px solid var(--line); }
+.record button { width: 100%; height: 100%; padding: 0 var(--s3); overflow: hidden; text-align: start; text-overflow: ellipsis; white-space: nowrap; }
+.record button:hover { background: var(--hover); }
+.group { display: flex; align-items: flex-start; gap: var(--s2); padding: 9px var(--s3) 0; }
+.group h3 { position: sticky; top: 57px; min-width: 0; overflow: hidden; font-size: var(--text-m); text-overflow: ellipsis; white-space: nowrap; }
+.group .option { padding: 0 var(--s2); border-radius: 1rem; background: var(--hue-soft); color: var(--hue-ink); }
+.group span { color: var(--ink-soft); font-size: var(--text-s); line-height: 1.25rem; }
+
+.area { position: relative; flex: 1; }
+.area > i { position: absolute; pointer-events: none; }
+.line { top: 0; bottom: 0; border-inline-start: 1px solid var(--line); }
+.weekend { background: var(--sunken); }
+.row { border-bottom: 1px solid var(--line); }
+.area > .today { top: 0; bottom: 0; z-index: 2; width: 2px; margin-inline-start: -1px; background: var(--danger); }
+.over { top: 0; bottom: 0; z-index: 2; background: var(--accent-soft); outline: 1px solid var(--accent); }
+.ghost { position: fixed; top: 0; left: 0; z-index: 10; width: 14rem; border-radius: var(--round); box-shadow: var(--shadow); pointer-events: none; }
+@media (max-width: 599px) { .scroller { --names: 6.5rem; } .tools { padding-inline: var(--s2); } .corner, .record button, .group { padding-inline: var(--s2); } }

@@ -1,0 +1,7 @@
+.reactions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.reactions > button[aria-pressed] { min-height: 1.6rem; padding: 0 var(--s2); border: 1px solid var(--line); border-radius: 1rem; background: var(--ground); }
+.reactions > button[aria-pressed]:enabled:hover { border-color: var(--line-control); }
+.reactions > button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.offered { display: grid; grid-template-columns: repeat(6, 2.25rem); padding: var(--s1); }
+.offered button { height: 2.25rem; border-radius: var(--round); font-size: 1.1rem; }
+.offered button:hover { background: var(--hover); }

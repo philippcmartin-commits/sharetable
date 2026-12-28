@@ -1,0 +1,73 @@
+{
+  "As in your account": "Comme dans votre compte",
+  "Notifications from \"{base}\"": "Notifications de « {base} »",
+  "Cancel": "Annuler",
+  "Save": "Enregistrer",
+  "Tell me about": "M’informer de",
+  "A single record can still be muted or followed, in its comments.": "Un enregistrement peut tout de même être mis en sourdine ou suivi, dans ses commentaires.",
+  "Notifications": "Notifications",
+  "Loading notifications": "Chargement des notifications",
+  "You won't hear of this record any more.": "Vous ne recevrez plus de notifications sur cet enregistrement.",
+  "Undo": "Annuler",
+  "Mark all as read": "Tout marquer comme lu",
+  "What you are told about": "Ce qui vous est signalé",
+  "Nothing new": "Rien de nouveau",
+  "You hear of mentions, replies to you, records and rights that are given to you, and automations that fail.": "On vous signale ici les mentions, les réponses à vos commentaires, les enregistrements qui vous sont attribués, les droits que vous recevez et les automatisations qui échouent.",
+  "Show more": "Afficher plus",
+  ", unread": ", non lu",
+  "Mark as read": "Marquer comme lu",
+  "Automation in {base}": "Automatisation dans {base}",
+  "<b>The last time</b> {when}": "<b>La dernière fois</b> {when}",
+  "Message of an automation": "Message d’une automatisation",
+  "{base}, message of an automation": "{base}, message d’une automatisation",
+  "A record": "Un enregistrement",
+  ", {count} unread": {
+    "one": ", {count} non lue",
+    "other": ", {count} non lues"
+  },
+  "{table} in {base}": "{table} dans {base}",
+  ", muted": ", en sourdine",
+  "and {count} more": {
+    "one": "et {count} autre",
+    "other": "et {count} autres"
+  },
+  "Hear of this record again": "Réactiver les notifications de cet enregistrement",
+  "Mute this record": "Mettre cet enregistrement en sourdine",
+  "Seen {when}": "Constaté {when}",
+  "The last one {when}": "La dernière {when}",
+  "{name} gave you the role \"{role}\".": "{name} vous a donné le rôle « {role} ».",
+  "You have been given the role \"{role}\".": "Vous avez reçu le rôle « {role} ».",
+  "{name} gave you the right \"{right}\".": "{name} vous a donné le droit « {right} ».",
+  "You have been given the right \"{right}\".": "Vous avez reçu le droit « {right} ».",
+  "Workspace: {name}": "Espace de travail : {name}",
+  "Base: {name}": "Base : {name}",
+  "Table: {name}": "Table : {name}",
+  "Interface: {name}": "Interface : {name}",
+  "Automation \"{name}\" failed {count} times": {
+    "one": "L’automatisation « {name} » a échoué",
+    "other": "L’automatisation « {name} » a échoué {count} fois"
+  },
+  "The sync of \"{table}\" is paused. {why}": "La synchronisation de « {table} » est en pause. {why}",
+  "The sync of \"{table}\" is paused.": "La synchronisation de « {table} » est en pause.",
+  "{count} records that you made or changed are no longer in \"{table}\", because they don't match the conditions of its sync. They are still in the source.": {
+    "one": "Un enregistrement que vous avez créé ou modifié n’est plus dans « {table} », car il ne remplit pas les conditions de la synchronisation. Il est toujours dans la source.",
+    "other": "{count} enregistrements que vous avez créés ou modifiés ne sont plus dans « {table} », car ils ne remplissent pas les conditions de la synchronisation. Ils sont toujours dans la source."
+  },
+  "Someone": "Quelqu’un",
+  "{who} mentioned you": "{who} vous mentionne",
+  "{who} replied to you": "{who} vous a répondu",
+  "{who} wrote a comment": "{who} a écrit un commentaire",
+  "{who} put you into \"{field}\"": "{who} a mis votre nom dans « {field} »",
+  "{who} put you into a field for people": "{who} a mis votre nom dans un champ de personnes",
+  "You were put into \"{field}\"": "Votre nom a été mis dans « {field} »",
+  "You were put into a field for people": "Votre nom a été mis dans un champ de personnes",
+  "Notifications, {count} unread": {
+    "one": "Notifications, {count} non lue",
+    "other": "Notifications, {count} non lues"
+  },
+  "No good backup for more than 3 days": "Pas de sauvegarde valide depuis plus de 3 jours",
+  "A folder for backups is behind by more than 3 days": "Un dossier de sauvegarde a plus de 3 jours de retard",
+  "Less than 5 GB of free space": "Moins de 5 Go d’espace libre",
+  "The disk with the data": "Le disque avec les données",
+  "All folders": "Tous les dossiers"
+}

@@ -1,0 +1,13 @@
+.help { display: grid; align-content: start; padding: var(--s4); }
+.help h3 { margin-top: var(--s5); font-size: var(--text-m); font-weight: 600; }
+.help details:first-of-type { margin-top: var(--s2); }
+.help details { min-width: 0; border-bottom: 1px solid var(--line); }
+.help summary { padding: var(--s2) 0; font-weight: 500; cursor: pointer; }
+.kind { font-family: var(--font-code); }
+.kind + span { color: var(--ink-soft); font-weight: 400; }
+.help ul { display: grid; gap: var(--s2); padding: 0 0 var(--s3) var(--s4); list-style: disc; }
+.help dl { display: grid; gap: var(--s4); padding: var(--s1) 0 var(--s4); }
+.help dl > div { min-width: 0; }
+.help dt { font-family: var(--font-code); font-size: var(--text-s); overflow-wrap: anywhere; }
+.help dd { display: grid; justify-items: start; gap: var(--s1); margin: var(--s1) 0 0; }
+.help pre { width: 100%; padding: var(--s2) var(--s3); overflow: auto; border-radius: var(--round); background: var(--sunken); font-family: var(--font-code); font-size: var(--text-s); }

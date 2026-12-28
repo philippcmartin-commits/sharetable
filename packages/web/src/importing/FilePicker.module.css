@@ -1,0 +1,22 @@
+.drop {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4);
+  border: 1px dashed var(--line-control);
+  border-radius: var(--round-l);
+  background: var(--surface);
+}
+.drop.over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.drop label {
+  font-weight: 500;
+}
+.drop input {
+  max-width: 100%;
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}

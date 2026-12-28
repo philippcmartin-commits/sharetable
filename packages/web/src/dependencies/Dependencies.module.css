@@ -1,0 +1,26 @@
+.panel { display: flex; flex-direction: column; flex: none; width: min(26rem, 45%); min-width: 20rem; min-height: 0; border-inline-start: 1px solid var(--line-control); background: var(--surface); }
+.panel > header { display: flex; align-items: center; gap: 2px; min-height: 3rem; padding: var(--s1) var(--s2); border-bottom: 1px solid var(--line); }
+.panel h2 { flex: 1; min-width: 0; padding: 0 var(--s2); font-size: var(--text-l); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel h2:focus { outline: none; }
+.content { flex: 1; min-height: 0; padding: var(--s4); overflow: auto; }
+.all { display: grid; gap: var(--s5); min-width: 0; }
+.all > section { display: grid; gap: var(--s3); min-width: 0; }
+.all h3 { font-size: var(--text-l); }
+.all h3 span, .group h4 span { color: var(--ink-soft); font-weight: 400; }
+.group { min-width: 0; }
+.group h4 { margin-bottom: var(--s1); font-size: var(--text-m); color: var(--ink-soft); font-weight: 600; }
+.group ul { margin: 0; padding: 0; list-style: none; }
+.line { display: flex; align-items: flex-start; gap: var(--s2); padding: var(--s1) 0; }
+.line > svg { flex: none; margin-top: 5px; color: var(--ink-soft); }
+.more { flex: none; width: 1.5rem; height: 1.5rem; border-radius: var(--round); }
+button.more { display: grid; place-items: center; color: var(--ink-soft); }
+button.more:hover { background: var(--hover); color: var(--ink); }
+.open svg { rotate: 90deg; }
+.text { min-width: 0; padding-top: 2px; overflow-wrap: anywhere; }
+.text > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); }
+.text a { font-weight: 500; }
+.where, .soft, .does, .spots { color: var(--ink-soft); }
+.note { padding: 0 var(--s1); border: 1px solid var(--line); border-radius: var(--round); color: var(--ink-soft); font-size: var(--text-s); }
+.spots b { color: var(--ink); font-weight: 500; }
+.further { margin-inline-start: 0.7rem; padding-inline-start: var(--s2); border-inline-start: 1px solid var(--line); }
+.hidden { padding: var(--s2) var(--s3); border-radius: var(--round); background: var(--warn-soft); }

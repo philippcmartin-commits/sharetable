@@ -1,0 +1,13 @@
+.entries { display: grid; gap: var(--s4); }
+.entries dl { display: grid; gap: var(--s2); margin-top: var(--s1); padding: var(--s2) var(--s3); border-radius: var(--round); background: var(--ground); }
+.entries dt { color: var(--ink-soft); font-size: var(--text-s); }
+.entries dd { display: flex; align-items: start; justify-content: space-between; gap: var(--s2); overflow-wrap: anywhere; }
+.entries dd > div { display: grid; gap: var(--s1); min-width: 0; }
+.who { color: var(--ink-soft); overflow-wrap: anywhere; }
+.who strong { color: var(--ink); font-weight: 600; }
+.who time { white-space: nowrap; }
+.entries del, .entries ins { text-decoration: none; }
+.entries del { display: inline-block; max-width: 100%; color: var(--ink-soft); text-decoration: line-through; }
+.entries dd > div > span { display: grid; gap: var(--s1); }
+.entries dd > div > .short { display: flex; gap: var(--s2); }
+.none { color: var(--ink-soft); }

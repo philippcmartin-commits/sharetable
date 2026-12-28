@@ -1,0 +1,28 @@
+.section { display: grid; gap: var(--s5); min-width: 0; max-width: 44rem; }
+.section h2 { font-size: var(--text-l); }
+.form { display: grid; gap: var(--s4); min-width: 0; }
+.choice { display: grid; gap: var(--s1); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round-l); }
+.choice:is(label), .choice > label { display: flex; align-items: flex-start; gap: var(--s3); cursor: pointer; }
+.choice input { flex: none; width: 1rem; height: 1rem; margin: 0.125rem 0 0; accent-color: var(--accent); }
+.choice:is(label) > span, .choice > label > span { display: grid; gap: var(--s1); min-width: 0; }
+.choice:has(input:disabled) label { cursor: default; }
+.title { font-weight: 500; }
+.small { color: var(--ink-soft); font-size: var(--text-s); }
+.note { color: var(--warn); font-size: var(--text-s); }
+.groups { display: grid; gap: var(--s2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.groups legend { margin-bottom: var(--s2); padding: 0; font-weight: 500; }
+.choice details, .noTools { margin-inline-start: calc(1rem + var(--s3)); color: var(--ink-soft); font-size: var(--text-s); }
+.choice summary { width: fit-content; padding: var(--s1) 0; cursor: pointer; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.group { display: grid; gap: var(--s3); min-width: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); }
+.group h3 { font-size: var(--text-m); }
+.steps { display: grid; gap: var(--s3); min-width: 0; padding-inline-start: var(--s5); list-style: decimal; }
+.steps li { min-width: 0; overflow-wrap: anywhere; }
+.copied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-width: 0; margin: var(--s2) 0; }
+.copied code { flex: 1 1 14rem; min-width: 0; padding: var(--s2) var(--s3); border-radius: var(--round); background: var(--sunken); overflow-wrap: anywhere; }
+.connections { display: grid; }
+.connections li { display: grid; gap: var(--s1); min-width: 0; padding: var(--s3) 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.connections li:first-child { padding-top: 0; }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); font-weight: 500; }
+.gone { padding: 0 var(--s2); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); font-size: var(--text-s); font-weight: 400; }

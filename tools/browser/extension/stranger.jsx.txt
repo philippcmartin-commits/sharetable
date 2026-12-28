@@ -1,0 +1,23 @@
+/* For the browser test `viewLink`: says what an extension learns about somebody who only has a link, and tries to change and to open something. All data is invented. */
+import { useState } from 'react';
+import { Button, may, openRecord, usePerson, useRecords, useUpdate } from '@sharetable/extension';
+
+export default function App() {
+  const { records } = useRecords('jobs');
+  const person = usePerson();
+  const update = useUpdate('jobs');
+  const [said, setSaid] = useState('');
+  const attempt = () => {
+    openRecord('jobs', records[0].id);
+    update(records[0].id, { title: 'Taken' }).then(() => { setSaid('done'); }, () => { setSaid('refused'); });
+  };
+  return (
+    <main className="grid gap-2 p-4">
+      <h2>{records.length} jobs</h2>
+      <p>Person: "{person.id}" "{person.name}"</p>
+      <p>{may('jobs', 'update', 'title') ? 'Can rename' : 'Can not rename'}</p>
+      <Button onClick={attempt}>Try</Button>
+      <p>Changing: {said}</p>
+    </main>
+  );
+}

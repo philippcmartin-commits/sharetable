@@ -1,0 +1,10 @@
+.inside { display: grid; gap: var(--s4); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--s3); }
+.facts dt { color: var(--ink-soft); font-size: var(--text-s); }
+.facts strong { color: var(--danger); font-weight: 500; }
+.inside table { width: 100%; border-collapse: collapse; }
+.inside th, .inside td { padding: var(--s1) var(--s2); border-top: 1px solid var(--line); text-align: end; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inside thead th { border: 0; color: var(--ink-soft); font-size: var(--text-s); }
+.inside tr > :first-child { width: 50%; padding-inline-start: 0; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.inside tr > :last-child { padding-inline-end: 0; }
+.inside a { color: var(--ink); }

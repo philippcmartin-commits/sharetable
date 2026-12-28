@@ -1,0 +1,9 @@
+.handle { position: absolute; inset-block-start: var(--s2); inset-inline-end: var(--s2); z-index: 1; display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border-radius: var(--round); background: var(--surface); color: var(--ink-soft); cursor: grab; touch-action: none; }
+.handle:hover { background: var(--hover); color: var(--ink); }
+.handle:active { cursor: grabbing; }
+.corner { position: absolute; inset-block-end: 0; inset-inline-end: 0; z-index: 1; width: 1.25rem; height: 1.25rem; cursor: nwse-resize; touch-action: none; }
+.corner::after { content: ''; position: absolute; inset-block-end: 4px; inset-inline-end: 4px; width: 0.5rem; height: 0.5rem; border: solid var(--line-control); border-width: 0 2px 2px 0; }
+.corner:hover::after { border-color: var(--accent); }
+.add { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.add > span { color: var(--ink-soft); }

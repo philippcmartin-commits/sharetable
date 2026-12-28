@@ -1,0 +1,16 @@
+.settings { display: grid; align-content: start; gap: var(--s4); min-width: 0; }
+.settings h2 { font-size: var(--text-l); overflow-wrap: anywhere; }
+.settings code { font-family: var(--font-code); overflow-wrap: anywhere; }
+.text { width: 100%; min-width: 0; padding: var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); resize: vertical; field-sizing: content; }
+.notice { padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.ways { display: grid; gap: var(--s2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.ways legend, .part h3 { padding: 0; font-size: var(--text-m); font-weight: 500; }
+.ways legend { margin-bottom: var(--s2); }
+.ways label { display: flex; align-items: flex-start; gap: var(--s2); }
+.ways input { flex: none; width: 1rem; height: 1rem; margin: 0.125rem 0 0; accent-color: var(--accent); }
+.ways p, .part > p { color: var(--ink-soft); font-size: var(--text-s); }
+.part { display: grid; justify-items: start; gap: var(--s1); min-width: 0; padding-top: var(--s4); border-top: 1px solid var(--line); }
+.part > * { max-width: 100%; }
+.clearable { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); min-width: 0; }
+.value { display: grid; gap: var(--s1); width: 100%; min-width: 0; }
+.value .bad { color: var(--danger); font-size: var(--text-s); }

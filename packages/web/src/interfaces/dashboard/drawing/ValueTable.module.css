@@ -1,0 +1,9 @@
+.table { height: 100%; overflow: auto; }
+.table table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: var(--s1) var(--s2); border-bottom: 1px solid var(--line); font-weight: 400; text-align: start; vertical-align: baseline; }
+.table th:first-child { min-width: 7rem; padding-inline-start: 0; overflow-wrap: anywhere; }
+.table thead th { position: sticky; top: 0; background: var(--surface); color: var(--ink-soft); font-size: var(--text-s); }
+.table .amount { font-variant-numeric: tabular-nums; text-align: end; }
+.table td.amount { white-space: nowrap; }
+.table .nothing { color: var(--ink-soft); }
+.table button { color: var(--accent); text-align: start; text-decoration: underline; text-underline-offset: 0.15em; }

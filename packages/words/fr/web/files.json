@@ -1,0 +1,28 @@
+{
+  "{field}, {count} new files": {
+    "one": "{field}, {count} nouveau fichier",
+    "other": "{field}, {count} nouveaux fichiers"
+  },
+  "Open {name}": "Ouvrir {name}",
+  "Take out {name}": "Retirer {name}",
+  "Uploading…": "Envoi en cours…",
+  "Add files": "Ajouter des fichiers",
+  "Add files to {field}": "Ajouter des fichiers à {field}",
+  "or drop them here": "ou déposez-les ici",
+  "None|files": "Aucun",
+  ", {number} of {all}": ", {number} sur {all}",
+  "Smaller (-)": "Réduire (-)",
+  "Larger (+)": "Agrandir (+)",
+  "Download": "Télécharger",
+  "Close": "Fermer",
+  "File": "Fichier",
+  "This type of file can't be shown here. Download it to open it.": "Ce type de fichier ne peut pas être affiché ici. Téléchargez-le pour l’ouvrir.",
+  "Previous file": "Fichier précédent",
+  "Next file": "Fichier suivant",
+  "This picture can't be shown here. Download it to open it.": "Cette image ne peut pas être affichée ici. Téléchargez-la pour l’ouvrir.",
+  "This file can't be opened any more.": "Ce fichier ne peut plus être ouvert.",
+  "This PDF is protected with a password. Download it to open it.": "Ce PDF est protégé par un mot de passe. Téléchargez-le pour l’ouvrir.",
+  "This PDF can't be shown here. Download it to open it.": "Ce PDF ne peut pas être affiché ici. Téléchargez-le pour l’ouvrir.",
+  "Page {number} of {all}": "Page {number} sur {all}",
+  "{size} B": "{size} o"
+}

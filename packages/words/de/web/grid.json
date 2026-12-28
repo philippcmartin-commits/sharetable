@@ -1,0 +1,130 @@
+{
+  "Chosen records": "Ausgewählte Datensätze",
+  "{count} chosen": {
+    "one": "{count} ausgewählt",
+    "other": "{count} ausgewählt"
+  },
+  "Choose all records": "Alle Datensätze auswählen",
+  "All": "Alle",
+  "Duplicate {count} records": {
+    "one": "{count} Datensatz duplizieren",
+    "other": "{count} Datensätze duplizieren"
+  },
+  "Duplicate": "Duplizieren",
+  "Copy {count} records": {
+    "one": "{count} Datensatz kopieren",
+    "other": "{count} Datensätze kopieren"
+  },
+  "Copy": "Kopieren",
+  "Delete {count} records": {
+    "one": "{count} Datensatz löschen",
+    "other": "{count} Datensätze löschen"
+  },
+  "Delete": "Löschen",
+  "Take all ticks away": "Ganze Auswahl aufheben",
+  "Record": "Datensatz",
+  "Group": "Gruppe",
+  "New record": "Neuer Datensatz",
+  "{count} records chosen": {
+    "one": "{count} Datensatz ausgewählt",
+    "other": "{count} Datensätze ausgewählt"
+  },
+  "The search finds nothing here.": "Die Suche findet hier nichts.",
+  "No record fits the filter.": "Kein Datensatz passt zum Filter.",
+  "No records yet.": "Noch keine Datensätze.",
+  "The filter or the search doesn't fit this record. It goes out of sight when you choose another one.": "Filter oder Suche passen nicht zu diesem Datensatz. Er verschwindet aus der Ansicht, wenn du einen anderen auswählst.",
+  "This record will move when you choose another one.": "Dieser Datensatz wandert an seinen Platz, sobald du einen anderen auswählst.",
+  "Delete {count} records?": {
+    "one": "{count} Datensatz löschen?",
+    "other": "{count} Datensätze löschen?"
+  },
+  "They go to the trash, and you can bring them back from there or with \"Undo\".": "Sie kommen in den Papierkorb. Von dort oder mit „Rückgängig“ holst du sie zurück.",
+  "Summary of {field}: {summary}": "Auswertung von {field}: {summary}",
+  "Summary of {field}": "Auswertung von {field}",
+  "Summary": "Auswertung",
+  "Records": "Datensätze",
+  "More about {name}": "Mehr zu {name}",
+  "Add a field": "Feld hinzufügen",
+  "{count} comments": {
+    "one": "{count} Kommentar",
+    "other": "{count} Kommentare"
+  },
+  "Choose record {number}": "Datensatz {number} auswählen",
+  "Open record (Space)": "Datensatz öffnen (Leertaste)",
+  "Open record {number}": "Datensatz {number} öffnen",
+  "This record was deleted or is out of sight now.": "Dieser Datensatz wurde gelöscht oder ist nicht mehr sichtbar.",
+  "Empty": "Leer",
+  "New record in this group": "Neuer Datensatz in dieser Gruppe",
+  "Open record": "Datensatz öffnen",
+  "Space": "Leertaste",
+  "Comments": "Kommentare",
+  "Edit cell": "Zelle bearbeiten",
+  "Enter": "Enter",
+  "Open link": "Link öffnen",
+  "Take the tick away": "Auswahl aufheben",
+  "Choose record": "Datensatz auswählen",
+  "Shift+Space": "Umschalt+Leertaste",
+  "Shift+Enter": "Umschalt+Enter",
+  "Duplicate record": "Datensatz duplizieren",
+  "More about this column": "Mehr zu dieser Spalte",
+  "Alt+Down": "Alt+Pfeil runter",
+  "Delete record": "Datensatz löschen",
+  "Open group": "Gruppe aufklappen",
+  "Close group": "Gruppe zuklappen",
+  "Earliest": "Frühestes",
+  "Latest": "Spätestes",
+  "Filled": "Ausgefüllt",
+  "Different": "Verschiedene",
+  "Sum": "Summe",
+  "Average": "Durchschnitt",
+  "Median": "Median",
+  "Smallest": "Kleinster Wert",
+  "Largest": "Größter Wert",
+  "Checked": "Angehakt",
+  "Not checked": "Nicht angehakt",
+  "Undo": "Rückgängig",
+  "Undone: {what}": "Rückgängig gemacht: {what}",
+  "{field}, record {number}": "{field}, Datensatz {number}",
+  "{where}: {message}": "{where}: {message}",
+  "{saved} of {total} records were saved, the rest is as before.": "{saved} von {total} Datensätzen wurden gespeichert, der Rest ist wie vorher.",
+  "At most {count} cells at once. Choose a smaller block.": "Höchstens {count} Zellen auf einmal. Wähle einen kleineren Bereich.",
+  "more|and more": "weitere",
+  "Left as they are, because their values are calculated, come from another base, or you may only read them: {fields}.": "Unverändert, weil ihre Werte berechnet sind, aus einer anderen Base kommen oder du sie nur lesen darfst: {fields}.",
+  "Left as they are, because their values are calculated or you may only read them: {fields}.": "Unverändert, weil ihre Werte berechnet sind oder du sie nur lesen darfst: {fields}.",
+  "{count} rows left out, because the record is gone.": {
+    "one": "{count} Zeile ausgelassen, weil es den Datensatz nicht mehr gibt.",
+    "other": "{count} Zeilen ausgelassen, weil es die Datensätze nicht mehr gibt."
+  },
+  "{count} rows left out, because there is no record to go into and you may not create any.": {
+    "one": "{count} Zeile ausgelassen, weil es dafür keinen Datensatz gibt und du keine erstellen darfst.",
+    "other": "{count} Zeilen ausgelassen, weil es dafür keine Datensätze gibt und du keine erstellen darfst."
+  },
+  "{what}: {count} records": {
+    "one": "{what}: {count} Datensatz",
+    "other": "{what}: {count} Datensätze"
+  },
+  "Copied {count} records": {
+    "one": "{count} Datensatz kopiert",
+    "other": "{count} Datensätze kopiert"
+  },
+  "Cut|change": "Ausschneiden",
+  "The browser didn't allow copying.": "Der Browser hat das Kopieren nicht erlaubt.",
+  "There is no text on the clipboard. Files can be pasted into a file field of an opened record.": "In der Zwischenablage ist kein Text. Dateien lassen sich in ein Dateifeld eines geöffneten Datensatzes einfügen.",
+  "Paste|change": "Einfügen",
+  "Fill|change": "Ausfüllen",
+  "Clear|change": "Leeren",
+  "{count} records moved to the trash": {
+    "one": "{count} Datensatz in den Papierkorb verschoben",
+    "other": "{count} Datensätze in den Papierkorb verschoben"
+  },
+  "{count} records deleted": {
+    "one": "{count} Datensatz gelöscht",
+    "other": "{count} Datensätze gelöscht"
+  },
+  "Nothing to undo": "Nichts zum Rückgängigmachen",
+  "Nothing to redo": "Nichts zum Wiederholen",
+  "Done again: {what}": "Wiederholt: {what}",
+  "This can't be changed here.": "Das lässt sich hier nicht ändern.",
+  "The record was created.": "Der Datensatz wurde erstellt.",
+  "The record was created, but the filter of this view hides it.": "Der Datensatz wurde erstellt, aber der Filter dieser Ansicht blendet ihn aus."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Cards by state",
+  "description": "One column for each state, with a card for each record. Move a card to another column with one click.",
+  "needs": {
+    "tables": [
+      {
+        "key": "items",
+        "label": "Cards",
+        "help": "The table with one record for each card",
+        "fields": [
+          { "key": "title", "label": "Title", "types": ["text", "formula"] },
+          { "key": "state", "label": "State", "help": "Its options become the columns", "types": ["singleSelect"] },
+          { "key": "details", "label": "More on the card", "many": true, "optional": true }
+        ],
+        "may": ["update"]
+      }
+    ],
+    "settings": [{ "key": "isNarrow", "label": "Narrow columns", "type": "checkbox", "default": false }]
+  }
+}

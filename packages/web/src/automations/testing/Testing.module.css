@@ -1,0 +1,12 @@
+.warning { padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.note { color: var(--ink-soft); }
+.warning ul, .note ul { margin-top: var(--s1); padding-inline-start: var(--s4); list-style: disc; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); padding: var(--s1) var(--s1) var(--s1) var(--s3); border-radius: var(--round); background: var(--sunken); }
+.bar p { flex: 1; min-width: 12rem; overflow-wrap: anywhere; }
+.bar[data-status='succeeded'] { background: var(--accent-soft); color: var(--accent-ink); }
+.bar[data-status='failed'] { background: var(--danger-soft); color: var(--danger); }
+.result { display: grid; gap: var(--s2); min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round); background: var(--ground); }
+.result h3 { font-size: var(--text-m); }
+.result select { max-width: 100%; justify-self: start; }
+.error { color: var(--danger); overflow-wrap: anywhere; }
+.result summary { cursor: pointer; }

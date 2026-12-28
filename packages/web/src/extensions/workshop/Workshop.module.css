@@ -1,0 +1,14 @@
+.page { flex: 1; display: grid; align-content: start; gap: var(--s4); width: min(64rem, 100%); margin: 0 auto; padding: var(--page-top) var(--s5) var(--s6); }
+.page > header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+/* Below this width the buttons go under it, instead of breaking its words. */
+.page h1 { flex: 1 1 min(20rem, 100%); min-width: 0; margin: 0; font-size: var(--text-xxl); letter-spacing: -0.01em; overflow-wrap: anywhere; hyphens: auto; }
+.page p { margin: 0; }
+.list { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.list > li { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--round-l); background: var(--surface); }
+.open { flex: 1; display: flex; align-items: start; gap: var(--s3); min-width: 0; padding: var(--s1); color: var(--ink); text-decoration: none; }
+.open svg { flex: none; margin-top: 3px; color: var(--ink-soft); }
+.open:hover strong { text-decoration: underline; }
+.about { flex: 1; display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.about h2 { margin: 0; font-size: var(--text-l); }
+.about small, .soft { color: var(--ink-soft); font-size: var(--text-s); }
+.about ul { margin: var(--s1) 0 0; padding-inline-start: var(--s4); }

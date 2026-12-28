@@ -1,0 +1,19 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--control); padding: 0 var(--s3);
+  border: 1px solid transparent; border-radius: var(--round); font-weight: 500; white-space: nowrap;
+}
+.button svg { flex: none; }
+.button:disabled { opacity: 0.5; }
+.main { background: var(--accent); color: var(--on-accent); }
+.main:hover:not(:disabled) { background: var(--accent-hover); }
+.plain { background: var(--surface); border-color: var(--line-control); }
+.plain:hover:not(:disabled) { background: var(--hover); }
+.quiet { color: var(--ink-soft); }
+.quiet:hover:not(:disabled), .quiet[aria-expanded='true'], .quiet[aria-pressed='true'] { background: var(--hover); color: var(--ink); }
+.danger { background: var(--danger); color: var(--on-danger); }
+.danger:hover:not(:disabled) { filter: brightness(1.1); }
+.square { width: var(--control); padding: 0; }
+.wide { width: 100%; }
+.busy { cursor: progress; }
+.busy span { animation: wait 1.2s ease-in-out infinite; }
+@keyframes wait { 50% { opacity: 0.45; } }

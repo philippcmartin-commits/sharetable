@@ -1,0 +1,15 @@
+.scroll { height: 100%; overflow: hidden auto; }
+.circle { position: absolute; }
+.circle text { fill: var(--ink); font-weight: 600; text-anchor: middle; }
+.slices { animation: appear 0.3s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+.slices path { fill: var(--paint); }
+.chosen path:not(.this) { opacity: 0.45; }
+.nothing { fill: none; stroke: var(--line); stroke-width: 2; }
+.list { position: absolute; right: 0; max-width: 24rem; font-size: var(--text-s); }
+.list li { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s1); border-radius: var(--round); }
+.list .this { background: var(--hover); }
+.list i { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--paint); forced-color-adjust: none; }
+.list span { flex: 1; min-width: 3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list b { min-width: 0; overflow: hidden; font-weight: 600; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.list em { flex: none; width: 2.75rem; color: var(--ink-soft); font-style: normal; font-variant-numeric: tabular-nums; text-align: end; }

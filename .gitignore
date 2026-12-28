@@ -1,0 +1,15 @@
+node_modules/
+/dist/
+/packages/*/dist/
+/data/
+*.db
+*.db-wal
+*.db-shm
+.env*
+/coverage/
+/test-results/
+/playwright-report/
+*.log
+# Working copies of helpers, removed after merging
+/.worktrees/
+.notes/

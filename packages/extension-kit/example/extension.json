@@ -1,0 +1,24 @@
+{
+  "name": "Due soon",
+  "description": "Open tasks of the next days. Tick one off, move it, or add a new one.",
+  "needs": {
+    "tables": [
+      {
+        "key": "tasks",
+        "label": "Tasks",
+        "help": "The table with one record for each task",
+        "fields": [
+          { "key": "title", "label": "Title", "types": ["text", "formula"] },
+          { "key": "due", "label": "Due on", "types": ["date"] },
+          { "key": "done", "label": "Done", "types": ["checkbox"] },
+          { "key": "columns", "label": "More to show", "many": true, "optional": true }
+        ],
+        "may": ["create", "update"]
+      }
+    ],
+    "settings": [
+      { "key": "days", "label": "How many days ahead", "type": "number", "default": 14, "min": 1, "max": 90 },
+      { "key": "accent", "label": "Colour", "type": "color", "default": "#17614a" }
+    ]
+  }
+}

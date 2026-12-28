@@ -1,0 +1,28 @@
+.wrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-m);
+}
+.table th, .table td {
+  padding: var(--s2);
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+.table thead th {
+  color: var(--ink-soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.table tbody th {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.hint {
+  margin-top: var(--s2);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}

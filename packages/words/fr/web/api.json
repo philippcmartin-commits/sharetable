@@ -1,0 +1,8 @@
+{
+  "The server answered with an error ({status}).": "Le serveur a répondu par une erreur ({status}).",
+  "Something went wrong on the server. Its log has more under {request}.": "Un problème est survenu sur le serveur. Son journal en dit plus sous {request}.",
+  "Something went wrong.": "Une erreur s’est produite.",
+  "You are not signed in any more.": "Votre session est terminée.",
+  "The server cannot be reached.": "Le serveur est injoignable.",
+  "This isn't possible with a link.": "Ce n’est pas possible avec un lien."
+}

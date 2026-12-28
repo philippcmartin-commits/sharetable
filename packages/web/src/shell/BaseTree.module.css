@@ -1,0 +1,18 @@
+.places { display: grid; gap: var(--s3); }
+/* A line with a menu at its end. It shows when the pointer or the focus is on the line, and always where there is no pointer. */
+.row { position: relative; display: flex; align-items: center; }
+.row > a { flex: 1; min-width: 0; }
+.row i { display: inline-flex; flex: none; }
+.more { position: absolute; inset-inline-end: 0; opacity: 0; }
+.row:hover .more, .row:focus-within .more, .more:has([aria-expanded='true']) { opacity: 1; }
+.row:has(.more > button):hover > a, .row:has(.more > button):focus-within > a, .row:has(.more > [aria-expanded='true']) > a { padding-inline-end: calc(var(--control) + var(--s1)); }
+/* Where a dragged entry will go. */
+.row[data-drop]::after { content: ''; position: absolute; inset-inline: 0; height: 2px; border-radius: 1px; background: var(--accent); pointer-events: none; }
+.row[data-drop='above']::after { inset-block-start: -1px; }
+.row[data-drop='below']::after { inset-block-end: -1px; }
+.new { color: var(--ink-soft); }
+.head { max-width: 16rem; padding: var(--s2) var(--s3); color: var(--ink-soft); font-size: var(--text-s); }
+@media (hover: none) {
+  .more { opacity: 1; }
+  .row:has(.more > button) > a { padding-inline-end: calc(var(--control) + var(--s1)); }
+}

@@ -1,0 +1,32 @@
+.wrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-m);
+}
+.table th, .table td {
+  padding: var(--s2);
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+.table thead th {
+  color: var(--ink-soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.number {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.hint {
+  margin-top: var(--s2);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+.name { width: 100%; min-width: 10rem; min-height: var(--control); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); }
+.order { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s1); margin-inline-start: var(--s2); }
+.order small { color: var(--ink-soft); }
+.link { overflow-wrap: anywhere; }

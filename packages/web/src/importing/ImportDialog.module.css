@@ -1,0 +1,40 @@
+.intro {
+  color: var(--ink-soft);
+}
+.file {
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s4);
+}
+.control {
+  display: grid;
+  gap: var(--s1);
+  font-weight: 500;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--control);
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+.note {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--round);
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.problem {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--round);
+  background: var(--danger-soft);
+  color: var(--danger);
+}

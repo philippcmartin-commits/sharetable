@@ -1,0 +1,24 @@
+.page { display: grid; grid-template-columns: 17rem minmax(0, 1fr); flex: 1; min-height: 0; }
+.list { min-height: 0; overflow: auto; border-inline-end: 1px solid var(--line); }
+.editor { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.editor[data-settings] { grid-template-columns: minmax(0, 1fr) minmax(22rem, 27rem); }
+.middle { display: grid; align-content: start; gap: var(--s4); min-height: 0; padding: var(--s4) var(--s5) 6rem; overflow: auto; background: var(--ground); }
+.settings { min-height: 0; overflow: auto; border-inline-start: 1px solid var(--line-control); background: var(--surface); }
+.nothing { position: relative; display: grid; align-content: center; justify-items: center; padding: var(--s5); }
+.back { display: none; }
+.back a { display: inline-block; padding: var(--s1) var(--s2); border-radius: var(--round); color: var(--accent-ink); text-decoration: none; }
+/* Too narrow for three: the list gives way while an automation is open. */
+@media (max-width: 1279px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .page:not([data-open]) .nothing { display: none; }
+  .page[data-open] .list { display: none; }
+  .list { border: 0; }
+  /* Then the button for the sidebar lies here. */
+  .page[data-open] .middle, .nothing { --beside-title: var(--beside-button, 0rem); }
+  .back { display: inline; }
+}
+@media (max-width: 899px) {
+  .editor[data-settings] { grid-template-columns: minmax(0, 1fr); }
+  .settings { position: absolute; inset: 0; z-index: 6; border: 0; }
+  .middle { padding: var(--s3) var(--s3) 6rem; }
+}

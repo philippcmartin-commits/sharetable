@@ -1,0 +1,100 @@
+import { list, t } from '@sharetable/shared';
+import type { BaseDescription, Id, PageConfig } from '@sharetable/shared';
+import { sameContent } from '../../../drafts/sameContent.ts';
+import { givenBy, namerIn, partsIn, tableName } from './given.ts';
+import type { Given } from './given.ts';
+
+type Base = Pick<BaseDescription, 'tables'>;
+const NOTHING: Omit<Given, 'tableId'> = { seen: [], unseen: new Map(), editable: [], records: 'some', creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [] };
+const without = <T>(all: readonly T[], others: readonly T[]): T[] => all.filter((one) => !others.includes(one));
+
+/** What is different for readers once this is published. The first lines are about what they see and may do. */
+export function changesFor(before: PageConfig, after: PageConfig, base: Base): string[] {
+  if (sameContent(before, after)) return [];
+  const [old, now] = [givenBy(before), givenBy(after)];
+  const tables = [...new Set([...now, ...old].map(({ tableId }) => tableId))];
+  const lines = tables.flatMap((tableId) => inTable(tableId, old.find((one) => one.tableId === tableId), now.find((one) => one.tableId === tableId), base));
+  if (before.type !== after.type) return [...lines, t('It is another kind of page.')];
+  if (before.type === 'dashboard' && after.type === 'dashboard') lines.push(...onDashboard(before.items, after.items));
+  const conditions = (config: PageConfig): unknown => partsIn(config).map(({ source }) => [source.tableId, source.filter]);
+  if (partsIn(before).length === partsIn(after).length && !sameContent(conditions(before), conditions(after))) lines.push(t('Other conditions decide which records are there.'));
+  lines.push(...inFields(before, after, base));
+  if (before.description !== after.description) lines.push(t('The description is another one.'));
+  if ('layout' in before && 'layout' in after && !sameContent([before.layout, before.color], [after.layout, after.color])) lines.push(t('The records look different.'));
+  if ('buttons' in before && 'buttons' in after && !sameContent(before.buttons, after.buttons)) {
+    const [gone, added] = [without(before.buttons.map(({ label }) => label), after.buttons.map(({ label }) => label)), without(after.buttons.map(({ label }) => label),
+      before.buttons.map(({ label }) => label))];
+    lines.push(...added.map((label) => t('New button: “{label}”.', { label })), ...gone.map((label) => t('The button “{label}” is gone.', { label })), ...(gone.length + added.length === 0
+      ? [t('A button starts something else.')] : []));
+  }
+  if (before.type === 'extension' && after.type === 'extension') {
+    if (before.extensionId !== after.extensionId) lines.push(t('Another extension draws the page.'));
+    else if (before.version !== after.version) lines.push(after.version === 'newest' ? t('From now on it always uses the newest version of the extension.') : t('It uses version {version} of the extension.', { version: after.version }));
+    if (!sameContent(before.settings, after.settings)) lines.push(t('The extension has other settings.'));
+  }
+  if (before.type === 'overview' && after.type === 'overview') {
+    if (before.text !== after.text) lines.push(t('The text is another one.'));
+    if (!sameContent(before.pageIds, after.pageIds)) lines.push(t('It leads to other pages.'));
+  }
+  return lines.length > 0 ? lines : [t('Something else is different, such as the order, a text or a chart.')];
+}
+function inTable(tableId: Id<'table'>, before: Given | undefined, after: Given | undefined, base: Base): string[] {
+  const nameOf = namerIn(base, tableId);
+  const table = tableName(base, tableId);
+  if (!after) return [t('Nothing of {table} is on the page any more.', { table })];
+  const old = before ?? NOTHING;
+  const say = (ids: Given['seen'], words: (names: string) => string): string[] => (ids.length > 0 ? [words(list(ids.map(nameOf)))] : []);
+  const right = (key: 'creates' | 'deletes' | 'comments', given: string, taken: string): string[] => (old[key] === after[key] ? [] : [after[key] ? given : taken]);
+  return [
+    ...(before ? [] : [t('The page now shows something of {table}.', { table })]),
+    ...say(without(after.seen, old.seen), (names) => t('They see more of {table}: {names}.', { table, names })),
+    ...(before && old.records === 'some' && after.records === 'all' && after.asked.length === 0 ? [t('They see all records of {table} and not only some.', { table })] : []),
+    ...say(without(after.editable, old.editable), (names) => t('Now they can change {names}.', { names })),
+    ...say(without(after.asked, old.asked), (names) => t('The form also asks for {names}.', { names })),
+    ...say(without(old.seen, after.seen), (names) => t('They don\'t see {names} any more.', { names })),
+    ...(old.records === 'all' && after.records === 'some' ? [t('Only records of {table} that fit the conditions are left.', { table })] : []),
+    ...say(without(old.editable, after.editable).filter((id) => after.seen.includes(id)), (names) => t('They can\'t change {names} any more.', { names })),
+    ...say(without(after.filledIn, old.filledIn), (names) => t('The form also fills in {names} by itself.', { names })),
+    ...say(without(old.filledIn, after.filledIn), (names) => t('The form doesn\'t fill in {names} by itself any more.', { names })),
+    ...say(without(old.asked, after.asked), (names) => t('The form doesn\'t ask for {names} any more.', { names })),
+    ...(after.asked.length > 0 ? [] : right('creates', t('Now they can add records in {table}.', { table }), t('They can\'t add records in {table} any more.', { table }))),
+    ...right('deletes', t('Now they can delete records in {table}.', { table }), t('They can\'t delete records in {table} any more.', { table })),
+    ...right('comments', t('Now they can write comments in {table}.', { table }), t('They can\'t write comments in {table} any more.', { table })),
+  ];
+}
+/** What was set for the same field: which records it offers, and what a form writes into it. */
+function inFields(before: PageConfig, after: PageConfig, base: Base): string[] {
+  const [old, now] = [fieldsOf(before), fieldsOf(after)];
+  return [...now].flatMap(([key, field]) => {
+    const other = old.get(key);
+    if (!other) return [];
+    const name = namerIn(base, field.tableId)(field.fieldId);
+    return [
+      ...(field.offers && other.offers && !sameContent(field.offers, other.offers) ? [t('Other records can be chosen in {name}.', { name })] : []),
+      ...(field.writes !== undefined && other.writes !== undefined && !sameContent(field.writes, other.writes) ? [t('The form fills in something else for {name}.', { name })] : []),
+    ];
+  });
+}
+interface SetField { tableId: Id<'table'>; fieldId: Id<'field'>; offers: unknown[] | null; writes: unknown }
+function fieldsOf(config: PageConfig): Map<string, SetField> {
+  const all = new Map<string, SetField>();
+  for (const { source: { tableId, fields } } of partsIn(config)) {
+    for (const { fieldId, linkChoices } of fields.filter(({ editable, linkChoices }) => editable && linkChoices)) {
+      const key = `${tableId} ${fieldId}`;
+      all.set(key, { tableId, fieldId, offers: [...all.get(key)?.offers ?? [], linkChoices], writes: undefined });
+    }
+  }
+  if (config.type === 'form') {
+    const { tableId } = config;
+    for (const { fieldId, asked, linkChoices, defaultValue } of config.fields) all.set(`${tableId} ${fieldId}`, { tableId, fieldId, offers: asked && linkChoices ? [linkChoices] : null, writes: asked ? undefined : defaultValue });
+  }
+  return all;
+}
+type Items = Extract<PageConfig, { type: 'dashboard' }>['items'];
+const UNNAMED: Readonly<Record<Items[number]['kind'], string>> = { number: t('a number'), chart: t('a chart'), list: t('a list'), text: t('a text') };
+function onDashboard(before: Items, after: Items): string[] {
+  const titles = (items: Items): string[] => items.map(({ title, kind }) => title.trim() || UNNAMED[kind]);
+  const left = titles(before);
+  const added = titles(after).filter((title) => { const at = left.indexOf(title); if (at >= 0) left.splice(at, 1); return at < 0; });
+  return [...(added.length > 0 ? [t('New on the dashboard: {names}.', { names: list(added) })] : []), ...(left.length > 0 ? [t('Not on the dashboard any more: {names}.', { names: list(left) })] : [])];
+}

@@ -1,0 +1,38 @@
+{
+  "none|of a list": "rien",
+  "Choose": "Choisir",
+  "Search in {name}": "Rechercher dans {name}",
+  "Search": "Rechercher",
+  "Loading…": "Chargement…",
+  "Nothing found": "Aucun résultat",
+  "Close": "Fermer",
+  "Loading": "Chargement",
+  "Try again": "Réessayer",
+  "not seen yet": "pas encore vu",
+  "Name": "Nom",
+  "Cancel": "Annuler",
+  "Save": "Enregistrer",
+  "Create": "Créer",
+  "someone": "quelqu’un",
+  "Remove": "Retirer",
+  "Messages": "Messages",
+  "Close message": "Fermer le message",
+  "just now": "à l’instant",
+  "just now|since": "un instant",
+  "{count} minutes ago|since": {
+    "one": "{count} minute",
+    "other": "{count} minutes"
+  },
+  "{count} hours ago|since": {
+    "one": "{count} heure",
+    "other": "{count} heures"
+  },
+  "yesterday|since": "hier",
+  "{count} days ago|since": {
+    "one": "{count} jour",
+    "other": "{count} jours"
+  },
+  "{day}|since": "le {day}",
+  "Copying didn't work. The text is selected now, so you can copy it with Ctrl+C.": "La copie n’a pas fonctionné. Le texte est maintenant sélectionné : vous pouvez le copier avec Ctrl+C.",
+  "\"{name}\"": "« {name} »"
+}

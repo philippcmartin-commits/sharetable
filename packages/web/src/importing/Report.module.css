@@ -1,0 +1,23 @@
+.report {
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+}
+.report h3 {
+  font-size: var(--text-l);
+}
+.report p {
+  overflow-wrap: anywhere;
+}
+.reasons {
+  display: grid;
+  gap: var(--s1);
+}
+.reasons li {
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.count {
+  color: var(--ink);
+  font-weight: 600;
+}

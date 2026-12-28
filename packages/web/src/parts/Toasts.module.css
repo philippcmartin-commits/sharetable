@@ -1,0 +1,10 @@
+.toasts { position: fixed; inset: auto 0 var(--s4); z-index: 20; display: grid; justify-items: center; gap: var(--s2); pointer-events: none; }
+/* A window has its buttons at the bottom, and a message must not cover them. */
+.above { inset-block: var(--s4) auto; }
+.toast, .bad {
+  display: flex; align-items: center; gap: var(--s2); max-width: min(36rem, calc(100vw - 2rem));
+  padding: var(--s1) var(--s1) var(--s1) var(--s3); border: 1px solid var(--line); border-radius: var(--round-l); background: var(--raised);
+  box-shadow: var(--shadow); pointer-events: auto;
+}
+.toast p, .bad p { padding: var(--s1) 0; overflow-wrap: anywhere; }
+.bad { background: var(--danger-soft); border-color: var(--danger); }

@@ -1,0 +1,20 @@
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); min-height: 3rem;
+  padding: var(--s1) var(--s3); padding-inline-start: calc(var(--s3) + var(--beside-button, 0rem)); border-bottom: 1px solid var(--line); }
+.bar h1 { min-width: 0; overflow: hidden; font-size: var(--text-l); text-overflow: ellipsis; white-space: nowrap; }
+.bar h1 span { color: var(--ink-soft); font-weight: 400; }
+.modes { display: flex; border: 1px solid var(--line-control); border-radius: var(--round); }
+.modes button { min-height: var(--control); padding: 0 var(--s3); border: 0; border-radius: calc(var(--round) - 1px); background: none; cursor: pointer; }
+.modes button:hover { background: var(--hover); }
+.modes button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
+.space { flex: 1; }
+.state { color: var(--ink-soft); font-size: var(--text-s); }
+.why { color: var(--ink-soft); }
+.bad { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); color: var(--danger); }
+.note { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); background: var(--accent-soft); color: var(--accent-ink); }
+/* On a phone: the name and whether it is saved, below them what can be done. */
+@media (max-width: 599px) {
+  .bar h1 { order: -2; flex: 1 0 calc(100% - 6rem); max-width: calc(100% - 6rem); }
+  .state { order: -1; }
+  .space { display: none; }
+  .modes button { padding: 0 var(--s2); }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@sharetable/words",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./web/de": "./src/web-de.ts",
+    "./web/fr": "./src/web-fr.ts",
+    "./form/de": "./src/form-de.ts",
+    "./form/fr": "./src/form-fr.ts",
+    "./server": "./src/server.ts"
+  },
+  "dependencies": {
+    "@sharetable/shared": "workspace:*"
+  }
+}

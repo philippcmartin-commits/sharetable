@@ -1,0 +1,20 @@
+.section { display: grid; gap: var(--s4); align-content: start; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.section h2 { font-size: var(--text-l); }
+.note { color: var(--ink-soft); font-size: var(--text-s); }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--s3); align-items: end; }
+.field { display: grid; gap: var(--s1); min-width: 0; }
+.label { color: var(--ink-soft); font-size: var(--text-s); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.viewAs { display: grid; gap: var(--s2); justify-items: start; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round-l); }
+.result { display: grid; gap: var(--s3); align-content: start; }
+.result h3 { font-size: var(--text-l); }
+.part { display: grid; gap: var(--s1); justify-items: start; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round-l); }
+.part h4 { font-size: var(--text-m); font-weight: 600; }
+.reasons { display: grid; gap: var(--s1); color: var(--ink-soft); font-size: var(--text-s); }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.table thead th { color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+.table tbody th { font-weight: 500; white-space: nowrap; }

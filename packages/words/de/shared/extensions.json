@@ -1,0 +1,11 @@
+{
+  "Paths look like App.tsx or parts/List.tsx and end with .tsx, .ts, .jsx, .js, .css, .json or .svg": "Pfade sehen aus wie App.tsx oder parts/List.tsx und enden auf .tsx, .ts, .jsx, .js, .css, .json oder .svg",
+  "There are two files called {path}": "Es gibt zwei Dateien mit dem Namen {path}",
+  "All files together can have {size} MB": "Alle Dateien zusammen können {size} MB haben",
+  "A key begins with a small letter and has up to 40 letters and digits": "Ein Schlüssel beginnt mit einem kleinen Buchstaben und hat bis zu 40 Buchstaben und Ziffern",
+  "This key is reserved": "Dieser Schlüssel ist reserviert",
+  "Two have the same key": "Zwei haben denselben Schlüssel",
+  "A colour looks like #1a7f5a": "Eine Farbe sieht aus wie #1a7f5a",
+  "The default has to be between min and max. Without one it is 0": "Der Standardwert muss zwischen min und max liegen. Ohne Angabe ist er 0",
+  "The default is not one of the choices": "Der Standardwert ist keine der Auswahlmöglichkeiten"
+}

@@ -1,0 +1,15 @@
+.given { display: grid; min-width: 0; }
+.given > header { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+.given h4 { color: var(--ink-soft); font-size: var(--text-s); font-weight: 600; }
+.given pre { max-height: 20rem; margin: 0; padding: var(--s2); overflow: auto; border-radius: var(--round); background: var(--sunken); font-family: var(--font-code); font-size: var(--text-s);
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+.note { color: var(--ink-soft); font-size: var(--text-s); }
+.lines { display: grid; gap: var(--s1); }
+.lines .lines { margin-top: var(--s1); padding-inline-start: var(--s3); border-inline-start: 2px solid var(--line); }
+.lines li { min-width: 0; overflow-wrap: anywhere; }
+.lines b { margin-inline-end: var(--s1); color: var(--ink-soft); font-weight: 500; }
+.lines summary { cursor: pointer; }
+.cell { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s1); }
+.cell > span { min-width: 0; }
+.text { white-space: pre-wrap; }
+.record small { color: var(--ink-soft); font-size: var(--text-s); }

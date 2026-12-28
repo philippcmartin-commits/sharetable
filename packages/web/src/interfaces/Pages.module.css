@@ -1,0 +1,6 @@
+/* What pages have in common: a head, and below it one part that takes the rest of the room. */
+.screen { position: relative; flex: 1; display: flex; min-height: 0; }
+.records { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.space { flex: 1; }
+.state { color: var(--ink-soft); font-size: var(--text-s); white-space: nowrap; }
+@media (max-width: 599px) { .space, .state:empty { display: none; } }

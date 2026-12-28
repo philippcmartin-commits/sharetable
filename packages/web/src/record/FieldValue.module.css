@@ -1,0 +1,14 @@
+.field { display: grid; gap: var(--s1); min-width: 0; }
+.field h3 { display: flex; align-items: center; gap: var(--s1); color: var(--ink-soft); font-size: var(--text-m); font-weight: 500; }
+.field h3 svg { flex: none; }
+.field > p { color: var(--ink-soft); font-size: var(--text-s); }
+.fixed { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); min-height: 2.25rem; padding: var(--s1) var(--s2); border-radius: var(--round); background: var(--ground); }
+.chosen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); min-height: 2.25rem; padding: var(--s1) var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); }
+.chosen > button:last-child { flex: 1; align-self: stretch; min-width: 4rem; text-align: start; }
+.chosen > button:last-child:hover .none { color: var(--ink); }
+.choosing { position: relative; min-height: 2.25rem; }
+.none { color: var(--ink-soft); }
+.linked { max-width: 100%; height: 1.5rem; padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.linked:hover { background: var(--accent-soft); border-color: var(--accent); }
+.field h3 a { margin-inline-start: auto; font-size: var(--text-s); }
+.field > .unsaved { padding: var(--s1) var(--s2); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }

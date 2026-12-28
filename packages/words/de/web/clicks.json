@@ -1,0 +1,14 @@
+{
+  "Something went wrong.": "Etwas ist schiefgegangen.",
+  "Waiting": "Wartet",
+  "Running": "Läuft",
+  "Done": "Fertig",
+  "Failed": "Fehlgeschlagen",
+  "Already running": "Läuft schon",
+  "{where}: {message}": "{where}: {message}",
+  "This button is gone.": "Diesen Button gibt es nicht mehr.",
+  "This button does nothing yet. Choose an automation in the settings of the field.": "Dieser Button tut noch nichts. Wähle in den Einstellungen des Feldes eine Automatisierung.",
+  "Buttons work when the page is published.": "Buttons funktionieren, sobald die Seite veröffentlicht ist.",
+  "This button can't be used on this page.": "Dieser Button lässt sich auf dieser Seite nicht verwenden.",
+  "You need the right to change records to use this button.": "Für diesen Button brauchst du das Recht, Datensätze zu ändern."
+}

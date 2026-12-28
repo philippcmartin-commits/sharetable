@@ -1,0 +1,17 @@
+.inline { color: var(--ink); font-family: var(--font-code); overflow-wrap: anywhere; }
+.code-name { font-family: var(--font-code); overflow-wrap: anywhere; }
+.row { display: flex; align-items: flex-start; gap: var(--s1); width: 100%; min-width: 0; }
+.row > button { flex: none; }
+.row > select { flex: none; }
+.name { flex: 1; display: grid; gap: var(--s1); min-width: 0; }
+.name input { width: 100%; min-height: var(--control); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); font-family: var(--font-code); }
+.name input:focus-visible { outline-offset: 0; }
+.name input[aria-invalid] { border-color: var(--danger); }
+.problem { color: var(--danger); font-size: var(--text-s); }
+.soft { color: var(--ink-soft); font-size: var(--text-s); }
+.secret { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); width: 100%; min-width: 0;
+  padding-inline-start: var(--s2); border: 1px solid var(--line); border-radius: var(--round); background: var(--ground); }
+.read { display: grid; gap: var(--s1); width: 100%; }
+.read li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); padding: var(--s1) var(--s2); border-radius: var(--round); background: var(--ground); }
+.read li > span { min-width: 0; overflow-wrap: anywhere; }
+.read li > :last-child:not(:first-child) { color: var(--ink-soft); }

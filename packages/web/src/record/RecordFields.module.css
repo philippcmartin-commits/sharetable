@@ -1,0 +1,4 @@
+.fields { display: grid; gap: var(--s4); align-content: start; min-width: 0; }
+.fields summary { width: max-content; max-width: 100%; padding: var(--s1) var(--s2); border-radius: var(--round); color: var(--ink-soft); font-weight: 500; cursor: pointer; }
+.fields summary:hover { background: var(--hover); }
+.fields details .fields { margin-top: var(--s3); }

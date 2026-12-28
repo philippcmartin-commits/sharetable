@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024", "ESNext.Temporal"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["packages/shared", "packages/server", "packages/script-runner", "packages/setup", "packages/extension-kit", "tools", "vitest.config.ts"],
+  "exclude": ["**/node_modules", "packages/extension-kit/src/frame", "packages/extension-kit/src/api", "packages/extension-kit/src/typings", "packages/extension-kit/example", "packages/extension-kit/examples", "packages/extension-kit/typesMatch.ts"]
+}

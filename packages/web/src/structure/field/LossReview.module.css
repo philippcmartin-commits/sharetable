@@ -1,0 +1,7 @@
+.examples { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.examples th, .examples td { padding: var(--s2); border-bottom: 1px solid var(--line); overflow: hidden; overflow-wrap: anywhere; text-align: start; vertical-align: top; }
+.examples th:first-child, .examples td:first-child { padding-inline-start: 0; }
+.examples thead th { color: var(--ink-soft); font-size: var(--text-s); font-weight: 500; }
+.examples tbody th { font-weight: 500; }
+.more { color: var(--ink-soft); }
+.notices { display: grid; gap: var(--s2); padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }

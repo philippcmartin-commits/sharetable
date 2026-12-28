@@ -1,0 +1,48 @@
+# Prepared, but not run yet: the project had no remote when this was written. Expect to correct it once.
+name: check
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "check-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-latest] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      # By commit and not by name: a name can be moved to other code later.
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with: { node-version: 26 }
+      # No scripts of packages: nothing here has to be compiled.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      # Chrome is part of these computers, except for Linux on ARM.
+      - run: node tools/check-all.ts
+        if: matrix.os != 'ubuntu-24.04-arm'
+      - run: node node_modules/vitest/vitest.mjs run
+        if: matrix.os == 'ubuntu-24.04-arm'
+      # The program as it is installed, with the newest Node 26.
+      - run: node tools/build/release.ts --out release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: "ShareTable-${{ matrix.os }}", path: release, retention-days: 7 }
+      # The one file to double-click, which the line above made beside the folder. Never tried on Mac and Linux before this runs.
+      - run: node tools/build/trySetup.ts ${{ runner.os == 'Windows' && 'ShareTable-Setup.exe' || runner.os == 'macOS' && 'ShareTable.dmg' || 'ShareTable-Setup.run' }}
+      # Installs, damages and repairs for real, with systemd or launchd and the menu. Never on a computer that somebody uses.
+      - run: node tools/build/tryRepair.ts release
+        if: runner.os != 'Windows'
+      # Switches the start with the computer off and on while the server runs, and makes the icon on the desktop. Also with the real tasks of Windows.
+      - run: node tools/build/tryDesktop.ts release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: "ShareTable-Setup-${{ matrix.os }}"
+          path: |
+            ShareTable-Setup.exe
+            ShareTable.dmg
+            ShareTable-Setup.run
+          retention-days: 7

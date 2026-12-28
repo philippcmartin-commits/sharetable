@@ -1,0 +1,27 @@
+.section {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--round-l);
+  background: var(--raised);
+}
+.section h2 {
+  font-size: var(--text-l);
+}
+.section p {
+  max-width: 40rem;
+}
+.count {
+  color: var(--ink-soft);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+@media (max-width: 480px) {
+  .section {
+    padding: var(--s4);
+  }
+}

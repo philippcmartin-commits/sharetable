@@ -1,0 +1,7 @@
+.legend { display: flex; flex: none; flex-wrap: wrap; gap: var(--s1) var(--s3); max-height: 5.5rem; overflow: hidden auto; color: var(--ink-soft); font-size: var(--text-s); }
+.legend li { display: flex; align-items: center; gap: var(--s1); min-width: 0; max-width: min(12rem, 100%); }
+.legend span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.box, .line { flex: none; background: var(--paint); forced-color-adjust: none; }
+.box { width: 0.625rem; height: 0.625rem; border-radius: 2px; }
+.line { width: 0.875rem; height: 3px; border-radius: 2px; }
+@container (max-width: 24rem) { .legend li { max-width: 7.5rem; } }

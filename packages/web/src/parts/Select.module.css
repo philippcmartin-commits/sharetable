@@ -1,0 +1,2 @@
+.select { max-width: 14rem; min-height: var(--control); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); text-overflow: ellipsis; }
+.select:focus-visible { outline-offset: 0; }

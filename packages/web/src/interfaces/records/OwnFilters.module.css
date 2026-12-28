@@ -1,0 +1,10 @@
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); min-width: 0; }
+.filter { display: flex; align-items: center; gap: var(--s1); max-width: 18rem; min-height: 1.75rem; padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); color: var(--ink); }
+.filter:hover, .filter[aria-expanded='true'] { background: var(--hover); }
+.filter span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter svg { flex: none; color: var(--ink-soft); }
+.filter[data-on] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.filter b { font-weight: 600; }
+.panel { display: grid; gap: var(--s2); width: min(18rem, 80vw); padding: var(--s3); }
+.panel > button { justify-self: start; }
+@media (max-width: 599px) { .filters { width: 100%; } }

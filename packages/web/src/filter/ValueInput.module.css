@@ -1,0 +1,4 @@
+.input { flex: 1; min-width: 8rem; min-height: var(--control); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); }
+.input:focus-visible { outline-offset: 0; }
+.pair { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.short { width: 5rem; flex: none; min-width: 0; }

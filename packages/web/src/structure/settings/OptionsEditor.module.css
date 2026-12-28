@@ -1,0 +1,22 @@
+.options { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); min-width: 0; }
+.options h3 { font-size: var(--text-m); font-weight: 500; }
+.options ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); max-height: 22rem; overflow: auto; }
+.options li { position: relative; display: flex; align-items: center; gap: var(--s1); padding-block: 2px; }
+.options li > input { flex: 1; min-width: 0; min-height: var(--control); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); }
+.options li > input:focus-visible { outline-offset: -2px; }
+.handle { flex: none; touch-action: none; }
+.handle button { cursor: grab; }
+.dragged { opacity: 0.5; }
+.dragged .handle button { cursor: grabbing; }
+.above::before, .below::after { content: ''; position: absolute; inset-inline: 0; border-top: 2px solid var(--accent); }
+.above::before { top: -1px; }
+.below::after { bottom: -1px; }
+.hint { color: var(--ink-soft); }
+.adds { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.many { display: grid; justify-items: start; gap: var(--s2); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round); }
+.many > div { width: 100%; }
+.many textarea { width: 100%; padding: var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); resize: vertical; }
+.handle button:focus-visible { outline-offset: -2px; }
+.colour { display: flex; flex: none; width: 6.75rem; }
+.colour > * { flex: 1; }
+@media (max-width: 599px) { .colour { width: 6.25rem; } }

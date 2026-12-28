@@ -1,0 +1,30 @@
+.card { position: relative; border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); overflow: hidden;
+  contain: layout paint style; user-select: none; -webkit-touch-callout: none; }
+.card:hover { border-color: var(--line-control); }
+.card[data-hue]::before { content: ''; position: absolute; inset: 0 auto 0 0; z-index: 1; width: 4px; background: var(--hue); }
+.card h3 { padding: var(--s2) var(--s6) var(--s2) var(--s3); font-size: var(--text-m); }
+.card h3 button { display: -webkit-box; max-width: 100%; overflow: hidden; font-weight: inherit; text-align: start; overflow-wrap: anywhere;
+  -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
+/* The whole card is the button. */
+.card h3 button::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.card h3 button:focus-visible { outline: none; }
+.card h3 button:focus-visible::after { border-radius: calc(var(--round) - 1px); box-shadow: inset 0 0 0 2px var(--accent); }
+.card dl { display: grid; gap: var(--s1); padding: 0 var(--s3) var(--s2); }
+.card dl > div { display: grid; grid-template-columns: minmax(3rem, 2fr) minmax(0, 5fr); align-items: center; gap: var(--s2); min-height: 1.375rem; }
+.card dt { overflow: hidden; color: var(--ink-soft); font-size: var(--text-s); text-overflow: ellipsis; white-space: nowrap; }
+.card dd { min-width: 0; overflow: hidden; }
+.card dd a { position: relative; z-index: 1; }
+.more { position: absolute; top: 2px; right: 2px; z-index: 1; border-radius: var(--round); background: var(--surface); opacity: 0; }
+.card:hover .more, .card:focus-within .more { opacity: 1; }
+@media (hover: none) { .more { opacity: 1; } }
+
+.cover { display: grid; place-items: center; height: 8.5rem; background: var(--sunken); color: var(--line-control); }
+.cover img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.whole img { object-fit: contain; }
+
+.pending { opacity: 0.6; }
+.faded { opacity: 0.35; }
+.blank { display: grid; align-content: center; gap: var(--s2); height: 100%; padding: var(--s3); }
+.blank span { width: 70%; height: 8px; border-radius: 4px; background: var(--line); }
+.blank span + span { width: 45%; }
+.gone { padding: var(--s3); color: var(--ink-soft); }

@@ -1,0 +1,7 @@
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--s2); }
+.tiles a { display: flex; align-items: center; gap: var(--s3); height: 100%; min-height: 3.25rem; padding: var(--s2) var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); color: var(--ink); text-decoration: none; }
+.tiles a:hover { border-color: var(--line-control); }
+.tiles svg { flex: none; color: var(--accent); }
+.tiles span { display: grid; min-width: 0; }
+.tiles strong { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.tiles small { display: -webkit-box; color: var(--ink-soft); font-size: var(--text-s); overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

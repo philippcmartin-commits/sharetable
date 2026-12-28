@@ -1,0 +1,2 @@
+/* Under the buttons that show while the sidebar is hidden. */
+.page { padding-top: max(0px, var(--page-top) - var(--s5)); }

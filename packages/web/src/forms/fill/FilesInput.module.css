@@ -1,0 +1,13 @@
+.files { display: grid; gap: var(--s2); min-width: 0; padding: var(--s2); border: 1px dashed var(--line-control); border-radius: var(--round); }
+.over { border-color: var(--accent); background: var(--accent-soft); }
+.add { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); min-height: 2.5rem; padding: 0 var(--s2); border-radius: var(--round); font-weight: 500; cursor: pointer; }
+.add:hover { background: var(--hover); }
+.add:focus-within { outline: 2px solid var(--accent); }
+.add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.add small { color: var(--ink-soft); font-weight: 400; }
+.files ul { display: grid; gap: var(--s1); }
+.files li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); padding: var(--s1) var(--s2); border-radius: var(--round); background: var(--ground); }
+.files li p { flex: 1 1 8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.state { display: flex; align-items: center; gap: var(--s2); color: var(--ink-soft); font-size: var(--text-m); font-variant-numeric: tabular-nums; }
+.state progress { width: 5rem; accent-color: var(--accent); }
+.bad { color: var(--danger); }

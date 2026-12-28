@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+.git
+.worktrees
+.notes
+data
+release
+**/.env*
+**/*.key
+**/*.pem
+**/*.db*

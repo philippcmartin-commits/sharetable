@@ -1,0 +1,15 @@
+.note { max-width: 42rem; color: var(--ink-soft); }
+.take { display: grid; grid-template-columns: minmax(0, 22rem) auto; align-items: end; justify-content: start; gap: var(--s3); }
+.take > button { min-height: 2.25rem; }
+.take > :nth-child(3) { grid-column: 1 / -1; }
+/* In a window of another part. */
+.first { display: grid; justify-items: start; gap: var(--s2); }
+.first p { color: var(--ink-soft); }
+.kept { display: grid; gap: var(--s3); }
+.kept ul { display: grid; gap: var(--s2); }
+.kept li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); background: var(--raised); }
+.what { display: grid; flex: 1 1 14rem; gap: var(--s1); min-width: 0; overflow-wrap: anywhere; }
+.what h3 { font-size: var(--text-m); }
+.what p { color: var(--ink-soft); font-size: var(--text-s); }
+.actions { display: flex; align-items: center; gap: var(--s2); }
+@media (max-width: 480px) { .take { grid-template-columns: minmax(0, 1fr); justify-items: start; } .take > :first-child { width: 100%; } }

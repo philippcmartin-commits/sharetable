@@ -1,0 +1,36 @@
+.setup {
+  display: grid;
+  gap: var(--s4);
+  max-width: 28rem;
+}
+.qr {
+  display: grid;
+  justify-items: start;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+  color: var(--ink-soft);
+}
+.key code {
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--sunken);
+  color: var(--ink);
+  font-family: var(--font-code);
+  font-size: var(--text-l);
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+.form {
+  display: grid;
+  gap: var(--s4);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}

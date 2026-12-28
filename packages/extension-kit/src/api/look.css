@@ -1,0 +1,48 @@
+/* The order of the layers: classes of Tailwind win over the parts, and the parts over Tailwind's reset. */
+@layer properties, theme, base, sharetable, components, utilities;
+/* The same colours as in the app (`packages/web/src/look/tokens.css`). */
+:root {
+  color-scheme: light; --surface: light-dark(#ffffff, #1a201d); --raised: light-dark(#ffffff, #232a26);
+  --hover: light-dark(#e6ebe5, #2a322d); --line: light-dark(#dde3dc, #2d3530); --line-control: light-dark(#7d897f, #75837a);
+  --ink: light-dark(#18201b, #e8eee9);
+  --ink-soft: light-dark(#536058, #a3b0a7); --accent: light-dark(#17614a, #7fcfae); --on-accent: light-dark(#ffffff, #0d211a); --danger: light-dark(#b1271b, #f19a8f);
+  --danger-soft: light-dark(#fbe7e4, #3d211e); --on-danger: light-dark(#ffffff, #33100c);
+}
+:root.dark { color-scheme: dark; }
+@layer sharetable {
+  html { background: var(--surface); color: var(--ink); }
+  /* Not on html: the sizes of Tailwind are counted from there. */
+  body { margin: 0; font: 0.875rem/1.5 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .st-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 5px; font-weight: 500; white-space: nowrap; }
+  .st-button:disabled { opacity: 0.5; }
+  .st-main { background: var(--accent); color: var(--on-accent); }
+  .st-plain { background: var(--surface); border-color: var(--line-control); }
+  .st-quiet { color: var(--ink-soft); }
+  .st-danger { background: var(--danger); color: var(--on-danger); }
+  .st-plain:hover:not(:disabled), .st-quiet:hover:not(:disabled) { background: var(--hover); }
+  .st-labelled { display: grid; gap: 0.25rem; }
+  .st-labelled > label { color: var(--ink-soft); font-size: 0.8125rem; }
+  .st-input { min-height: 2rem; padding: 0 0.5rem; border: 1px solid var(--line-control); border-radius: 5px; background: var(--surface); color: var(--ink); }
+  .st-dialog { width: min(32rem, calc(100vw - 2rem)); margin: auto; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); color: var(--ink); }
+  .st-dialog::backdrop { background: #17201a73; }
+  .st-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+  .st-head > h2 { font-size: 0.9375rem; font-weight: 600; }
+  .st-value { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+  .st-value > :not(.st-chip, :last-child)::after { content: ','; }
+  .st-chip { padding: 0 0.5rem; border-radius: 5px; background: var(--hue-soft, light-dark(#e4e8e4, #363e39)); color: var(--hue-ink, light-dark(#38423c, #d5ddd7)); }
+  .st-long { white-space: pre-wrap; }
+  .st-file { display: grid; place-items: center; min-width: 0; min-height: 3rem; overflow: hidden; border-radius: 5px; background: var(--hover); color: var(--ink-soft); font-weight: 600; }
+  .st-file > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .st-error { color: var(--danger); }
+  .st-trouble { margin: 1rem; padding: 0.75rem 1rem; border-radius: 5px; background: var(--danger-soft); overflow-wrap: anywhere; }
+  [data-hue='red'] { --hue-soft: light-dark(#fbdcd8, #52231f); --hue-ink: light-dark(#821d14, #fbc7c0); }
+  [data-hue='orange'] { --hue-soft: light-dark(#fde3cc, #4e2e14); --hue-ink: light-dark(#7a3a05, #fbcfa7); }
+  [data-hue='yellow'] { --hue-soft: light-dark(#faeab4, #433714); --hue-ink: light-dark(#5e4700, #f3dc8d); }
+  [data-hue='green'] { --hue-soft: light-dark(#d3efd0, #1f4223); --hue-ink: light-dark(#1d5222, #b5e6b3); }
+  [data-hue='teal'] { --hue-soft: light-dark(#cdeeea, #17413d); --hue-ink: light-dark(#0c4f49, #a4e4dc); }
+  [data-hue='blue'] { --hue-soft: light-dark(#d7e6fb, #1f3657); --hue-ink: light-dark(#17427d, #bcd7fb); }
+  [data-hue='purple'] { --hue-soft: light-dark(#e8e0fa, #372c5a); --hue-ink: light-dark(#4b2f93, #d8cbfa); }
+  [data-hue='pink'] { --hue-soft: light-dark(#fadcea, #512039); --hue-ink: light-dark(#80194c, #f9c3dc); }
+  [data-hue='brown'] { --hue-soft: light-dark(#eee2d6, #42342a); --hue-ink: light-dark(#5e3f26, #e5cfbc); }
+}

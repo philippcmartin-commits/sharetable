@@ -1,0 +1,18 @@
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); flex: 1 1 18rem; min-width: 0; padding-inline-start: var(--beside-title, 0); }
+.title h1 { font-size: var(--text-xl); overflow-wrap: anywhere; }
+.badge { padding: 0 var(--s2); border-radius: 1rem; background: var(--sunken); font-size: var(--text-s); line-height: 1.6; }
+.badge[data-tone='on'] { background: var(--accent-soft); color: var(--accent-ink); }
+.badge[data-tone='bad'] { background: var(--danger-soft); color: var(--danger); }
+.saving { color: var(--ink-soft); font-size: var(--text-s); }
+.saving[data-saving='failed'] { color: var(--danger); }
+.more { margin-inline-start: auto; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s1); }
+.state { flex-basis: 100%; color: var(--ink-soft); }
+.conflict { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.conflict p { flex: 1 1 16rem; }
+.missing { padding: var(--s2) var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.missing summary { cursor: pointer; font-weight: 500; }
+.missing ul { display: grid; gap: 2px; margin-top: var(--s1); }
+.missing button { width: 100%; padding: var(--s1); border-radius: var(--round); text-align: start; }
+.missing button:hover { text-decoration: underline; }

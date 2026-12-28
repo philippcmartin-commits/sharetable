@@ -1,0 +1,22 @@
+{
+  "A number keeps about 15 digits, so the last digits of these are different": "Eine Zahl behält etwa 15 Ziffern, deshalb sind die letzten Ziffern hier anders",
+  "Numbers have no zeros at the front, so those are gone": "Zahlen haben keine Nullen am Anfang, deshalb sind diese weg",
+  "Times are kept to the thousandth of a second. What was smaller is cut off": "Zeiten werden auf die Tausendstelsekunde genau gespeichert. Was kleiner war, ist abgeschnitten",
+  "Text of one line has no line breaks, so they became spaces": "Einzeiliger Text hat keine Zeilenumbrüche, deshalb wurden sie zu Leerzeichen",
+  "The clocks were put forward over these times, so they don’t exist in the time zone of the field. They were moved forward by as much": "Die Uhren wurden über diese Zeiten hinweg vorgestellt, deshalb gibt es sie in der Zeitzone des Feldes nicht. Sie wurden um genauso viel nach hinten verschoben",
+  "The clocks were put back, so these times exist twice in the time zone of the field. The first one was taken": "Die Uhren wurden zurückgestellt, deshalb gibt es diese Zeiten in der Zeitzone des Feldes zweimal. Die erste wurde genommen",
+  "These differ from another choice only in capitals, so they became that one": "Diese unterscheiden sich von einer anderen Option nur in Groß- und Kleinschreibung, deshalb wurden sie zu dieser",
+  "These cells were empty while others say no. A checkbox looks the same for both": "Diese Zellen waren leer, während andere Nein sagen. Ein Kontrollkästchen sieht für beides gleich aus",
+  "{count} characters of this file couldn’t be read. In their place stands “�”.": {
+    "one": "Ein Zeichen dieser Datei konnte nicht gelesen werden. An seiner Stelle steht „�“.",
+    "other": "{count} Zeichen dieser Datei konnten nicht gelesen werden. An ihrer Stelle steht „�“."
+  },
+  "These bytes are not UTF-8. The file was read as Windows-1252.": "Diese Bytes sind nicht UTF-8. Die Datei wurde als Windows-1252 gelesen.",
+  "This is a ZIP file. Unpack it first, and take a CSV file out of it.": "Das ist eine ZIP-Datei. Entpacke sie zuerst und nimm eine CSV-Datei daraus.",
+  "This is an Excel file, not a CSV file. Open it in Excel, choose “Save as” and the type “CSV UTF-8”, once for each sheet, and take the new file here.": "Das ist eine Excel-Datei, keine CSV-Datei. Öffne sie in Excel, wähle „Speichern unter“ und den Typ „CSV UTF-8“, für jedes Blatt einmal, und wähle dann hier die neue Datei aus.",
+  "This is a spreadsheet, not a CSV file. Save each sheet as a CSV file in the program that it comes from, and take the new file here.": "Das ist eine Tabellendatei, keine CSV-Datei. Speichere jedes Blatt in dem Programm, aus dem sie kommt, als CSV-Datei und wähle dann hier die neue Datei aus.",
+  "This file is no text, so it can’t be a CSV file. Save the table as a CSV file in the program that it comes from, and take the new file here.": "Diese Datei ist kein Text, also kann sie keine CSV-Datei sein. Speichere die Tabelle in dem Programm, aus dem sie kommt, als CSV-Datei und wähle dann hier die neue Datei aus.",
+  "This file ends inside a quoted cell that begins in line {unclosed}. Probably a quotation mark is missing or too many there, and everything after it is in that one cell.": "Diese Datei endet mitten in einer Zelle in Anführungszeichen, die in Zeile {unclosed} beginnt. Wahrscheinlich fehlt dort ein Anführungszeichen, oder es ist eines zu viel, und alles danach steht in dieser einen Zelle.",
+  "Text stands directly after a closing quotation mark in the cell that begins in line {line}, and in {more} more. Rows can have run together there, or quotation marks of the text are gone.": "In der Zelle, die in Zeile {line} beginnt, und in {more} weiteren steht Text direkt nach einem schließenden Anführungszeichen. Dort können Zeilen zusammengelaufen sein, oder Anführungszeichen des Textes sind weg.",
+  "Text stands directly after a closing quotation mark in the cell that begins in line {line}. Rows can have run together there, or quotation marks of the text are gone.": "In der Zelle, die in Zeile {line} beginnt, steht Text direkt nach einem schließenden Anführungszeichen. Dort können Zeilen zusammengelaufen sein, oder Anführungszeichen des Textes sind weg."
+}

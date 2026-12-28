@@ -1,0 +1,22 @@
+.item { position: relative; display: flex; flex-direction: column; grid-column: span var(--wide); min-width: 0; border: 1px solid var(--line); border-radius: var(--round-l); background: var(--surface); overflow: hidden; }
+.item > h2 { padding: var(--s3) var(--s4) 0; font-size: var(--text-m); font-weight: 600; overflow-wrap: anywhere; }
+.item > h2 button { width: 100%; text-align: start; }
+.item[data-picked] { border-color: var(--accent); outline: 2px solid var(--accent); }
+.item[data-drop]::before { content: ''; position: absolute; inset-block: 0; width: 4px; border-radius: 2px; background: var(--accent); }
+.item[data-drop='before']::before { inset-inline-start: 0; }
+.item[data-drop='behind']::before { inset-inline-end: 0; }
+.inside { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--s2) var(--s4) var(--s4); }
+/* Charts and numbers fill the room that they get, so everything but text needs a height. */
+.item[data-height='low'] { height: 10.5rem; }
+.item[data-height='medium'] { height: 20rem; }
+.item[data-height='high'] { height: 32rem; }
+/* Below this nobody can read it. */
+.item[data-kind='chart'] { min-height: 16.5rem; }
+.item[data-kind='list'] { min-height: 16.5rem; }
+.item[data-kind='list'] > h2 { padding-bottom: var(--s2); }
+.item[data-kind='list'] > .inside { padding: 0; border-top: 1px solid var(--line); }
+.item[data-kind='text'] { height: auto; }
+.text { overflow-wrap: anywhere; }
+.problem { color: var(--ink-soft); }
+@container dashboard (max-width: 62rem) { .item { grid-column: span var(--half); } }
+@container dashboard (max-width: 40rem) { .item { grid-column: 1 / -1; } }

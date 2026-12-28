@@ -1,0 +1,20 @@
+.files { display: grid; gap: var(--s2); padding: var(--s2); border: 1px solid var(--line); border-radius: var(--round); }
+.over { border-color: var(--accent); background: var(--accent-soft); }
+.files ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--s2); }
+.files ul:empty { display: none; }
+.file { position: relative; min-width: 0; }
+.file p { margin-top: var(--s1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file small { color: var(--ink-soft); }
+.open, .coming { display: grid; place-items: center; width: 100%; height: 5rem; border: 1px solid var(--line); border-radius: var(--round); background: var(--ground); color: var(--ink-soft); font-weight: 600; overflow: hidden; }
+.open:hover { border-color: var(--line-control); }
+.open img { width: 100%; height: 100%; object-fit: cover; }
+.remove { position: absolute; top: 2px; right: 2px; border-radius: var(--round); background: var(--raised); opacity: 0; }
+.file:hover .remove, .remove:focus-within { opacity: 1; }
+.add { position: relative; display: flex; align-items: center; gap: var(--s2); min-height: var(--control); padding: 0 var(--s2); border-radius: var(--round); font-weight: 500; cursor: pointer; }
+.add:hover { background: var(--hover); }
+.add:focus-within { outline: 2px solid var(--accent); }
+.add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.add span { color: var(--ink-soft); font-weight: 400; }
+.none { color: var(--ink-soft); }
+/* Without a pointer that can rest somewhere the button is always there. */
+@media (hover: none) { .remove { opacity: 1; } .add span { display: none; } }

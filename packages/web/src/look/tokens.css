@@ -1,0 +1,89 @@
+/* All colours, sizes and spacing. Nothing else in the app names a colour. Contrast: text 4.5:1, borders of controls 3:1 (WCAG 2.2 AA). */
+:root {
+  color-scheme: light dark;
+
+  /* Ground is behind everything, surface carries content, raised lies above it. */
+  --ground: light-dark(#f3f5f2, #121714);
+  --surface: light-dark(#ffffff, #1a201d);
+  --raised: light-dark(#ffffff, #232a26);
+  --sunken: light-dark(#eaeee9, #0d110f);
+  --hover: light-dark(#e6ebe5, #2a322d);
+
+  --line: light-dark(#dde3dc, #2d3530);
+  --line-control: light-dark(#7d897f, #75837a);
+
+  --ink: light-dark(#18201b, #e8eee9);
+  --ink-soft: light-dark(#536058, #a3b0a7);
+
+  --accent: light-dark(#17614a, #7fcfae);
+  --accent-hover: light-dark(#0f4e3a, #98dcc0);
+  --on-accent: light-dark(#ffffff, #0d211a);
+  --accent-soft: light-dark(#dcece4, #21382f);
+  --accent-ink: light-dark(#134f3c, #a6e0c7);
+
+  --danger: light-dark(#b1271b, #f19a8f);
+  --danger-soft: light-dark(#fbe7e4, #3d211e);
+  --on-danger: light-dark(#ffffff, #33100c);
+  --warn: light-dark(#7c4f00, #e6bd6a);
+  --warn-soft: light-dark(#fbf0d6, #372c14);
+
+  /* Kinds of words in code. The rest has the colour of text. */
+  --code-word: light-dark(#4b2f93, #d8cbfa);
+  --code-text: light-dark(#1d5222, #b5e6b3);
+  --code-number: light-dark(#7a3a05, #fbcfa7);
+  --code-name: light-dark(#17427d, #bcd7fb);
+
+  /* Series of a chart that have no colour of their own, always taken in this order. Neighbours, the last with the first and the first four among each other can be told
+     apart by people who don't see red or green, and each has 3:1 on --surface in both looks. Changing one needs a new check (interfaces/dashboard/drawing/README.md). */
+  --chart-1: light-dark(#089a80, #1ab79b);
+  --chart-2: light-dark(#a0025a, #c93978);
+  --chart-3: light-dark(#db6f0b, #e3812b);
+  --chart-4: light-dark(#9779cc, #a07df7);
+  --chart-5: light-dark(#b4861d, #c2900a);
+  --chart-6: light-dark(#468ee3, #6597e8);
+  --chart-7: light-dark(#36933b, #71b06a);
+  --chart-8: light-dark(#9f2b22, #cd4335);
+  --chart-other: light-dark(#849087, #75837a);
+  --chart-empty: light-dark(#46524a, #c3cdc6);
+
+  /* Pages of a file. White in the dark too. */
+  --paper: #ffffff;
+
+  --shadow: 0 1px 2px light-dark(#1420181f, #00000066), 0 8px 28px light-dark(#14201826, #00000080);
+  --veil: light-dark(#17201a73, #000000a6);
+
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --font-code: 'Cascadia Mono', Consolas, ui-monospace, Menlo, monospace;
+  --text-s: 0.75rem;
+  --text-m: 0.8125rem;
+  --text-l: 0.9375rem;
+  --text-xl: 1.25rem;
+  --text-xxl: 1.75rem;
+  --text-number: 2.75rem;
+
+  /* Steps of 4 pixels. */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2.5rem;
+
+  --round: 5px;
+  --round-l: 10px;
+  --control: 2rem;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+/* Colours that people give to options, records and bases. `data-hue` on any element sets them. */
+[data-hue] { --hue-soft: light-dark(#e4e8e4, #363e39); --hue-ink: light-dark(#38423c, #d5ddd7); --hue: light-dark(#69766d, #9aa89f); }
+[data-hue='red'] { --hue-soft: light-dark(#fbdcd8, #52231f); --hue-ink: light-dark(#821d14, #fbc7c0); --hue: light-dark(#c6392b, #f07f73); }
+[data-hue='orange'] { --hue-soft: light-dark(#fde3cc, #4e2e14); --hue-ink: light-dark(#7a3a05, #fbcfa7); --hue: light-dark(#c96211, #f0a264); }
+[data-hue='yellow'] { --hue-soft: light-dark(#faeab4, #433714); --hue-ink: light-dark(#5e4700, #f3dc8d); --hue: light-dark(#a07a00, #dcb93f); }
+[data-hue='green'] { --hue-soft: light-dark(#d3efd0, #1f4223); --hue-ink: light-dark(#1d5222, #b5e6b3); --hue: light-dark(#368a3d, #78c97a); }
+[data-hue='teal'] { --hue-soft: light-dark(#cdeeea, #17413d); --hue-ink: light-dark(#0c4f49, #a4e4dc); --hue: light-dark(#14857b, #5cc6ba); }
+[data-hue='blue'] { --hue-soft: light-dark(#d7e6fb, #1f3657); --hue-ink: light-dark(#17427d, #bcd7fb); --hue: light-dark(#2d6cc4, #78aef2); }
+[data-hue='purple'] { --hue-soft: light-dark(#e8e0fa, #372c5a); --hue-ink: light-dark(#4b2f93, #d8cbfa); --hue: light-dark(#7452cb, #ab92ee); }
+[data-hue='pink'] { --hue-soft: light-dark(#fadcea, #512039); --hue-ink: light-dark(#80194c, #f9c3dc); --hue: light-dark(#c23a7a, #ec83b2); }
+[data-hue='brown'] { --hue-soft: light-dark(#eee2d6, #42342a); --hue-ink: light-dark(#5e3f26, #e5cfbc); --hue: light-dark(#8f6443, #c79c79); }

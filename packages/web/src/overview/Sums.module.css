@@ -1,0 +1,6 @@
+.sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--s4) var(--s5); }
+.sums > div { min-width: 0; }
+.sums dt { color: var(--ink-soft); }
+.sums dd { font-size: var(--text-xxl); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; }
+.sums .more { color: var(--ink-soft); font-size: var(--text-s); font-weight: 400; letter-spacing: 0; }
+@media (max-width: 699px) { .sums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

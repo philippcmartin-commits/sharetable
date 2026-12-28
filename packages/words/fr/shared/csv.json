@@ -1,0 +1,22 @@
+{
+  "A number keeps about 15 digits, so the last digits of these are different": "Un nombre garde environ 15 chiffres, les derniers chiffres de ceux-ci sont donc différents",
+  "Numbers have no zeros at the front, so those are gone": "Les nombres n’ont pas de zéros au début, ceux-ci ont donc disparu",
+  "Times are kept to the thousandth of a second. What was smaller is cut off": "Les heures sont gardées au millième de seconde. Ce qui était plus petit est coupé",
+  "Text of one line has no line breaks, so they became spaces": "Un texte d’une ligne n’a pas de sauts de ligne, ils sont donc devenus des espaces",
+  "The clocks were put forward over these times, so they don’t exist in the time zone of the field. They were moved forward by as much": "Les horloges ont été avancées pendant ces heures, elles n’existent donc pas dans le fuseau horaire du champ. Elles ont été décalées d’autant",
+  "The clocks were put back, so these times exist twice in the time zone of the field. The first one was taken": "Les horloges ont été reculées, ces heures existent donc deux fois dans le fuseau horaire du champ. La première a été prise",
+  "These differ from another choice only in capitals, so they became that one": "Ces valeurs ne diffèrent d’une autre option que par les majuscules, elles sont donc devenues celle-ci",
+  "These cells were empty while others say no. A checkbox looks the same for both": "Ces cellules étaient vides alors que d’autres disent non. Une case à cocher a le même aspect pour les deux",
+  "{count} characters of this file couldn’t be read. In their place stands “�”.": {
+    "one": "Un caractère de ce fichier n’a pas pu être lu. À sa place se trouve « � ».",
+    "other": "{count} caractères de ce fichier n’ont pas pu être lus. À leur place se trouve « � »."
+  },
+  "These bytes are not UTF-8. The file was read as Windows-1252.": "Ces octets ne sont pas de l’UTF-8. Le fichier a été lu comme Windows-1252.",
+  "This is a ZIP file. Unpack it first, and take a CSV file out of it.": "C’est un fichier ZIP. Décompressez-le d’abord, puis prenez-y un fichier CSV.",
+  "This is an Excel file, not a CSV file. Open it in Excel, choose “Save as” and the type “CSV UTF-8”, once for each sheet, and take the new file here.": "C’est un fichier Excel, pas un fichier CSV. Ouvrez-le dans Excel, choisissez « Enregistrer sous » et le type « CSV UTF-8 », une fois pour chaque feuille, puis choisissez ici le nouveau fichier.",
+  "This is a spreadsheet, not a CSV file. Save each sheet as a CSV file in the program that it comes from, and take the new file here.": "C’est un classeur, pas un fichier CSV. Enregistrez chaque feuille en CSV dans le programme d’où il vient, puis choisissez ici le nouveau fichier.",
+  "This file is no text, so it can’t be a CSV file. Save the table as a CSV file in the program that it comes from, and take the new file here.": "Ce fichier n’est pas du texte, ce ne peut donc pas être un fichier CSV. Enregistrez la table en CSV dans le programme d’où elle vient, puis choisissez ici le nouveau fichier.",
+  "This file ends inside a quoted cell that begins in line {unclosed}. Probably a quotation mark is missing or too many there, and everything after it is in that one cell.": "Ce fichier se termine dans une cellule entre guillemets qui commence à la ligne {unclosed}. Il y manque sans doute un guillemet, ou il y en a un de trop, et tout ce qui suit est dans cette seule cellule.",
+  "Text stands directly after a closing quotation mark in the cell that begins in line {line}, and in {more} more. Rows can have run together there, or quotation marks of the text are gone.": "Dans la cellule qui commence à la ligne {line}, et dans {more} autres, du texte suit directement un guillemet fermant. Des lignes ont pu s’y mélanger, ou des guillemets du texte ont disparu.",
+  "Text stands directly after a closing quotation mark in the cell that begins in line {line}. Rows can have run together there, or quotation marks of the text are gone.": "Dans la cellule qui commence à la ligne {line}, du texte suit directement un guillemet fermant. Des lignes ont pu s’y mélanger, ou des guillemets du texte ont disparu."
+}

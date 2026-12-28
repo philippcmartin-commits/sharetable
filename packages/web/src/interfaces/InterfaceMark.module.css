@@ -1,0 +1,2 @@
+.mark { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: var(--round); background: var(--hue-soft); }
+.mark svg { color: var(--hue-ink); }

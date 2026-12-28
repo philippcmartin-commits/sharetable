@@ -1,0 +1,7 @@
+.marks { animation: appear 0.3s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+.bar { fill: var(--paint); }
+.line { fill: none; stroke: var(--paint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wash { fill: var(--paint); opacity: 0.12; }
+.layer { fill: var(--paint); opacity: 0.4; }
+.dot { fill: var(--paint); stroke: var(--surface); stroke-width: 2; }

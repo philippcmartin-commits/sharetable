@@ -1,0 +1,26 @@
+.window { display: flex; flex-direction: column; width: calc(100vw - 2rem); max-width: none; height: calc(100dvh - 2rem); max-height: none; padding: 0; border: 1px solid var(--line);
+  border-radius: var(--round-l); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: hidden; }
+.window::backdrop { background: var(--veil); }
+.window > header { display: flex; align-items: center; gap: var(--s2); min-height: 3rem; padding: var(--s1) var(--s3) var(--s1) var(--s4); border-bottom: 1px solid var(--line); }
+.window h2 { min-width: 0; font-size: var(--text-l); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saving { flex: 1; min-width: 4.5rem; color: var(--ink-soft); font-size: var(--text-s); white-space: nowrap; }
+.bad { color: var(--danger); }
+.parts { flex: 1; display: grid; grid-template: 'code' minmax(0, 1fr) 'console' minmax(0, 13rem) / minmax(0, 1fr); min-height: 0; }
+.parts[data-large] { grid-template-rows: minmax(0, 1fr) minmax(0, 1.6fr); }
+.parts[data-help] { grid-template-areas: 'code help' 'console help'; grid-template-columns: minmax(0, 1fr) 23rem; }
+.code { grid-area: code; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.console { grid-area: console; min-width: 0; min-height: 0; border-top: 1px solid var(--line-control); }
+.help { grid-area: help; min-width: 0; border-inline-start: 1px solid var(--line-control); overflow: auto; }
+.editor { flex: 1; min-height: 0; }
+.code > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s4); min-height: 2.25rem; padding: 0 var(--s4); border-top: 1px solid var(--line); font-size: var(--text-s); }
+.code > footer > span + label { margin-inline-start: auto; }
+.code label { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--control); cursor: pointer; }
+.note { color: var(--ink-soft); }
+.tabs { display: flex; gap: var(--s4); padding: 0 var(--s4); border-bottom: 1px solid var(--line); }
+.tabs button { min-height: 2.5rem; border-bottom: 2px solid transparent; color: var(--ink-soft); font-weight: 500; }
+.tabs button[aria-selected='true'] { border-color: var(--accent); color: var(--ink); }
+@media (max-width: 899px) {
+  .window { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .parts { display: flex; flex-direction: column; }
+  .code, .console, .help { flex: 1; border: 0; }
+}

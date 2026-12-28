@@ -1,0 +1,13 @@
+.place { display: inline-flex; max-width: 100%; }
+.button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--s1); min-width: 0; height: 1.5rem; padding: 0 var(--s3); border: 1px solid transparent;
+  border-radius: var(--round);
+  background: var(--hue-soft); color: var(--hue-ink); font-weight: 500; }
+.button:not([aria-disabled]):hover { border-color: currentcolor; }
+.button[aria-disabled] { cursor: default; }
+.button[aria-disabled]:not([data-now]) { opacity: 0.6; }
+.button[data-now='failed'] { background: var(--danger-soft); color: var(--danger); }
+.button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.button i { flex: none; width: 0.75rem; height: 0.75rem; border: 2px solid currentcolor; border-inline-end-color: transparent; border-radius: 50%; animation: turn 0.8s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .button i { animation: none; } }
+@media (pointer: coarse) { .button::after { content: ''; position: absolute; inset: -0.6rem 0; } }

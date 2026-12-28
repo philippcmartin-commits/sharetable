@@ -1,0 +1,18 @@
+{
+  "New|in a version": "Neu",
+  "Changed": "Geändert",
+  "Fixed": "Behoben",
+  "Security": "Sicherheit",
+  "What’s new": "Neuigkeiten",
+  "Some of these lines are not translated yet.": "Einige dieser Zeilen sind noch nicht übersetzt.",
+  "Loading what is new": "Neuigkeiten werden geladen",
+  "Nothing to read here": "Hier gibt es nichts zu lesen",
+  "This copy of ShareTable came without a list of its changes.": "Dieses ShareTable kam ohne eine Liste seiner Änderungen.",
+  "Not released yet": "Noch nicht veröffentlicht",
+  "Version {version}": "Version {version}",
+  "Runs here, from the source": "Läuft hier, aus dem Quellcode",
+  "Installed": "Installiert",
+  "(step {number} of the database)": "(Schritt {number} der Datenbank)",
+  "Nothing yet.": "Noch nichts.",
+  "Version {version} is out. <link>See what it brings and how to update</link>": "Version {version} ist da. <link>Sieh dir an, was sie bringt und wie du aktualisierst</link>"
+}

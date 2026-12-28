@@ -1,0 +1,31 @@
+.page { display: grid; align-content: start; gap: var(--s5); width: min(52rem, 100%); margin: 0 auto; padding: var(--page-top) var(--s5) var(--s6); }
+.page > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); }
+.page h1 { font-size: var(--text-xxl); letter-spacing: -0.01em; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: var(--s2); }
+.steps li > * {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: 0 var(--s2); height: 100%; padding: var(--s2) var(--s3);
+  border: 1px solid var(--line); border-radius: var(--round); color: var(--ink); text-decoration: none; hyphens: auto; overflow-wrap: anywhere;
+}
+.steps a:hover { background: var(--hover); }
+.steps a[aria-current='page'] { border-color: var(--accent); background: var(--accent-soft); }
+.mark { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border: 1px solid var(--line-control); border-radius: 50%; }
+.steps [data-state='done'] .mark { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+.steps [data-state='begun'] .mark { border-style: dashed; border-color: var(--warn); }
+.mark svg { width: 0.875rem; height: 0.875rem; }
+.state { grid-column: 2; color: var(--ink-soft); font-size: var(--text-s); }
+.steps a[aria-current='page'] .state { color: var(--ink); }
+.step { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.step h2 { font-size: var(--text-l); outline-offset: var(--s1); }
+.step h3 { font-size: var(--text-m); }
+.step > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.small { color: var(--ink-soft); font-size: var(--text-s); }
+.problem { padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.form { display: grid; gap: var(--s3); justify-items: start; max-width: 28rem; }
+.form > div { width: 100%; }
+.missing { display: grid; gap: var(--s2); padding-inline-start: var(--s5); list-style: disc; }
+.purposes { display: grid; gap: var(--s2); }
+.purposes a { display: grid; gap: var(--s1); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); color: var(--ink); text-decoration: none; }
+.purposes a:hover { border-color: var(--accent); background: var(--hover); }
+.purposes strong { font-weight: 500; }
+.purposes span { color: var(--ink-soft); font-size: var(--text-s); }

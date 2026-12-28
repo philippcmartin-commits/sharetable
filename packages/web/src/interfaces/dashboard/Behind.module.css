@@ -1,0 +1,4 @@
+.head { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); min-height: 2.75rem; padding: var(--s1) var(--s3); border-bottom: 1px solid var(--line); }
+.head h2 { font-size: var(--text-m); }
+.head p { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); color: var(--ink-soft); }
+.head p span { font-variant-numeric: tabular-nums; }

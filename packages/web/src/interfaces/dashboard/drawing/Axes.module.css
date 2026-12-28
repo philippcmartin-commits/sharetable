@@ -1,0 +1,11 @@
+.axes { overflow: visible; font-size: var(--text-s); }
+.axes text { fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.axes .name { fill: var(--ink); }
+.amount { text-anchor: end; }
+.below { text-anchor: middle; }
+.grid { stroke: var(--line); }
+.zero { stroke: var(--line-control); }
+.cross { stroke: var(--ink-soft); }
+.band { fill: var(--hover); }
+.scroll { flex: 1; min-height: 0; overflow: hidden auto; }
+.lying { display: flex; flex-direction: column; height: 100%; }

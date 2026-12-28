@@ -1,0 +1,18 @@
+.frame { position: relative; display: flex; flex-direction: column; height: 100%; }
+.shell { position: relative; display: grid; flex: 1; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; }
+.shell[data-sidebar='open'] { grid-template-columns: 15rem minmax(0, 1fr); }
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface); overflow: auto; }
+.main { --page-top: var(--s6); }
+.main:focus { outline: none; }
+.veil { display: none; }
+.show { position: absolute; top: var(--s2); left: var(--s2); z-index: 5; display: flex; }
+.shell[data-sidebar='closed'] .main { --beside-button: 4.5rem; }
+.skip { position: absolute; top: -4rem; left: var(--s2); z-index: 30; padding: var(--s2) var(--s3); border-radius: var(--round); background: var(--accent); color: var(--on-accent); }
+.skip:focus { top: var(--s2); }
+/* The buttons for the sidebar and the notifications stand above the heading of a page, where there is no room beside it. */
+@media (max-width: 1159px) { .shell[data-sidebar='closed'] .main { --page-top: calc(var(--s6) + var(--s3)); } }
+@media (max-width: 799px) {
+  .shell[data-sidebar='open'] { grid-template-columns: minmax(0, 1fr); }
+  .shell > nav { position: absolute; inset: 0 auto 0 0; z-index: 11; width: min(18rem, 85vw); box-shadow: var(--shadow); }
+  .veil { display: block; position: absolute; inset: 0; z-index: 10; background: var(--veil); }
+}

@@ -1,0 +1,125 @@
+{
+  "Bases": "Bases",
+  "Sort by": "Trier par",
+  "Changes": "Modifications",
+  "Details of {name}": "Détails de {name}",
+  "Records": "Enregistrements",
+  "Data": "Données",
+  "Files": "Fichiers",
+  "Last change": "Dernière modification",
+  "None yet": "Aucune pour l’instant",
+  "{day}: {changes}": "{day} : {changes}",
+  "In the trash": "Dans la corbeille",
+  "People with a role": "Personnes avec un rôle",
+  "Interfaces": "Interfaces",
+  "Automations on": "Automatisations actives",
+  "Runs in {count} days": {
+    "one": "Exécutions en {count} jour",
+    "other": "Exécutions en {count} jours"
+  },
+  ", {count} failed": {
+    "one": ", dont {count} en échec",
+    "other": ", dont {count} en échec"
+  },
+  "Comments in {count} days": {
+    "one": "Commentaires en {count} jour",
+    "other": "Commentaires en {count} jours"
+  },
+  "This base has no tables yet.": "Cette base n’a pas encore de tables.",
+  "Tables of {base}": "Tables de {base}",
+  "Table": "Table",
+  "Overview": "Vue d’ensemble",
+  "Loading the overview": "Chargement de la vue d’ensemble",
+  "Workspace": "Espace de travail",
+  "All workspaces": "Tous les espaces de travail",
+  "“Data” is what stands in the cells. The database file is larger, because it holds the history and indexes too.": "« Données » désigne le contenu des cellules. Le fichier de la base de données est plus grand, car il contient aussi l’historique et les index.",
+  "Nothing to show here": "Rien à afficher ici",
+  "Here are the bases that you manage and in which nothing is hidden from you.": "Ici figurent les bases que vous gérez et dans lesquelles rien ne vous est caché.",
+  "{workspace}: {count} more bases that you don’t see completely, so their numbers aren’t here.": {
+    "one": "{workspace} : {count} autre base que vous ne voyez pas en entier ; ses chiffres n’apparaissent donc pas ici.",
+    "other": "{workspace} : {count} autres bases que vous ne voyez pas en entier ; leurs chiffres n’apparaissent donc pas ici."
+  },
+  "Still counting. Numbers appear as soon as they are known.": "Le décompte est en cours. Les chiffres apparaissent dès qu’ils sont connus.",
+  "Not everything could be counted. ShareTable tries again soon.": "Tout n’a pas pu être compté. ShareTable réessaie bientôt.",
+  "Counted {when}": "Décompte fait {when}",
+  "{names} and {count} more": {
+    "one": "{names} et {count} autre",
+    "other": "{names} et {count} autres"
+  },
+  "Who changed something": "Qui a modifié quelque chose",
+  "Who changed something in the last {count} days": {
+    "one": "Qui a modifié quelque chose au cours du dernier jour",
+    "other": "Qui a modifié quelque chose ces {count} derniers jours"
+  },
+  "Show fewer": "En afficher moins",
+  "Show all {count}": "Tout afficher ({count})",
+  "Nobody did.": "Personne.",
+  "Still being counted.": "Décompte en cours.",
+  "All together": "Tout ensemble",
+  "and {count} in the trash": "et {count} dans la corbeille",
+  "{count} files": {
+    "one": "{count} fichier",
+    "other": "{count} fichiers"
+  },
+  "in {count} days": {
+    "one": "en {count} jour",
+    "other": "en {count} jours"
+  },
+  "Still being counted": "Décompte en cours",
+  "Whole server": "Serveur entier",
+  "This server": "Ce serveur",
+  "Database file": "Fichier de la base de données",
+  "All files": "Tous les fichiers",
+  "Free on the disk": "Libre sur le disque",
+  "The system doesn’t say": "Le système ne le dit pas",
+  "Last good backup": "Dernière sauvegarde valide",
+  "{count} bases that you can’t open, together {records}, {data} of data and {files} of files.": {
+    "one": "{count} base que vous ne pouvez pas ouvrir : {records}, {data} de données et {files} de fichiers.",
+    "other": "{count} bases que vous ne pouvez pas ouvrir, en tout {records}, {data} de données et {files} de fichiers."
+  },
+  "{count} bases that you can’t open.": {
+    "one": "{count} base que vous ne pouvez pas ouvrir.",
+    "other": "{count} bases que vous ne pouvez pas ouvrir."
+  },
+  "{count} changes": {
+    "one": "{count} modification",
+    "other": "{count} modifications"
+  },
+  "{count} records": {
+    "one": "{count} enregistrement",
+    "other": "{count} enregistrements"
+  },
+  "{count} tables": {
+    "one": "{count} table",
+    "other": "{count} tables"
+  },
+  "Name": "Nom",
+  "Someone": "Quelqu’un",
+  "The API": "L’API",
+  "An AI": "Une IA",
+  "A form": "Un formulaire",
+  "An import": "Un import",
+  "Automations": "Automatisations",
+  "Syncs": "Synchronisations",
+  "No changes in the last {count} days": {
+    "one": "Aucune modification au cours du dernier jour",
+    "other": "Aucune modification ces {count} derniers jours"
+  },
+  "{changes} in the last {count} days, most on {day} with {most}": {
+    "one": "{changes} au cours du dernier jour, le plus le {day} avec {most}",
+    "other": "{changes} ces {count} derniers jours, le plus le {day} avec {most}"
+  },
+  "Changes, comments and runs: the last {count} days.": {
+    "one": "Modifications, commentaires et exécutions : le dernier jour.",
+    "other": "Modifications, commentaires et exécutions : les {count} derniers jours."
+  },
+  "Changes and comments: the last {count} days.": {
+    "one": "Modifications et commentaires : le dernier jour.",
+    "other": "Modifications et commentaires : les {count} derniers jours."
+  },
+  "Runs of automations: the last {count} days.": {
+    "one": "Exécutions d’automatisations : le dernier jour.",
+    "other": "Exécutions d’automatisations : les {count} derniers jours."
+  },
+  "The server keeps them no longer.": "Le serveur ne les garde pas plus longtemps."
+}

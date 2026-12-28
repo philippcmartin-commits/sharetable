@@ -1,0 +1,5 @@
+.panel { display: grid; gap: var(--s3); width: min(24rem, calc(100vw - 1rem)); padding: var(--s4); overflow-wrap: anywhere; }
+.panel h3 { font-size: var(--text-m); }
+.panel ul { display: grid; gap: var(--s2); padding-inline-start: var(--s4); list-style: disc; }
+.links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
+.links a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }

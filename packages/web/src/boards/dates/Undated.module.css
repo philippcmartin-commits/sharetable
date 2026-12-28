@@ -1,0 +1,9 @@
+.side { display: flex; flex-direction: column; flex: none; width: 18rem; min-height: 0; border-inline-start: 1px solid var(--line); background: var(--sunken); }
+.side > header { display: flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s1) 0 var(--s3); }
+.side h2 { font-size: var(--text-m); }
+.side > header span { flex: 1; color: var(--ink-soft); font-size: var(--text-s); }
+.side > p { padding: 0 var(--s3) var(--s2); color: var(--ink-soft); font-size: var(--text-s); }
+/* On a phone there is no room at the side, so it lies over the lower half. */
+@media (max-width: 899px) {
+  .side { position: absolute; inset: auto 0 0; z-index: 4; width: auto; height: 50%; border-block-start: 1px solid var(--line-control); border-inline-start: 0; box-shadow: var(--shadow); }
+}

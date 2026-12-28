@@ -1,0 +1,11 @@
+packages:
+  - packages/*
+savePrefix: ""
+overrides:
+  # MPL-2.0 is not on the list of allowed licences. Vite only loads it for CSS minifying, which we switch to another tool.
+  lightningcss: "-"
+  # Draws PDFs in Node, with a binary for each system. We only draw them in the browser.
+  "@napi-rs/canvas": "-"
+allowBuilds:
+  # Would only compile what the package brings ready made for Windows, Linux and Macs with Apple's own chip.
+  isolated-vm: false

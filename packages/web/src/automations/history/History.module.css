@@ -1,0 +1,11 @@
+.history { flex: 1; display: grid; min-width: 0; grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr); min-height: 0; }
+.run { min-width: 0; min-height: 0; overflow: auto; background: var(--ground); }
+.nothing { display: grid; height: 100%; place-content: center; }
+.back { display: none; }
+.back a { display: inline-flex; align-items: center; min-height: var(--control); margin-inline-start: var(--beside-button, 0); color: var(--accent-ink); text-decoration: none; }
+@media (max-width: 899px) {
+  .history { grid-template-columns: minmax(0, 1fr); }
+  .history[data-run] > section { display: none; }
+  .history:not([data-run]) .run { display: none; }
+  .back { display: block; }
+}

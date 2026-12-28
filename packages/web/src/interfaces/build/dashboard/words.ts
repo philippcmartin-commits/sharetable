@@ -1,0 +1,6 @@
+import { t } from '@sharetable/shared';
+import type { DashboardItem } from '@sharetable/shared';
+
+/** What something on a dashboard is, inside a sentence. */
+export const ITEM_WORDS: Readonly<Record<DashboardItem['kind'], string>> = { number: t('number'), chart: t('chart'), list: t('list'), text: t('text') };
+export const HEIGHT_WORDS: Readonly<Record<DashboardItem['height'], string>> = { low: t('low|height'), medium: t('medium|height'), high: t('high|height') };

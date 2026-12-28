@@ -1,0 +1,14 @@
+/* A stack is 280 pixels wide with a gap of 12, the same as in Kanban.tsx. */
+.frame { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.note { padding: var(--s2) var(--s4); border-bottom: 1px solid var(--line); background: var(--warn-soft); color: var(--warn); }
+.board { flex: 1; min-height: 0; padding: var(--s3) 0; overflow: auto hidden; overscroll-behavior-x: contain; background: var(--surface); }
+.board[data-held] { cursor: grabbing; }
+.stacks { position: relative; height: 100%; margin-inline-start: var(--s3); }
+.stack { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; width: 280px; border-radius: var(--round-l); background: var(--sunken); }
+.stack > header { display: flex; align-items: center; gap: var(--s2); min-height: 2.75rem; padding: var(--s1) var(--s2) var(--s1) var(--s3); }
+.target { outline: 2px solid var(--accent); outline-offset: -2px; }
+.name, .option { min-width: 0; overflow: hidden; font-size: var(--text-m); text-overflow: ellipsis; white-space: nowrap; }
+.option { padding: 2px var(--s2); border-radius: 1rem; background: var(--hue-soft); color: var(--hue-ink); }
+.count { flex: 1; color: var(--ink-soft); font-size: var(--text-s); font-variant-numeric: tabular-nums; }
+.arriving { position: absolute; z-index: 2; width: 280px; padding: 0 var(--s2); }
+.ghost { position: fixed; top: 0; left: 0; z-index: 10; width: 264px; border-radius: var(--round); box-shadow: var(--shadow); pointer-events: none; rotate: 1.5deg; }

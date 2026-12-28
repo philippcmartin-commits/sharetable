@@ -1,0 +1,4 @@
+.thread { display: grid; gap: var(--s2); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round-l); }
+.done { display: flex; align-items: center; justify-content: space-between; padding-block: var(--s1); color: var(--ink-soft); }
+.replies { display: grid; gap: var(--s3); margin-top: var(--s1); padding-inline-start: var(--s3); border-inline-start: 2px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s1); margin-inline-start: calc(-1 * var(--s2)); }

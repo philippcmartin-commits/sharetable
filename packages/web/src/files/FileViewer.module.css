@@ -1,0 +1,22 @@
+.viewer { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--sunken); color: var(--ink); }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer header { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3) var(--s2) var(--s4); border-bottom: 1px solid var(--line); background: var(--surface); }
+.viewer h2 { min-width: 0; font-size: var(--text-m); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer header small { flex: 1; color: var(--ink-soft); white-space: nowrap; }
+.zoom { min-width: 2.75rem; text-align: center; font-variant-numeric: tabular-nums; }
+.download { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--control); padding: 0 var(--s2); border-radius: var(--round); color: inherit; font-weight: 500; text-decoration: none; }
+.download:hover { background: var(--hover); }
+.stage { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: safe center; padding: var(--s4); }
+.stage:focus-visible { outline-offset: -2px; }
+.stage img { max-width: 100%; max-height: calc(100dvh - 6rem); object-fit: contain; }
+.stage[data-zoom='1.5'] img { max-width: none; max-height: none; width: 150%; }
+.stage[data-zoom='2'] img { max-width: none; max-height: none; width: 200%; }
+.stage[data-zoom='3'] img { max-width: none; max-height: none; width: 300%; }
+.stage[data-zoom='5'] img { max-width: none; max-height: none; width: 500%; }
+.none { color: var(--ink-soft); }
+.text { justify-self: stretch; align-self: start; max-width: 60rem; margin: 0 auto; padding: var(--s4); border-radius: var(--round); background: var(--surface);
+  font-family: var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
+.before, .after { position: fixed; top: 50%; border: 1px solid var(--line); border-radius: var(--round); background: var(--raised); }
+.before { left: var(--s3); }
+.after { right: var(--s3); }
+@media (max-width: 599px) { .viewer header small, .zoom { display: none; } .download { font-size: 0; } }

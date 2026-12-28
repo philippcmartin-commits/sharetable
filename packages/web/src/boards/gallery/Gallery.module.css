@@ -1,0 +1,9 @@
+.frame { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s2) 12px; border-bottom: 1px solid var(--line); }
+.tools p { color: var(--ink-soft); font-size: var(--text-s); }
+.tools label { display: flex; align-items: center; gap: var(--s2); margin-inline-start: auto; }
+.scroller { flex: 1; min-height: 0; padding: 12px; overflow: hidden auto; overflow-anchor: none; background: var(--surface); contain: strict; }
+.list { position: relative; }
+/* The gap below is the one of `columns.ts`. */
+.row { position: absolute; inset-inline: 0; padding-bottom: 12px; }
+.row > ul { display: grid; align-items: start; gap: 12px; height: 100%; }

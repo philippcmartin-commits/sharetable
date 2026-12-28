@@ -1,0 +1,24 @@
+{
+  "Edit|change": "Bearbeiten",
+  "New record|change": "Neuer Datensatz",
+  "Duplicate|change": "Duplizieren",
+  "Delete|change": "Löschen",
+  "Something else was changed since. Undo that first.": "Seitdem wurde etwas anderes geändert. Mach das zuerst rückgängig.",
+  "someone else has changed the same cells since": "jemand anderes hat dieselben Zellen seitdem geändert",
+  "The list has changed in the meantime. Nothing was done, try again.": "Die Liste hat sich inzwischen geändert. Es ist nichts passiert, versuch es noch einmal.",
+  "At most {count} records at once. Choose fewer.": "Höchstens {count} Datensätze auf einmal. Wähle weniger aus.",
+  "{count} records duplicated": {
+    "one": "{count} Datensatz dupliziert",
+    "other": "{count} Datensätze dupliziert"
+  },
+  "Not everything in {fields} came along. What can only be linked once, for example, stays with the original.": "Aus {fields} kam nicht alles mit. Was nur einmal verknüpft sein kann, bleibt zum Beispiel beim Original.",
+  "{names} are new records in {table}": {
+    "one": "{names} ist ein neuer Datensatz in {table}",
+    "other": "{names} sind neue Datensätze in {table}"
+  },
+  "{names} are new records": {
+    "one": "{names} ist ein neuer Datensatz",
+    "other": "{names} sind neue Datensätze"
+  },
+  "Undo": "Rückgängig"
+}

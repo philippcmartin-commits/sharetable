@@ -1,0 +1,15 @@
+.chart { position: relative; display: flex; flex-direction: column; gap: var(--s2); min-width: 0; height: 100%; min-height: 12rem; container-type: inline-size; }
+.chart > header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--s2); }
+.chart > header p { overflow: hidden; color: var(--ink-soft); font-size: var(--text-s); text-overflow: ellipsis; white-space: nowrap; }
+/* What is drawn takes its size from here and must not change it. */
+.room { position: relative; flex: 1; min-height: 6rem; }
+.room > div { position: absolute; inset: 0; }
+.room:has([role='slider']:focus-visible) { border-radius: var(--round); outline: 2px solid var(--accent); outline-offset: 4px; }
+.note { flex: none; color: var(--ink-soft); font-size: var(--text-s); }
+.nothing { padding: var(--s4) 0; color: var(--ink-soft); }
+.number { display: grid; align-content: center; gap: var(--s1); height: 100%; min-width: 0; container-type: inline-size; }
+/* As large as its letters allow, so a long number stays in one line. */
+.value { font-size: clamp(var(--text-l), calc(100cqi / var(--letters) / 0.6), var(--text-number)); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.exact { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.exact, .what { color: var(--ink-soft); font-size: var(--text-s); }
+.what { overflow-wrap: anywhere; }

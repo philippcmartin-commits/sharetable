@@ -1,0 +1,28 @@
+.account {
+  display: grid;
+  align-content: start;
+  gap: var(--s5);
+  width: min(52rem, 100%);
+  margin: 0 auto;
+  padding: var(--page-top) var(--s5) var(--s6);
+}
+.header {
+  display: grid;
+  gap: var(--s1);
+}
+.header h1 {
+  font-size: var(--text-xxl);
+  letter-spacing: -0.01em;
+}
+.header p {
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.header p span {
+  color: var(--ink-soft);
+}
+@media (max-width: 480px) {
+  .account {
+    padding: var(--page-top) var(--s4) var(--s5);
+  }
+}

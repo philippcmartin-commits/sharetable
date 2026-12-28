@@ -1,0 +1,9 @@
+.block { display: grid; gap: var(--s3); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.head h3 { font-size: var(--text-l); }
+.note { color: var(--ink-soft); font-size: var(--text-s); }
+.wrap { overflow-x: auto; }
+.table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: var(--text-m); }
+.table th, .table td { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.table th { color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+.table td { overflow-wrap: break-word; }

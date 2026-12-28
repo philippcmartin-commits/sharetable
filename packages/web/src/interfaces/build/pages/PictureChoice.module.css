@@ -1,0 +1,10 @@
+.picture { display: grid; gap: var(--s2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.picture legend { margin-bottom: var(--s1); padding: 0; font-size: var(--text-m); font-weight: 500; }
+.picture > p { color: var(--ink-soft); font-size: var(--text-s); }
+.icons { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.icons label { position: relative; cursor: pointer; }
+.icons input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.icons span { display: grid; place-items: center; width: var(--control); height: var(--control); border: 1px solid var(--line); border-radius: var(--round); }
+.icons span[data-hue] { background: var(--hue-soft); color: var(--hue-ink); }
+.icons input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.icons input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }

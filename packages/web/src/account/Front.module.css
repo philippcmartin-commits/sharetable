@@ -1,0 +1,9 @@
+.front { display: grid; align-content: center; justify-items: center; gap: var(--s4); min-height: 100%; padding: var(--s4); }
+.card { display: grid; gap: var(--s4); width: min(24rem, 100%); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--round-l); background: var(--surface); }
+.card h1 { font-size: var(--text-xl); }
+.card form { display: grid; gap: var(--s4); }
+.below { max-width: 24rem; color: var(--ink-soft); text-align: center; }
+.small { color: var(--ink-soft); font-size: var(--text-s); }
+/* Nothing of the page behind it may shine through. */
+.cover { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--ground); color: var(--ink); overflow: auto; }
+.cover::backdrop { background: var(--ground); }

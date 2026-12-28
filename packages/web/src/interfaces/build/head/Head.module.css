@@ -1,0 +1,24 @@
+.head { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); min-height: 3rem; padding: var(--s1) var(--s3);
+  padding-inline-start: calc(var(--s4) + var(--beside-button, 0rem)); border-bottom: 1px solid var(--line); background: var(--ground); }
+.badge { padding: 0 var(--s2); border-radius: 1rem; background: var(--sunken); font-size: var(--text-s); line-height: 1.6; white-space: nowrap; }
+.badge[data-tone='on'] { background: var(--accent-soft); color: var(--accent-ink); }
+.badge[data-tone='open'] { background: var(--warn-soft); color: var(--warn); }
+.saving { color: var(--ink-soft); font-size: var(--text-s); }
+.saving[data-saving='failed'] { color: var(--danger); }
+.space { flex: 1; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.share { display: flex; }
+.why { flex-basis: 100%; padding-bottom: var(--s1); color: var(--ink-soft); font-size: var(--text-s); }
+.notice { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); max-height: 40vh; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--line);
+  background: var(--warn-soft); color: var(--warn); overflow: auto; }
+.notice > p { flex: 1 1 16rem; }
+.notice ul { flex-basis: 100%; display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.notice li button { width: 100%; padding: var(--s1); border-radius: var(--round); text-align: start; }
+.notice li button:hover { text-decoration: underline; }
+@media (max-width: 599px) {
+  /* Only the first line stands beside the button of the sidebar, where sharing is too. */
+  .head { padding-inline-start: var(--s2); }
+  .badge { margin: 0.6rem 0 0.6rem calc(var(--s2) + var(--beside-button, 0rem)); }
+  .actions { flex-basis: 100%; }
+  .share, .actions button:has(> span) > svg { display: none; }
+}

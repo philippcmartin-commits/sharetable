@@ -1,0 +1,121 @@
+.form {
+  display: grid;
+  gap: var(--s4);
+  max-width: 36rem;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--surface);
+}
+.bases {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+}
+.bases > legend {
+  padding: 0 var(--s1);
+  font-weight: 500;
+}
+.workspace {
+  display: grid;
+  gap: var(--s1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.workspace > legend {
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.check span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.check input {
+  width: var(--s4);
+  height: var(--s4);
+  margin: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.options {
+  display: grid;
+  gap: var(--s1);
+}
+.note {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+.warning {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--round);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: var(--text-s);
+}
+.select {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--line-control);
+  border-radius: var(--round);
+  background: var(--surface);
+}
+.select:focus-visible {
+  outline-offset: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+.base,
+.inside,
+.which,
+.rights,
+.tables,
+.table {
+  display: grid;
+  gap: var(--s1);
+  min-width: 0;
+}
+.inside {
+  gap: var(--s2);
+  margin-inline-start: calc(var(--s4) + var(--s2));
+  padding-bottom: var(--s2);
+}
+.tables {
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.table {
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+  min-width: 0;
+}
+.row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rights {
+  padding: var(--s1) 0 var(--s1) var(--s3);
+}

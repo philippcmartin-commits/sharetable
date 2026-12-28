@@ -1,0 +1,5 @@
+.search { flex: 1 1 7rem; max-width: 11.5rem; display: flex; align-items: center; gap: var(--s1); height: var(--control); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); color: var(--ink-soft); }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search input { width: 100%; min-width: 0; border: 0; background: none; color: var(--ink); }
+.search input:focus { outline: none; }
+@media (max-width: 599px) { .search { max-width: none; } }

@@ -1,0 +1,21 @@
+{
+  "name": "Numbers by group",
+  "description": "Adds up a number for each group, with a bar for each. It only reads.",
+  "needs": {
+    "tables": [
+      {
+        "key": "rows",
+        "label": "What is added up",
+        "fields": [
+          { "key": "amount", "label": "Number", "types": ["number", "currency", "duration", "rating", "formula", "rollup", "count"] },
+          { "key": "group", "label": "Group", "help": "One bar for each value", "types": ["singleSelect", "singleUser", "text", "formula"] }
+        ]
+      }
+    ],
+    "settings": [
+      { "key": "title", "label": "Heading", "type": "text", "default": "Numbers" },
+      { "key": "order", "label": "Order", "type": "choice", "default": "size", "choices": [{ "value": "size", "label": "Largest first" }, { "value": "name", "label": "By name" }] },
+      { "key": "color", "label": "Colour of the bars", "type": "color", "default": "#17614a" }
+    ]
+  }
+}

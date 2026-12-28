@@ -1,0 +1,80 @@
+/* The numbers here are the same as in sizes.ts. */
+.frame { position: relative; flex: 1; min-height: 0; display: flex; }
+.grid { flex: 1; min-width: 0; overflow: auto; overscroll-behavior: contain; background: var(--sunken); contain: strict; user-select: none; }
+.grid:focus { outline: none; }
+.grid:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+.header, .footer { position: sticky; z-index: 4; width: 100%; background: var(--ground); }
+.header { top: 0; height: 34px; border-bottom: 1px solid var(--line-control); }
+.footer { bottom: 0; height: 32px; border-top: 1px solid var(--line); }
+.body { position: relative; }
+.row, .group, .add { position: absolute; inset-inline: 0; background: var(--surface); }
+.row { border-bottom: 1px solid var(--line); contain: layout style size; }
+.row:hover { --own: var(--hover); }
+.checked { --own: var(--accent-soft); }
+.frozen { position: sticky; left: 0; z-index: 2; display: flex; width: max-content; height: 100%; background: inherit; border-inline-end: 1px solid var(--line-control); }
+.cells { position: absolute; inset: 0 0 0 68px; }
+.number { position: relative; width: 68px; flex: none; display: flex; align-items: center; justify-content: center; gap: var(--s1); color: var(--ink-soft); font-size: var(--text-s);
+  font-variant-numeric: tabular-nums; background: var(--own); }
+.number[data-hue]::before { content: ''; position: absolute; inset: 2px auto 2px 2px; width: 4px; border-radius: 2px; background: var(--hue); }
+.number input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+.number button { padding: var(--s1); border-radius: var(--round); color: var(--ink); }
+.number button:hover { background: var(--surface); }
+
+.cell { position: absolute; top: 0; height: 100%; padding: 0 var(--s2); border-inline-end: 1px solid var(--line); background: var(--own); }
+.frozen > .cell { position: relative; border-inline-end: 0; font-weight: 500; }
+.value { display: flex; align-items: center; height: 100%; overflow: hidden; }
+.right .value { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+.selected { background: var(--accent-soft); }
+.active { z-index: 1; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
+.cell:not(.active) a { pointer-events: none; }
+.pending .value { opacity: 0.55; }
+/* Beside the text, so that it covers nothing of it. */
+.noted .value { padding-inline-end: 2.5rem; }
+.comments { position: absolute; inset: 0 var(--s1) auto auto; display: flex; align-items: center; gap: 2px; height: min(100%, 31px); padding: 0 var(--s1); color: var(--ink-soft); font-size: var(--text-s); font-weight: 400;
+  font-variant-numeric: tabular-nums; }
+.comments:hover { color: var(--accent); }
+.handle { position: absolute; right: -4px; bottom: -4px; z-index: 3; width: 9px; height: 9px; border: 1px solid var(--surface); border-radius: 2px; background: var(--accent); cursor: crosshair; }
+.editor { position: absolute; inset: 0; z-index: 5; user-select: text; }
+.blank { width: 60%; height: 8px; border-radius: 4px; background: var(--line); }
+.gone { padding: 0 var(--s3); line-height: 32px; color: var(--ink-soft); }
+
+.head { position: absolute; top: 0; height: 33px; display: flex; align-items: center; gap: var(--s1); padding: 0 var(--s2); border-inline-end: 1px solid var(--line); color: var(--ink-soft); font-weight: 600; touch-action: pan-x; }
+.head > span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.head > svg { flex: none; }
+.frozen > .head { position: relative; }
+.head .menu { opacity: 0; margin-inline-end: calc(-1 * var(--s1)); }
+.head:hover .menu, .head:focus-within .menu { opacity: 1; }
+.edge { position: absolute; inset: 0 -4px 0 auto; z-index: 3; width: 8px; cursor: col-resize; touch-action: none; }
+.edge:hover { background: linear-gradient(90deg, transparent 3px, var(--accent) 3px 5px, transparent 5px); }
+.before::before, .after::before { content: ''; position: absolute; inset: 0 auto 0 -2px; width: 3px; background: var(--accent); }
+.after::before { inset: 0 -1px 0 auto; }
+.addField { position: absolute; top: 0; padding: 0 var(--s2); }
+
+.group { background: var(--ground); border-bottom: 1px solid var(--line-control); }
+.chosen { box-shadow: inset 0 0 0 2px var(--accent); }
+.group > .frozen { border-inline-end: 0; }
+.groupName { display: flex; align-items: center; gap: var(--s2); min-width: 0; max-width: min(28rem, 80vw); padding-inline-end: var(--s2); }
+.groupName > button:first-child { display: flex; align-items: center; gap: var(--s2); min-width: 0; height: 100%; font-weight: 600; }
+.groupName em { color: var(--ink-soft); font-style: normal; font-weight: 400; }
+.count { color: var(--ink-soft); font-weight: 400; font-variant-numeric: tabular-nums; }
+.sum, .summary { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: flex-end; gap: var(--s1); padding: 0 var(--s2); overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.frozen > .summary { position: relative; }
+.summary:hover { background: var(--hover); }
+.summary small, .number small { color: var(--ink-soft); font-size: var(--text-s); }
+.summary .choose { opacity: 0; }
+.summary:hover .choose, .summary:focus-visible .choose { opacity: 1; }
+
+.add { width: 100%; text-align: start; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+.add:hover { background: var(--hover); color: var(--ink); }
+.add > span { position: sticky; left: 0; display: inline-flex; align-items: center; gap: var(--s2); padding: 0 var(--s5); }
+.none { position: absolute; top: 6rem; inset-inline: 0; text-align: center; color: var(--ink-soft); pointer-events: none; }
+/* Room for the bar with what can be done with ticked records. Below the last line, so nothing moves when it comes. */
+.room { height: 5rem; }
+.frame:has([role='toolbar']) > .hint { bottom: 7.5rem; }
+.hint { position: absolute; bottom: 3rem; left: 50%; translate: -50%; padding: var(--s1) var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); box-shadow: var(--shadow); }
+
+/* The first column would take the whole width of a phone. */
+@media (max-width: 699px) {
+  .frozen { z-index: 1; }
+  .frozen > .cell, .frozen > .head, .frozen > .summary { max-width: 45vw; }
+}

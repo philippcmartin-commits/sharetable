@@ -1,0 +1,6 @@
+/* The rows are moved by `useRows.ts`, so the browser must not do it too. */
+.scroller { flex: 1; min-height: 0; padding: 0 var(--s2); overflow: hidden auto; overflow-anchor: none; overscroll-behavior-y: contain; contain: strict; }
+.list { position: relative; }
+.row { position: absolute; inset-inline: 0; padding-bottom: var(--s2); }
+.active { z-index: 1; }
+.active > article { border-color: var(--accent); }

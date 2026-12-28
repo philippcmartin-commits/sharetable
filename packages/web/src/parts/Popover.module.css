@@ -1,0 +1,6 @@
+.popover {
+  position: fixed; inset: auto; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--round-l);
+  background: var(--raised); color: var(--ink); box-shadow: var(--shadow); max-width: calc(100vw - 0.5rem);
+  max-height: calc(100dvh - 0.5rem); overflow: auto;
+}
+.popover:focus { outline: none; }

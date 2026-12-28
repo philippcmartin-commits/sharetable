@@ -1,0 +1,24 @@
+{
+  "Edit|change": "modification",
+  "New record|change": "création d’un enregistrement",
+  "Duplicate|change": "duplication",
+  "Delete|change": "suppression",
+  "Something else was changed since. Undo that first.": "Autre chose a été modifié depuis. Annulez d’abord cette modification.",
+  "someone else has changed the same cells since": "quelqu’un d’autre a modifié les mêmes cellules depuis",
+  "The list has changed in the meantime. Nothing was done, try again.": "La liste a changé entre-temps. Rien n’a été fait, réessayez.",
+  "At most {count} records at once. Choose fewer.": "Au plus {count} enregistrements à la fois. Choisissez-en moins.",
+  "{count} records duplicated": {
+    "one": "{count} enregistrement dupliqué",
+    "other": "{count} enregistrements dupliqués"
+  },
+  "Not everything in {fields} came along. What can only be linked once, for example, stays with the original.": "Tout n’a pas suivi dans {fields}. Ce qui ne peut être lié qu’une fois, par exemple, reste avec l’original.",
+  "{names} are new records in {table}": {
+    "one": "{names} est un nouvel enregistrement dans {table}",
+    "other": "{names} sont de nouveaux enregistrements dans {table}"
+  },
+  "{names} are new records": {
+    "one": "{names} est un nouvel enregistrement",
+    "other": "{names} sont de nouveaux enregistrements"
+  },
+  "Undo": "Annuler"
+}

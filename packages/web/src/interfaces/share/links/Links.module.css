@@ -1,0 +1,24 @@
+.part { display: grid; gap: var(--s3); }
+/* Below the people: another way to share, and nobody should take the one for the other. */
+* + .part { margin-top: var(--s2); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.part > h3 { font-size: var(--text-m); }
+.links { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.links > li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s2); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round-l); }
+.about { display: grid; flex: 1 1 14rem; gap: var(--s1); min-width: 0; overflow-wrap: anywhere; }
+.about h4, .read h4 { margin: 0; font-size: var(--text-m); }
+.open, .closed { font-weight: 500; }
+.open { color: var(--accent-ink); }
+.closed { color: var(--warn); }
+.soft { color: var(--ink-soft); font-size: var(--text-s); }
+.notice { padding: var(--s2) var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.end { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); }
+.end > :first-child { flex: 1 1 12rem; }
+.pages { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; }
+.pages legend { margin-bottom: var(--s1); font-weight: 500; }
+.check, .inner { display: flex; align-items: flex-start; gap: var(--s2); min-height: 1.75rem; overflow-wrap: anywhere; }
+.inner { margin: var(--s1) 0 0 var(--s5); color: var(--ink-soft); font-size: var(--text-s); }
+.check input, .inner input { flex: none; margin-top: 0.2em; }
+.stage { position: relative; display: flex; flex-direction: column; height: min(32rem, 55dvh); min-width: 0; border: 1px solid var(--line-control); border-radius: var(--round-l); background: var(--surface); overflow: hidden; }
+.read { display: grid; gap: var(--s3); overflow-wrap: anywhere; }
+.read h3 { font-size: var(--text-m); }
+.read > div { display: grid; gap: var(--s1); }

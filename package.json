@@ -1,0 +1,42 @@
+{
+  "name": "sharetable",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:philippcmartin-commits/sharetable",
+  "bugs": {
+    "email": "philipp@philippchristoph.fyi"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "find": "node tools/find.ts",
+    "build": "vite build packages/web",
+    "start": "node packages/server/src/app/main.ts start",
+    "program": "node tools/build/program.ts",
+    "release": "node tools/build/release.ts",
+    "notes": "node tools/build/notes.ts",
+    "update-trial": "node tools/build/updateTrial.ts",
+    "try-setup": "node tools/build/trySetup.ts",
+    "try-repair": "node tools/build/tryRepair.ts",
+    "try-desktop": "node tools/build/tryDesktop.ts",
+    "icons": "node tools/look/icons.ts",
+    "load": "node tools/load/ten.ts",
+    "doctor": "node tools/doctor.mjs",
+    "reference": "node tools/build/reference.ts",
+    "check": "node tools/check-all.ts",
+    "check-parcel": "node tools/check-parcel.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "oxc-parser": "0.164.0",
+    "playwright-core": "1.66.1",
+    "rolldown": "1.6.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

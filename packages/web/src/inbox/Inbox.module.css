@@ -1,0 +1,8 @@
+/* In a narrow window the buttons go below the heading, together. */
+.inbox > header {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s1);
+  padding: var(--s2) var(--s2) var(--s2) var(--s4); border-bottom: 1px solid var(--line); background: var(--raised);
+}
+.inbox > header > span { display: flex; align-items: center; gap: var(--s1); }
+.inbox h2 { flex: 1 0 auto; font-size: var(--text-l); }
+.more { padding: var(--s3); text-align: center; }

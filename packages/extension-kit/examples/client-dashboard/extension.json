@@ -1,0 +1,57 @@
+{
+  "name": "Client dashboard",
+  "description": "What a client of yours sees: how their projects are going, files, what they have to approve, and a form for wishes.",
+  "needs": {
+    "tables": [
+      {
+        "key": "clients",
+        "label": "Clients",
+        "help": "One record for each client. By a rule for records, a client sees only their own",
+        "fields": [{ "key": "name", "label": "Name", "types": ["text", "formula"] }]
+      },
+      {
+        "key": "projects",
+        "label": "Projects",
+        "fields": [
+          { "key": "name", "label": "Name", "types": ["text", "formula"] },
+          { "key": "client", "label": "Client", "types": ["link"] },
+          { "key": "progress", "label": "Progress", "help": "A percentage, or a number from 0 to 100", "types": ["percent", "number", "formula", "rollup"], "optional": true },
+          { "key": "state", "label": "State", "types": ["singleSelect"], "optional": true },
+          { "key": "due", "label": "Done by", "types": ["date"], "optional": true },
+          { "key": "news", "label": "What is new", "types": ["text", "longText"], "optional": true },
+          { "key": "files", "label": "Files", "types": ["attachment", "lookup"], "optional": true }
+        ]
+      },
+      {
+        "key": "reviews",
+        "label": "To approve",
+        "help": "One record for each thing that the client has to look at",
+        "fields": [
+          { "key": "title", "label": "Title", "types": ["text", "formula"] },
+          { "key": "client", "label": "Client", "types": ["link"] },
+          { "key": "files", "label": "Files", "types": ["attachment", "lookup"], "optional": true },
+          { "key": "decision", "label": "Decision", "help": "Empty as long as nobody has decided. Can be changed on the page", "types": ["singleSelect"] },
+          { "key": "comment", "label": "Comment of the client", "help": "Can be changed on the page", "types": ["longText", "text"] }
+        ],
+        "may": ["update"]
+      },
+      {
+        "key": "wishes",
+        "label": "Wishes",
+        "fields": [
+          { "key": "title", "label": "Title", "help": "Can be changed on the page", "types": ["text"] },
+          { "key": "client", "label": "Client", "help": "Can be changed on the page. As the clients that can be chosen, take all whose name is not empty: the rules for records leave each one only themselves", "types": ["link"] },
+          { "key": "details", "label": "Details", "help": "Can be changed on the page", "types": ["longText", "text"], "optional": true },
+          { "key": "state", "label": "State", "types": ["singleSelect"], "optional": true }
+        ],
+        "may": ["create"]
+      }
+    ],
+    "settings": [
+      { "key": "greeting", "label": "Greeting", "help": "The name of the client follows", "type": "text", "default": "Hello" },
+      { "key": "approved", "label": "Option for “approved”", "help": "As it is called in the field for the decision", "type": "text", "default": "Approved" },
+      { "key": "changes", "label": "Option for “please change”", "type": "text", "default": "Changes wanted" },
+      { "key": "accent", "label": "Colour", "type": "color", "default": "#17614a" }
+    ]
+  }
+}

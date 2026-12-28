@@ -1,0 +1,6 @@
+/* Lines above the view that stay until something is done about them. */
+.notice { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); padding: var(--s2) var(--s3); background: var(--warn-soft); color: var(--warn); border-bottom: 1px solid var(--line); }
+.notice p { flex: 1; min-width: 12rem; margin: 0; }
+.notice ul { flex-basis: 100%; margin: 0; padding: 0; list-style: none; max-height: 30vh; overflow: auto; }
+.notice li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); padding: var(--s1) 0; }
+.notice blockquote { flex: 1; min-width: 12rem; max-height: 8em; margin: 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); user-select: text; }

@@ -1,0 +1,26 @@
+.input, .number, .long, .large { width: 100%; height: 100%; padding: 0 var(--s2); border: 0; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
+.input:focus, .number:focus, .large:focus { outline: none; }
+.number { text-align: end; font-variant-numeric: tabular-nums; }
+.large { width: max(100%, 22rem); height: auto; min-height: 9rem; padding: var(--s2); box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); resize: both; }
+.long { height: auto; padding: var(--s2); resize: vertical; field-sizing: content; min-height: 4.5rem; }
+/* In a record the frame looks like every other input, and the focus ring comes from the app. */
+:global([data-place='record']) .input, :global([data-place='record']) .long { min-height: 2.25rem; border: 1px solid var(--line-control); border-radius: var(--round); box-shadow: none; }
+:global([data-place='record']) .input:focus-visible, :global([data-place='record']) .long:focus-visible { outline: 2px solid var(--accent); }
+.problem { position: absolute; top: 100%; left: 0; z-index: 6; padding: var(--s1) var(--s2); border-radius: var(--round); background: var(--danger-soft); color: var(--danger); white-space: nowrap; }
+:global([data-place='record']) .problem { position: static; margin-top: var(--s1); }
+.check { display: flex; align-items: center; height: 100%; min-height: 2rem; padding: 0 var(--s2); background: var(--surface); }
+.check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+.rating { display: flex; align-items: center; height: 100%; min-height: 2rem; padding: 0 var(--s2); background: var(--surface); color: var(--ink-soft); }
+.rating span { cursor: pointer; }
+.rating .on { color: var(--warn); }
+.rating .on svg { fill: currentColor; }
+.days { display: flex; height: 100%; background: var(--surface); }
+.days .input { min-width: 0; }
+.fileList { width: min(24rem, 92vw); padding: var(--s2); }
+.read { position: relative; min-height: 2.25rem; padding: var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); cursor: text; }
+.change { position: absolute; top: var(--s1); right: var(--s1); padding: 2px var(--s2); border: 1px solid var(--line); border-radius: var(--round); background: var(--raised); opacity: 0; }
+.read:hover .change, .change:focus-visible { opacity: 1; }
+.nothing { width: 100%; color: var(--ink-soft); text-align: start; }
+.writing { display: grid; gap: var(--s1); }
+.writing > div { display: flex; gap: 2px; }
+.writing .long { min-height: 10rem; font-family: var(--font-code); }

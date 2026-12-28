@@ -1,0 +1,14 @@
+.bar { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); min-height: 3rem; padding: var(--s1) var(--s3); padding-inline-start: calc(var(--s3) + var(--beside-button, 0rem));
+  border-bottom: 1px solid var(--line); }
+.bar h1 { font-size: var(--text-l); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar h1 span { color: var(--ink-soft); font-weight: 400; }
+.space { flex: 1; }
+.own, .bad { display: flex; align-items: center; gap: var(--s1); color: var(--ink-soft); }
+.bad { color: var(--danger); }
+/* Takes only room that is left, so that nothing moves when it says something. */
+.state { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-align: end; color: var(--ink-soft); font-size: var(--text-s); }
+/* On a phone the records need the room: name, settings, and the search next to undo. */
+@media (max-width: 599px) {
+  .bar h1, .bar > [role='toolbar'] { width: 100%; }
+  .space, .state:empty { display: none; }
+}

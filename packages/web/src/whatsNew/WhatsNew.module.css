@@ -1,0 +1,13 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s6); width: min(48rem, 100%); margin: 0 auto; padding: var(--page-top) var(--s5) var(--s6); }
+.page h1 { font-size: var(--text-xxl); letter-spacing: -0.01em; }
+.version { display: grid; gap: var(--s4); }
+.version > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); padding-bottom: var(--s2); border-bottom: 1px solid var(--line); }
+.version h2 { font-size: var(--text-xl); }
+.version time, .small { color: var(--ink-soft); }
+.mark { padding: 0 var(--s2); border-radius: 1rem; background: var(--accent-soft); color: var(--accent-ink); font-size: var(--text-s); font-weight: 500; line-height: 1.6; }
+.kind { display: grid; gap: var(--s2); }
+.kind h3 { font-size: var(--text-m); }
+.kind[data-kind='security'] h3 { color: var(--warn); }
+.kind li + li { margin-top: var(--s1); }
+.hint { padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); }
+@media (max-width: 699px) { .page { padding-inline: var(--s4); } }

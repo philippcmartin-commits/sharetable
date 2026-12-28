@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --radius-card: 0.75rem;
+}
+@layer components {
+  .card { @apply rounded-card border border-black/10 bg-black/3 p-3 dark:border-white/15 dark:bg-white/5; }
+}

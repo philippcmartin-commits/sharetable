@@ -1,0 +1,13 @@
+{
+  "name": "@sharetable/script-runner",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./reference": "./src/reference.ts"
+  },
+  "dependencies": {
+    "isolated-vm": "7.0.3"
+  }
+}

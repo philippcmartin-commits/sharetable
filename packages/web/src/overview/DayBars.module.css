@@ -1,0 +1,7 @@
+.days { display: inline-flex; align-items: end; gap: var(--s2); max-width: 100%; }
+.days svg { flex: none; }
+.bar { fill: var(--chart-1); }
+.none { fill: var(--line-control); opacity: 0.5; }
+.reach { fill: transparent; }
+.days g:hover .reach { fill: var(--hover); }
+@media (forced-colors: active) { .bar { fill: CanvasText; } }

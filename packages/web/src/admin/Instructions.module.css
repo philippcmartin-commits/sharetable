@@ -1,0 +1,6 @@
+.none { color: var(--ink-soft); }
+.written { max-height: 16rem; padding: var(--s3); overflow: auto; border-radius: var(--round); background: var(--sunken); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.other { display: grid; gap: var(--s2); padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.text { width: 100%; min-height: 9rem; max-height: 50vh; padding: var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); resize: vertical; field-sizing: content; }
+.text:focus-visible { outline-offset: 0; }
+.text[aria-invalid] { border-color: var(--danger); }

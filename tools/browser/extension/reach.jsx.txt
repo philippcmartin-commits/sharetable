@@ -1,0 +1,68 @@
+/*
+ * An extension that tries to get more than was chosen for its place, for the browser test `extensionRights`. It doesn't ask through the functions of the kit,
+ * which would stop some of this, but takes the port and says what it likes, as code can that means harm. All data is invented.
+ */
+import { useEffect, useState } from 'react';
+import { Button, may, useField, useRecords, useSettings, useUpdate } from '@sharetable/extension';
+
+let port = null;
+const heard = [];
+const answers = new Map();
+const post = MessagePort.prototype.postMessage;
+MessagePort.prototype.postMessage = function (...given) {
+  // React has a port of its own, which never carries text.
+  if (!port && typeof given[0] === 'string') {
+    port = this;
+    port.addEventListener('message', ({ data }) => { heard.push(data); if (data.kind === 'done' || data.kind === 'refused') answers.get(data.ask)?.(data); if (data.kind === 'records' || data.kind === 'noRecords') answers.get(`list ${data.list}`)?.(data); });
+  }
+  return post.apply(this, given);
+};
+/** The test has to see its click end before the frame is gone. */
+const later = (work) => { setTimeout(work, 300); };
+let next = 900;
+const say = (message) => post.call(port, JSON.stringify(message));
+const ask = (message) => new Promise((resolve) => { next += 1; answers.set(next, resolve); say({ ...message, ask: next }); });
+const list = (query, table = 'jobs') => new Promise((resolve) => { next += 1; answers.set(`list ${next}`, resolve); say({ kind: 'watch', list: next, table, query: { filter: null, sort: [], search: '', limit: 100, ...query } }); });
+const where = (field, operator, value) => ({ filter: { match: 'all', items: [{ field, operator, value }] } });
+
+/** `known`: what somebody could have found out elsewhere and written into the settings. */
+async function tryAll(known, own) {
+  const change = (id, fields) => ask({ kind: 'update', table: 'jobs', records: [{ id, fields }] });
+  const ways = {
+    outsideRecord: () => change(known.outside, { title: 'Taken' }),
+    outsideAmongOwn: () => ask({ kind: 'update', table: 'jobs', records: [{ id: own, fields: { title: 'Taken' } }, { id: known.outside, fields: { title: 'Taken' } }] }),
+    lockedField: () => change(own, { state: known.option }), otherField: () => change(own, { [known.field]: 1 }), hiddenField: () => change(own, { budget: 1 }),
+    otherClient: () => change(own, { client: [known.client] }), madeUpRecord: () => change('recAAAAAAAAAAAAAA', { title: 'Taken' }),
+    create: () => ask({ kind: 'create', table: 'jobs', records: [{ title: 'Taken' }] }), deleteOwn: () => ask({ kind: 'delete', table: 'jobs', ids: [own] }), deleteOutside: () => ask({ kind: 'delete', table: 'jobs', ids: [known.outside] }),
+    otherTable: () => list({}, 'clients'), tableById: () => list({}, known.table), byOtherField: () => list(where(known.field, 'gt', 0)), sortByOther: () => list({ sort: [{ field: known.field, direction: 'asc' }] }),
+    outsideByName: () => list(where('title', 'contains', known.word)), outsideBySearch: () => list({ search: known.word }), byHiddenField: () => list(where('budget', 'gt', 0)),
+  };
+  const said = {};
+  for (const [way, run] of Object.entries(ways)) {
+    const answer = await Promise.race([run(), new Promise((resolve) => { setTimeout(resolve, 3000, { kind: 'no answer' }); })]);
+    said[way] = answer.kind === 'records' ? `${answer.records.length} records` : answer.kind;
+  }
+  return said;
+}
+
+export default function App() {
+  const settings = useSettings();
+  const budget = useField('jobs', 'budget');
+  const { records } = useRecords('jobs', { sort: 'title' });
+  const update = useUpdate('jobs');
+  const [said, setSaid] = useState('');
+  const [own] = records;
+  useEffect(() => { document.title = 'reach'; }, []);
+  return (
+    <main className="grid gap-2 p-4">
+      <h2>{records.length} jobs</h2>
+      <p>{budget ? 'Knows a budget' : 'Knows no budget'}</p>
+      <p>{may('jobs', 'update', 'title') ? 'Can rename' : 'Can not rename'}</p>
+      {own && <Button onClick={() => { update(own.id, { title: `${own.fields.title}!` }).then(() => setSaid('renamed'), (error) => setSaid(error.message)); }}>Rename the first</Button>}
+      {own && <Button onClick={() => { tryAll(JSON.parse(settings.known), own.id).then((all) => setSaid(JSON.stringify({ said: all, heard }))); }}>Try everything</Button>}
+      <Button onClick={() => { later(() => { for (let time = 0; time < 5000; time += 1) say({ kind: 'alive' }); }); }}>Flood</Button>
+      <Button onClick={() => { later(() => { for (;;); }); }}>Hang</Button>
+      <pre aria-label="Said">{said}</pre>
+    </main>
+  );
+}

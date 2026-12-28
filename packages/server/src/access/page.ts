@@ -1,0 +1,80 @@
+import { sourcesIn } from '@sharetable/shared';
+import type { Door, FilterGroup, Id, PageConfig, PageSource as StoredSource } from '@sharetable/shared';
+import { rightsAt } from './decide.ts';
+import type { Rights } from './decide.ts';
+import type { Reader } from './reader.ts';
+import type { Who } from './who.ts';
+
+export type PageDoor = Extract<Door, { via: 'page' }>;
+/** One table as one part of a page uses it. */
+interface PageSource {
+  tableId: Id<'table'>;
+  /** shown: the value may be sent. Not shown: only the page itself may sort, group and measure by it. */
+  fields: ReadonlyMap<Id<'field'>, { shown: boolean; editable: boolean; /** Records a link field offers. null: none. Missing: whoever saves decides, as in a form. */ choices?: FilterGroup | null }>;
+  filter: FilterGroup | null; sort: StoredSource['sort'];
+  read: boolean; create: boolean; delete: boolean; comment: boolean;
+}
+export interface OpenPage { baseId: Id<'base'>; rights: Rights; draft: boolean; sources: readonly PageSource[] }
+
+/** null: the page is out of reach. That includes a page nobody published and a configuration that can't be read. */
+export function openPage(reader: Reader, who: Who, door: PageDoor): OpenPage | null {
+  const page = reader.page(door.pageId);
+  if (!page || page.inTrash) return null;
+  const scope = { level: 'interface', id: page.interfaceId } as const;
+  const baseId = reader.livePlace(scope)?.baseId;
+  const rights = rightsAt(reader, who, scope);
+  if (!baseId || !rights?.has('record.read') || (door.draft && !rights.has('interface.edit'))) return null;
+  const config = reader.config(door.pageId, door.draft);
+  if (config && who.link && !who.link.opens(door.pageId, config.type)) return null;
+  return config && { baseId, rights, draft: door.draft, sources: sourcesOf(config, door.item) };
+}
+
+/** What all published pages of an interface use, or this one of them, whoever asks. */
+export const publishedSources = (reader: Reader, interfaceId: Id<'interface'>, only?: Id<'page'>): PageSource[] =>
+  reader.store.publishedPages(interfaceId).filter((id) => only === undefined || id === only).flatMap((id) => { const config = reader.config(id, false); return config ? sourcesOf(config, undefined) : []; });
+
+function sourcesOf(config: PageConfig, item: number | undefined): PageSource[] {
+  if (config.type === 'dashboard' || config.type === 'extension') {
+    return sourcesIn(config).filter((one) => item === undefined || one.item === item).map(({ source }) => ofRecords(source));
+  }
+  if (item !== undefined) return [];
+  if (config.type === 'list' || config.type === 'record') return [ofRecords(config.source)];
+  if (config.type === 'form') {
+    // A form takes a new record in. It never shows an existing one.
+    const fields = new Map(config.fields.map((field) => [field.fieldId, { shown: field.asked, editable: field.asked }] as const));
+    return [{ tableId: config.tableId, fields, filter: null, sort: [], read: false, create: true, delete: false, comment: false }];
+  }
+  return [];
+}
+
+function ofRecords(source: StoredSource): PageSource {
+  return {
+    tableId: source.tableId, filter: source.filter, sort: source.sort, read: true, create: source.allowCreate, delete: source.allowDelete, comment: source.allowComments,
+    fields: new Map(source.fields.map((field) => [field.fieldId, { shown: field.shown, editable: field.editable, choices: field.linkChoices }] as const)),
+  };
+}
+
+const offeredByAll = (choices: readonly (FilterGroup | null)[]): FilterGroup | null =>
+  (choices.every((one) => one !== null) ? { match: 'all', items: [...choices] } : null);
+
+/**
+ * Several parts of a page that use the same table, seen as one: only what every part allows, and all their filters together.
+ * Adding them up instead would show the fields of one part for the records of another. With `Door.item` there is one part only.
+ */
+export function combined(sources: readonly PageSource[]): PageSource | null {
+  const [first, ...others] = sources;
+  if (!first) return null;
+  if (others.length === 0) return first;
+  const every = (test: (source: PageSource) => boolean): boolean => sources.every(test);
+  const fields = new Map([...first.fields.keys()].filter((id) => every((source) => source.fields.has(id))).map((id) => [id, {
+    shown: every((source) => source.fields.get(id)?.shown === true), editable: every((source) => source.fields.get(id)?.editable === true),
+    choices: offeredByAll(sources.map((source) => source.fields.get(id)?.choices ?? null)),
+  }] as const));
+  const filters = sources.flatMap((source) => (source.filter && source.filter.items.length > 0 ? [source.filter] : []));
+  return {
+    tableId: first.tableId, fields, filter: filters.length > 1 ? { match: 'all', items: filters } : filters[0] ?? null,
+    // Each part has an order of its own, and there is none that all of them share.
+    sort: [],
+    read: every((source) => source.read), create: every((source) => source.create), delete: every((source) => source.delete), comment: every((source) => source.comment),
+  };
+}

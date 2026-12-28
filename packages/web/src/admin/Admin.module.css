@@ -1,0 +1,7 @@
+.page { display: grid; align-content: start; gap: var(--s5); width: min(64rem, 100%); margin: 0 auto; padding: var(--page-top) var(--s5) var(--s6); }
+.page > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); }
+.page h1 { font-size: var(--text-xxl); letter-spacing: -0.01em; }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.tabs a { padding: var(--s1) 0; border-bottom: 2px solid transparent; color: var(--ink-soft); text-decoration: none; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current='page'] { color: var(--accent-ink); border-bottom-color: var(--accent); }

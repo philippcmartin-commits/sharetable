@@ -1,0 +1,22 @@
+.section { display: grid; gap: var(--s4); }
+.section h2 { font-size: var(--text-l); }
+.group { display: grid; gap: var(--s3); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--round-l); }
+.group h3, .pause h3 { font-size: var(--text-m); }
+.pause { display: grid; gap: var(--s3); padding: var(--s4); border-radius: var(--round-l); background: var(--accent-soft); }
+.warnings { display: grid; gap: var(--s2); }
+.warnings li { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); overflow-wrap: anywhere; }
+.folders li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
+.folders li + li { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.folder { display: grid; gap: var(--s1); min-width: 0; overflow-wrap: anywhere; }
+.folder code { font-weight: 500; }
+.add { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); justify-items: start; max-width: 40rem; }
+.add > div { width: 100%; }
+.take { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.take progress { flex: 1 1 12rem; max-width: 24rem; accent-color: var(--accent); }
+.take p:empty { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: var(--s4); }
+.field { display: grid; align-content: start; gap: var(--s1); }
+.label { font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.small { color: var(--ink-soft); font-size: var(--text-s); }
+.bad { color: var(--warn); }

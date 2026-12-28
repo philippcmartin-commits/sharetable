@@ -1,0 +1,10 @@
+.month { padding: var(--s2); }
+.head, .foot { display: flex; align-items: center; justify-content: space-between; }
+.month table { border-collapse: collapse; }
+.month th { width: 2.25rem; color: var(--ink-soft); font-size: var(--text-s); font-weight: 400; }
+.month td { padding: 0; }
+.month td button { width: 2.25rem; height: 2rem; border-radius: var(--round); font-variant-numeric: tabular-nums; }
+.month td button:hover { background: var(--hover); }
+.month td .other { color: var(--ink-soft); }
+.month td .today { box-shadow: inset 0 0 0 1px var(--accent); }
+.month td .chosen, .month td .chosen:hover { background: var(--accent); color: var(--on-accent); }

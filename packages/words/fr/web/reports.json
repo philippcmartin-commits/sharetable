@@ -1,0 +1,20 @@
+{
+  "Send an error report": "Envoyer un rapport d’erreur",
+  "Close": "Fermer",
+  "The report could not be prepared, because this page can’t load anything right now. Write to {address} yourself, or load the page again.": "Le rapport n’a pas pu être préparé, car cette page ne peut rien charger en ce moment. Écrivez vous-même à {address} ou rechargez la page.",
+  "Report a problem": "Signaler un problème",
+  "The report is copied.": "Le rapport est copié.",
+  "Copy the report": "Copier le rapport",
+  "The report is copied. Paste it into the mail.": "Le rapport est copié. Collez-le dans l’e-mail.",
+  "Open my mail program": "Ouvrir ma messagerie",
+  "The report goes to the people who make ShareTable. You send it with your own mail, so they see your email address. ShareTable itself sends nothing.": "Le rapport va aux personnes qui font ShareTable. Vous l’envoyez avec votre propre messagerie : elles voient donc votre adresse e-mail. ShareTable lui-même n’envoie rien.",
+  "What is wrong?": "Qu’est-ce qui ne va pas ?",
+  "What were you doing? (optional)": "Que faisiez-vous ? (facultatif)",
+  "This becomes a part of the report, just as you write it.": "Cela fera partie du rapport, tel que vous l’écrivez.",
+  "The whole report": "Le rapport complet",
+  "Names, contents of tables, addresses and passwords are left out. Read it all the same before you send it.": "Les noms, le contenu des tables, les adresses et les mots de passe n’y figurent pas. Lisez-le tout de même avant de l’envoyer.",
+  "If no mail program opens, copy the report and send it to {address}.": "Si aucune messagerie ne s’ouvre, copiez le rapport et envoyez-le à {address}.",
+  "Not for security holes: the file SECURITY.md of the project says where those go.": "Pas pour les failles de sécurité : le fichier SECURITY.md du projet dit où les signaler.",
+  "This page could not be loaded. Load it again.": "Cette page n’a pas pu être chargée. Rechargez-la.",
+  "Paste the report here. It is copied already.": "Collez le rapport ici. Il est déjà copié."
+}

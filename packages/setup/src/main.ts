@@ -1,0 +1,205 @@
+import { spawnSync } from 'node:child_process';
+import { chmodSync, existsSync, rmSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { Known, usualAppFolder } from './app/known.ts';
+import { linkFrom, openApp, openElsewhere, openWindow } from './app/open.ts';
+import { rehearsal } from './app/rehearsal.ts';
+import { lookAt } from './found.ts';
+import type { Setting } from './guide/context.ts';
+import { showItself } from './guide/local.ts';
+import { USUAL_NAME, USUAL_PORT, alone, install, placeToUse, remove, startAndWait, stop, update, versionOf } from './install.ts';
+import { Place } from './place.ts';
+import type { State } from './place.ts';
+import { goOnWith, repair } from './repair.ts';
+import type { Repaired } from './repair.ts';
+import type { Trouble } from './refusal.ts';
+import { restoreBackup } from './restore.ts';
+import { run } from './run.ts';
+import { whileStopped } from './serverCommand.ts';
+import { lackOf, lostTables } from './tables.ts';
+import type { Computer } from './systems/computer.ts';
+import type { System } from './systems/system.ts';
+import { linux, mac } from './systems/unix.ts';
+import { linuxComputer, macComputer } from './systems/unixComputer.ts';
+import { windows } from './systems/windows.ts';
+import { windowsComputer } from './systems/windowsComputer.ts';
+
+const HELP = `ShareTable
+
+Out of the folder you downloaded:
+  guide                          The same in a window, with questions. Also connects to a ShareTable of somebody else
+    --rehearse <folder>          Only try it out: everything goes into this folder, no window opens, and the computer is asked for nothing. --port as below
+  install                        Install it, or update the version that is there
+    --to <folder>                Where the program goes
+    --data <folder>              Where the data goes. Never deleted by this program
+    --port <number>              Default 4300
+    --name <name>                Of the task or service, default ShareTable. For a second one on the same computer
+    --no-autostart               Don't start it with the computer
+  repair                         Put back what is missing or damaged, for the version that is installed. The tables are copied first and stay as they are
+    --to <folder>                Where the program is
+    --data <folder>              Where the tables are. Only if ShareTable doesn't know it any more, or doesn't find them there
+    --empty                      Begin with empty tables in this folder. Those from before stay wherever they are
+    --autostart                  Start it with the computer from now on. Without this, that stays as it is
+
+Once it is installed:
+  open                           Open the app
+  start | stop | status          What it says
+    start --data <folder>        Where the tables are now, if ShareTable doesn't find them any more. With --empty: begin with empty ones there
+  remove                         Take the program away. The data stays
+  restore --from <folder>        Put a backup in place of the data. Asks which one, and for its password. The data from before is kept beside it
+  reset-password <email>         Make a code for a new password, valid for one hour
+  remove-second-factor <email>   Turn off the authenticator app of someone who lost it
+  restore-account <email>        Let a suspended person in again
+  open-for-proxy <address>       Let others in through a program in front that has the certificate, for example https://tables.example.com
+    --door-port <number>         Where that program connects, default 4343
+    --from <network>             Where it runs, if not on this computer, for example 172.18.0.0/16
+  close-door                     Let only this computer in
+  run                            Used by the system: keeps the server running`;
+/** Tells the command file of Windows to delete the version that is running right now. */
+const REMOVED = 77;
+/** Handed to the server's own program, which needs the data folder for itself. */
+const FOR_SERVER = new Set(['reset-password', 'remove-second-factor', 'restore-account', 'open-for-proxy', 'close-door']);
+
+const here = dirname(fileURLToPath(import.meta.url));
+const systems: Partial<Record<NodeJS.Platform, [System, () => Computer]>> = { win32: [windows, windowsComputer], linux: [linux, linuxComputer], darwin: [mac, macComputer] };
+const say = (line: string): void => { console.log(line); };
+const warn = (_: unknown, line: string): void => { say(line); };
+
+async function main(): Promise<number> {
+  const { values, positionals: [command = 'status', ...rest] } = parseArgs({
+    allowPositionals: true,
+    options: {
+      to: { type: 'string' }, data: { type: 'string' }, port: { type: 'string', default: String(USUAL_PORT) }, name: { type: 'string', default: USUAL_NAME },
+      'door-port': { type: 'string' }, from: { type: 'string' }, 'no-autostart': { type: 'boolean' }, autostart: { type: 'boolean' }, empty: { type: 'boolean' },
+      rehearse: { type: 'string' }, link: { type: 'boolean' }, help: { type: 'boolean' },
+    },
+  });
+  if (values.help) { say(HELP); return 0; }
+  const ours = systems[process.platform];
+  if (!ours) throw new Error(`ShareTable can't be installed on ${process.platform}`);
+  const [system, computer] = [ours[0], ours[1]()];
+  const port = Number(values.port);
+  if (!Number.isInteger(port) || port < 1 || port > 65_535) throw new Error(`${values.port} is not a port`);
+  const settingFor = (place: Place): Setting => ({
+    mode: 'setup', place, system, computer, known: new Known(usualAppFolder()), release: here,
+    wanted: { data: system.usual.data, downloads: join(homedir(), 'Downloads'), port, name: values.name, autostart: true },
+  });
+  if (values.empty && values.data === undefined) throw new Error('Say with --data in which folder the empty tables shall be. Nothing was changed.');
+  /** Of a person who says where the tables are. */
+  const answer = { ...(values.data === undefined ? {} : { tables: resolve(values.data), isEmpty: values.empty === true }), name: values.name, port };
+  if (command === 'guide') {
+    const setting = values.rehearse === undefined ? settingFor(placeToUse(system, values.name)) : rehearsal(resolve(values.rehearse), { release: here, port, system, computer });
+    if ((await openWindow(setting, { say })).wasSeen) return 0;
+    throw new Error('No browser could be opened. ShareTable needs one, for example Edge or Chrome.');
+  }
+  if (command === 'install') {
+    const place = new Place(resolve(values.to ?? system.usual.program));
+    const job = { place, system, release: here, say, warn };
+    const found = place.isUntried ? null : lookAt(job, values.name);
+    if (found) {
+      if (found.version === null || (found.isBroken && found.version === versionOf(here))) throw new Error(`The ShareTable in ${place.folder} is damaged. "repair" in place of "install" puts back what is missing`);
+      describe(await update(job, found.asksForTables ? answer : { name: values.name, port }));
+      say(`Updated to version ${versionOf(here)}`);
+      return 0;
+    }
+    say(`Installing in ${place.folder}`);
+    const state = await install(job, { data: resolve(values.data ?? system.usual.data), port, name: values.name }, { autostart: !values['no-autostart'] });
+    say(`\nInstalled. The data is in ${place.settings.data}\nThe command is ${place.command}\n${values['no-autostart'] ? 'It doesn\'t start by itself.' : system.hint}\n`);
+    describe(state);
+    return 0;
+  }
+  if (command === 'repair') {
+    const place = values.to === undefined ? placeToUse(system, values.name) : new Place(resolve(values.to));
+    const troubles = new Set<Trouble>();
+    const wish = { ...answer, autostart: values.autostart === true, addToMenu: () => showItself({ computer, place, known: new Known(usualAppFolder()), troubles }) };
+    describeRepair(await repair({ place, system, release: here, say, warn }, wish));
+    if (troubles.has('desktop')) say('The icon on the desktop could not be put back');
+    return 0;
+  }
+  if (basename(dirname(here)) !== 'versions') throw new Error(`This is not installed yet.\n\n${HELP}`);
+  const place = new Place(dirname(dirname(here)));
+  if (command === 'open') {
+    if (rest[0] !== undefined) { await openElsewhere(rest[0], join(here, 'manage.js')); return 0; }
+    return await openApp(settingFor(place), values.link ? await linkFrom(process.stdin) : '', say) ? 0 : 1;
+  }
+  if (command === 'remove') {
+    const { data, openPort } = place.settingsFound ?? {};
+    if (openPort !== undefined && await computer.closeFirewall(openPort, place) !== 'done') {
+      const { close } = await computer.firewallByHand(openPort);
+      if (close !== '') say(`The firewall still lets others in at port ${openPort}. An administrator can take that back:\n  ${close}`);
+    }
+    const trusted = new Known(usualAppFolder()).servers.filter((one) => one.authority !== null);
+    if (trusted.length > 0) {
+      const lines = trusted.map(({ origin, authority }) => `  ${new URL(origin).host}: ${computer.distrustByHand(authority ?? '') || 'in the settings of your browser'}`);
+      say(`This account still trusts these certificates. The app takes them back if you remove ShareTable there. By hand:\n${lines.join('\n')}`);
+    }
+    await remove(place, system);
+    await computer.removeFromDesktop(place);
+    await computer.removeFromMenu(place);
+    say(data === undefined ? 'ShareTable is removed' : `ShareTable is removed. The data is still in ${data}`);
+    if (process.platform === 'win32') return REMOVED;
+    place.dropRest();
+    rmSync(join(place.folder, 'work'), { force: true });
+    return 0;
+  }
+  const { data, keyFile } = place.settings;
+  const onServer = (folder: string, ...given: string[]): number =>
+    spawnSync(process.execPath, [join(here, 'server.js'), ...given, '--data', folder], { stdio: 'inherit', env: { ...process.env, ...(keyFile ? { SHARETABLE_KEY_FILE: keyFile } : {}) } }).status ?? 1;
+  switch (command) {
+    case 'run': {
+      const end = new AbortController();
+      for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.on(signal, () => { end.abort(); });
+      if (!(await run(place, { signal: end.signal }))) say('ShareTable is running already');
+      return 0;
+    }
+    case 'start':
+      if (values.data !== undefined) { describe(await goOnWith({ place, system, say, warn }, answer)); return 0; }
+      if (place.isRunning && place.state?.lack === undefined) say('ShareTable is running already'); else describe(await alone(place, () => startAndWait({ place, system })));
+      return 0;
+    case 'stop': await alone(place, () => stop(place)); say('ShareTable is stopped'); return 0;
+    case 'status': {
+      const state = place.isRunning ? place.state : null;
+      const lack = state?.phase === 'running' ? null : lackOf(place);
+      if (lack === null) describe(state); else say(lostTables(data, lack).message);
+      return 0;
+    }
+    case 'restore': {
+      const { from } = values;
+      if (!from) throw new Error('Say where the backups are: --from <folder>');
+      const done = await restoreBackup({ place, system, say, warn }, (folder) => onServer(folder, 'restore', '--from', resolve(from)) === 0);
+      if (!done) return 1;
+      say(`\nThe data from before is in ${done.before}. Nothing deletes it but you.\n`);
+      describe(done.state);
+      return 0;
+    }
+    default: {
+      if (!FOR_SERVER.has(command)) throw new Error(HELP);
+      for (const option of ['door-port', 'from'] as const) if (values[option] !== undefined) rest.push(`--${option}`, values[option]);
+      return whileStopped({ place, system }, () => onServer(data, command, ...rest));
+    }
+  }
+}
+
+function describe(state: State | null): void {
+  if (!state || state.phase === 'stopped') { say('ShareTable is not running'); return; }
+  if (state.phase !== 'running') { say(`ShareTable is ${state.phase === 'waiting' ? `not running and tries again soon: ${state.problem ?? ''}` : 'starting'}`); return; }
+  say(`ShareTable ${state.version} runs at ${state.url ?? ''}`);
+  if (state.setupCode) say(`If there is no admin yet, make the first one at ${state.url}/setup#${state.setupCode}`);
+}
+
+function describeRepair({ files, command, current, settings, autostart, copy, data, state }: Repaired): void {
+  const back = [files && 'the program files', command && 'what starts it', current && 'which version runs', settings && 'where the tables are'].filter((one) => one !== false);
+  say(`\n${back.length === 0 ? 'Nothing was missing or damaged' : `Put back: ${back.join(', ')}`}`);
+  if (autostart === 'off') say('It doesn\'t start by itself, as before. With --autostart it does');
+  say(`The tables are in ${data}${copy === null ? '' : `\nA copy of them from before is in ${copy}`}\n`);
+  describe(state);
+}
+
+// `ShareTable.exe` listens only until the window is open. Without this, the next word said after that would end the program.
+for (const stream of [process.stdout, process.stderr]) stream.on('error', () => {});
+// A file that was unpacked from a ZIP on a Mac or Linux may have lost its right to run.
+if (process.platform !== 'win32') try { chmodSync(join(here, 'node'), 0o755); } catch { /* Not ours to change. */ }
+main().then((code) => { process.exitCode = code; }, (error: unknown) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; });

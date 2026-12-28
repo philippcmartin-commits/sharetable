@@ -1,0 +1,2 @@
+.section { display: grid; gap: var(--s4); }
+.section h2 { font-size: var(--text-l); }

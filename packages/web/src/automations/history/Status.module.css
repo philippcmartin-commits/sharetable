@@ -1,0 +1,6 @@
+.status { display: inline-flex; align-items: center; gap: var(--s1); flex: none; font-weight: 600; white-space: nowrap; }
+.status svg { flex: none; }
+.status[data-tone='good'] { color: var(--accent-ink); }
+.status[data-tone='bad'] { color: var(--danger); }
+.status[data-tone='open'] { color: var(--warn); }
+.status[data-tone='quiet'] { color: var(--ink-soft); }

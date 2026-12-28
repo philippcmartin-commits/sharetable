@@ -1,0 +1,36 @@
+.wrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-m);
+}
+.table caption {
+  padding-bottom: var(--s2);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  text-align: start;
+}
+.table th, .table td {
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+  min-width: 7rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.table thead th {
+  background: var(--sunken);
+  font-weight: 500;
+}
+.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.bad svg {
+  display: inline;
+  vertical-align: text-bottom;
+  margin-inline-start: var(--s1);
+}

@@ -1,0 +1,17 @@
+.question { display: grid; gap: var(--s1); min-width: 0; }
+.label { font-weight: 500; }
+.needed { margin-inline-start: var(--s2); color: var(--ink-soft); font-size: var(--text-s); font-weight: 400; }
+.help { color: var(--ink-soft); font-size: var(--text-m); white-space: pre-line; }
+.problem { color: var(--danger); font-size: var(--text-m); }
+.soft { color: var(--ink-soft); font-size: var(--text-m); }
+.input { width: 100%; min-width: 0; min-height: 2.5rem; padding: var(--s2) var(--s3); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); }
+.input:focus-visible { outline-offset: 0; }
+textarea.input { min-height: 6rem; resize: vertical; field-sizing: content; }
+.wrong .input, .wrong .editor > button { border-color: var(--danger); }
+.tick { display: flex; align-items: flex-start; gap: var(--s2); cursor: pointer; }
+.box { flex: none; width: 1.125rem; height: 1.125rem; margin: 0.15em 0 0; accent-color: var(--accent); }
+.day { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.day .input { flex: 0 1 12rem; }
+.editor > button { min-height: 2.5rem; }
+/* Safari on a phone enlarges the whole page when an input has smaller letters than this. */
+@media (pointer: coarse) { .input { font-size: 1rem; } }

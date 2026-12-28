@@ -1,0 +1,20 @@
+.bar { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.count { margin-inline-start: var(--s1); padding: 0 var(--s1); border-radius: 1rem; background: var(--accent-soft); color: var(--accent-ink); font-size: var(--text-s); }
+.panel { min-width: 14rem; max-width: min(46rem, 96vw); padding: var(--s3); }
+.fields { display: grid; gap: var(--s2); }
+.fields ul { max-height: 50vh; overflow: auto; }
+.fields li { display: flex; align-items: center; }
+.fields label { flex: 1; display: flex; align-items: center; gap: var(--s2); min-width: 12rem; min-height: 2rem; }
+.fields label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16rem; }
+.fields input[type='checkbox'], .heights input { accent-color: var(--accent); }
+.find { min-height: var(--control); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); }
+.order { display: grid; justify-items: start; gap: var(--s2); }
+.order p { color: var(--ink-soft); }
+.choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s3); width: 100%; }
+.row { display: flex; align-items: center; gap: var(--s1); }
+.rule { display: grid; gap: var(--s2); width: 100%; padding: var(--s2); border: 1px solid var(--line); border-radius: var(--round); }
+.heights { display: grid; margin: 0; padding: 0; border: 0; }
+.heights label { display: flex; align-items: center; gap: var(--s2); min-height: 2rem; }
+/* Only out of sight: without its name nobody who hears the page knows what a button is for. */
+@media (max-width: 899px) { .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media (max-width: 599px) { .bar button { gap: 0; padding: 0 var(--s2); } }

@@ -1,0 +1,4 @@
+.versions { display: grid; gap: var(--s4); }
+.versions li { display: grid; gap: var(--s1); }
+.versions li + li { padding-top: var(--s4); border-top: 1px solid var(--line); }
+.versions li > p { color: var(--ink-soft); font-size: var(--text-s); }

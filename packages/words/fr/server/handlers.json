@@ -1,0 +1,18 @@
+{
+  "Nobody gets a new password by email here. Ask an admin for a link.": "Ici, on ne reçoit pas de nouveau mot de passe par e-mail. Demandez un lien à un admin.",
+  "Your role in this workspace does not allow you to make a base": "Votre rôle dans cet espace de travail ne vous permet pas de créer une base",
+  "Send one file as multipart/form-data": "Envoyez un fichier en multipart/form-data",
+  "This form could not be read": "Ce formulaire n’a pas pu être lu",
+  "This file is too large": "Ce fichier est trop volumineux",
+  "You are looking at a Baserow server already. Wait until that is done": "Vous parcourez déjà un serveur Baserow. Attendez que ce soit terminé",
+  "This server takes too long to answer": "Ce serveur met trop de temps à répondre",
+  "{name} copy": "{name} (copie)",
+  "A sync keeps the original up to date. The duplicate is an ordinary table: no sync changes it, and everybody can change it as their rights allow": "Une synchronisation tient l’original à jour. La copie est une table ordinaire : aucune synchronisation ne la modifie, et chaque personne peut la modifier selon ses droits",
+  "Only people can do this": "Seules les personnes peuvent le faire",
+  "Your role in this base does not allow you to export": "Votre rôle dans cette base ne vous permet pas d’exporter",
+  "Only people have notifications": "Seules les personnes ont des notifications",
+  "The overview is only for yourself, not while you look as somebody else": "La vue d’ensemble n’est que pour vous, pas pendant que vous voyez comme une autre personne",
+  "With an API token only records can be restored, as \"ids\"": "Avec un jeton d’API, seuls des enregistrements peuvent être restaurés, sous la forme \"ids\"",
+  "Please enter your password again": "Veuillez saisir à nouveau votre mot de passe",
+  "Too many requests. Try again later.": "Trop de requêtes. Réessayez plus tard."
+}
