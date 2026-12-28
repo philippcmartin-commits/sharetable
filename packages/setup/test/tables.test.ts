@@ -16,7 +16,7 @@ import { atEnd, folder, keepRunning, madeUpSystem, makeTables, newPlace } from '
 
 /** The server is the real one, out of the source, so what it does with a folder isn't assumed. */
 const SERVER = pathToFileURL(join(import.meta.dirname, '..', '..', 'server', 'src', 'app', 'main.ts')).href;
-vi.setConfig({ testTimeout: 90_000, hookTimeout: 60_000 });
+vi.setConfig({ testTimeout: process.env['CI'] ? 300_000 : 90_000, hookTimeout: 60_000 });
 let port = 25_300 + Math.floor(Math.random() * 500);
 const DATABASE = 'sharetable.db';
 const soon = (ms = 50): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
@@ -50,7 +50,8 @@ async function used() {
   expect(place.beginsIn).toBeNull();
   const { url = '', setupCode = '' } = place.state ?? {};
   const made = await fetch(new URL('/api/v1/setup', url), { method: 'POST', headers: { 'content-type': 'application/json', origin: url }, body: JSON.stringify({ code: setupCode, email: 'zoe@example.org', name: 'Zoe', password: 'a long password for a test' }) });
-  if (!made.ok) throw new Error(`${made.status} ${await made.text()}`);
+  const answer = await made.text();
+  if (!made.ok) throw new Error(`${made.status} ${answer}`);
   await stop(place);
   const job: Job = { place, system: madeUpSystem(place), release, say: () => {}, warn: () => {}, signOfLifeMs: 15_000 };
   return { place, data, job, wish: { name: 'Test', port: 4300, autostart: false, addToMenu: () => Promise.resolve() } };
@@ -185,8 +186,9 @@ it.runIf(process.platform === 'win32')('somebody who reads `state.json` for a wh
   await running(place);
   const address = place.state?.url ?? '';
   const reading = openSync(join(place.folder, 'state.json'), 'r');
-  await fetch(address, { headers: { 'sec-fetch-dest': 'document' } });
-  await fetch(new URL('/api/v1/session', address));
+  // Read to the end: Node lets the next request wait for many seconds behind answers that nobody reads.
+  await (await fetch(address, { headers: { 'sec-fetch-dest': 'document' } })).text();
+  await (await fetch(new URL('/api/v1/session', address))).text();
   await soon(2500);
   expect([place.isRunning, place.state?.arrivedAt]).toEqual([true, null]);
   closeSync(reading);

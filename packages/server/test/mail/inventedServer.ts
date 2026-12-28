@@ -15,7 +15,7 @@ export async function inventedMailServer(options: FakeOptions = {}) {
   const answers: Record<string, string | null> = { ...options.answers };
   const abilities = options.abilities ?? ['AUTH PLAIN LOGIN', ...(certificate && !options.tls ? ['STARTTLS'] : [])];
   const [taken, commands, sockets]: [Taken[], string[], Set<Socket>] = [[], [], new Set()];
-  let connections = 0;
+  let [connections, texts] = [0, 0];
 
   const talk = (socket: Socket, isSecure: boolean): void => {
     let [buffer, mode, from, to, user] = ['', 'command' as 'command' | 'text' | 'user' | 'password' | 'over', '', '', ''];
@@ -52,7 +52,7 @@ export async function inventedMailServer(options: FakeOptions = {}) {
         if (end < 0) return;
         const part = buffer.slice(0, end);
         buffer = buffer.slice(end + (mode === 'text' ? 5 : 2));
-        if (mode === 'text') { mode = 'command'; if (!('end' in answers)) taken.push({ from, to, ...opened(part.replace(/^\.\./gm, '.')) }); say('end', '250 Taken'); } else onLine(part);
+        if (mode === 'text') { mode = 'command'; texts += 1; if (!('end' in answers)) taken.push({ from, to, ...opened(part.replace(/^\.\./gm, '.')) }); say('end', '250 Taken'); } else onLine(part);
       }
     };
     socket.on('data', onData);
@@ -67,7 +67,7 @@ export async function inventedMailServer(options: FakeOptions = {}) {
   const server = options.tls ? createTlsServer({ ...certificate }, onConnection).on('tlsClientError', () => {}) : createServer(onConnection);
   await new Promise<void>((resolve) => { server.listen(0, '127.0.0.1', resolve); });
   const stop = (): Promise<void> => new Promise((resolve) => { for (const socket of sockets) socket.destroy(); server.close(() => { resolve(); }); });
-  return { port: (server.address() as AddressInfo).port, stop, answers, taken, commands, sockets, get connections() { return connections; } };
+  return { port: (server.address() as AddressInfo).port, stop, answers, taken, commands, sockets, get connections() { return connections; }, /** Also those it didn't take. */ get texts() { return texts; } };
 }
 
 function opened(data: string): Omit<Taken, 'from' | 'to'> {

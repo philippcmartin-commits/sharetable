@@ -12,7 +12,7 @@ import { openDataFolder } from '../../src/app/dataFolder.ts';
 import { PARENT_LISTENS } from '../../src/app/parent.ts';
 import { wire } from '../../src/app/wire.ts';
 import { storedNetwork } from '../../src/data/accounts/network.ts';
-import { ADMIN, dataFolder, startIn } from '../app/client.ts';
+import { ADMIN, browser, dataFolder, firstAdmin, startIn } from '../app/client.ts';
 
 const network = { everywhere: '127.0.0.1', hosts: () => ({ names: ['rented'], addresses: [] }) };
 /** As `main.ts` does it, while the server is stopped. */
@@ -98,4 +98,75 @@ test('the real program tells the one that started it how others get in, and when
     server.send('stop');
     await once(server, 'exit');
   } finally { server.kill(); }
+});
+
+test('on the internet only once everybody who manages it has a second factor', async () => {
+  const data = dataFolder();
+  const running = await startIn(data, { network });
+  expect(running.setupCode).not.toBeNull();
+  await running.stop();
+  const open = (): string => type(data, 'open-to-internet', { what: 'https://app.example.com', doorPort: '4343', from: '0.0.0.0/0', before: '0.0.0.0/0' });
+  expect(open).toThrow('No second factor: nobody has an account yet');
+  const again = await startIn(data, { network });
+  expect((await browser(again.url).send('POST', '/setup', { code: again.setupCode, ...ADMIN })).status).toBeLessThan(300);
+  await again.stop();
+  expect(() => type(data, 'ready-for-internet')).toThrow(`No second factor: ${ADMIN.email}`);
+  expect(open).toThrow('No second factor');
+  const folder = openDataFolder(data, { protection: null });
+  try {
+    expect(storedNetwork(folder.db).door).toEqual({ kind: 'off' });
+    folder.db.prepare("UPDATE users SET totp_secret_encrypted = 'x'").run();
+  } finally { folder.close(); }
+  expect(type(data, 'ready-for-internet')).toContain('second factor');
+  open();
+  const after = openDataFolder(data, { protection: null });
+  // Whatever else is said, only programs on this computer get in.
+  try { expect(storedNetwork(after.db).door).toEqual({ kind: 'proxy', port: 4343, address: 'https://app.example.com', from: null, before: null, internet: { instead: null } }); } finally { after.close(); }
+  expect(type(data, 'leave-internet')).toContain('Only this computer');
+  expect(doorIn(data)).toEqual({ kind: 'off' });
+});
+/** What is stored, or stores something before. */
+function doorIn(data: string, change?: string): unknown {
+  const folder = openDataFolder(data, { protection: null });
+  try { if (change) folder.db.exec(change); return storedNetwork(folder.db).door; } finally { folder.close(); }
+}
+test('off the internet again: the way in for the own network is as it was, but no other program in front', async () => {
+  const data = dataFolder();
+  const running = await startIn(data, { network });
+  const { ada } = await firstAdmin(running);
+  const port = await freePort();
+  expect((await ada.send('PUT', '/network', { kind: 'certificate', port })).status).toBe(200);
+  await running.stop();
+  doorIn(data, "UPDATE users SET totp_secret_encrypted = 'x'");
+  const open = (): string => type(data, 'open-to-internet', { what: 'https://app.example.com', doorPort: '4343' });
+  open();
+  // A second time, with another name: still the first one counts.
+  open();
+  expect(doorIn(data)).toMatchObject({ kind: 'proxy', internet: { instead: port } });
+  expect(type(data, 'leave-internet')).toContain('own network is back');
+  expect(doorIn(data)).toEqual({ kind: 'certificate', port });
+  type(data, 'open-for-proxy', { what: 'https://tables.example.com' });
+  open();
+  type(data, 'leave-internet');
+  expect(doorIn(data)).toEqual({ kind: 'off' });
+});
+test('the server says for whom its door is open, and only once it is', async () => {
+  const data = dataFolder();
+  const first = await startIn(data, { network });
+  await firstAdmin(first);
+  await first.stop();
+  doorIn(data, "UPDATE users SET totp_secret_encrypted = 'x'");
+  const port = await freePort();
+  type(data, 'open-to-internet', { what: 'https://app.example.com', doorPort: String(port) });
+  const heard = async (): Promise<unknown[]> => {
+    const doors: unknown[] = [];
+    const running = await startIn(data, { network, onDoor: (door) => { doors.push(door?.internet); } });
+    try { await expect.poll(() => doors.length, { timeout: 5000 }).toBeGreaterThan(0); } finally { await running.stop(); }
+    return doors;
+  };
+  expect((await heard()).at(-1)).toEqual({ address: 'https://app.example.com', port });
+  // Another program was faster. What comes from the internet must not get there.
+  const other = createServer().listen(port, '127.0.0.1');
+  await once(other, 'listening');
+  try { expect((await heard()).filter(Boolean)).toEqual([]); } finally { other.close(); }
 });

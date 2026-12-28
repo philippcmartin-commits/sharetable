@@ -13,6 +13,7 @@ import { lostNote } from './lost.ts';
 import { browserChoice } from './opened.ts';
 import { button, buttons, choice, form, goTo, note, problemNote, say, soft, toCopy } from './parts.ts';
 import { NotConnected } from './reasons.ts';
+import { publicChoice } from './public.ts';
 import { canRemove } from './removal.ts';
 import { offerReport } from './report.ts';
 import { switches } from './switches.ts';
@@ -55,7 +56,7 @@ async function mine(context: Context): Promise<Html[]> {
     ...(!isRunning || isNew ? [] : [h('h2', {}, t('Others')), ...(link !== null
       ? [toCopy('join', t('The link that brings other computers here'), link), soft(t('Give it to people who have an account. For somebody new, invite them in ShareTable: that makes a link of their own.'))]
       : [say(door === null ? t('Only this computer can open it now.') : t('It is open for others, but nobody would get through right now. The page “Network” in ShareTable says why.')),
-        form('others', buttons(button(t('Let others in'))))])]),
+        form('others', buttons(button(t('Let others in'))))]), publicChoice(context)]),
     ...(isRunning && link !== null && typeof door?.port === 'number' && openPort !== door.port && computer.firewall !== 'none'
       ? [note('warning', say(t('The firewall of this computer may still keep others out.')), h('p', {}, goTo(computer.firewall === 'asks' ? 'firewall' : 'firewall-closed', t('Change that'))))] : []),
     ...await switches(context),

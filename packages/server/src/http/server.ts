@@ -93,6 +93,12 @@ export async function buildServer(options: ServerOptions): Promise<FastifyInstan
     if (door?.isProxied && header(request, 'x-forwarded-proto') !== 'https') throw new AppError('invalidRequest', 'The proxy has to offer HTTPS only, and to say so with X-Forwarded-Proto');
     if (!hostAllowed(request.headers.host, options.allowedHosts)) throw new AppError('invalidRequest', 'This server is not known under this name');
   };
+  /** Browsers try an address that somebody types without "https://" first. Only for a page: what a program sends has been read on its way already, so it shall notice. */
+  const pageOverHttps = (request: FastifyRequest): string | null => {
+    const { host, upgrade } = request.headers;
+    if (!door?.isProxied || header(request, 'x-forwarded-proto') !== 'http' || request.method !== 'GET' || upgrade !== undefined || request.url.startsWith('/api/')) return null;
+    return host !== undefined && hostAllowed(host, options.allowedHosts) ? `https://${host}${request.url}` : null;
+  };
   const tooSlow = (request: FastifyRequest, reply: FastifyReply): void => {
     if (reply.sent) { request.raw.destroy(); return; }
     reply.raw.once('finish', () => { request.raw.destroy(); });
@@ -118,7 +124,12 @@ export async function buildServer(options: ServerOptions): Promise<FastifyInstan
   await app.register(cookie);
   await app.register(multipart, { limits: { files: 1, fields: 0, parts: 1, headerPairs: 50 } });
   if (options.live) await acceptWebSockets(app, options.live, !door);
-  app.addHook('onRequest', async (request, reply) => { enter(request, reply); });
+  app.addHook('onRequest', async (request, reply) => {
+    const secure = pageOverHttps(request);
+    if (secure === null) { enter(request, reply); return; }
+    countRequest('all', request.ip, ports, counter);
+    return reply.headers(headers).redirect(secure, 308);
+  });
   app.addHook('onClose', async () => { log.close(); });
   app.setErrorHandler((error, request, reply) => answerError(error, request, reply, 'before the route')); // no text
   app.setNotFoundHandler((request, reply) => answerError(new AppError('notFound', 'There is nothing at this address'), request, reply, 'unknown'));

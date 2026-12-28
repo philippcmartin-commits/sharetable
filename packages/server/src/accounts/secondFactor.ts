@@ -12,7 +12,7 @@ import { requirePermission, requireWithin } from './permissions.ts';
 import { hashSecret } from './secrets.ts';
 import { renewSession, requireOwn } from './sessions.ts';
 import type { NewSession } from './sessions.ts';
-import { currentSettings } from './settings.ts';
+import { isManager, needsSecondFactor } from './settings.ts';
 import { base32, latestStep, matchingStep, totpLink } from './totp.ts';
 
 const RECOVERY_CODES = 10;
@@ -45,7 +45,9 @@ export function finishTotp(context: Accounts, own: Own, code: string): { recover
 export function removeTotp(context: Accounts, own: Own): void {
   recorded(context, { userId: own.userId, action: 'totpOff', targetId: own.userId, address: own.address }, () => {
     requireOwn(context, own);
-    if (currentSettings(context).requireSecondFactor) throw new AppError('conflict', 'A second factor is required for everyone here.');
+    const need = needsSecondFactor(context, own.userId);
+    if (need === 'everyone') throw new AppError('conflict', 'A second factor is required for everyone here.');
+    if (need === 'internet') throw new AppError('conflict', 'This ShareTable is on the internet, so whoever manages it needs a second factor.');
     context.data.secondFactor.turnOff(own.userId);
     context.data.sessions.removeOfUser(own.userId, own.sessionId);
   });
@@ -63,6 +65,9 @@ export function removeSecondFactor(context: Accounts, caller: Caller, userId: Id
   });
 }
 
+/** Who may manage this installation or its people and signs in with a password alone, by email address. */
+export const withoutSecondFactor = (context: Accounts): string[] => context.data.users.list().filter(({ id, status, totpSecretEncrypted }) => status === 'active' && totpSecretEncrypted === null
+  && isManager(context, id)).map(({ email }) => email);
 /** For an Owner who lost both and whom nobody else may help. Only for a command on the server machine. False: nobody has this address. */
 export function removeSecondFactorOnServer(context: Accounts, email: string): boolean {
   const user = context.data.users.byEmail(email.trim().toLowerCase());

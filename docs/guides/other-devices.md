@@ -14,6 +14,8 @@ In a browser, the same link shows a page with what to do: open the app, or insta
 
 If there is no such link, nobody can come in from another computer yet, and the window for inviting says so. ShareTable doesn't give out a link with `localhost` as if it worked for others.
 
+For people outside of your network, see [An address on the internet](public-address.md).
+
 ## In your own network, by hand
 
 Choose "Own certificate" and a port, for example 4343. ShareTable then shows the addresses to open, such as `https://studio-pc:4343`.

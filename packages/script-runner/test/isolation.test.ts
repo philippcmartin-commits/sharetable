@@ -4,6 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { createRequire } from 'node:module';
 import { afterEach, expect, it } from 'vitest';
 import { runnerCommand } from '../src/index.ts';
+import { ownFrames } from '../src/inside/position.ts';
 import { record } from './support/data.ts';
 import { endRunners, runScript, valueOf } from './support/server.ts';
 
@@ -141,6 +142,11 @@ it('the lines of an error lead to no function of ours', async () => {
     try { base.getTable('x'); } catch (error) { error.stack; }
     let caller; function hear() { caller = hear.caller; } function own() { new Headers({ a: 1 }).forEach(hear); } own();
     return [seen.length > 0, seen.filter(([file, kind, plain]) => file !== 'script' && (kind !== 'undefined' || !plain)), caller];`)).toEqual([true, [], null]);
+});
+
+it('an error shows no line of our own modules, which newer versions of Node name', () => {
+  const stack = 'Error: x\n    at Base.getTable (ours/boundary.ts:53:81)\n    at errorForScript (ours/boundary.ts:36:15)\n    at failing (script:26:33)\n    at async ours:4:11';
+  expect(ownFrames(stack)).toBe('Error: x\n    at failing (script:26:33)');
 });
 
 /** No script gets this far as long as the doors hold, so only a process of its own can show it. */

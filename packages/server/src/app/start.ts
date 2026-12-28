@@ -69,7 +69,8 @@ export interface Running {
 function tellDoor(tell: (door: DoorMessage['door']) => void): (answer: NetworkAnswer) => void {
   let last = 'null';
   return ({ network, joinLink }) => {
-    const door = network.kind === 'off' ? null : { port: network.kind === 'certificate' ? network.port : null, link: joinLink };
+    const internet = network.kind === 'proxy' && network.internet && joinLink !== null ? { internet: { address: network.address, port: network.port } } : {};
+    const door = network.kind === 'off' ? null : { port: network.kind === 'certificate' ? network.port : null, link: joinLink, ...internet };
     if (JSON.stringify(door) === last) return;
     last = JSON.stringify(door);
     tell(door);

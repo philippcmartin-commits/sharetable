@@ -4,9 +4,9 @@ import type { Copies } from '../data/backups/copies.ts';
 export interface RunningMessage { type: 'running'; url: string; setupCode: string | null }
 /**
  * The way in for other devices, whenever it changes. `port`: where they connect to this computer. null: they come through a program in front (a proxy).
- * `link`: what brings another computer here. null: nobody would get through right now.
+ * `link`: what brings another computer here. null: nobody would get through right now. `internet`: it is open for the tunnel, at this port for this address.
  */
-export interface DoorMessage { type: 'door'; door: { port: number | null; link: string | null } | null }
+export interface DoorMessage { type: 'door'; door: { port: number | null; link: string | null; internet?: { address: string; port: number } } | null }
 /**
  * The app has started in a browser on this computer, so whoever opened it there knows that it isn't a white page. `at` null: nobody has come so far. That is
  * said once before the server runs, and shows that it will say more.

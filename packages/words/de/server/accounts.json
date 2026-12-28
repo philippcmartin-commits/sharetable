@@ -44,5 +44,6 @@
   "You are not allowed to create tokens for this base.": "Du darfst für diese Base keine Token erstellen.",
   "Please enter your password again": "Bitte gib dein Passwort noch einmal ein",
   "The end date is in the past.": "Das Enddatum liegt in der Vergangenheit.",
-  "Links can’t be sent by mail here. An admin has to enter a mail server and the address of the app.": "Links können hier nicht per E-Mail gesendet werden. Ein Admin muss einen Mailserver und die Adresse der App eintragen."
+  "Links can’t be sent by mail here. An admin has to enter a mail server and the address of the app.": "Links können hier nicht per E-Mail gesendet werden. Ein Admin muss einen Mailserver und die Adresse der App eintragen.",
+  "This ShareTable is on the internet, so whoever manages it needs a second factor.": "Dieses ShareTable ist im Internet erreichbar. Wer es verwaltet, braucht deshalb einen zweiten Faktor."
 }

@@ -40,13 +40,13 @@ for (const [folder, inside] of perFolder) {
   }
 }
 
-/** Described already, built in phase 3. */
-const PLANNED = 'packages/server/src/automation';
+/** Only there once somebody has built it. */
+const BUILT = 'packages/web/dist';
 // Paths written in code marks must exist, so the map never points to nothing.
 for (const path of files.filter((file) => file.endsWith('.md'))) {
   for (const match of readProject(path).matchAll(/`((?:packages|tools|docs)\/[\w./-]+)`/g)) {
     const target = match[1] ?? '';
-    if (!existsSync(root + target) && !target.startsWith(PLANNED)) problems.push(`${path} points to ${target}, which does not exist`);
+    if (!existsSync(root + target) && !target.startsWith(BUILT)) problems.push(`${path} points to ${target}, which does not exist`);
   }
 }
 // Links between the pages for people lead somewhere. Decisions, guides and the documentation for developers.

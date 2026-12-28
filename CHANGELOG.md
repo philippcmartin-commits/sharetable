@@ -6,6 +6,21 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 
 ## Not released yet
 
+## 0.5.0 (2026-12-28)
+
+### New
+
+- An address on the internet: in the setup and in the app you type your domain and a word in front of it, and people anywhere open ShareTable at an address such as app.example.com. It uses a free tunnel of Cloudflare, where your domain has to be managed. You still decide in ShareTable who may see what.
+
+### Fixed
+
+- On Linux scripts run now. Before, the program that runs them ended at once.
+- A repair no longer says now and then that ShareTable doesn't answer although it runs.
+
+### Security
+
+- An address on the internet is only opened once everybody who manages ShareTable has a second factor.
+
 ## 0.4.0 (2026-12-28)
 
 ### New

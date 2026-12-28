@@ -96,3 +96,5 @@ A link only opens if the visitor's browser can reach the server:
 | A rented server (009) | nothing | clients, and everything that has to be there at any time |
 
 The setup offers these ways in plain words. For a tunnel ShareTable sees a program in front, as with a proxy, so nothing new is opened in the router. **Whoever switches it on is told that the page for signing in is on the internet then**, and is asked for a second factor for every admin first. A tunnel is a service of somebody else with terms of its own: it is never switched on by itself, and its program isn't part of ShareTable.
+
+**Built for a tunnel of Cloudflare** (`packages/setup/src/tunnel`, [guide](../guides/public-address.md)), because it is the one that takes an own domain without a monthly price. The domain has to be managed there. Tried with a stand-in only.

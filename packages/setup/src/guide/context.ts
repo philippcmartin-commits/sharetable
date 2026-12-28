@@ -8,6 +8,7 @@ import type { Computer } from '../systems/computer.ts';
 import type { System } from '../systems/system.ts';
 import type { Html } from '../window/html.ts';
 import type { Asked } from '../window/server.ts';
+import type { Cloudflare, WhyNoTunnel } from '../tunnel/cloudflare.ts';
 import type { Opening } from './opening.ts';
 import type { Work } from './work.ts';
 
@@ -17,6 +18,7 @@ export interface Setting {
   /** The folder of the program that is running this. */ release: string;
   /** What is suggested, and what isn't asked. */ wanted: { data: string; downloads: string; port: number; name: string; autostart: boolean };
   /** How a server is looked for. */ find?: Options;
+  /** For an address on the internet. */ cloudflare: Cloudflare;
   /** What the page "Network" of ShareTable suggests for other devices. */ doorPort?: number;
 }
 export interface Context extends Setting {
@@ -28,11 +30,14 @@ export interface Context extends Setting {
   /** What didn't work while installing, though the rest did. */ troubles: Set<Trouble>;
   /** What a repair in this window has done. */ repaired: Repaired | null;
   /** The person has said yes to removing ShareTable: it is done once this window is closed. */ leaving: Leaving | null;
+  /** Why there is no address on the internet, right after somebody tried. */ notPublic: NotPublic | null;
   /** What stands behind the link, and the secret of the invite in it. It is only sent by the browser of the person, and only after everything was checked. */ found: { server: Found; invite: string | null } | null;
 }
 
+/** `secondFactor`: somebody who manages this ShareTable has none. `notOpened`: all was well at Cloudflare, but not here. `said`: what the program of Cloudflare said, or what went wrong. */
+export interface NotPublic { why: WhyNoTunnel | 'secondFactor' | 'notOpened'; host: string; said: string; /** At Cloudflare the name still leads to a tunnel that is gone. */ isLeft: boolean }
 /** `commands`: what couldn't be taken back, for somebody to type. `isInBrowsers`: certificates that were installed there by hand. */
-interface Leaving { data: string | null; commands: readonly string[]; isInBrowsers: boolean }
+interface Leaving { data: string | null; commands: readonly string[]; isInBrowsers: boolean; /** What is left at Cloudflare. */ tunnel: { name: string; host: string } | null }
 
 /** A page: its name for screen readers and the window, and what is on it. */
 export interface Page { title: string; body: Html | readonly Html[]; /** What it hears of: `waiting` of the end of the work, one of `opened-…` of ShareTable in a browser. */ hears?: string;

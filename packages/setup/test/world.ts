@@ -1,4 +1,4 @@
-import { linkSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { linkSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -15,7 +15,8 @@ export const atEnd = (end: () => Promise<unknown> | void): void => { ends.push(e
 afterEach(async () => { for (const end of ends.splice(0).reverse()) await end(); });
 
 export function folder(): string {
-  const made = mkdtempSync(join(tmpdir(), 'sharetable-setup-'));
+  // Windows can name the temp folder in short (`RUNNER~1`), but programs are told its real name.
+  const made = mkdtempSync(join(realpathSync.native(tmpdir()), 'sharetable-setup-'));
   ends.push(() => { rmSync(made, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); });
   return made;
 }
@@ -61,7 +62,7 @@ export function release(version: string, behaviour: Behaviour): string {
   const made = folder();
   writeFileSync(join(made, 'manage.js'), '');
   writeFileSync(join(made, 'package.json'), JSON.stringify({ version, type: 'module' }));
-  writeFileSync(join(made, 'server.js'), `import { existsSync, writeFileSync } from 'node:fs';
+  writeFileSync(join(made, 'server.js'), `import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 const version = ${JSON.stringify(version)};
@@ -76,6 +77,20 @@ if (process.argv[2] === 'reset-password') {
   console.log('Code for a new password, valid for one hour:\\nthe-secret-for-a-new-one');
   process.exit(0);
 }
+if (process.argv[2].endsWith('-for-internet') || process.argv[2] === 'open-to-internet') {
+  if (!existsSync(join(data, 'factor'))) { console.error('No second factor: zoe@example.org'); process.exit(1); }
+  if (process.argv[2] === 'open-to-internet') writeFileSync(join(data, 'opened'), process.argv.slice(3, 6).join(' '));
+  process.exit(0);
+}
+if (process.argv[2] === 'leave-internet') {
+  writeFileSync(join(data, 'opened'), 'closed');
+  console.log(existsSync(join(data, 'network')) ? 'The way in for devices in the own network is back.' : 'Only this computer');
+  process.exit(0);
+}
+// With the file "shut" the port of the door is taken by another program.
+const [, opened, at] = /^(https:\\S+) --door-port (\\d+)$/.exec(existsSync(join(data, 'opened')) ? readFileSync(join(data, 'opened'), 'utf8') : '') ?? [];
+if (opened && !existsSync(join(data, 'shut'))) process.send?.({ type: 'door', door: { port: null, link: opened + '/join', internet: { address: opened, port: Number(at) } } });
+else if (existsSync(join(data, 'network'))) process.send?.({ type: 'door', door: { port: 4343, link: 'https://studio-pc:4343/join' } });
 ${BEHAVIOUR[behaviour]}
 `);
   const node = join(made, isWindows ? 'node.exe' : 'node');

@@ -4,8 +4,8 @@ import type { SCRIPT_CUT, ScriptError } from '../../../shared/src/index.ts';
 export const SCRIPT_FILE = 'script';
 /** Our few lines in the world of the script. */
 export const OUR_FILE = 'ours';
-/** A stack without the lines that say nothing to the author of a script. */
-export const ownFrames = (stack: string): string => stack.split('\n').filter((line) => !/^ {4}at .*\bours:\d+:\d+\)?$/.test(line)).join('\n');
+/** A stack without the lines that say nothing to the author of a script. Those of our modules (`ours/…`) are only there with newer versions of Node. */
+export const ownFrames = (stack: string): string => stack.split('\n').filter((line) => !/^ {4}at .*\bours(\/[\w.]+)?:\d+:\d+\)?$/.test(line)).join('\n');
 const FRAME = /(?:^|[\s(])script:(\d+):(\d+)\)?$/m;
 const MOST_MESSAGE = 5_000;
 /** The script can write a stack of its own, as long as its memory. */

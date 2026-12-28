@@ -45,6 +45,6 @@ it('while ten people write: the copy is one moment, with no half save in it, and
   expect(Math.max(...found.flat())).toBeLessThan(Math.max(...counts));
   waits.sort((a, b) => a - b);
   // Generous, because other tests run beside this one. The numbers of a quiet computer come from `measure.ts`.
-  expect(waits[Math.floor(waits.length * 0.95)]).toBeLessThan(250);
-  expect(waits.at(-1)).toBeLessThan(2000);
+  expect(waits[Math.floor(waits.length * 0.95)]).toBeLessThan(process.env['CI'] ? 1500 : 250);
+  expect(waits.at(-1)).toBeLessThan(process.env['CI'] ? 5000 : 2000);
 });

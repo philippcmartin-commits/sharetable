@@ -80,7 +80,7 @@ export function freshSetting(more: Partial<Setting> & { behaviour?: Parameters<t
   const place = given.place ?? new Place(join(here, 'program'));
   const computer = madeUpComputer();
   const setting: Setting = {
-    mode: 'setup', place, system: madeUpSystem(place), computer, known: new Known(join(here, 'app')), release: release(version, behaviour), doorPort: 1024, find: { answerMs: 1500 },
+    mode: 'setup', place, system: madeUpSystem(place), computer, known: new Known(join(here, 'app')), release: release(version, behaviour), doorPort: 1024, find: { answerMs: 1500 }, cloudflare: { find: () => null, run: () => Promise.resolve({ code: -1, said: '' }), certificate: '' },
     wanted: { data: join(here, 'ShareTable data'), downloads: join(here, 'downloads'), port, name: 'Test', autostart: true }, ...given,
   };
   return { here, setting, place, computer, known: setting.known, data: setting.wanted.data, files: () => readdirSync(here).sort() };

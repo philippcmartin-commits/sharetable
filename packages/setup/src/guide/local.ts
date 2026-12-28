@@ -29,7 +29,8 @@ export const isUnfinished = async ({ place }: Context): Promise<boolean> => { co
 async function addressToGoOn(context: Context, isNew = false): Promise<string> {
   const { place, use } = context;
   const { url = '', setupCode } = place.state ?? {};
-  const why = use === null ? '' : `?for=${use}`;
+  // Whoever wants an address on the internet has no use for the steps about the own network.
+  const why = use === null ? '' : `?for=${use === 'public' ? 'me' : use}`;
   if (await isUnfinished(context)) return `${url}/setup${why}#${setupCode ?? ''}`;
   return isNew ? `${url}/first-steps${why}` : url;
 }

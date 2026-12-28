@@ -16,8 +16,11 @@ export interface State {
   phase: 'starting' | 'running' | 'waiting' | 'stopped'; version: string; at: string; url?: string; /** Only as long as there is no admin. */ setupCode?: string; problem?: string;
   /** How others get in, as the server says it. null: not at all. */ door?: DoorMessage['door'];
   /** The server isn't started, because of this. The tables would seem to be gone. */ lack?: Lack;
+  /** The tunnel to the internet, if there is one. `shut`: ShareTable doesn't answer behind it, so it isn't running. */ tunnel?: 'connected' | 'trying' | 'shut';
   /** When ShareTable last started in a browser on this computer. null: not yet. Missing: this version doesn't say. */ arrivedAt?: string | null;
 }
+/** How people on the internet get in, through a tunnel of Cloudflare. `host`: what they type. `name`: of the tunnel, as Cloudflare lists it. */
+interface Way { host: string; id: string; name: string; program: string; port: number }
 /** An update that isn't decided yet. `back`: it failed, and the old state is being put back. */
 interface Trial { from: string; to: string; copy: string; step: 'trying' | 'back' }
 /** A restored backup that takes the place of the data. Written once it is whole, so whatever is cut off after that is only finished. */
@@ -42,6 +45,7 @@ export class Place {
   static readonly FILES = [
     'current', 'settings.json', 'state.json', 'trial.json', 'outcome.json', 'swap.json', 'copies.json', 'stop', 'lock', 'lock-journal', 'program.log', 'program.log.old',
     'work', 'work-journal', 'window', 'window-journal', 'window-show', 'window-close', 'untried', 'begin',
+    'way.json', 'tunnel.json', 'tunnel.yml', 'tunnel.pid',
   ] as const;
 
   /** Windows only: starts the app without a black window. It never changes with a version either. */
@@ -85,6 +89,19 @@ export class Place {
   get outcome(): Outcome | null { return this.#json('outcome.json'); }
   set outcome(outcome: Outcome | null) { this.#write('outcome.json', outcome); }
 
+  /** null: there is no tunnel, or the file isn't whole. */
+  get way(): Way | null {
+    const found = this.#json<Partial<Way>>('way.json');
+    return typeof found?.host === 'string' && typeof found.id === 'string' && typeof found.name === 'string' && typeof found.program === 'string' && typeof found.port === 'number' ? found as Way : null;
+  }
+  /** The file for the program of Cloudflare first: once the other one is there, it is started. */
+  openWay(way: Way, settings: string): void { writeWhole(this.tunnelSettings, settings); this.#write('way.json', way); }
+  closeWay(): void { for (const file of [join(this.folder, 'way.json'), this.tunnelKey, this.tunnelSettings]) rmSync(file, { force: true }); }
+  /** Whoever has this file can answer in the place of this ShareTable. */ get tunnelKey(): string { return join(this.folder, 'tunnel.json'); }
+  /** The number of the program that is the tunnel now. */
+  get tunnelRuns(): number | null { const found = Number(read(join(this.folder, 'tunnel.pid')) ?? ''); return Number.isInteger(found) && found > 1 ? found : null; }
+  set tunnelRuns(pid: number | null) { if (pid === null) rmSync(join(this.folder, 'tunnel.pid'), { force: true }); else writeWhole(join(this.folder, 'tunnel.pid'), String(pid)); }
+  get tunnelSettings(): string { return join(this.folder, 'tunnel.yml'); }
   /** The last backups and snapshots, as the server said it. Stays when it is stopped. Names of bases stand in it, so nothing for a report may ever read it. */
   get copies(): CopiesMessage['copies'] | null {
     let found: Partial<CopiesMessage['copies']> | null = null;

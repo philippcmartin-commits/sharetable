@@ -150,6 +150,10 @@ test('behind a proxy: only over HTTPS, only under its name, and the visitor is w
   expect(entries.some((entry) => entry.address === '203.0.113.9')).toBe(true);
   expect(entries.some((entry) => entry.address === '1.1.1.1')).toBe(false);
   expect((await through('203.0.113.9', { 'x-forwarded-proto': 'http' })).text).toContain('X-Forwarded-Proto');
+  // Somebody types the address without "https://". Only pages, and only under our own name.
+  const typed = (path: string, name = host) => ask({ port, host: name, plain: true, path, headers: { 'x-forwarded-proto': 'http', 'x-forwarded-for': '203.0.113.9' } });
+  expect(await typed('/join?x=1')).toMatchObject({ status: 308, headers: { location: `https://${host}/join?x=1` } });
+  expect([(await typed('/api/v1/session')).status, (await typed('/', 'evil.example')).status]).toEqual([400, 400]);
   expect((await signIn(port, 'evil.example', { plain: true, headers: { origin: 'https://evil.example', 'x-forwarded-proto': 'https' } })).status).toBe(400);
   // The server for this computer believes nobody who says so.
   await ask({ port: Number(new URL(running.url).port), host: new URL(running.url).host, plain: true, method: 'POST', body: { email: ADMIN.email, password: 'wrong' }, headers: { origin: running.url, 'x-forwarded-for': '198.51.100.7' } });

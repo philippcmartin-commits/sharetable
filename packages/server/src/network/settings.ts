@@ -26,12 +26,18 @@ export function setNetwork({ store: { db }, accounts }: NetworkContext, caller: 
   });
 }
 /** For someone who sits at the server, while it is stopped. */
-export function setNetworkOnServer({ store: { db }, accounts }: NetworkContext, input: Exclude<NetworkInput, { kind: 'certificate' }>): void {
-  recorded(accounts, { userId: null, action: 'setNetwork' }, (note) => { note({ onServer: true, ...change(db, accounts, input, []) }); });
+export function setNetworkOnServer({ store: { db }, accounts }: NetworkContext, input: NetworkInput, isForInternet = false): void {
+  recorded(accounts, { userId: null, action: 'setNetwork' }, (note) => { note({ onServer: true, ...change(db, accounts, input, [], isForInternet) }); });
+}
+/** The port that was open in the own network before the tunnel. null: there was none, or its certificate is gone. */
+export function doorBeforeInternet({ store: { db } }: NetworkContext): number | null {
+  const { door, authority } = storedNetwork(db);
+  return door.kind === 'proxy' && authority !== null ? door.internet?.instead ?? null : null;
 }
 /** What the audit log says about it. */
-function change(db: RecordStore['db'], accounts: Accounts, input: NetworkInput, names: readonly string[]): Record<string, unknown> {
-  let { authority } = storedNetwork(db);
+function change(db: RecordStore['db'], accounts: Accounts, input: NetworkInput, names: readonly string[], isForInternet = false): Record<string, unknown> {
+  const { door: before, authority: known } = storedNetwork(db);
+  let authority = known;
   let isNew = false;
   if (input.kind === 'certificate' && (!authority || input.newAuthority)) {
     const made = makeAuthority(names, accounts.clock());
@@ -39,7 +45,8 @@ function change(db: RecordStore['db'], accounts: Accounts, input: NetworkInput, 
     isNew = true;
   }
   if (input.kind === 'proxy') { if (input.from !== null) networkOf(input.from); if (input.before !== null) networksOf(input.before); }
-  const door: Network = input.kind === 'certificate' ? { kind: 'certificate', port: input.port } : input;
+  const instead = before.kind === 'certificate' ? before.port : before.kind === 'proxy' ? before.internet?.instead ?? null : null;
+  const door: Network = input.kind === 'certificate' ? { kind: 'certificate', port: input.port } : input.kind === 'proxy' && isForInternet ? { ...input, internet: { instead } } : input;
   storeNetwork(db, { door, authority });
   return { ...door, ...(isNew && authority ? { newAuthority: fingerprintOf(authority.certificate) } : {}) };
 }

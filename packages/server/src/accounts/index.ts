@@ -12,7 +12,7 @@ export * from './takenInvites.ts';
 export * from './language.ts';
 export * from './passwordHash.ts';
 export * from './passwords.ts';
-export { removeSecondFactor, removeSecondFactorOnServer, removeTotp, startTotp, finishTotp } from './secondFactor.ts';
+export { removeSecondFactor, removeSecondFactorOnServer, removeTotp, startTotp, finishTotp, withoutSecondFactor } from './secondFactor.ts';
 export { csrfMatches, csrfTokenOf, hashSecret, newSecret } from './secrets.ts';
 export * from './sessions.ts';
 export * from './settings.ts';

@@ -34,7 +34,7 @@ describe('an email goes out once', () => {
     const s = await studio({ fake: { answers: { end: null } } });
     await s.makes(mailStep());
     await s.office.add(s.office.tasks, {});
-    await expect.poll(() => s.fake.commands.at(-1)).toBe('DATA');
+    await expect.poll(() => s.fake.texts).toBe(1);
     const left = () => s.office.db.prepare("SELECT * FROM mails WHERE kind = 'step'").get();
     await expect.poll(() => left()?.['handed_at']).toBeTruthy();
     const crashed = left();

@@ -19,6 +19,7 @@ The questions of the setup and the pages of the app. All texts here go through `
 | `copies.ts` | The last backups and snapshots, to look only |
 | `troubles.ts` | "Something isn't right": one button for each trouble, another browser, a new password |
 | `keptOut.ts` | Why others can't get in: ShareTable, the firewall of each system, the network |
+| `public.ts` | An address on the internet: what it means and needs, asking for the domain, how it is now, taking it back |
 | `inShareTable.ts` | Buttons that open a certain page of ShareTable, where people sign in |
 | `removal.ts` | Takes ShareTable away again: what the person is asked, and what they read last |
 | `local.ts` | Asks the ShareTable on this computer: its address, whether it has an admin, the port for others |

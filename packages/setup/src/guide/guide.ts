@@ -18,6 +18,7 @@ import { openedRoutes } from './opened.ts';
 import { Opening } from './opening.ts';
 import { soft } from './parts.ts';
 import { problemPage } from './reasons.ts';
+import { publicRoutes } from './public.ts';
 import { removalRoutes } from './removal.ts';
 import { repairRoutes } from './repair.ts';
 import { offerReport, reportRoutes } from './report.ts';
@@ -27,7 +28,8 @@ import { troubleRoutes } from './troubles.ts';
 import { Work } from './work.ts';
 
 const ROUTES: Routes = {
-  ...startRoutes, ...createRoutes, ...connectRoutes, ...homeRoutes, ...copiesRoutes, ...switchRoutes, ...troubleRoutes, ...keptOutRoutes, ...pageRoutes, ...openedRoutes, ...repairRoutes, ...lostRoutes, ...removalRoutes, ...reportRoutes,
+  ...startRoutes, ...createRoutes, ...connectRoutes, ...homeRoutes, ...copiesRoutes, ...switchRoutes, ...troubleRoutes, ...keptOutRoutes, ...pageRoutes, ...publicRoutes,
+  ...openedRoutes, ...repairRoutes, ...lostRoutes, ...removalRoutes, ...reportRoutes,
   '/working': { get: ({ work }) => (!work.isBusy && !work.news ? { to: '/' } : {
     title: spoken(work.title), hears: 'waiting',
     body: [h('div', { class: 'bar', 'aria-hidden': 'true' }), h('p', { id: 'status', role: 'status' }, spoken(work.line)), soft(t('Please leave this window open.'))],
@@ -45,7 +47,7 @@ export class Guide implements Pages {
   constructor(setting: Setting, link = '') {
     const served = (): PageServer => { if (!this.#server) throw new Error('Nobody serves these pages yet'); return this.#server; };
     this.context = {
-      ...setting, link, use: setting.known.use, wishes: { autostart: setting.wanted.autostart, desktop: true }, found: null, troubles: new Set(), repaired: null, leaving: null,
+      ...setting, link, use: setting.known.use, wishes: { autostart: setting.wanted.autostart, desktop: true }, found: null, troubles: new Set(), repaired: null, notPublic: null, leaving: null,
       work: new Work((news) => { this.#server?.tell(news); }), opening: new Opening(setting, served),
     };
     this.#language = setting.known.language;

@@ -6,7 +6,7 @@ import type { BrowserName } from '../window/installed.ts';
 import type { Context, Page, Routes } from './context.ts';
 import { pageName } from './opening.ts';
 import type { Shown } from './opening.ts';
-import { answer, button, buttons, choice, form, goTo, problemNote, say, soft, toCopy } from './parts.ts';
+import { answer, button, buttons, choice, form, goTo, note, problemNote, say, soft, toCopy } from './parts.ts';
 
 const USUAL = 'usual';
 const usualWords = (): string => (process.platform === 'win32' ? t('The one that Windows uses') : t('The one that this computer uses'));
@@ -34,7 +34,7 @@ function helpParts({ computer }: Context, { stage, name, hasCome, origin, copy }
 }
 
 function openedPage(context: Context): Page | { to: string } {
-  const { mode, opening } = context;
+  const { mode, opening, use, place } = context;
   const { shown } = opening;
   if (!shown) return { to: '/' };
   const { stage, isHere, hasCome, browser, name, origin } = shown;
@@ -67,6 +67,8 @@ function openedPage(context: Context): Page | { to: string } {
       button(t('Always open ShareTable with {browser}', { browser: BROWSERS[browser] }))) : null,
     toCopy('origin', t('Its address, for example for a bookmark'), origin),
     mode === 'app' ? null : say(t('Later you find ShareTable in the menu of this computer. You can close this window.')),
+    mode === 'setup' && use === 'public' && place.way === null ? note('plain', h('h2', {}, t('Next: your address on the internet')),
+      say(t('First make your account in the browser and set up an authenticator app there, under “Your account”. Then come back to this window.')), h('p', {}, goTo('public', t('Go on with the address'), true))) : null,
     help(), buttons(away, again),
   ].filter((part) => part !== null) };
 }

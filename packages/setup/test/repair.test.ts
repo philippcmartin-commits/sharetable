@@ -29,7 +29,7 @@ function installed({ version = '1.0.0', behaviour = 'quiet', given = release(ver
   mkdirSync(place.folder);
   put(version, behaviour === 'quiet' ? given : release(version, behaviour));
   for (const name of ['work', 'program.log']) writeFileSync(join(place.folder, name), '');
-  writeFileSync(place.command, 'the command');
+  writeFileSync(place.command, 'the command', { mode: 0o755 });
   place.settings = settings;
   place.current = version;
   place.state = { phase: 'stopped', version, at: new Date().toISOString(), url: `http://localhost:${settings.port}` };

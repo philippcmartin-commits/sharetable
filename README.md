@@ -25,7 +25,7 @@ A database for teams that runs on your own computer: tables, views, forms, pages
 
 Windows 10 or 11, Linux, or a Mac with Apple's own chip. Everybody else only needs a browser. The steps are in [Installing ShareTable](docs/guides/installing.md).
 
-At first only the computer it runs on can reach it. [Letting other devices in](docs/guides/other-devices.md) explains how to open it to your network, and [on a server](docs/guides/on-a-server.md) how to run it on a rented one, also with Docker. People from outside see only what is theirs: [Giving clients their own interface](docs/guides/client-access.md) says how to share one with them, and [A dashboard for your clients](docs/guides/client-dashboard.md) has an example to start from.
+At first only the computer it runs on can reach it. For people anywhere, see [An address on the internet](docs/guides/public-address.md). [Letting other devices in](docs/guides/other-devices.md) explains how to open it to your network, and [on a server](docs/guides/on-a-server.md) how to run it on a rented one, also with Docker. People from outside see only what is theirs: [Giving clients their own interface](docs/guides/client-access.md) says how to share one with them, and [A dashboard for your clients](docs/guides/client-dashboard.md) has an example to start from.
 
 ## From the source
 

@@ -59,10 +59,11 @@ describe('runners', () => {
     expect(w.started()).toBe(0);
   });
   it('have a lower priority than the server', async () => {
+    const before = getPriority();
     const w = scriptWorld({ priority: undefined });
     const run = await w.script('const { getPriority } = await import("node:os"); output("priority", getPriority());');
     expect((run.output as { priority: number }).priority).toBe(constants.priority.PRIORITY_BELOW_NORMAL);
-    expect(getPriority()).toBeLessThan(constants.priority.PRIORITY_BELOW_NORMAL);
+    expect(getPriority()).toBe(before);
   });
   it('get nothing of the environment but what the command says', async () => {
     process.env['SHARETABLE_TEST_ONLY'] = 'secret';

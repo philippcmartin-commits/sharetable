@@ -1,8 +1,10 @@
 import { phrase, t } from '../../../shared/src/language/speech.ts';
 import { alone } from '../install.ts';
+import { leaveInternet } from '../serverCommand.ts';
 import { h } from '../window/html.ts';
 import type { News } from '../window/server.ts';
 import type { Context, Page, Routes } from './context.ts';
+import { leftWords } from './public.ts';
 import { button, buttons, form, goTo, say, toCopy } from './parts.ts';
 
 /** Handed over in place of a link by Windows' list of programs (`../systems/windowsComputer.ts`). No website can send it: what they send begins with `sharetable:`. */
@@ -19,6 +21,7 @@ function askPage({ place, known, computer }: Context): Page {
       say(t('The program goes, and nobody can work with this ShareTable any more. Your tables and files stay where they are, in this folder:')),
       h('p', { class: 'card code' }, settings.data),
       say(t('If you install ShareTable again and choose this folder, it goes on with them.')),
+      ...(place.way === null ? [] : [say(t('Its address on the internet, {address}, then leads nowhere.', { address: place.way.host }))]),
     ]),
     ...(hosts.length === 0 || computer.firewall === 'byHand' ? [] : [say(t('This computer then no longer trusts the certificates of these ShareTables. It may ask you about each one: {names}', { names: hosts.join(', ') }))]),
     ...(settings?.openPort === undefined || computer.firewall !== 'asks' ? [] : [say(t('Windows asks for an administrator, to close the firewall again.'))]),
@@ -28,10 +31,11 @@ function askPage({ place, known, computer }: Context): Page {
 }
 function lastPage({ leaving }: Context): Page | { to: string } {
   if (!leaving) return { to: '/home' };
-  const { data, commands, isInBrowsers } = leaving;
+  const { data, commands, isInBrowsers, tunnel } = leaving;
   return { title: t('ShareTable is being removed'), isLast: true, body: [
     say(t('It is gone in a few seconds. You can close this window.')),
     ...(data === null ? [] : [say(t('Your tables and files are still in this folder:')), h('p', { class: 'card code' }, data)]),
+    tunnel === null ? null : say(leftWords(tunnel.host, tunnel.name)),
     ...(commands.length === 0 ? [] : [say(t('Some things couldn’t be taken back from here. Whoever looks after this computer can do it with this:')), toCopy('command', t('Commands'), commands.join('\n'))]),
     isInBrowsers ? say(t('Your browser still trusts the certificates that you installed by hand. Remove them in its settings.')) : null,
   ].filter((part) => part !== null) };
@@ -43,6 +47,9 @@ async function leave(context: Context): Promise<News> {
   const commands: string[] = [];
   let isInBrowsers = false;
   const settings = place.isInstalled ? place.settings : null;
+  const tunnel = place.way;
+  // The tables stay, and a ShareTable that uses them later shall not think that it is on the internet. It isn't, even if this fails.
+  await leaveInternet(context).catch(() => {});
   if (settings?.openPort !== undefined) {
     const { openPort, ...rest } = settings;
     if (await computer.closeFirewall(openPort, place) !== 'done') commands.push((await computer.firewallByHand(openPort)).close);
@@ -56,7 +63,7 @@ async function leave(context: Context): Promise<News> {
     else if (authority !== null) commands.push(computer.distrustByHand(authority));
   }
   known.forget();
-  context.leaving = { data: settings?.data ?? null, commands: commands.filter((one) => one !== ''), isInBrowsers };
+  context.leaving = { data: settings?.data ?? null, commands: commands.filter((one) => one !== ''), isInBrowsers, tunnel };
   return { to: '/removed' };
 }
 

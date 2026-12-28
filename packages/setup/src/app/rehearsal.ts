@@ -43,6 +43,8 @@ export function rehearsal(folder: string, { release, port, system, computer }: P
   let starts: Autostart = 'missing';
   return {
     mode: 'setup', release, place: new Place(join(folder, 'program')), known: new Known(join(folder, 'app')), computer: writtenDown(folder, computer),
+    // Nothing of a rehearsal gets on the internet.
+    cloudflare: { find: () => null, run: () => Promise.resolve({ code: -1, said: '' }), certificate: '' },
     system: {
       ...system, register: () => { starts = 'on'; }, switchOff: () => { starts = 'off'; }, unregister: () => { starts = 'missing'; }, registeredAt: () => null, startsItself: () => starts,
       removeLater: () => Promise.resolve(), start: (_, command, direct) => { startAlone(direct, dirname(command)); },

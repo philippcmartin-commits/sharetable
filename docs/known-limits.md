@@ -10,8 +10,9 @@ As of the first version. If you find that something here is no longer true, chan
 
 ## Never tried
 
-- **Linux, Mac, Docker, a rented server.** The GitHub workflow in `.github/workflows` is prepared and has not run yet. On a Mac with an Intel processor scripts don't work, because `isolated-vm` has no ready-made file for it.
+- **Linux, Mac, Docker, a rented server.** The GitHub workflow in `.github/workflows` ran once, for 0.4.0, and found that scripts didn't run on Linux; that is repaired in 0.5.0. Whether it passes now, its page on GitHub shows. Nobody has worked with ShareTable on these systems yet. On a Mac with an Intel processor scripts don't work, because `isolated-vm` has no ready-made file for it.
 - **Real servers of Airtable and Baserow.** The imports were tried against imitations. How Airtable describes automations, and finer behaviour of its formulas, is partly guessed (`packages/server/src/moving/airtable/README.md`, `packages/server/src/moving/baserow/assumptions.ts`).
+- **The real Cloudflare.** The address on the internet was tried with a stand-in for its program.
 - **The real GitHub.** Looking for newer versions was tried with a server that stands in for it. There is no release on GitHub yet that it could find.
 - **A real provider for signing in** (Microsoft, Google, Okta, Keycloak, Authentik). It was tried with an invented one, and the steps in `docs/developers/sso.md` were not checked at any of them.
 - **A real program with an AI** connected to the MCP server. It follows the protocol as described; there is no OAuth yet.

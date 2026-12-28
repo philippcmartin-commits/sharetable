@@ -112,7 +112,7 @@ it('a lost or damaged key stops the start instead of making a new one', async ()
   await expect(startIn(data)).rejects.toThrow('damaged');
   rmSync(file);
   await expect(startIn(data)).rejects.toThrow('missing');
-  writeFileSync(file, key);
+  writeFileSync(file, key, { mode: 0o600 });
   await (await startIn(data)).stop();
 });
 it('answers only under its own name, on this computer only', async () => {

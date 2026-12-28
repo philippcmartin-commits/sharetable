@@ -28,7 +28,8 @@ function computerPage({ use }: Context, wrong?: string): Page {
       h('fieldset', {}, h('legend', { class: 'unseen' }, t('What is this computer?')),
         one('me', t('My own, only for me'), t('Only this computer can open your tables. You can change that later.')),
         one('others', t('One at home or in an office, and others shall join'), t('Others use it in their browser, in the same network. They can work with it while this computer is on.')),
-        one('always', t('One that is always on, for all of us'), t('The same, and the computer doesn’t go to sleep. This is best for a team.'))),
+        one('always', t('One that is always on, for all of us'), t('The same, and the computer doesn’t go to sleep. This is best for a team.')),
+        one('public', t('One that people reach over the internet'), t('At an address of your own domain, such as app.example.com, for people anywhere. First comes your account, then this program helps you with the address.'))),
       buttons(button(t('Go on|to the next question'), { isMain: true }), goTo('./', t('Back')))),
   ].filter((part) => part !== null) };
 }
@@ -63,7 +64,7 @@ async function create(context: Context, data: string): Promise<News> {
   return troubles.size > 0 ? { to: '/not-all' } : firewallNext(context) ?? openHere(context, true);
 }
 /** Where it goes on. null: ShareTable can be opened now. */
-const firewallNext = ({ computer, use }: Context): { to: string } | null => (use === 'me' || computer.firewall === 'none' ? null : { to: computer.firewall === 'asks' ? '/firewall' : '/firewall-closed' });
+const firewallNext = ({ computer, use }: Context): { to: string } | null => (use === 'me' || use === 'public' || computer.firewall === 'none' ? null : { to: computer.firewall === 'asks' ? '/firewall' : '/firewall-closed' });
 
 const notAllPage = ({ troubles }: Context): Page => ({ title: t('ShareTable is installed, but not everything worked'), body: [
   troubles.has('autostart') ? say(t('It doesn’t start by itself when you sign in to this computer, because the computer doesn’t allow that. Open ShareTable yourself each time, or ask whoever looks after this computer.')) : null,
@@ -115,7 +116,7 @@ export const createRoutes: Routes = {
     get: (context) => (isDecided(context.place) ? { to: '/' } : computerPage(context)),
     post: (context, { form: given }) => {
       const use = USES.find((one) => one === given.get('use'));
-      if (!use) return computerPage(context, t('Choose one of the three.'));
+      if (!use) return computerPage(context, t('Choose one of them.'));
       context.use = context.known.use = use;
       return { to: '/data' };
     },

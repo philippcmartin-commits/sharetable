@@ -87,7 +87,7 @@ it('Windows: switches a task off and on again without ending what runs, and make
     const world = { task, calls: [] as string[] };
     const system = windowsSystem((what, ...rest) => {
       if (what === '/Query') { if (world.task === null) throw new Error('There is none'); return world.task; }
-      world.calls.push([what, ...rest].filter((one) => one.startsWith('/')).join(' '));
+      world.calls.push([what, ...rest].filter((one) => /^\/[A-Za-z]+$/.test(one)).join(' '));
       if (rest.includes(refuses ?? 'nothing')) throw new Error('Access is denied');
       world.task = what === '/Create' || rest.includes('/ENABLE') ? on : off;
       return '';

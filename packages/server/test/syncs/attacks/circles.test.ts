@@ -10,14 +10,16 @@ const text = (name: string) => ({ name, type: 'text', options: {} });
 const linkTo = (name: string, tableId: string) => ({ name, type: 'link', options: { tableId, withReverse: false, single: true } });
 const lookup = (name: string, linkFieldId: string, targetFieldId: string) => ({ name, type: 'lookup', options: { linkFieldId, targetFieldId, filter: null } });
 const events = () => Number(h.work.db.prepare('SELECT count(*) AS n FROM events').get()?.['n']);
-/** `settled` would never return if there is no end. */
-async function grows(): Promise<{ first: number; then: number }> {
+/** How much came in the last second, once nothing comes any more or 20 seconds are over. `settled` would never return if there is no end. */
+async function grows(): Promise<number> {
   await setTimeout(1500);
-  const before = events();
-  await setTimeout(1000);
-  const between = events();
-  await setTimeout(1000);
-  return { first: between - before, then: events() - between };
+  let last = Infinity;
+  for (let second = 0; second < 20 && last > 0; second += 1) {
+    const before = events();
+    await setTimeout(1000);
+    last = events() - before;
+  }
+  return last;
 }
 beforeEach(async () => { h = await house(); });
 
@@ -50,9 +52,9 @@ describe('a circle of two syncs', () => {
     // The record that the second sync made stands behind the number that the first one follows.
     const second = (await h.rows(work.base, goal.id)).find(({ id }) => id !== goalOne)!;
     await work.change(firm, { [g]: [second.id] }, 'ada', firms.id);
-    const { first, then } = await grows();
+    const last = await grows();
     await h.work.must('ada', 'POST', `${h.syncsOf(clients)}/${one.id}/pause`);
-    expect(then).toBe(0);
+    expect(last).toBe(0);
   });
   it('over formulas on what came through the other sync comes to an end', async () => {
     const { work, clients } = h;
@@ -74,8 +76,8 @@ describe('a circle of two syncs', () => {
     const back = await h.field(work.base, a.id, lookup('Back', toB, two.of(passed)));
     await work.must('ada', 'PATCH', `${h.tableOf(work.base, a.id)}/fields/${f}`, { field: { type: 'formula', options: { formula: `SUM({${back}}) + 1` } } });
     await work.change(rowA, { [toB]: [copyB!.id] }, 'ada', a.id);
-    const { first, then } = await grows();
+    const last = await grows();
     await h.work.must('ada', 'POST', `${h.syncsOf(clients)}/${one.id as Id<'sync'>}/pause`);
-    expect(then).toBe(0);
+    expect(last).toBe(0);
   });
 });

@@ -18,9 +18,11 @@ import type { Repaired } from './repair.ts';
 import type { Trouble } from './refusal.ts';
 import { restoreBackup } from './restore.ts';
 import { run } from './run.ts';
-import { whileStopped } from './serverCommand.ts';
+import { leaveInternet, whileStopped } from './serverCommand.ts';
 import { lackOf, lostTables } from './tables.ts';
+import { cloudflare } from './tunnel/cloudflare.ts';
 import type { Computer } from './systems/computer.ts';
+import { runProgram } from './systems/run.ts';
 import type { System } from './systems/system.ts';
 import { linux, mac } from './systems/unix.ts';
 import { linuxComputer, macComputer } from './systems/unixComputer.ts';
@@ -84,7 +86,7 @@ async function main(): Promise<number> {
   const port = Number(values.port);
   if (!Number.isInteger(port) || port < 1 || port > 65_535) throw new Error(`${values.port} is not a port`);
   const settingFor = (place: Place): Setting => ({
-    mode: 'setup', place, system, computer, known: new Known(usualAppFolder()), release: here,
+    mode: 'setup', place, system, computer, known: new Known(usualAppFolder()), release: here, cloudflare: cloudflare(runProgram),
     wanted: { data: system.usual.data, downloads: join(homedir(), 'Downloads'), port, name: values.name, autostart: true },
   });
   if (values.empty && values.data === undefined) throw new Error('Say with --data in which folder the empty tables shall be. Nothing was changed.');
@@ -136,6 +138,9 @@ async function main(): Promise<number> {
       const lines = trusted.map(({ origin, authority }) => `  ${new URL(origin).host}: ${computer.distrustByHand(authority ?? '') || 'in the settings of your browser'}`);
       say(`This account still trusts these certificates. The app takes them back if you remove ShareTable there. By hand:\n${lines.join('\n')}`);
     }
+    const { way } = place;
+    await leaveInternet({ place, system }).catch(() => {});
+    if (way !== null) say(`At Cloudflare the tunnel "${way.name}" and the entry for ${way.host} are left. Delete them there.`);
     await remove(place, system);
     await computer.removeFromDesktop(place);
     await computer.removeFromMenu(place);

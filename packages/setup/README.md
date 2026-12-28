@@ -22,6 +22,7 @@ Installs ShareTable, keeps it running, updates it and takes it away again, with 
 | `src/guide` | The questions of the setup, and the pages of the app |
 | `src/window` | The little server for these pages, and the window |
 | `src/join` | What stands behind a link to join, and whether its certificate may be trusted |
+| `src/tunnel` | An address on the internet, through a tunnel of Cloudflare |
 | `src/app` | "ShareTable" in the menu, and what it remembers |
 | `windows` | Two small programs in C#: `ShareTable.exe` and `ShareTable-Setup.exe` |
 
@@ -37,6 +38,7 @@ untried           installed, but it never ran: everything may still be chosen an
 begin             the folder where new, empty tables may be made. Written when somebody wants them, gone once they have run
 state.json        what is going on, how others get in, and when ShareTable last started in a browser here, as the server says it; trial.json: an update that isn't decided yet; outcome.json: how the last one ended;
                   swap.json: a restored backup is just taking the place of the data
+way.json          the address on the internet and its tunnel; tunnel.json: its key; tunnel.yml: what the program of Cloudflare is told
 copies.json       the last backups and snapshots, as the server says it: names of bases and folders, never what is in them
 lock              held as long as it runs
 window            held as long as the app is open; window-show and window-close ask it for something

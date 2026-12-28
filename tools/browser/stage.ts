@@ -50,6 +50,8 @@ export class Stage {
     // The browser itself reports every refused request. Whether one was expected is what a flow looks at.
     page.on('console', (message) => {
       if (!['error', 'warning'].includes(message.type()) || message.text().startsWith('Failed to load resource')) return;
+      // Extensions are denied more than some browsers know, for example Chrome on Linux.
+      if (message.text().startsWith('Error with Permissions-Policy header: Unrecognized feature:')) return;
       // The same for a live connection with a session that has just ended.
       (message.text().includes('HTTP Authentication failed; no valid credentials') ? this.refused : this.problems).push(`${message.type()}: ${message.text()}`);
     });

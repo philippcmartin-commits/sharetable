@@ -136,8 +136,10 @@ export const goOnWith = (job: Omit<Job, 'release'>, answer: Answer): Promise<Sta
 async function needAnswer({ url = '' }: State, longestMs = ANSWER_MS): Promise<void> {
   for (const until = Date.now() + longestMs; ;) {
     try {
-      const { ok } = await fetch(new URL('/api/v1/setup', url), { signal: AbortSignal.timeout(longestMs), redirect: 'error' });
-      if (ok) return;
+      const answer = await fetch(new URL('/api/v1/setup', url), { signal: AbortSignal.timeout(longestMs), redirect: 'error' });
+      // Always to its end: behind an answer that nobody reads, the next question can wait for many seconds, and so can the server when it stops.
+      await answer.text();
+      if (answer.ok) return;
     } catch { /* Not yet, or never. */ }
     if (Date.now() > until) throw new Error(`ShareTable runs, but it doesn't answer at ${url}`);
     await pause(LOOK_MS);

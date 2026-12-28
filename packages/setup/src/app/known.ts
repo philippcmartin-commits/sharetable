@@ -7,7 +7,7 @@ import { isBrowser } from '../window/installed.ts';
 import type { BrowserName } from '../window/installed.ts';
 
 /** What a new ShareTable here is for, as it was said when it was made. */
-export const USES = ['me', 'others', 'always'] as const;
+export const USES = ['me', 'others', 'always', 'public'] as const;
 export type Use = (typeof USES)[number];
 /** A ShareTable that this computer has been connected to. `authority`: its certificate, if one was installed for it. */
 export interface KnownServer { origin: string; others: string[]; authority: string | null }

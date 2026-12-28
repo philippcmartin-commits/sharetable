@@ -1,4 +1,3 @@
-# Prepared, but not run yet: the project had no remote when this was written. Expect to correct it once.
 name: check
 on:
   push: { branches: [main] }
@@ -13,7 +12,7 @@ jobs:
       fail-fast: false
       matrix: { os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-latest] }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       # By commit and not by name: a name can be moved to other code later.
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1

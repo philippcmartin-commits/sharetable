@@ -5,7 +5,7 @@ import {
 } from '../../src/accounts/index.ts';
 import { decrypt, encrypt } from '../../src/accounts/encryption.ts';
 import { base32, matchingStep, stepAt, totpCode } from '../../src/accounts/totp.ts';
-import { HOME, MINUTE, OTHER_PASSWORD, PASSWORD, SECOND, add, auditOf, codeOf, fromBase32, isOpen, tryAs, withAdmin } from './world.ts';
+import { HOME, MINUTE, OTHER_PASSWORD, PASSWORD, SECOND, add, auditOf, codeOf, fromBase32, grantInstallation, isOpen, tryAs, withAdmin } from './world.ts';
 import type { Person, World } from './world.ts';
 
 /** Sets up an authenticator app and returns it as a function that shows the code of now, or some steps away. */
@@ -170,5 +170,25 @@ describe('second factor required for everyone', () => {
     const other = await signIn(w.accounts, tryAs(w.admin.email));
     w.wait(MINUTE);
     expect(await codeOf(() => finishTotp(w.accounts, { userId: other.userId, sessionId: other.sessionId, address: HOME }, '123456'))).toBe('conflict');
+  });
+});
+
+describe('on the internet', () => {
+  const put = (w: World, door: object): void => { w.db.prepare("INSERT OR REPLACE INTO network (id, door, names) VALUES (1, ?, NULL)").run(JSON.stringify(door)); };
+  const proxy = { kind: 'proxy', port: 4343, address: 'https://app.example.com', from: null, before: null };
+  it('whoever manages the installation needs one, also who becomes it later, and nobody else', async () => {
+    const w = await withAdmin();
+    const [ben, cleo] = [await add(w, 'ben'), await add(w, 'cleo')];
+    const app = await withApp(w, w.admin);
+    put(w, { ...proxy, internet: { instead: null } });
+    const own = { userId: w.admin.id, sessionId: app.session.sessionId, address: HOME };
+    expect(await codeOf(() => removeTotp(w.accounts, own))).toBe('conflict');
+    expect(resolveSession(w.accounts, ben.session.secret)?.kind).toBe('full');
+    grantInstallation(w, ben.id, 'users.manage');
+    expect([ben, cleo].map((one) => resolveSession(w.accounts, one.session.secret)?.kind)).toEqual(['totpSetup', 'full']);
+    // Another program in front, which an admin has set up by hand, is their own business.
+    put(w, proxy);
+    expect(resolveSession(w.accounts, ben.session.secret)?.kind).toBe('full');
+    expect(await codeOf(() => removeTotp(w.accounts, own))).toBe('none');
   });
 });

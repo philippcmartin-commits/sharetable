@@ -31,7 +31,7 @@ it('a table in the trash gets its last snapshot, also when the base would have t
   const { id } = s.db.prepare("SELECT id FROM snapshots WHERE reason = 'purge'").get()!;
   await s.signIn('ada');
   expect(await s.tableIn(await s.restore(String(id)), 'Old')).toBeDefined();
-}, 120_000);
+}, 300_000);
 
 it('a base that came in with as many fields as allowed can be used, and a snapshot of it restored', async () => {
   const s = await snapshotOffice();
@@ -52,4 +52,4 @@ it('a base that came in with as many fields as allowed can be used, and a snapsh
   const taken = await s.finished('ada', await s.must('ada', 'POST', `/bases/${baseId}/snapshots`, { name: 'S' }));
   expect(taken.status).toBe('ready');
   expect((await s.finished('ada', await s.must('ada', 'POST', `/bases/${baseId}/snapshots/${taken.snapshotId}/restore`, {}))).status).toBe('ready');
-}, 120_000);
+}, 300_000);

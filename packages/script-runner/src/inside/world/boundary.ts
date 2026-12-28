@@ -1,3 +1,4 @@
+import { ownFrames } from '../position.ts';
 import { world } from './world.ts';
 
 /** An error with a name that has no class of its own, such as AbortError. */
@@ -39,7 +40,7 @@ export function errorForScript(error: unknown, at?: Error): unknown {
   const stack: unknown = (at ?? out).stack;
   if (typeof stack === 'string') {
     const frames = stack.indexOf('\n    at ');
-    put(out, 'stack', `${error.name}: ${error.message}${frames < 0 ? '' : stack.slice(frames)}`);
+    put(out, 'stack', `${error.name}: ${error.message}${frames < 0 ? '' : ownFrames(stack.slice(frames))}`);
   }
   return out;
 }
@@ -114,9 +115,9 @@ export function publicObject(members: Record<string, unknown>): object {
  * global object.
  */
 export function freezeOwnWorld(): void {
-  for (const kind of [function () { /* only its kind */ }, async () => { /* only its kind */ }, function* () { /* only its kind */ }, async function* () { /* only its kind */ }]) {
-    Reflect.deleteProperty(Object.getPrototypeOf(kind) as object, 'constructor');
-  }
+  const kinds = [function () { /* only its kind */ }, async () => { /* only its kind */ }, function* () { /* only its kind */ }, async function* () { /* only its kind */ }]
+    .map((kind) => Object.getPrototypeOf(kind) as object);
+  for (const kind of kinds) Reflect.deleteProperty(kind, 'constructor');
   const seen = new Set<unknown>();
   const visit = (value: unknown): void => {
     if ((typeof value !== 'object' && typeof value !== 'function') || value === null || seen.has(value)) return;
@@ -129,6 +130,8 @@ export function freezeOwnWorld(): void {
     if (value !== globalThis) Object.freeze(value);
   };
   visit(globalThis);
+  // Whether something global leads to these depends on the version of Node.
+  for (const kind of kinds) visit(kind);
   for (const list of [[][Symbol.iterator](), new Map().entries(), new Set().entries(), (function* () { /* only its kind */ })(), (async () => { /* only its kind */ })()]) {
     visit(Object.getPrototypeOf(list));
   }

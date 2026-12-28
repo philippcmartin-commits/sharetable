@@ -7,7 +7,7 @@ import { HOUR, MINUTE, callerId, missing, signInNeeded, timeAt } from './context
 import type { Accounts, Caller, Own, UserActor } from './context.ts';
 import { requirePermission } from './permissions.ts';
 import { csrfTokenOf, hashSecret, newSecret } from './secrets.ts';
-import { currentSettings } from './settings.ts';
+import { currentSettings, needsSecondFactor } from './settings.ts';
 
 /** `secret` belongs into the HttpOnly cookie, `csrfToken` to the app. The database only has the hash of the secret. */
 export interface NewSession { userId: Id<'user'>; sessionId: Id<'session'>; secret: string; csrfToken: string; expiresAt: string }
@@ -63,7 +63,7 @@ function examine(context: Accounts, row: SessionRow | null): { row: SessionRow; 
   const isViewing = row.viewingAs && mayView(context, actor, row.viewingAs);
   return { row, resolved: { ...known, kind: 'full', actor: isViewing && row.viewingAs ? { ...actor, viewingAs: row.viewingAs } : actor } };
 }
-export const mustSetUpTotp = (context: Accounts, user: UserRow): boolean => user.totpSecretEncrypted === null && currentSettings(context).requireSecondFactor;
+export const mustSetUpTotp = (context: Accounts, user: UserRow): boolean => user.totpSecretEncrypted === null && needsSecondFactor(context, user.id) !== null;
 
 /** Through a provider that checks one itself, as an admin said. An API token never comes that way. */
 const cameWithSecondFactor = (context: Accounts, { providerId }: SessionRow): boolean => providerId !== null && context.data.sso.providers.byId(providerId)?.checksSecondFactor === true;

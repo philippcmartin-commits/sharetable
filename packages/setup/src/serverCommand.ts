@@ -31,6 +31,26 @@ function ask(place: Place, ...words: string[]): Promise<{ code: number | null; s
     child.on('close', (code) => { done({ code, said: said.trim(), problem: problem.trim() }); });
   });
 }
+/** What the server says if somebody who manages it signs in with a password alone. */
+const NO_SECOND_FACTOR = 'No second factor'; // no text
+/** Only while the server is stopped. null: first everybody who manages this ShareTable needs a second factor. */
+async function asked(place: Place, ...words: string[]): Promise<string | null> {
+  const { code, said, problem } = await ask(place, ...words);
+  if (code !== 0 && !problem.includes(NO_SECOND_FACTOR)) throw new Error(problem === '' ? `The command ended with ${code}` : problem); // no text
+  return code === 0 ? said : null;
+}
+export const isReadyForInternet = async (place: Place): Promise<boolean> => await asked(place, 'ready-for-internet') !== null;
+export const openToInternet = async (place: Place, host: string, port: number): Promise<boolean> => await asked(place, 'open-to-internet', `https://${host}`, '--door-port', String(port)) !== null;
+/** As it was before. true: devices in the own network get in again. */
+export const closeToInternet = async (place: Place): Promise<boolean> => (await asked(place, 'leave-internet'))?.includes('own network is back') ?? false; // no text
+/** Takes ShareTable off the internet. What is left at Cloudflare is for the person to delete. null: it wasn't there. */
+export async function leaveInternet(job: Pick<Job, 'place' | 'system'>): Promise<{ name: string; host: string; isNetworkBack: boolean } | null> {
+  const { way } = job.place;
+  if (way === null) return null;
+  // The tunnel first: whatever fails after that, nobody comes in any more.
+  await alone(job.place, () => { job.place.closeWay(); return Promise.resolve(); });
+  return { name: way.name, host: way.host, isNetworkBack: await whileStopped(job, () => closeToInternet(job.place)) };
+}
 /** Nothing that could be taken for an option of the command. */
 export const isAddress = (text: string): boolean => text.length <= 254 && /^[^\s@-][^\s@]*@[^\s@]+$/.test(text);
 /** Whoever may start this can read the whole data folder anyway. null: no active account has this address. */

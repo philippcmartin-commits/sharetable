@@ -27,7 +27,11 @@ export const setNetworkSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 export type NetworkInput = z.infer<typeof setNetworkSchema>;
-export type Network = { kind: 'off' } | { kind: 'certificate'; port: number } | { kind: 'proxy'; port: number; address: string; from: string | null; before: string | null };
+export type Network = { kind: 'off' } | { kind: 'certificate'; port: number } | {
+  kind: 'proxy'; port: number; address: string; from: string | null; before: string | null;
+  /** Opened for a tunnel to the internet (`packages/setup/src/tunnel`), which nobody can wish for here. `instead`: the port that was open in the own network before. */
+  internet?: { instead: number | null };
+};
 
 export interface NetworkAnswer {
   network: Network;

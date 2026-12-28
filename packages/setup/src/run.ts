@@ -8,6 +8,7 @@ import type { Place, State } from './place.ts';
 import { finishSwap } from './restore.ts';
 import { lackOf, troubleWith } from './tables.ts';
 import type { Lack } from './tables.ts';
+import { TunnelKeeper } from './tunnel/keeper.ts';
 import { Trials } from './trial.ts';
 
 const LOOK_MS = 500;
@@ -44,6 +45,7 @@ class Told {
 export async function run(place: Place, { wellMs = 10_000, patienceMs = PATIENCE_MS, signal }: RunOptions = {}): Promise<boolean> {
   const lock = place.lock();
   if (!lock) return false;
+  const tunnel = new TunnelKeeper(place, (text) => { note(place, text); });
   try {
     place.forgetStop();
     const told = new Told(place);
@@ -63,7 +65,7 @@ export async function run(place: Place, { wellMs = 10_000, patienceMs = PATIENCE
       // The new version did that, and there is a copy. Without one the next look says so.
       if (troubleWith(place) !== null) { trials.back(problem || 'The tables were damaged'); continue; }
       const began = Date.now();
-      problem = await serveOnce(place, told, isOver, wellMs, trials);
+      problem = await serveOnce(place, told, isOver, wellMs, trials, tunnel);
       if (isOver()) break;
       note(place, `The server ended. ${problem}`);
       if (trials.failed(problem)) { rest = FIRST_PAUSE_MS; continue; }
@@ -75,7 +77,7 @@ export async function run(place: Place, { wellMs = 10_000, patienceMs = PATIENCE
     await told.end(stateNow(place, 'stopped'));
     place.forgetStop();
     return true;
-  } finally { lock.release(); }
+  } finally { await tunnel.end(); lock.release(); }
 }
 const stateNow = (place: Place, phase: State['phase']): State => ({ phase, version: place.current ?? '', at: new Date().toISOString() });
 
@@ -90,7 +92,7 @@ async function waitForTables(place: Place, told: Told, isOver: () => boolean, pa
 }
 
 /** One life of the server. Resolves with the last it said. */
-async function serveOnce(place: Place, told: Told, isOver: () => boolean, wellMs: number, trials: Trials): Promise<string> {
+async function serveOnce(place: Place, told: Told, isOver: () => boolean, wellMs: number, trials: Trials, tunnel: TunnelKeeper): Promise<string> {
   const version = place.current;
   if (!version) throw new Error(`${place.folder} doesn't say which version runs`);
   const { data, port, keyFile } = place.settings;
@@ -103,13 +105,14 @@ async function serveOnce(place: Place, told: Told, isOver: () => boolean, wellMs
   let runningSince = 0;
   let ended: string | null = null;
   let runs: State | null = null;
-  let door: DoorMessage['door'] = null;
+  let door = null as DoorMessage['door'];
   let arrived: Pick<State, 'arrivedAt'> = {};
   let hasNews = false;
   let arrivedLast = 0;
   let isBeginning = false;
+  let tunnelSaid = tunnel.state;
   let copies: CopiesMessage['copies'] | null = null;
-  const writeDown = (): void => { if (runs && ended === null) told.say({ ...runs, door, ...arrived }); };
+  const writeDown = (): void => { if (runs && ended === null) told.say({ ...runs, door, ...arrived, ...(tunnelSaid === null ? {} : { tunnel: tunnelSaid }) }); };
   // From here on there are tables, and never again are new ones made in their place.
   const endBeginning = (): void => { isBeginning = !attempt(() => { place.isUntried = false; place.beginsIn = null; }); };
   const hear = (text: Buffer): void => { said = (said + String(text)).slice(-SAID_LENGTH); note(place, String(text)); };
@@ -140,6 +143,9 @@ async function serveOnce(place: Place, told: Told, isOver: () => boolean, wellMs
     }
     if (askedAt > 0 && Date.now() - askedAt > LONGEST_STOP_MS) child.kill('SIGKILL');
     told.again();
+    // Only beside a server that answers: until then nobody has to come in.
+    if (runningSince > 0 && askedAt === 0) tunnel.look(door?.internet);
+    if (tunnel.state !== tunnelSaid) { tunnelSaid = tunnel.state; writeDown(); }
     if (isBeginning) endBeginning();
     if (hasNews && Date.now() - arrivedLast >= BETWEEN_ARRIVALS_MS) { [hasNews, arrivedLast] = [false, Date.now()]; writeDown(); }
     // Until it works: the app may be reading the old one just now, and nobody says it a second time.
@@ -147,6 +153,8 @@ async function serveOnce(place: Place, told: Told, isOver: () => boolean, wellMs
     if (runningSince > 0 && Date.now() - runningSince >= wellMs) attempt(() => { trials.passed(); });
     await pause(Math.min(LOOK_MS, wellMs));
   }
+  // Its port is free now, for anybody.
+  tunnel.look(undefined);
   return ended;
 }
 

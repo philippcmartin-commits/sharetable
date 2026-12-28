@@ -1,4 +1,5 @@
 import type { Database } from '../../db/open.ts';
+import { storedNetwork } from './network.ts';
 import { restorePause } from '../backups/installation.ts';
 
 /** The one-time code for the first admin, and the settings. */
@@ -9,6 +10,8 @@ export function installationTables(db: Database) {
   const settings = db.prepare('SELECT key, value FROM settings');
   const setSetting = db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value');
   return {
+    /** Through a tunnel that was opened with `open-to-internet`. */
+    isOnInternet: (): boolean => { const { door } = storedNetwork(db); return door.kind === 'proxy' && door.internet !== undefined; },
     setup(): { codeHash: string; usedAt: string | null } | null {
       const row = setup.get();
       return row ? { codeHash: String(row['code_hash']), usedAt: row['used_at'] as string | null } : null;

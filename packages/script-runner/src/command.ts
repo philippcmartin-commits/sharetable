@@ -16,6 +16,15 @@ function foldersOf(name: string, from: string): { link: string; real: string } {
   return { link, real: realpathSync(link) };
 }
 
+let cLibrary: string | undefined;
+/** Node names the version of glibc if it was built for that one. Asked once, because the report takes a moment. */
+function libraryOfLinux(): string {
+  if (cLibrary) return cLibrary;
+  // Without the network, which it would look up name by name.
+  Object.assign(process.report, { excludeNetwork: true });
+  const { header } = process.report.getReport() as { header?: { glibcVersionRuntime?: string } };
+  return cLibrary = header?.glibcVersionRuntime ? 'glibc' : 'musl';
+}
 /**
  * How the server starts a runner: `spawn(program, args, { env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })`.
  * `main`: where its `main.ts` lies, if this code was put somewhere else.
@@ -26,6 +35,8 @@ export function runnerCommand(memoryMb = DEFAULT_SCRIPT_LIMITS.memoryMb, main = 
   const loader = foldersOf('node-gyp-build', join(isolatedVm.real, 'package.json'));
   const readable = [dirname(main) + sep, ...[isolatedVm, loader].flatMap(({ link, real }) => [link + sep, real + sep])];
   const env: Record<string, string> = { TZ: 'UTC' };
+  // On Linux `node-gyp-build` looks for a file of the system to find out which C library is there, and the runner may read nothing of the system.
+  if (process.platform === 'linux') env['LIBC'] = libraryOfLinux();
   const settings: RunnerSettings = { memoryMb, most: SCRIPT_MOST, exitWhenFull: SCRIPT_EXIT_MEMORY };
   // Windows needs it to load its own libraries.
   if (process.env['SystemRoot']) env['SystemRoot'] = process.env['SystemRoot'];

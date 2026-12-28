@@ -72,7 +72,7 @@ it('has a way back from each question, and none that skips one', async () => {
   await zoe.go('/computer');
   expect(zoe.page).toMatch(/value="others" required checked/);
   expect(zoe.page).toContain('href="./"');
-  for (const [path, form] of [['/computer', {}], ['/computer', { use: 'everybody' }]] as const) expect((await zoe.send(path, form)).text).toContain('Choose one of the three.');
+  for (const [path, form] of [['/computer', {}], ['/computer', { use: 'everybody' }]] as const) expect((await zoe.send(path, form)).text).toContain('Choose one of them.');
   expect((await zoe.go('/nowhere')).isThere).toBe(false);
   expect((await zoe.go('/__proto__')).isThere).toBe(false);
   expect(files()).toEqual(['app']);

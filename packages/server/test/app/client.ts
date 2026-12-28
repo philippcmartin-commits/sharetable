@@ -19,7 +19,7 @@ export const NO_GITHUB: UpdateAddresses = { api: 'https://nowhere.invalid', web:
 
 export function dataFolder(): string {
   const folder = mkdtempSync(join(tmpdir(), 'sharetable-app-'));
-  ends.push(() => { rmSync(folder, { recursive: true, force: true }); });
+  ends.push(() => { rmSync(folder, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); });
   return folder;
 }
 /** The key as plain text, because PowerShell takes about a second for each data folder. `keyFile.test.ts` has the real protection. */

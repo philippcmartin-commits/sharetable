@@ -20,7 +20,7 @@ export function wishes({ computer, use, wishes: { autostart, desktop } }: Contex
     checkbox('autostart', autostart, t('Start ShareTable when I sign in to this computer'), t('Only the server starts, without a window. Without this, nobody can work with it until you start it yourself.')),
     computer.desktop === 'icon' ? checkbox('desktop', desktop, t('Put ShareTable on the desktop'), t('It shows whether everything is all right, and helps if something isn’t. You find the same in the menu of this computer.'))
       : soft(t('When it is installed, you find ShareTable in the folder “Applications” of your account. Pull it into the Dock if you want it there.')),
-    use === 'always' ? soft(t('It starts when somebody signs in, not already when the computer is switched on. After installing, the app says what helps.')) : null,
+    use === 'always' || use === 'public' ? soft(t('It starts when somebody signs in, not already when the computer is switched on. After installing, the app says what helps.')) : null,
   ];
 }
 
