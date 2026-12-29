@@ -168,6 +168,9 @@ describe.runIf(isWindows)('ShareTable.exe', () => {
     expect([readdirSync(desktop), await computer.hasDesktopIcon(other), await computer.hasDesktopIcon(ours)]).toEqual([['ShareTable.lnk'], true, false]);
     await computer.addToDesktop(ours);
     expect([await computer.hasDesktopIcon(ours), await computer.hasDesktopIcon(other)]).toEqual([true, false]);
+    // Windows has a second, short name for it, and some programs are told only that one.
+    const short = spawnSync('cmd.exe', ['/d', '/c', `for %A in ("${ours.folder}") do @echo %~sA`], { encoding: 'utf8', windowsVerbatimArguments: true }).stdout.trim();
+    expect(await computer.hasDesktopIcon(new Place(short))).toBe(true);
     await computer.removeFromDesktop(ours);
     expect(readdirSync(desktop)).toEqual([]);
   });

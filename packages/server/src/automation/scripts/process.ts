@@ -8,7 +8,7 @@ import { linesOf } from './lines.ts';
 /** How to start a runner. */
 export interface RunnerCommand { program: string; args: readonly string[]; /** Everything it gets of the environment. */ env: Readonly<Record<string, string>> }
 /** `code` null: a signal ended it, or it never started. */
-interface Ended { code: number | null }
+interface Ended { code: number | null; signal: NodeJS.Signals | null }
 const MOST_WORDS = 4000;
 
 /** With the sign that tells whoever hides secrets that there was more. */
@@ -29,7 +29,7 @@ export class RunnerProcess {
     const { stdin, stdout, stderr, pid } = this.#child;
     this.closed = new Promise((resolve) => {
       this.#child.on('error', (error) => { this.#words += error.message; });
-      this.#child.once('close', (code) => { this.#isOpen = false; resolve({ code }); });
+      this.#child.once('close', (code, signal) => { this.#isOpen = false; resolve({ code, signal }); });
     });
     this.#child.once('exit', () => { this.#isOpen = false; });
     // The other end can go away at any moment. `closed` tells about it.

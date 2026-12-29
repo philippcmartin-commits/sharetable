@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir, userInfo } from 'node:os';
 import { join, resolve } from 'node:path';
+import { stop } from '../../packages/setup/src/install.ts';
 import { Place } from '../../packages/setup/src/place.ts';
 import { linuxComputer, macComputer } from '../../packages/setup/src/systems/unixComputer.ts';
 import { linux, mac } from '../../packages/setup/src/systems/unix.ts';
@@ -64,6 +65,10 @@ try {
   if (hasDesktop) console.log('The icon on the desktop: made and taken away');
   assert(existsSync(join(data, 'sharetable.db')), 'The tables stay');
 } finally {
-  if (system.startsItself(NAME, place.command) !== 'missing') system.unregister(NAME, place.command);
-  rmSync(here, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
+  // What fails here must not hide what failed above.
+  try {
+    if (system.startsItself(NAME, place.command) !== 'missing') system.unregister(NAME, place.command);
+    await stop(place);
+    rmSync(here, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
+  } catch (error) { console.error('Cleaning up:', error); }
 }

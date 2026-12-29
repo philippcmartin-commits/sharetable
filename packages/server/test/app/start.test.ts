@@ -140,6 +140,8 @@ it('the command: starts, survives being killed, and lets someone in again', { ti
   const { ada } = await firstAdmin({ url: `http://localhost:${port}`, setupCode: code ?? '' });
   expect((await command(['reset-password', ADMIN.email, '--data', data], keyFile)).text()).toContain('already running');
   expect((await ada.send('GET', '/session')).status).toBe(200);
+  // It writes its log once a second, and what is killed writes nothing any more.
+  await until('the log', () => readFileSync(join(data, 'logs', 'server.log'), 'utf8').includes('"route":"setup"'));
   server.child.kill('SIGKILL');
   await server.ended;
 

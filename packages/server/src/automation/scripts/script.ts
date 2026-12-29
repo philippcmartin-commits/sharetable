@@ -95,8 +95,9 @@ class Talk {
       // Otherwise the stream broke off, which means that the process is gone.
       if (error instanceof Broken || runner.isOpen) throw error;
     }
-    const { code } = await runner.closed;
-    if (code === SCRIPT_EXIT_MEMORY || code === NODE_ABORT) throw new Broken(WORDS.memory(this.#options.limits));
+    const { code, signal } = await runner.closed;
+    // Where Node gives up with a signal, some systems take another one, so its last words count too.
+    if (code === SCRIPT_EXIT_MEMORY || code === NODE_ABORT || signal === 'SIGABRT' || runner.words.includes('JavaScript heap out of memory')) throw new Broken(WORDS.memory(this.#options.limits));
     throw new Broken(WORDS.crashed, true);
   }
   /** Nothing is carried out any more, and nothing is saved later. */

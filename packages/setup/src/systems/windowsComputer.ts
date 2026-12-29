@@ -1,5 +1,5 @@
 import { X509Certificate } from 'node:crypto';
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { withCertificateFile } from './certificateFile.ts';
@@ -24,11 +24,12 @@ const menuLink = (): string => join(process.env['APPDATA'] ?? join(homedir(), 'A
 const ruleName = (port: number): string => `ShareTable-${needPort(port)}`;
 const thumbprint = (pem: string): string => new X509Certificate(pem).fingerprint.replaceAll(':', '');
 
+/** We may know a folder by a short name (`RUNNER~1`), and Windows writes its real one into the link. */
+const realName = (folder: string): string => { try { return realpathSync.native(folder); } catch { return folder; } };
 /** Such a file has the folder in it that the program begins in. Windows writes its length before it, so one whose name only begins the same is another. */
 const leadsTo = (link: string, folder: string): boolean => {
-  const length = Buffer.alloc(2);
-  length.writeUInt16LE(folder.length);
-  try { return readFileSync(link).includes(Buffer.concat([length, Buffer.from(folder, 'utf16le')])); } catch { return false; }
+  const written = (name: string): Buffer => { const length = Buffer.alloc(2); length.writeUInt16LE(name.length); return Buffer.concat([length, Buffer.from(name, 'utf16le')]); };
+  try { const file = readFileSync(link); return [folder, realName(folder)].some((name) => file.includes(written(name))); } catch { return false; }
 };
 
 /** `ShareTable.exe` asks for the administrator: it starts Windows' own `netsh.exe` with fixed words and the number, so nothing from a folder of the person ever runs with these rights. */

@@ -165,7 +165,7 @@ it('our own world can\'t be changed after it is frozen', () => {
 /** Whoever breaks out of the isolate still stands in this process. */
 it('the process around may read only its own program, and nothing else', () => {
   const { program, args, env } = runnerCommand();
-  expect(Object.keys(env).filter((name) => name !== 'SystemRoot')).toEqual(['TZ']);
+  expect(Object.keys(env).filter((name) => name !== 'SystemRoot')).toEqual(process.platform === 'linux' ? ['TZ', 'LIBC'] : ['TZ']);
   const flags = args.filter((text) => text.startsWith('--'));
   expect(flags.filter((flag) => flag.startsWith('--allow') && !flag.startsWith('--allow-fs-read='))).toEqual(['--allow-addons']);
   const probe = `
