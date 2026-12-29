@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { newId } from '@toastable/shared';
@@ -8,6 +8,7 @@ import { emptyOwedLog } from '../../src/db/open.ts';
 import { from, script } from '../automations/running.ts';
 import { office, refused } from './office.ts';
 import type { Office } from './office.ts';
+import { readHeld } from '../readHeld.ts';
 
 const VALUE = 'invented-Value-7391';
 const secrets = (o: Office) => `${o.inBase}/secrets`;
@@ -15,8 +16,8 @@ const make = async (o: Office, name: string, value = VALUE, who = 'ada'): Promis
 const list = async (o: Office, who = 'ada'): Promise<SecretSummary[]> => (await o.must(who, 'GET', secrets(o))).secrets;
 const read = (o: Office, ...names: string[]) => o.secretValues(names);
 /** Everything in the data folder as one text, with the log of the database that is not in the file yet. */
-const everything = (folder: string): string => readdirSync(folder, { recursive: true }).map((name) => join(folder, String(name))).filter((path) => statSync(path).isFile() && !path.endsWith('lock'))
-  .map((path) => readFileSync(path, 'latin1')).join('\n');
+const everything = async (folder: string): Promise<string> => (await Promise.all(readdirSync(folder, { recursive: true }).map((name) => join(folder, String(name))).filter((path) => statSync(path).isFile() && !path.endsWith('lock'))
+  .map(readHeld))).map((file) => file.toString('latin1')).join('\n');
 const stored = (o: Office, name: string): string => String(o.db.prepare('SELECT value_encrypted FROM secrets WHERE name = ?').get(name)?.['value_encrypted']);
 
 it('is made, listed, replaced and removed, and scripts get what was set last', async () => {
@@ -67,7 +68,7 @@ it('the value is in no answer, log, audit entry or file, whatever goes wrong wit
   expect(JSON.stringify(audit)).not.toContain('KEY');
   expect(audit).toContainEqual(expect.objectContaining({ action: 'createSecret', target_id: id }));
   await o.running.stop();
-  texts.push(everything(o.folder));
+  texts.push(await everything(o.folder));
   expect(texts.at(-1)).toContain('"route":"createSecret"');
   for (const form of [VALUE, Buffer.from(VALUE).toString('base64').slice(0, -3), Buffer.from(VALUE).toString('hex'), encodeURIComponent(VALUE)]) expect(texts.filter((text) => text.includes(form))).toEqual([]);
 });
@@ -81,8 +82,8 @@ it('one that is replaced or removed is gone from the file, also the encrypted te
     ids.push(await make(o, `S_${count}`, `${VALUE}-${count}-`.repeat(count % 3 === 0 ? 400 : 1)));
     old.push(stored(o, `S_${count}`));
   }
-  const traces = () => { const all = everything(o.folder); return old.filter((text) => all.includes(text.slice(20, 80)) || all.includes(text.slice(-60))).length; };
-  expect(traces()).toBe(24);
+  const traces = async () => { const all = await everything(o.folder); return old.filter((text) => all.includes(text.slice(20, 80)) || all.includes(text.slice(-60))).length; };
+  expect(await traces()).toBe(24);
   for (const [index, id] of ids.entries()) {
     if (index % 2 === 0) await o.must('ada', 'DELETE', `${secrets(o)}/${id}`); else await o.must('ada', 'PUT', `${secrets(o)}/${id}`, { value: 'short-one' });
   }
@@ -165,7 +166,7 @@ it('stays with a base in the trash, and goes for good with it', async () => {
   await o.must('ada', 'DELETE', o.inBase);
   await purgeTrash(o.db, o.clock.ms + 40 * 86_400_000, 30);
   for (const table of ['bases', 'secrets', 'fetch_allow_list']) expect(o.db.prepare(`SELECT count(*) AS n FROM ${table}`).get()).toEqual({ n: 0 });
-  await expect.poll(() => { emptyOwedLog(o.db); return everything(o.folder).includes(text.slice(20, 60)); }).toBe(false);
+  await expect.poll(async () => { emptyOwedLog(o.db); return (await everything(o.folder)).includes(text.slice(20, 60)); }).toBe(false);
 });
 
 it('a base has at most 200', async () => {

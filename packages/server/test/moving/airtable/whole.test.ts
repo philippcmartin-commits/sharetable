@@ -8,6 +8,7 @@ import { TOKEN } from './fake.ts';
 import type { FakeRecord } from './fake.ts';
 import { allFiles, importing } from './office.ts';
 import type { ImportOffice } from './office.ts';
+import { readHeld } from '../../readHeld.ts';
 
 const base = inventedBase();
 let o: ImportOffice;
@@ -145,11 +146,11 @@ describe('Airtable', () => {
 });
 
 describe('the token', () => {
-  it('is nowhere on the disk, and nothing of the work is left there', () => {
+  it('is nowhere on the disk, and nothing of the work is left there', async () => {
     const secret = TOKEN.split('.')[1]!;
     const files = allFiles(o.folder).filter((path) => !path.endsWith('lock'));
     expect(files.length).toBeGreaterThan(4);
-    for (const path of files) expect(readFileSync(path).includes(secret), path).toBe(false);
+    for (const path of files) expect((await readHeld(path)).includes(secret), path).toBe(false);
     expect(readdirSync(join(o.folder, 'moving'))).toEqual([]);
   });
   it('is in no answer', async () => {

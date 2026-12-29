@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { constants } from 'node:os';
 import { join } from 'node:path';
 import type { RunView } from '@toastable/shared';
@@ -7,6 +7,7 @@ import { script } from '../scripts/world.ts';
 import { web } from '../scripts/web.ts';
 import { office } from './office.ts';
 import type { Office } from './office.ts';
+import { readHeld } from '../readHeld.ts';
 
 /* Whole automations with a script, in the real runner and through the API only. Data is invented. */
 
@@ -88,6 +89,6 @@ it('I a script with a secret and fetch: only the allowed server, the secret in n
   expect(closed.connections()).toBe(0);
 
   const answers = JSON.stringify([await Promise.all((await o.runs()).map(({ id }) => o.run(id))), await o.must('ada', 'GET', '/audit'), await o.must('ada', 'GET', '/me/inbox')]);
-  const files = readdirSync(o.folder, { recursive: true }).map((name) => join(o.folder, String(name))).filter((path) => statSync(path).isFile() && !path.endsWith('lock')).map((path) => readFileSync(path, 'latin1')).join('\n');
+  const files = (await Promise.all(readdirSync(o.folder, { recursive: true }).map((name) => join(o.folder, String(name))).filter((path) => statSync(path).isFile() && !path.endsWith('lock')).map(readHeld))).map((file) => file.toString('latin1')).join('\n');
   for (const form of [SECRET, btoa(SECRET), encodeURIComponent(SECRET)]) { expect(answers).not.toContain(form); expect(files).not.toContain(form); }
 }, 60_000);

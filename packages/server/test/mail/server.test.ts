@@ -1,9 +1,10 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { hourly } from '../../src/app/jobs.ts';
 import { certificateFor } from './certificate.ts';
 import { MINUTE, office } from './office.ts';
+import { readHeld } from '../readHeld.ts';
 
 const DAY = 24 * 60 * MINUTE;
 
@@ -20,7 +21,7 @@ describe('the mail server in the settings', () => {
     await o.must(o.ada, 'POST', '/mail-server/test');
     const audit = JSON.stringify(await o.must(o.ada, 'GET', '/audit'));
     expect(audit).toContain('setMailServer');
-    const files = readdirSync(o.folder, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => readFileSync(join(entry.parentPath, entry.name)));
+    const files = await Promise.all(readdirSync(o.folder, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => readHeld(join(entry.parentPath, entry.name))));
     expect(files.length).toBeGreaterThan(2);
     for (const text of [password, Buffer.from(password).toString('base64')]) expect([audit.includes(text), files.some((file) => file.includes(text))]).toEqual([false, false]);
   });
