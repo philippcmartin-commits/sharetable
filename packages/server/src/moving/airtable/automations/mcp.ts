@@ -31,7 +31,7 @@ export class AirtableAutomations {
   }
   async #open(): Promise<Readonly<Record<string, string>>> {
     let session: string | undefined;
-    const result = await this.#ask('initialize', { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'ShareTable', version: '1' } }, {}, (headers) => { session = [headers['mcp-session-id']].flat()[0]; });
+    const result = await this.#ask('initialize', { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'Toastable', version: '1' } }, {}, (headers) => { session = [headers['mcp-session-id']].flat()[0]; });
     const headers = { 'mcp-protocol-version': textAt(result, 'protocolVersion') ?? PROTOCOL, ...(session === undefined ? {} : { 'mcp-session-id': session }) };
     // Answered with nothing at all, which the client can't tell from a broken answer. Servers that need it have it by then.
     try { await this.#web.json(this.#address, { body: { jsonrpc: '2.0', method: 'notifications/initialized' }, headers, isAnswer: () => true, patienceSeconds: 0 }); } catch (error) {

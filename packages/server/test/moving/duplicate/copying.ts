@@ -1,4 +1,4 @@
-import type { Id, MoveState } from '@sharetable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { vi } from 'vitest';
 import { CopiedFiles } from '../../../src/data/moving/duplicate/files.ts';
 import type { Studio } from '../../pages/studio.ts';

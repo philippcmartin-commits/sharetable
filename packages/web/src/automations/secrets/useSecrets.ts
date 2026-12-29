@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { Id, SecretSummary } from '@sharetable/shared';
+import type { Id, SecretSummary } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { useLoad } from '../../parts/useLoad.ts';
 import { live } from '../../state/live.ts';

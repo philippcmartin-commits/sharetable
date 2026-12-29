@@ -1,5 +1,5 @@
 import { afterAll, afterEach } from 'vitest';
-import type { BaserowLook, MoveState } from '@sharetable/shared';
+import type { BaserowLook, MoveState } from '@toastable/shared';
 import type { Browser } from '../../app/client.ts';
 import { firstAdmin, startIn, dataFolder } from '../../app/client.ts';
 import { wizard } from '../files/importing.ts';
@@ -10,7 +10,7 @@ import type { Invented, InventedServer } from './invented.ts';
 export const BY_TOKEN = { kind: 'token', token: TOKEN } as const;
 export const SIGNED_IN = { kind: 'password', ...ACCOUNT } as const;
 
-/** One ShareTable for the whole file, whose waiting takes no time. */
+/** One Toastable for the whole file, whose waiting takes no time. */
 export async function place(options: Parameters<typeof startIn>[1] = {}) {
   const data = dataFolder();
   const running = await startIn(data, { reading: { clock: quickClock() }, ...options });

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { refused } from '../automationApi/office.ts';
 import { dashboard, list, overview, source, studio, when } from './studio.ts';
 import type { Studio } from './studio.ts';

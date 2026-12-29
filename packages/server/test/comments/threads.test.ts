@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_COMMENT_VERSIONS, MAX_MENTIONS, newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { MAX_COMMENT_VERSIONS, MAX_MENTIONS, newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { forgetRemovedComments } from '../../src/data/comments/cleanUp.ts';
 import { commentVersions, listComments } from '../../src/data/comments/read.ts';
 import { editComment, removeComment, removeCommentOfOther, resolveComment } from '../../src/data/comments/write.ts';

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AutomationDraft, AutomationView } from '@sharetable/shared';
+import type { AutomationDraft, AutomationView } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { OpenAutomation } from '../../src/automations/draft/OpenAutomation.ts';
 import { sameContent } from '../../src/drafts/sameContent.ts';

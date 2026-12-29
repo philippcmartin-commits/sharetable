@@ -15,6 +15,6 @@ export const pageRoutes: Routes = { '/open-page': { post: (context, { form: give
   const page = given.get('page') ?? '';
   const path = isBase(page) ? `/${page}/snapshots` : Object.hasOwn(PAGES, page) ? PAGES[page] : undefined;
   if (!context.place.isInstalled || path === undefined) return { to: '/home' };
-  context.work.start(phrase('Opening ShareTable'), phrase('This takes a moment.'), () => openHere(context, false, path));
+  context.work.start(phrase('Opening Toastable'), phrase('This takes a moment.'), () => openHere(context, false, path));
   return { to: '/working' };
 } } };

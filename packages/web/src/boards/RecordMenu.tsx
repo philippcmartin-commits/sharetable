@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, TableDescription } from '@toastable/shared';
 import { Menu } from '../parts/Menu.tsx';
 import type { MenuItem } from '../parts/Menu.tsx';
 import { whyNoDelete } from '../syncs/signs.ts';

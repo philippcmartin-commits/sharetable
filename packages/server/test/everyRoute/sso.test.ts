@@ -1,17 +1,17 @@
-import { newId } from '@sharetable/shared';
-import type { Id, SsoRouteName } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, SsoRouteName } from '@toastable/shared';
 import type { ActorName, Site } from './cast.ts';
 import { everyRoute, installation, open, own } from './matrix.ts';
 import type { Case } from './matrix.ts';
 
 /** Nothing answers there, so whoever gets through gets "conflict" or "invalidValue". What happens with a provider that answers is in `test/sso`. */
-const input = { name: 'Company', issuer: 'https://127.0.0.1:1', clientId: 'sharetable', ownNetwork: true, byAddress: false, domains: [], makesAccounts: false, confirmsAddresses: false, checksSecondFactor: false };
+const input = { name: 'Company', issuer: 'https://127.0.0.1:1', clientId: 'toastable', ownNetwork: true, byAddress: false, domains: [], makesAccounts: false, confirmsAddresses: false, checksSecondFactor: false };
 
 /** A provider, and an account there for whoever asks. */
 function connected({ db, as, t }: Site, actor: ActorName): { providerId: Id<'provider'>; tieId: Id<'tie'> } {
   const [providerId, tieId] = [newId('provider'), newId('tie')];
   db.exec('DELETE FROM sso_providers');
-  db.prepare("INSERT INTO sso_providers VALUES (?, 'Company', 'https://127.0.0.1:1', 'sharetable', ?, 1, 0, '[]', 0, 0, 0, 1, 't')").run(providerId, 'v1.AAAA.AAAA.AAAA');
+  db.prepare("INSERT INTO sso_providers VALUES (?, 'Company', 'https://127.0.0.1:1', 'toastable', ?, 1, 0, '[]', 0, 0, 0, 1, 't')").run(providerId, 'v1.AAAA.AAAA.AAAA');
   const person = { readToken: t.people.owner, writeToken: t.people.owner, otherToken: t.people.boss, tableToken: t.people.owner, besideToken: t.people.owner, stranger: t.people.neutral }[actor as string] ?? t.people[actor];
   db.prepare("INSERT INTO sso_ties VALUES (?, ?, 'number-1', ?, NULL, 'self', 't', NULL)").run(tieId, providerId, person);
   db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('signInWithProviders', ?)").run(JSON.stringify({ address: as(actor).url, passwordsOff: false }));

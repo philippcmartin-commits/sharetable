@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { missing } from '../structure/request.ts';
 import type { PageRequest } from './building.ts';
 import { buttonsOf, partsOf } from './parts.ts';
@@ -16,5 +16,6 @@ export function buttonOn({ store }: Pick<PageRequest, 'store'>, { interfaceId, p
   const button = buttonsOf(page).find(({ id }) => id === buttonId);
   const tableId = partsOf(page)[0]?.tableId;
   if (!button || !tableId) throw new AppError('notFound', 'This button does not exist');
+  if (!button.automationId) throw new AppError('conflict', 'This button opens something and starts nothing');
   return { tableId, automationId: button.automationId };
 }

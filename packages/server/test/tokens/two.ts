@@ -1,5 +1,5 @@
 import { expect } from 'vitest';
-import type { TokenRight } from '@sharetable/shared';
+import type { TokenRight } from '@toastable/shared';
 import { must, studio } from '../pentest/studio.ts';
 
 export interface Answer { status: number; code: string | undefined; body: any; text: string }

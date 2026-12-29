@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationDraft } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationDraft } from '@toastable/shared';
 import type { OpenAutomation } from '../draft/OpenAutomation.ts';
 import { changeStep, findStep } from '../draft/tree.ts';
 import type { StepId } from '../draft/tree.ts';

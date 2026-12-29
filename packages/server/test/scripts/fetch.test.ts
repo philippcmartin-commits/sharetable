@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { brotliCompressSync, constants, deflateRawSync, deflateSync, gzipSync } from 'node:zlib';
-import { DEFAULT_SCRIPT_LIMITS } from '@sharetable/shared';
+import { DEFAULT_SCRIPT_LIMITS } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { certificateFor } from '../mail/certificate.ts';
 import { pause } from './world.ts';

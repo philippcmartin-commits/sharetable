@@ -1,4 +1,4 @@
-import type { Id, Step, Trigger } from '@sharetable/shared';
+import type { Id, Step, Trigger } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { updateRecords } from '../../src/data/records/write.ts';
 import { p, t, tables } from '../records/fixture.ts';

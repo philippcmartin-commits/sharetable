@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { NetworkAnswer, NetworkInput } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { NetworkAnswer, NetworkInput } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { FormError } from '../parts/FormError.tsx';
@@ -16,8 +16,8 @@ import { useNetwork } from './useNetwork.ts';
 import styles from './Network.module.css';
 
 const KINDS: readonly { kind: NetworkForm['kind']; title: string; text: string }[] = [
-  { kind: 'off', title: t('Only this computer'), text: t('Nobody else can reach ShareTable, whatever address they try.') },
-  { kind: 'certificate', title: t('Devices in the same network'), text: t('Over HTTPS with a certificate that ShareTable makes. Each device has to install it once. Also right for a private network (VPN) such as Tailscale.') },
+  { kind: 'off', title: t('Only this computer'), text: t('Nobody else can reach Toastable, whatever address they try.') },
+  { kind: 'certificate', title: t('Devices in the same network'), text: t('Over HTTPS with a certificate that Toastable makes. Each device has to install it once. Also right for a private network (VPN) such as Tailscale.') },
   { kind: 'proxy', title: t('Through a program in front'), text: t('For a server on the internet. A program like Caddy or nginx has the real certificate and passes everything on. Only that program can connect.') },
 ];
 
@@ -37,7 +37,7 @@ function Form({ first }: { first: NetworkAnswer }) {
   const edit = (patch: Partial<NetworkForm>): void => { setForm((before) => ({ ...before, ...patch })); };
   const send = async (input: NetworkInput): Promise<void> => {
     setForm(formOf((await set(input)).network));
-    say(input.kind === 'off' ? t('Only this computer can reach ShareTable now.') : t('Saved.'));
+    say(input.kind === 'off' ? t('Only this computer can reach Toastable now.') : t('Saved.'));
   };
   const wanted = inputOf(form);
   const { busy, submit, error, errorAt } = useSubmit(async () => { if (wanted) await send(wanted); });
@@ -46,7 +46,7 @@ function Form({ first }: { first: NetworkAnswer }) {
       <h2>{t('Network')}</h2>
       <form className={styles['form']} noValidate onSubmit={(event) => { event.preventDefault(); submit(); }}>
         <fieldset className={styles['kinds']}>
-          <legend>{t('Who can reach ShareTable')}</legend>
+          <legend>{t('Who can reach Toastable')}</legend>
           {KINDS.map(({ kind, title, text }) => (
             <label key={kind} className={styles['kind']}>
               <input type="radio" name="kind" checked={form.kind === kind} onChange={() => { edit({ kind }); }} />

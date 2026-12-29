@@ -1,6 +1,6 @@
 import { FIELD_NAMES } from '../fields/fieldTypes.ts';
-import { IMPORT_TYPES, t } from '@sharetable/shared';
-import type { FieldType, ImportType } from '@sharetable/shared';
+import { IMPORT_TYPES, t } from '@toastable/shared';
+import type { FieldType, ImportType } from '@toastable/shared';
 import { Select } from '../parts/Select.tsx';
 import { NAMING_IMPORT_TYPES, fixNamingType } from './columns.ts';
 import type { NewColumn } from './columns.ts';

@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, IdKind, Scope, ScopedPermission } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, IdKind, Scope, ScopedPermission } from '@toastable/shared';
 import type { RoleGrant, RoleRef, RulePrincipal } from '../data/access/rows.ts';
 import type { AccessStore } from '../data/access/store.ts';
 import type { SealedRights } from '../data/moving/snapshots/sealedRights.ts';

@@ -1,6 +1,6 @@
 # Architecture
 
-ShareTable is one Node process with one data folder. People use it in the browser. There is no other service. How it gets onto a computer, stays running and is updated: `packages/setup`. If an admin enters a mail server, it sends emails there (`packages/server/src/mail`).
+Toastable is one Node process with one data folder. People use it in the browser. There is no other service. How it gets onto a computer, stays running and is updated: `packages/setup`. If an admin enters a mail server, it sends emails there (`packages/server/src/mail`).
 
 ```
 browser ── HTTP + WebSocket ──► http / live ──► data (the one gate) ──► SQLite file
@@ -31,7 +31,7 @@ browser ── HTTP + WebSocket ──► http / live ──► data (the one ga
 | 005 | [Dependencies](docs/decisions/005-dependencies.md) | What Node already has, licences, sizes |
 | 006 | [Code size and navigation](docs/decisions/006-code-size.md) | Limits, READMEs, reviewers |
 | 007 | [Files](docs/decisions/007-files.md) | Always a download, how long unused files stay, files before their record |
-| 008 | [Open source and AI](docs/decisions/008-open-source-and-ai.md) | MCP server inside ShareTable, with the rights of the token; what to do before publishing |
+| 008 | [Open source and AI](docs/decisions/008-open-source-and-ai.md) | MCP server inside Toastable, with the rights of the token; what to do before publishing |
 | 009 | [Hosting](docs/decisions/009-hosting.md) | One program, one folder; Docker is optional |
 | 010 | [Moving in](docs/decisions/010-moving-in.md) | Import from Airtable, Baserow and others through one format, with a comparison at the end |
 | 011 | [App in the browser](docs/decisions/011-app-in-the-browser.md) | Windows of an open list for big tables, writing, undo, no UI libraries |
@@ -54,8 +54,15 @@ browser ── HTTP + WebSocket ──► http / live ──► data (the one ga
 | 028 | [Invites and new passwords by mail](docs/decisions/028-links-by-mail.md) | When links are mailed, what a stranger can ask for, and who gets none |
 | 029 | [Automations that tell people](docs/decisions/029-automations-tell-people.md) | Who may let an automation send emails, values as text, limits, once, and what a notified person reads |
 | 030 | [Guided setup](docs/decisions/030-guided-setup.md) | One file to double-click, the link to join, the desktop app |
-| 031 | [Sharing interfaces](docs/decisions/031-sharing-interfaces.md) | Inviting to one interface, a link to look at it and who it stays open for, ways to an address on the internet (not built) |
+| 031 | [Sharing interfaces](docs/decisions/031-sharing-interfaces.md) | Inviting to one interface, a link to look at it and who it stays open for, ways to an address on the internet (built in 0.5.0, see [public addresses](docs/guides/public-address.md)) |
+| 032 | [Sharing with people](docs/decisions/032-sharing-with-people.md) | Inviting people to an interface, a base or a workspace |
 | 033 | [Error reports](docs/decisions/033-error-reports.md) | A person sends them with their own mail; what may be in one, and why nothing else can get in |
+| 034 | [Changing something by link](docs/decisions/034-changing-by-link.md) | What people without an account can change, sharing tables in one step, threats and what was decided for each |
+| 035 | [Time zones](docs/decisions/035-time-zones.md) | Which clock a time is shown on, why a synced copy names a zone, and who is asked |
+| 036 | [Buttons and conditions](docs/decisions/036-buttons-and-conditions.md) | What a button may open, and what "show only if" is for people (looks) and for strangers with a link (a right) |
+| 037 | [Looks](docs/decisions/037-looks.md) | Colours, logos and pictures of forms, interfaces and bases, and which files may be one |
+| 038 | [On a rented server](docs/decisions/038-on-a-server.md) | One command that prepares a Linux server, and why the setup only shows the way |
+| 039 | [The name](docs/decisions/039-the-name.md) | Why ShareTable became Toastable, and what stays readable under the old name |
 
 ## Who may import what
 
@@ -75,6 +82,6 @@ Server folders from top to bottom: `app`, `handlers`, `mcp`, `http`, `live`, `up
 | Place | Content |
 |---|---|
 | App folder | Program and its own Node, replaced by updates |
-| Data folder | `sharetable.db`, `encryption.key`, `lock`, `attachments`, `snapshots`, `exports`, `moving` (only while something moves in or out; a start empties it), `backups` (only while a copy is made; the copies are in the folders an admin chose), `logs` |
+| Data folder | `toastable.db`, `encryption.key`, `lock`, `attachments`, `snapshots`, `exports`, `moving` (only while something moves in or out; a start empties it), `backups` (only while a copy is made; the copies are in the folders an admin chose), `logs` |
 
 The two are separate, so an update can never overwrite data.

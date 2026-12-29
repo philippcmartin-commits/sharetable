@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { Expression, Field, Id, Step, TriggerType } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Expression, Field, Id, Step, TriggerType } from '@toastable/shared';
 import { behaviourOf, shownField } from '../cells/context.ts';
 import type { Reach } from './reach.ts';
 

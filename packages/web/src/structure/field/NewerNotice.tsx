@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import type { FieldDraft } from './fieldDraft.ts';
 import styles from './NewerNotice.module.css';

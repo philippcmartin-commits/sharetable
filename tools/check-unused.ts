@@ -34,7 +34,7 @@ function resolve(from: string, asked: string): string | null {
     if (known.has(joined)) return joined;
     return ['.ts', '.tsx', '/index.ts'].map((end) => joined + end).find((p) => known.has(p)) ?? null;
   }
-  if (plain.startsWith('@sharetable/')) {
+  if (plain.startsWith('@toastable/')) {
     const main = mains.get(plain);
     if (main !== undefined) return main;
     const rest = plain.slice(12);
@@ -151,7 +151,7 @@ for (const one of spaces) {
 }
 
 // A re-export does not use a name by itself, it only passes a use on. Names of `packages/shared/src/index.ts`
-// therefore count as used only when somebody imports them from '@sharetable/shared' or from the file itself.
+// therefore count as used only when somebody imports them from '@toastable/shared' or from the file itself.
 for (let changed = true; changed;) {
   changed = false;
   for (const edge of reexports) {

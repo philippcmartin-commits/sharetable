@@ -1,4 +1,4 @@
-import type { AutomationDraft, DraftStep, Id } from '@sharetable/shared';
+import type { AutomationDraft, DraftStep, Id } from '@toastable/shared';
 
 export type StepId = Id<'step'>;
 /** One list of steps: that of the automation itself (`stepId` null), of a branch, or of a repeating group (`branch` null). */

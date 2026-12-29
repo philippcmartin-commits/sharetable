@@ -1,5 +1,5 @@
-import { parcelRecordSchema, phrase } from '@sharetable/shared';
-import type { Id, ParcelRecord, Said, StoredCell } from '@sharetable/shared';
+import { parcelRecordSchema, phrase } from '@toastable/shared';
+import type { Id, ParcelRecord, Said, StoredCell } from '@toastable/shared';
 import { inPassingTransaction } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import { prepared } from '../../memory/statements.ts';

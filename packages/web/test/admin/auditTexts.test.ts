@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { routeList } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { routeList } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { AUDIT_TEXTS, didText, whoText } from '../../src/admin/auditTexts.ts';
 import DE from '../../../words/de/web/admin.json' with { type: 'json' };
 import FR from '../../../words/fr/web/admin.json' with { type: 'json' };

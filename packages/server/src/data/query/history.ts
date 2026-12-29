@@ -1,4 +1,4 @@
-import type { Cause, CellChange, Field, HistoryAnswer, HistoryChange, HistoryEntry, Id, LookupItem, ReadLink, RecordEvent, StoredCell, StoredRecord } from '@sharetable/shared';
+import type { Cause, CellChange, Field, HistoryAnswer, HistoryChange, HistoryEntry, Id, LookupItem, ReadLink, RecordEvent, StoredCell, StoredRecord } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { namedBeside } from '../comments/mentions.ts';
 import type { Gate } from '../gate.ts';
@@ -36,8 +36,9 @@ export async function recordHistory({ store, budget }: Reads, gate: Gate, tableI
       const record = visibleRow(eyes, tableId, recordId);
       const fields = new Map(readableFields(table, access).map((field) => [field.id, field]));
       const since = new Map([...fields.values()].filter((field) => field.type === 'lookup').map((field) => [field.id, definedAfter(store.db, eyes.stage.schema, field.id)]));
-      const rows = prepared(store.db, `SELECT e.seq, e.at, e.kind, e.changes, e.cause, u.name, l.id AS link_id, l.name AS link_name
+      const rows = prepared(store.db, `SELECT e.seq, e.at, e.kind, e.changes, e.cause, u.name, l.id AS link_id, l.name AS link_name, v.name AS view_link_name
         FROM events e LEFT JOIN users u ON u.id = json_extract(e.cause, '$.userId') LEFT JOIN form_links l ON l.id = json_extract(e.subject, '$.formLinkId')
+          LEFT JOIN view_links v ON v.id = json_extract(e.cause, '$.viewLinkId')
         WHERE e.record_id = ? AND e.seq < ? AND e.kind IN (${KINDS}) ORDER BY e.seq DESC LIMIT ?`).all(recordId, from, ROWS_AT_ONCE);
       for (const row of rows) {
         const seq = Number(row['seq']);
@@ -84,6 +85,8 @@ function entryFrom(row: Row, eyes: Eyes, gate: Gate, record: StoredRecord, id: s
   const isTold = row['link_id'] !== null && (permissions.has('form.publishLink') || permissions.has('access.manage'));
   return {
     id, at: String(row['at']), kind, by, via: cause.via === 'clock' ? 'system' : cause.via, ...(by && cause.tokenName !== undefined ? { tokenName: cause.tokenName } : {}), changes: Object.fromEntries(changes),
+    // Whoever only has an interface is a guest here, too, and the name can say whom the link was meant for.
+    ...(cause.via === 'link' && row['view_link_name'] !== null && gate.knowsPeople(eyes.stage.schema.id) ? { viewLink: String(row['view_link_name']) } : {}),
     ...(isTold ? { formLink: { id: row['link_id'] as Id<'formLink'>, name: String(row['link_name']) } } : {}),
   };
 }

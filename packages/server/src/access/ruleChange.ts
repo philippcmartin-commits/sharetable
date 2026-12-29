@@ -1,5 +1,5 @@
-import { asksForUser, isActorOperand, leavesOf } from '@sharetable/shared';
-import type { FilterGroup, Id, RightsChange, Scope } from '@sharetable/shared';
+import { asksForUser, isActorOperand, leavesOf } from '@toastable/shared';
+import type { FilterGroup, Id, RightsChange, Scope } from '@toastable/shared';
 import type { RoleRef } from '../data/access/rows.ts';
 import type { Affected, Side } from './change.ts';
 import type { Reader } from './reader.ts';

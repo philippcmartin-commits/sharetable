@@ -1,4 +1,4 @@
-import type { AiSettingsAnswer } from '@sharetable/shared';
+import type { AiSettingsAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { useLoad } from '../parts/useLoad.ts';
 import { signedInAs } from '../state/session.ts';

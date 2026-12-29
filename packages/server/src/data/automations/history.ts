@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { AutomationDraft, Cause, Id, QueryOf, RunList, RunStatus, RunSummary, RunView, TriggerData } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AutomationDraft, Cause, Id, QueryOf, RunList, RunStatus, RunSummary, RunView, TriggerData } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { nameOf } from '../memory/names.ts';
 import type { Linking } from '../memory/stage.ts';

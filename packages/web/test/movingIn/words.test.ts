@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaserowLook } from '@sharetable/shared';
+import type { BaserowLook } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { COUNTED } from '../../src/moving/arrival/reportTexts.ts';
 import { automationsText, cantStart, commentTime, mayComment, recordTime, tokenProblem } from '../../src/movingIn/airtable/airtableTexts.ts';
@@ -61,13 +61,13 @@ describe('files', () => {
   const zip = [0x50, 0x4b, 3, 4, 9];
   it('are told apart by what they begin with', async () => {
     expect([await kindProblem(file(zip), 'zip'), await kindProblem(file([65, 44, 66]), 'csv'), await kindProblem(file([0x50, 0x4b, 5, 6]), 'zip')]).toEqual([null, null, null]);
-    expect(await kindProblem(file(zip), 'csv')).toBe('This is a ZIP file. Unpack it first, and take a CSV file out of it. For a ZIP file of ShareTable go back and choose that.');
+    expect(await kindProblem(file(zip), 'csv')).toBe('This is a ZIP file. Unpack it first, and take a CSV file out of it. For a ZIP file of Toastable go back and choose that.');
     expect(await kindProblem(file([65, 44, 66]), 'zip')).toContain('not a ZIP file');
     expect(await kindProblem(file([]), 'csv')).toBe('This file is empty.');
     expect(await kindProblem({ size: 3, name: 'a.csv', slice: () => { throw new Error('gone'); } }, 'csv')).toContain('Choose it again');
   });
   it('say what is in them, also with nonsense for a day', () => {
-    expect(fromText({ name: 'Films', from: { program: 'ShareTable', readAt: 'never' } })).toBe('The base “Films”, written by ShareTable.');
+    expect(fromText({ name: 'Films', from: { program: 'Toastable', readAt: 'never' } })).toBe('The base “Films”, written by Toastable.');
     expect(fromText({ name: '', from: { program: '', readAt: '2026-12-01T10:00:00Z' } })).toMatch(/^The base “without a name”, written by an unknown program on .*2026.*\.$/);
     expect(countsIn({ records: 40, tables: 2, files: 0, people: 1 }, COUNTED)).toBe('Tables: 2, Records: 40, People: 1.');
     expect(countsIn({}, COUNTED)).toBe('');

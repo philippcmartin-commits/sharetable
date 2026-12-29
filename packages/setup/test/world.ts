@@ -16,21 +16,21 @@ afterEach(async () => { for (const end of ends.splice(0).reverse()) await end();
 
 export function folder(): string {
   // Windows can name the temp folder in short (`RUNNER~1`), but programs are told its real name.
-  const made = mkdtempSync(join(realpathSync.native(tmpdir()), 'sharetable-setup-'));
+  const made = mkdtempSync(join(realpathSync.native(tmpdir()), 'toastable-setup-'));
   ends.push(() => { rmSync(made, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); });
   return made;
 }
 
-/** The names of real ones, so they are taken for tables of a ShareTable. `note`: what a test looks for. */
+/** The names of real ones, so they are taken for tables of a Toastable. `note`: what a test looks for. */
 const TABLES = 'PRAGMA journal_mode = WAL; PRAGMA synchronous = OFF; CREATE TABLE IF NOT EXISTS settings (a); CREATE TABLE IF NOT EXISTS setup (a); CREATE TABLE IF NOT EXISTS users (a); CREATE TABLE IF NOT EXISTS note (text TEXT)';
 /** Tables in a folder, with something in them that tells them from others. */
 export function makeTables(data: string, text: string): void {
-  const db = new DatabaseSync(join(data, 'sharetable.db'));
+  const db = new DatabaseSync(join(data, 'toastable.db'));
   try { db.exec(TABLES); db.prepare('INSERT INTO note VALUES (?)').run(text); } finally { db.close(); }
 }
 /** What was written into them, one after the other. Of a file that is no database: what is in it. */
 export function textOf(data: string): string {
-  const address = pathToFileURL(join(data, 'sharetable.db'));
+  const address = pathToFileURL(join(data, 'toastable.db'));
   const raw = readFileSync(address, 'utf8');
   if (!raw.startsWith('SQLite format 3')) return raw;
   address.search = 'immutable=1';
@@ -41,12 +41,12 @@ export function textOf(data: string): string {
 /** What a made-up server does when it starts. `data` is its folder, `version` its version. */
 const BEHAVIOUR = {
   good: 'write(version + ";"); running();',
-  /** Harms the data and ends. */ broken: 'writeFileSync(join(data, "sharetable.db"), "harmed"); console.error("the change " + version + " failed"); process.exit(1);',
-  /** Says that it runs, then ends. */ shaky: 'writeFileSync(join(data, "sharetable.db"), "harmed"); running(); setTimeout(() => { console.error("fell over"); process.exit(1); }, 30);',
+  /** Harms the data and ends. */ broken: 'writeFileSync(join(data, "toastable.db"), "harmed"); console.error("the change " + version + " failed"); process.exit(1);',
+  /** Says that it runs, then ends. */ shaky: 'writeFileSync(join(data, "toastable.db"), "harmed"); running(); setTimeout(() => { console.error("fell over"); process.exit(1); }, 30);',
   /** Ends once, then works. */ second: 'const mark = join(data, "tried"); if (!existsSync(mark)) { writeFileSync(mark, ""); process.exit(3); } running();',
   /** Answers like a server without an admin. */ fresh: 'const { createServer } = await import("node:http"); const port = Number(process.argv[process.argv.indexOf("--port") + 1]);'
     + 'write(""); createServer((_, answer) => { answer.end(JSON.stringify({ needed: !existsSync(join(data, "admin")) })); }).listen(port, "127.0.0.1", () => { process.send({ type: "running", url: "http://localhost:" + port, setupCode: "code-for-the-first" }); });',
-  /** Answers, and leaves the tables alone. */ quiet: 'const { createServer } = await import("node:http"); if (!existsSync(join(data, "sharetable.db"))) write("empty"); const port = Number(process.argv[process.argv.indexOf("--port") + 1]);'
+  /** Answers, and leaves the tables alone. */ quiet: 'const { createServer } = await import("node:http"); if (!existsSync(join(data, "toastable.db"))) write("empty"); const port = Number(process.argv[process.argv.indexOf("--port") + 1]);'
     + 'createServer((_, answer) => { answer.end(JSON.stringify({ needed: false })); }).listen(port, "127.0.0.1", () => { process.send({ type: "running", url: "http://localhost:" + port }); });',
   /** Ends at once and changes nothing. */ dead: 'console.error("it can not start"); process.exit(1);',
   /** Says how others get in, once before it runs and once after. */ open: 'process.send({ type: "door", door: { port: 4344, link: "first" } }); running(); setTimeout(() => { process.send({ type: "door", door: { port: 4345, link: "second" } }); }, 1500);',
@@ -66,11 +66,11 @@ export function release(version: string, behaviour: Behaviour): string {
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 const version = ${JSON.stringify(version)};
-if (process.argv.includes('--version')) { console.log('ShareTable ' + version); process.exit(0); }
+if (process.argv.includes('--version')) { console.log('Toastable ' + version); process.exit(0); }
 const data = process.argv[process.argv.indexOf('--data') + 1];
-const write = (text) => { const db = new DatabaseSync(join(data, 'sharetable.db')); db.exec(${JSON.stringify(TABLES)}); db.prepare('INSERT INTO note VALUES (?)').run(text); db.close(); };
+const write = (text) => { const db = new DatabaseSync(join(data, 'toastable.db')); db.exec(${JSON.stringify(TABLES)}); db.prepare('INSERT INTO note VALUES (?)').run(text); db.close(); };
 // One that runs has tables.
-const running = () => { if (!existsSync(join(data, 'sharetable.db'))) write(''); process.send({ type: 'running', url: 'http://localhost:1', setupCode: null }); };
+const running = () => { if (!existsSync(join(data, 'toastable.db'))) write(''); process.send({ type: 'running', url: 'http://localhost:1', setupCode: null }); };
 process.on('message', (message) => { if (message === 'stop') process.exit(0); });
 if (process.argv[2] === 'reset-password') {
   if (process.argv[3] !== 'zoe@example.org') { console.error('No account with this address needs that.'); process.exit(1); }

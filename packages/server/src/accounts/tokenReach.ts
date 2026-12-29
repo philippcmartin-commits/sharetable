@@ -1,5 +1,5 @@
-import { AppError, phrase, TOKEN_RIGHTS } from '@sharetable/shared';
-import type { Actor, ChosenTable, ChosenTableView, Id, Said, TokenReach, TokenRight } from '@sharetable/shared';
+import { AppError, phrase, TOKEN_RIGHTS } from '@toastable/shared';
+import type { Actor, ChosenTable, ChosenTableView, Id, Said, TokenReach, TokenRight } from '@toastable/shared';
 import type { StoredChoice } from '../data/accounts/chosenTables.ts';
 import type { TokenContent } from '../data/accounts/tokens.ts';
 import { missing } from './context.ts';

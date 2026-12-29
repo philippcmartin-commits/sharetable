@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { currentBase, loadBase, openBase } from '../../src/state/places.ts';
 
 const { requests, failures } = vi.hoisted((): { requests: ((name: string) => void)[]; failures: (() => void)[] } => ({ requests: [], failures: [] }));

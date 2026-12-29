@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, Operand, Operator } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, Operand, Operator } from '@toastable/shared';
+import { dayZoneOf } from '../fields/zones.ts';
 import { digitsOf } from '../fields/numerals.ts';
 import { parseNumber } from '../fields/parse.ts';
 import { sourceOf, isMany } from './conditions.ts';
@@ -22,8 +23,8 @@ export function ValueInput({ base, field, operator, kind, value, mayUseMe, onCha
   switch (kind) {
     case 'none': return null;
     case 'checkbox': return <Select label={t('Value')} value={value === false ? 'no' : 'yes'} options={[['yes', t('checked')], ['no', t('not checked')]]} onChange={(next) => { onChange(next === 'yes'); }} />;
-    case 'day': return <DayInput value={value} timeZone={base.timeZone} onChange={onChange} />;
-    case 'period': return <PeriodInput value={value} timeZone={base.timeZone} onChange={onChange} />;
+    case 'day': return <DayInput value={value} timeZone={dayZoneOf(field, base)} onChange={onChange} />;
+    case 'period': return <PeriodInput value={value} timeZone={dayZoneOf(field, base)} onChange={onChange} />;
     case 'options': {
       const source = sourceOf(field, base);
       const options = source.type === 'singleSelect' || source.type === 'multiSelect' ? source.options.options : [];

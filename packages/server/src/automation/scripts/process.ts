@@ -1,8 +1,8 @@
 import { spawn } from 'node:child_process';
 import type { ChildProcessWithoutNullStreams } from 'node:child_process';
 import { constants, setPriority } from 'node:os';
-import { SCRIPT_CUT, SCRIPT_MOST, readMessage } from '@sharetable/shared';
-import type { ToRunner } from '@sharetable/shared';
+import { SCRIPT_CUT, SCRIPT_MOST, readMessage } from '@toastable/shared';
+import type { ToRunner } from '@toastable/shared';
 import { linesOf } from './lines.ts';
 
 /** How to start a runner. */

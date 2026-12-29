@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldDescription, FormQuestion, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, FormQuestion, Id } from '@toastable/shared';
 import { ListEditor } from '../../fields/editors/ListEditor.tsx';
 import { RatingEditor } from '../../fields/editors/RatingEditor.tsx';
 import type { CellEditorProps } from '../../fields/types.ts';

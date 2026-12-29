@@ -1,4 +1,4 @@
-import type { Id, ParcelField } from '@sharetable/shared';
+import type { Id, ParcelField } from '@toastable/shared';
 import type { FieldThere } from '../schema.ts';
 
 /** What the value of a cell is there, and where it goes. */

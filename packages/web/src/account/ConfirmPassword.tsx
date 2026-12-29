@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';

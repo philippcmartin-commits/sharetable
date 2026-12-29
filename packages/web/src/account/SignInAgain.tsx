@@ -1,6 +1,6 @@
 import { useId } from 'react';
-import { t } from '@sharetable/shared';
-import type { SessionInfo } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SessionInfo } from '@toastable/shared';
 import mark from '../look/mark.svg';
 import { Button } from '../parts/Button.tsx';
 import { useModal } from '../parts/useModal.ts';

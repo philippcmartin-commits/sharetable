@@ -1,5 +1,5 @@
-import { list, locale, t, tCount } from '@sharetable/shared';
-import type { Schedule } from '@sharetable/shared';
+import { list, locale, t, tCount } from '@toastable/shared';
+import type { Schedule } from '@toastable/shared';
 import { clockOf, momentOf } from '../../../fields/moments.ts';
 
 type Every = Schedule['every'];

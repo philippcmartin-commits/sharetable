@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FieldDescription, Id, TableDescription } from '@sharetable/shared';
+import type { FieldDescription, Id, TableDescription } from '@toastable/shared';
 import { codeFor, examplesFor } from '../../src/apiPage/examples.ts';
 import type { May } from '../../src/apiPage/examples.ts';
 

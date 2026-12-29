@@ -1,5 +1,5 @@
-import type { AllowedAddresses } from '@sharetable/shared';
-import { setAllowedAddressesSchema } from '@sharetable/shared';
+import type { AllowedAddresses } from '@toastable/shared';
+import { setAllowedAddressesSchema } from '@toastable/shared';
 import { plainHost } from '../data/automations/allowedAddresses.ts';
 import type { Accounts } from './context.ts';
 

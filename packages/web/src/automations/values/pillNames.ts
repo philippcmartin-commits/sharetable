@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Expression, FunctionName } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Expression, FunctionName } from '@toastable/shared';
 import { fieldIn } from '../../fields/look.ts';
 import { STEP_WORDS } from '../steps/stepWords.ts';
 import { HELPERS, unwrapped } from './changes.ts';

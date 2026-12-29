@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { createView, movePlace } from '../../src/data/structure/index.ts';
 import { code, office } from './office.ts';
 import { view } from './workshop.ts';

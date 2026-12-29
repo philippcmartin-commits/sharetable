@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { BackupFolders } from '../admin/BackupFolders.tsx';
 import { BackupNow } from '../admin/BackupNow.tsx';
 import { BackupPassword } from '../admin/BackupPassword.tsx';
@@ -11,11 +11,11 @@ const toBackups = () => <Go to={{ page: 'admin', section: 'backups' }}>{t('More 
 /** The same parts as under "Backups".. */
 export function BackupsStep({ now, show, change }: BackupsNow) {
   const { folders, hasPassword, restored } = now;
-  if (restored) return <><p>{t('This ShareTable came from a backup, and backups wait until somebody says that it is the one to go on with.')}</p><p>{toBackups()}</p></>;
+  if (restored) return <><p>{t('This Toastable came from a backup, and backups wait until somebody says that it is the one to go on with.')}</p><p>{toBackups()}</p></>;
   const isMade = folders.some(({ lastGood }) => lastGood !== null);
   return (
     <>
-      <p>{t('ShareTable makes a copy of everything each night, once it knows where to. If this computer breaks, only a copy on another disk helps, for example on a USB disk or a network drive.')}</p>
+      <p>{t('Toastable makes a copy of everything each night, once it knows where to. If this computer breaks, only a copy on another disk helps, for example on a USB disk or a network drive.')}</p>
       <BackupFolders folders={folders} onChange={(paths) => change({ folders: paths })} />
       <BackupPassword now={now} onChange={(password) => change({ password })} />
       {folders.length > 0 && !isMade && (

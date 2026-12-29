@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { FieldDependencies, Id } from '@sharetable/shared';
+import type { FieldDependencies, Id } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { useLoad } from '../parts/useLoad.ts';
 import { live } from '../state/live.ts';

@@ -1,4 +1,4 @@
-import type { Field, Id, ReadCell, ScriptCalls, ScriptRecord, StoredRecord } from '@sharetable/shared';
+import type { Field, Id, ReadCell, ScriptCalls, ScriptRecord, StoredRecord } from '@toastable/shared';
 import { compareKeys, sortKey } from '../cells/compare.ts';
 import { cellText } from '../cells/text.ts';
 import { readCell } from '../cells/read.ts';

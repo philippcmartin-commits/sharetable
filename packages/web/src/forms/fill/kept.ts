@@ -1,4 +1,4 @@
-import type { FormView } from '@sharetable/shared';
+import type { FormView } from '@toastable/shared';
 import { Filling } from './Filling.ts';
 import type { FormWay } from './way.ts';
 

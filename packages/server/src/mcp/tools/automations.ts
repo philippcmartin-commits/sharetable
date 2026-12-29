@@ -1,4 +1,4 @@
-import type { AutomationSummary, AutomationView, RunSummary } from '@sharetable/shared';
+import type { AutomationSummary, AutomationView, RunSummary } from '@toastable/shared';
 import { shortTexts, withoutEmpty } from '../saying.ts';
 import { tool } from '../tool.ts';
 import type { Said, Tool } from '../tool.ts';

@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { RunStatus, RunSummary, StepStatus } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { RunStatus, RunSummary, StepStatus } from '@toastable/shared';
 import type { IconName } from '../../parts/Icon.tsx';
 
 /** How something went: always a word and a picture, the colour only adds to them. */

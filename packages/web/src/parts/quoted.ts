@@ -1,4 +1,4 @@
-import { list, t } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
 
 /** One name in the quotes of the language. */
 export const quoted = (name: string): string => t('"{name}"', { name });

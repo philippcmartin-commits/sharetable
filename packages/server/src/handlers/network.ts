@@ -1,4 +1,4 @@
-import type { NetworkAnswer } from '@sharetable/shared';
+import type { NetworkAnswer } from '@toastable/shared';
 import type { HandlerInput, Handlers } from '../http/server.ts';
 import { requireNetworkRight, setNetwork } from '../network/settings.ts';
 import type { NetworkContext } from '../network/settings.ts';

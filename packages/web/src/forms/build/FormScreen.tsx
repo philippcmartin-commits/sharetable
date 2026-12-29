@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { list, t } from '@sharetable/shared';
-import type { BaseDescription, TableDescription, ViewConfig, ViewDescription } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { BaseDescription, TableDescription, ViewConfig, ViewDescription } from '@toastable/shared';
 import { messageOf } from '../../api/ApiError.ts';
 import { Button } from '../../parts/Button.tsx';
 import { Loading } from '../../parts/Loading.tsx';
+import { usePlain } from '../../state/plain.ts';
 import { useStore } from '../../state/store.ts';
 import { LOCKED, may, mayChangeView } from '../../structure/rights.ts';
 import { ViewDraft, maySave } from '../../table/ViewDraft.ts';
@@ -30,7 +31,9 @@ export default function FormScreen(props: Props) {
     </>
   );
 }
-const Bar = ({ table, view, children }: Pick<Props, 'table' | 'view'> & { children: ReactNode }) => <header className={styles['bar']}><h1>{table.name}<span> / {view.name}</span></h1>{children}</header>;
+function Bar({ table, view, children }: Pick<Props, 'table' | 'view'> & { children: ReactNode }) {
+  return usePlain() ? null : <header className={styles['bar']}><h1>{table.name}<span> / {view.name}</span></h1>{children}</header>;
+}
 
 const MODES = [['build', t('Build')], ['look', t('Look at it')], ['fill', t('Fill in')]] as const;
 function Building({ base, table, view, saved }: Props) {
@@ -40,7 +43,8 @@ function Building({ base, table, view, saved }: Props) {
   const { config, isChanged, error } = useStore(draft.state);
   const [wanted, setMode] = useState<(typeof MODES)[number][0]>('build');
   // What the server refused has to be put right first.
-  const mode = error === null ? wanted : 'build';
+  const isPlain = usePlain();
+  const mode = isPlain ? 'fill' : error === null ? wanted : 'build';
   const { leftOut } = byLink(config, table, base);
   return (
     <>

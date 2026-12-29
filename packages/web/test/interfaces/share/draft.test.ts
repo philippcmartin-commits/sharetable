@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CoveredTable, FilterGroup, Id, SharingAnswer } from '@sharetable/shared';
+import type { CoveredTable, FilterGroup, Id, SharingAnswer } from '@toastable/shared';
 import { EMPTY, choicesOf, gapOf, planOf, shareBody, withGroup } from '../../../src/interfaces/share/draft.ts';
 import type { Draft } from '../../../src/interfaces/share/draft.ts';
 

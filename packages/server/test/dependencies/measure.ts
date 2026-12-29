@@ -2,8 +2,8 @@
  * Not a test. Times "Show dependencies" in a large base: node packages/server/test/dependencies/measure.ts
  * 500 fields in 5 tables, 300 views with every column in them, 200 automations with a script, 100 pages with a draft.
  */
-import { newId, pageConfigSchema, viewConfigSchema } from '@sharetable/shared';
-import type { FilterGroup, Id, Permission, TableAccess } from '@sharetable/shared';
+import { newId, pageConfigSchema, viewConfigSchema } from '@toastable/shared';
+import type { FilterGroup, Id, Permission, TableAccess } from '@toastable/shared';
 import { readDependencies } from '../../src/data/dependencies/read.ts';
 import type { Gate } from '../../src/data/gate.ts';
 import { RecordStore } from '../../src/data/records/store.ts';

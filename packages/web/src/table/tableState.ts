@@ -1,4 +1,4 @@
-import type { ListHead } from '@sharetable/shared';
+import type { ListHead } from '@toastable/shared';
 import type { Followed } from './FollowedRecord.ts';
 
 export interface TableState {

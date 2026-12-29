@@ -2,10 +2,10 @@ import { closeSync, copyFileSync, existsSync, fsyncSync, mkdirSync, openSync, re
 import { join } from 'node:path';
 import { lockFile } from '../../server/src/db/lock.ts';
 import { Refusal } from './refusal.ts';
-import { COMPLETE, COPIES, DATABASE, WAITING } from './tables.ts';
+import { COMPLETE, COPIES, DATABASE, FORMER, WAITING } from './tables.ts';
 
 /** What an update may change. Files that people uploaded never change, so they stay where they are. */
-const PARTS = [DATABASE, WAITING, 'encryption.key'];
+const PARTS = [DATABASE, WAITING, FORMER, `${FORMER}-wal`, 'encryption.key'];
 const KEPT = 2;
 /** Named after the version from before. The others are of a repair or an installation, and stay until somebody deletes them. */
 const isOfUpdate = (name: string): boolean => /^\d/.test(name);
@@ -57,9 +57,12 @@ export function putBack(data: string, name: string): void {
     const arriving = PARTS.filter((part) => existsSync(join(folder, part)));
     for (const part of arriving) copySafely(join(folder, part), join(data, `${part}.back`));
     // What waits beside a database belongs to that database only. With another one it would damage it.
-    for (const rest of [WAITING, `${DATABASE}-shm`]) rmSync(join(data, rest), { force: true });
-    for (const part of arriving.filter((one) => one !== WAITING)) renameSync(join(data, `${part}.back`), join(data, part));
-    if (arriving.includes(WAITING)) renameSync(join(data, `${WAITING}.back`), join(data, WAITING));
+    for (const rest of [WAITING, `${DATABASE}-shm`, `${FORMER}-wal`, `${FORMER}-shm`]) rmSync(join(data, rest), { force: true });
+    const waits = (part: string): boolean => part.endsWith('-wal');
+    for (const part of arriving.filter((one) => !waits(one))) renameSync(join(data, `${part}.back`), join(data, part));
+    // The new version has given the tables another name. The older one goes on with its own, and only one of the two may stay.
+    if (arriving.includes(FORMER)) rmSync(join(data, DATABASE), { force: true });
+    for (const part of arriving.filter(waits)) renameSync(join(data, `${part}.back`), join(data, part));
   });
 }
 

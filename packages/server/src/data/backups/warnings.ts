@@ -1,4 +1,4 @@
-import type { Id, InboxWarning, ServerWarning } from '@sharetable/shared';
+import type { Id, InboxWarning, ServerWarning } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import { prepared } from '../memory/statements.ts';
 import type { RecordStore } from '../records/store.ts';

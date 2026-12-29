@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { FilterGroup, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FilterGroup, Id } from '@toastable/shared';
 import { dashboard, list, overview, source, studio, when } from '../pages/studio.ts';
 
 type FieldId = Id<'field'>;
@@ -47,6 +47,7 @@ export async function fullBase() {
   await add('moving', 'formula', { formula: 'IF(NOW() > 0, "later", "never")' });
   await add('autonumber', 'autonumber');
   await add('button', 'button', { label: 'Go', color: 'blue', automationId: null });
+  await add('opening', 'button', { label: 'Map', color: 'green', automationId: null, address: { formula: `"https://maps.example/?q=" & ENCODE_URL_COMPONENT({${name}})` } });
   await add('createdTime', 'createdTime', { withTime: true });
   await add('modifiedTime', 'modifiedTime', { withTime: true, watchedFieldIds: [f['number']] });
   await add('createdBy', 'createdBy');
@@ -78,7 +79,8 @@ export async function fullBase() {
   const question = (fieldId: string, more: object = {}) => ({ fieldId, required: false, showIf: null, linkChoices: null, ...more });
   const asked = { title: 'Tell us', intro: 'Hello', thanks: 'Thank you', fields: [question(name, { required: true }), question(of('singleSelect'), { showIf: when(name, 'isNotEmpty') }), question(of('link'), { linkChoices: when(s.name, 'contains', 'o') }), question(of('checkbox'), { asked: false, defaultValue: true })] };
   const views = {
-    grid: await view('Grid', config('grid', { filter: linked, sort: [{ fieldId: of('number'), direction: 'desc' }], group: [{ fieldId: of('singleSelect'), direction: 'asc' }], rowHeight: 'tall', color: { by: 'option', fieldId: of('singleSelect') }, fields: [{ fieldId: name, hidden: false, width: 300 }, { fieldId: of('number'), hidden: true, summary: 'sum' }] }), { locked: true }),
+    grid: await view('Grid', config('grid', { filter: linked, sort: [{ fieldId: of('number'), direction: 'desc' }], group: [{ fieldId: of('singleSelect'), direction: 'asc' }], rowHeight: 'tall', color: { by: 'option', fieldId: of('singleSelect') },
+      fields: [{ fieldId: name, hidden: false, width: 300 }, { fieldId: of('number'), hidden: true, summary: 'sum' }, { fieldId: of('date'), hidden: false, showIf: linked }] }), { locked: true }),
     kanban: await view('Board', config('kanban', { stackFieldId: of('singleSelect'), coverFieldId: of('attachment') })),
     calendar: await view('Calendar', config('calendar', { startFieldId: of('date'), endFieldId: of('until') })),
     gallery: await view('Gallery', config('gallery', { coverFieldId: of('attachment'), color: { by: 'conditions', rules: [{ filter: when(of('number'), 'gt', 1), color: 'red' }] } })),
@@ -128,7 +130,7 @@ export async function fullBase() {
   const more = (extra: object = {}) => source(things, shown, { detailPageId: detail, filter: when(of('singleSelect'), 'is', red.id), ...extra });
   const chart = { kind: 'chart', shape: 'bar', groupBy: of('date'), splitBy: of('singleSelect'), interval: 'month', order: 'group', source: source(things, shown), measure: { how: 'sum', fieldId: of('number') } };
   const pages = [detail,
-    await s.page(list(more({ allowCreate: true }), { buttons: button, userFilters: [of('singleSelect')], color: { by: 'option', fieldId: of('singleSelect') } }), 'List'),
+    await s.page(list(more({ allowCreate: true }), { buttons: [...button, { id: 'look', label: 'Look', address: { formula: `"https://example.com/" & {${name}}`, timeZone: 'Europe/Berlin' } }, { id: 'open', label: 'Open', pageId: detail }], userFilters: [of('singleSelect')], color: { by: 'option', fieldId: of('singleSelect') } }), 'List'),
     await s.page(list(more(), { layout: { as: 'kanban', stackFieldId: of('singleSelect'), coverFieldId: of('attachment') } }), 'Board'),
     await s.page(list(more(), { layout: { as: 'calendar', startFieldId: of('date'), endFieldId: of('until') } }), 'Calendar'),
     await s.page(list(more(), { layout: { as: 'gallery', coverFieldId: null } }), 'Gallery'),

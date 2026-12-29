@@ -1,4 +1,4 @@
-import { FRAME_LIMITS } from '@sharetable/shared';
+import { FRAME_LIMITS } from '@toastable/shared';
 import type { Linked } from '../builtIn.ts';
 import { say } from './port.ts';
 

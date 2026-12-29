@@ -111,9 +111,9 @@ const TRANSLATED: { [T in FieldType]: (options: Options<T>, around: Around) => P
   },
   autonumber: () => plain('autoNumber'),
   button: () => plain('button'),
-  createdTime: ({ withTime }, { timeZone }) => ({ type: 'createdTime', options: { result: moment(withTime, timeZone) } }),
-  modifiedTime: ({ withTime, watchedFieldIds }, { timeZone }) =>
-    ({ type: 'lastModifiedTime', options: { isValid: true, referencedFieldIds: watchedFieldIds ?? [], result: moment(withTime, timeZone) } }),
+  createdTime: ({ withTime, timeZone }, others) => ({ type: 'createdTime', options: { result: moment(withTime, timeZone ?? others.timeZone) } }),
+  modifiedTime: ({ withTime, watchedFieldIds, timeZone }, others) =>
+    ({ type: 'lastModifiedTime', options: { isValid: true, referencedFieldIds: watchedFieldIds ?? [], result: moment(withTime, timeZone ?? others.timeZone) } }),
   createdBy: () => plain('createdBy'),
   modifiedBy: () => plain('lastModifiedBy'),
 };

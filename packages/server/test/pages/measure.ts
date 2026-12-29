@@ -2,8 +2,8 @@
  * Not a test. Times the numbers and charts of a dashboard: node packages/server/test/pages/measure.ts
  * 50,000 records with a select, two numbers, a moment, a text and a link to 1,000 clients.
  */
-import { newId, pageConfigSchema } from '@sharetable/shared';
-import type { FilterGroup, Id, TableAccess } from '@sharetable/shared';
+import { newId, pageConfigSchema } from '@toastable/shared';
+import type { FilterGroup, Id, TableAccess } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import { readItem } from '../../src/data/pages/item.ts';
 import { RecordStore } from '../../src/data/records/store.ts';

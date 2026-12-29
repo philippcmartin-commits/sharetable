@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { spoken, toldLeft } from '@sharetable/shared';
+import { spoken, toldLeft } from '@toastable/shared';
 import { Leftovers } from '../../src/data/moving/parcel/left.ts';
 import { inLanguage } from '../../src/language/inLanguage.ts';
 import { sentences } from '../../src/language/said.ts';

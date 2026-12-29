@@ -8,7 +8,7 @@ import type { madeUpSystem } from '../world.ts';
 import { makeTables, release, textOf } from '../world.ts';
 import { Visitor, freshSetting, madeUpComputer } from './world.ts';
 
-it('makes a ShareTable for one person: three questions, then the account of the first admin', async () => {
+it('makes a Toastable for one person: three questions, then the account of the first admin', async () => {
   const { setting, place, computer, known, data } = freshSetting();
   const zoe = await new Visitor(setting).go('/');
   expect(zoe.title).toBe('What do you want to do?');
@@ -44,7 +44,7 @@ it.each(['refused', 'skipped'])('goes on when the firewall stays closed: %s', as
   await zoe.send('/data', { folder: data, autostart: 'yes' });
   await zoe.send('/firewall', { do: how === 'refused' ? 'allow' : 'skip' });
   expect([zoe.path, zoe.title]).toEqual(['/firewall-closed', 'The firewall is still closed']);
-  expect(zoe.text).toContain('netsh advfirewall firewall add rule name=ShareTable-41343 dir=in action=allow protocol=TCP localport=41343 profile=private');
+  expect(zoe.text).toContain('netsh advfirewall firewall add rule name=Toastable-41343 dir=in action=allow protocol=TCP localport=41343 profile=private');
   expect(computer.asked.filter((one) => one.startsWith('open'))).toHaveLength(how === 'refused' ? 1 : 0);
   await zoe.send('/finish');
   expect(zoe.gone).toMatch(/\/setup\?for=always#/);
@@ -94,10 +94,10 @@ it('says at once why a folder is no good, and what to do', async () => {
   expect(zoe.page).not.toContain('<script>alert');
   expect(existsSync(place.folder)).toBe(false);
   mkdirSync(data);
-  writeFileSync(join(data, 'sharetable.db'), '');
+  writeFileSync(join(data, 'toastable.db'), '');
   expect((await zoe.send('/data', { folder: data })).text).toContain('damaged or empty');
   expect(existsSync(place.folder)).toBe(false);
-  rmSync(join(data, 'sharetable.db'));
+  rmSync(join(data, 'toastable.db'));
   // Tables from before are gone on with, and the person is told.
   makeTables(data, '');
   expect((await zoe.go('/data')).text).toContain('tables from before');
@@ -121,7 +121,7 @@ it('says when it does not start, and shows the way on', async () => {
   expect(zoe.text).toContain('Restart the computer');
   expect(zoe.text).toContain('the change 1.0.0 failed');
   // What was said to the person is gone once something else is done.
-  expect((await zoe.go('/')).title).toBe('ShareTable is on this computer already');
+  expect((await zoe.go('/')).title).toBe('Toastable is on this computer already');
 });
 it('has a way in and another try when the first start fails, also with another folder, until it has run', async () => {
   const { setting, here, place, computer, data } = freshSetting({ behaviour: 'broken' });

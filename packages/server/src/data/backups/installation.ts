@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { reason } from '../automations/reasons.ts';
 import { prepared } from '../memory/statements.ts';

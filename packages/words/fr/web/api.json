@@ -4,5 +4,6 @@
   "Something went wrong.": "Une erreur s’est produite.",
   "You are not signed in any more.": "Votre session est terminée.",
   "The server cannot be reached.": "Le serveur est injoignable.",
-  "This isn't possible with a link.": "Ce n’est pas possible avec un lien."
+  "This isn't possible with a link.": "Ce n’est pas possible avec un lien.",
+  "This record was changed since you opened it.": "Cet enregistrement a été modifié depuis que vous l’avez ouvert."
 }

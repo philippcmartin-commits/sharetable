@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:net';
 import type { AddressInfo } from 'node:net';
 import { createRequire } from 'node:module';
@@ -171,9 +172,9 @@ it('the process around may read only its own program, and nothing else', () => {
   const probe = `
     const { readFileSync, writeFileSync } = require('fs'); const out = {};
     const attempt = (name, run) => { try { run(); out[name] = 'possible'; } catch (error) { out[name] = error.code; } };
-    attempt('own', () => readFileSync(${JSON.stringify(new URL('../src/main.ts', import.meta.url))}.replace('file:///', '')));
-    attempt('project', () => readFileSync(${JSON.stringify(new URL('../../../package.json', import.meta.url))}.replace('file:///', '')));
-    attempt('shared', () => readFileSync(${JSON.stringify(new URL('../../shared/package.json', import.meta.url))}.replace('file:///', '')));
+    attempt('own', () => readFileSync(${JSON.stringify(fileURLToPath(new URL('../src/main.ts', import.meta.url)))}));
+    attempt('project', () => readFileSync(${JSON.stringify(fileURLToPath(new URL('../../../package.json', import.meta.url)))}));
+    attempt('shared', () => readFileSync(${JSON.stringify(fileURLToPath(new URL('../../shared/package.json', import.meta.url)))}));
     attempt('write', () => writeFileSync('x.txt', ''));
     attempt('program', () => require('child_process').spawnSync('whoami'));
     attempt('worker', () => new (require('worker_threads').Worker)('1', { eval: true }));

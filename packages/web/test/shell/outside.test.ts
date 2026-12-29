@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { WorkspaceSummary } from '@sharetable/shared';
+import type { WorkspaceSummary } from '@toastable/shared';
 import { isOutside, onlyBase } from '../../src/shell/outside.ts';
 
 const base = (id: string, onlyInterfaces = false) => ({ id, name: '', ...(onlyInterfaces ? { onlyInterfaces } : {}) });

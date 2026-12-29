@@ -21,7 +21,8 @@ interface StoredCells {
   url: string; email: string; phone: string;
   link: Id<'record'>[];
   lookup: LookupItem[]; rollup: Scalar | CellError; count: number; formula: Scalar | Scalar[] | CellError;
-  autonumber: number; button: never;
+  autonumber: number;
+  /** Only of one that opens an address. */ button: string | CellError;
   createdTime: string; modifiedTime: string; createdBy: Id<'user'>; modifiedBy: Id<'user'>;
 }
 

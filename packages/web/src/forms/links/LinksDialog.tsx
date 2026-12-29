@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { FormLinkView, Id } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { FormLinkView, Id } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { Button } from '../../parts/Button.tsx';
 import { Dialog } from '../../parts/Dialog.tsx';

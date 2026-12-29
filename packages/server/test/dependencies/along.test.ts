@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DEPENDENCY_LIMITS, newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { DEPENDENCY_LIMITS, newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { create, script } from '../automations/running.ts';
 import { studio, when } from '../pages/studio.ts';
 import type { Studio } from '../pages/studio.ts';

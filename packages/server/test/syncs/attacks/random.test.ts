@@ -1,4 +1,4 @@
-import type { CreatedSync, SyncView } from '@sharetable/shared';
+import type { CreatedSync, SyncView } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { house } from '../house.ts';
 

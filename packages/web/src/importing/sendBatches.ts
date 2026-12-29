@@ -1,4 +1,4 @@
-import { MAX_BATCH, t } from '@sharetable/shared';
+import { MAX_BATCH, t } from '@toastable/shared';
 import { ApiError, messageOf } from '../api/ApiError.ts';
 import type { ImportRow, LeftOutRow } from './columns.ts';
 

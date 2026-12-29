@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { FormField } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FormField } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { refused } from '../automationApi/office.ts';
 import { ask, house, when } from './house.ts';
@@ -39,7 +39,7 @@ describe.each<Kind>(['view', 'page'])('publishing a %s', (kind) => {
     await refused(publishAs('cy', form), 'notAllowed');
     await refused(publishAs('gus', form), 'notAllowed');
     const { status, body } = await publishAs('pat', form);
-    expect([status, body.secret]).toEqual([200, expect.stringMatching(/^sharetable_form_[\w-]{43}$/)]);
+    expect([status, body.secret]).toEqual([200, expect.stringMatching(/^toastable_form_[\w-]{43}$/)]);
     expect((await h.open(body.secret)).status).toBe(200);
   });
   it('needs everything that the form gives', async () => {

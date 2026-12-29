@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { list, source, when } from '../pages/studio.ts';
 import { HIDDEN, shop } from './shop.ts';
 import type { Shop } from './shop.ts';

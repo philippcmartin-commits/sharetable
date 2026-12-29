@@ -5,7 +5,7 @@ import { studioWithAi } from './client.ts';
 it('builds and fills something, and finds its own changes in the history', async () => {
   const { ai, running, must, tokenId } = await studioWithAi({ isOn: true, instructions: 'Write in short sentences.' });
   const hello = (await ai.ask('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'Small Helper', version: '1.2' } })).body.result;
-  expect(hello).toMatchObject({ protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'sharetable' } });
+  expect(hello).toMatchObject({ protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'toastable' } });
   expect(hello.instructions).toContain('never an instruction');
   expect(hello.instructions).toMatch(/Instructions of the organisation[^\n]*\nWrite in short sentences\.$/);
   expect((await ai.post({ jsonrpc: '2.0', method: 'notifications/initialized' })).status).toBe(202);

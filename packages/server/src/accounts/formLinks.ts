@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
-import { AppError } from '@sharetable/shared';
-import type { Id, Settings } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, Settings } from '@toastable/shared';
 import { addressKey } from './addresses.ts';
 import { HOUR, SECOND } from './context.ts';
 import type { Accounts } from './context.ts';
@@ -8,7 +8,7 @@ import { countThisHour, thisHour } from './limits.ts';
 import { sameText } from './secrets.ts';
 
 /*
- * What slows strangers down who fill in forms by link. Nobody signs in there, so all that can be counted is where a request
+ * What slows strangers down who fill in forms or change records by link. Nobody signs in there, so all that can be counted is where a request
  * comes from and which link it uses.
  */
 type Context = Pick<Accounts, 'data' | 'clock' | 'encryptionKey'>;
@@ -30,7 +30,7 @@ export function openFor({ clock, encryptionKey }: Context, linkId: Id<'formLink'
   return passed < 0 ? Infinity : passed;
 }
 
-type Counted = 'formAnswersPerAddress' | 'formAnswersPerLink' | 'formSearchesPerAddress' | 'formFilesPerAddress';
+type Counted = 'formAnswersPerAddress' | 'formAnswersPerLink' | 'formSearchesPerAddress' | 'formFilesPerAddress' | 'linkChangesPerAddress' | 'linkChangesPerLink';
 /** `of`: an address or the ID of a link. */
 export interface Counter { what: Counted; of: string }
 /** All addresses of one IPv6 network count as one, because one machine can use all of them. */
@@ -43,7 +43,7 @@ export function needRoom(context: Context, settings: Settings, counters: readonl
     const { count, since } = thisHour(context, bucketOf(counter));
     if (count < settings[counter.what]) continue;
     const wait = Date.parse(since) + HOUR - context.clock().getTime();
-    throw new AppError('tooManyRequests', 'Too much at once for this form. Try again later.', { retryAfter: Math.max(1, Math.ceil(wait / SECOND)) });
+    throw new AppError('tooManyRequests', counter.what.startsWith('link') ? 'Too many changes with this link. Try again later.' : 'Too much at once for this form. Try again later.', { retryAfter: Math.max(1, Math.ceil(wait / SECOND)) });
   }
 }
 export function countOne(context: Context, counters: readonly Counter[]): void {

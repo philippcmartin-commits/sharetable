@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationProblem, DraftBranch, DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationProblem, DraftBranch, DraftStep } from '@toastable/shared';
 
 export const branchName = ({ name }: DraftBranch, index: number): string => name || t('Case {number}', { number: index + 1 });
 /** The name of an input can be "list" or "code" too, and the server's words would be about that then. */

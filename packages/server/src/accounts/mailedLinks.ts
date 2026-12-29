@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { LinkRow } from '../data/accounts/links.ts';
 import type { UserRow } from '../data/accounts/users.ts';
 import type { Accounts } from './context.ts';

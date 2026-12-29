@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Change, ExtensionManifest } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Change, ExtensionManifest } from '@toastable/shared';
 
 type Needs = ExtensionManifest['needs'];
 const WOULD: Readonly<Record<Change, (table: string) => string>> = {

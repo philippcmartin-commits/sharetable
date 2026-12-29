@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS, newId, routeList } from '@sharetable/shared';
-import type { Actor, Door, Id } from '@sharetable/shared';
+import { INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS, newId, routeList } from '@toastable/shared';
+import type { Actor, Door, Id } from '@toastable/shared';
 import { byRole, createWorld, everyone, is, listPage, smallOffice, source } from './world.ts';
 import { pageLinks } from '../data/pageLinks.ts';
 
@@ -97,5 +97,52 @@ describe('a stranger with a link', () => {
     expect(table(through(page)).permissions.size).toBe(1);
     world.trash('page', page);
     expect(table(through(page))).toMatchObject(CLOSED);
+  });
+});
+
+describe('a stranger with a link that may change something', () => {
+  /** The page allows everything. What the link allows is up to `rights`, and both switches of the installation are on. */
+  const changing = (rights: { change?: boolean; remove?: boolean } = { change: true, remove: true }, more: Parameters<typeof setUp>[0] = {}) => {
+    const s = setUp(more);
+    s.world.run("INSERT OR REPLACE INTO settings (key, value) VALUES ('viewLinks', 'true'), ('viewLinksMayChange', 'true')");
+    s.world.run('UPDATE view_links SET may_change = ?, may_delete = ?', Number(rights.change ?? false), Number(rights.remove ?? false));
+    return s;
+  };
+  it('may do what the page allows, cut by both switches of the link', () => {
+    for (const [rights, allowed] of [
+      [{}, []], [{ change: true }, ['record.create', 'record.update']], [{ change: true, remove: true }, ['record.create', 'record.update', 'record.delete']],
+    ] as const) {
+      const { table, page, name, salary, world, actor } = changing(rights);
+      const seen = table(through(page));
+      expect(seen.permissions).toEqual(new Set(['record.read', ...allowed]));
+      expect([seen.fields.get(name), seen.fields.get(salary)]).toEqual([allowed.length > 0 ? 'editable' : 'readOnly', 'readOnly']);
+      expect(world.service.createGate(actor(), through(page), 'app')).toMatchObject({ readOnly: allowed.length === 0, userId: null, cause: { userId: null, via: 'link', byStranger: true } });
+    }
+    const { table, page } = changing(undefined, { allow: false });
+    expect(table(through(page)).permissions).toEqual(new Set(['record.read', 'record.update']));
+  });
+  it('may nothing of it while the installation has it off', () => {
+    const { table, page, world } = changing();
+    for (const wrong of ["UPDATE settings SET value = 'false' WHERE key = 'viewLinksMayChange'", "DELETE FROM settings WHERE key = 'viewLinksMayChange'"]) {
+      world.run(wrong);
+      expect(table(through(page)).permissions).toEqual(new Set(['record.read']));
+    }
+  });
+  it('has no permission outside the page, on no level and not on the server', () => {
+    const { world, ws, app, staff, portal, actor } = changing();
+    const granted = [ws, app, staff, portal, null].flatMap((scope) => all.filter((permission) => world.can(actor(), permission, scope)).map((permission) => [scope?.level, permission]));
+    expect(granted).toEqual([['interface', 'record.read'], ['interface', 'record.create'], ['interface', 'record.update'], ['interface', 'record.delete']].filter(([, permission]) => all.includes(permission as never)));
+  });
+  it('is bound by a rule for everyone that lets nobody write', () => {
+    const { world, name, page, table } = changing();
+    world.fieldRule(everyone, name, 'readOnly');
+    expect(table(through(page)).fields.get(name)).toBe('readOnly');
+  });
+  it('never writes into people, whatever the page says', () => {
+    const { world, staff, boss: person, portal, owner, link, table, actor } = changing();
+    const page = world.page(portal, listPage(staff.id, { allow: true, fields: [{ fieldId: person, editable: true }] }));
+    const viewLinkId = link(portal.id, owner, [{ pageId: page }]);
+    world.run('UPDATE view_links SET may_change = 1');
+    expect(table(through(page), staff.id, actor({ viewLinkId, pageIds: [page] })).fields.get(person)).toBe('readOnly');
   });
 });

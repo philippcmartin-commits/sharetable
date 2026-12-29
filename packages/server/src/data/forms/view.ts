@@ -1,4 +1,5 @@
-import type { Field, FormQuestion, FormView, Id, QuestionField, StoredCell } from '@sharetable/shared';
+import { shownLook } from '@toastable/shared';
+import type { Field, FormQuestion, FormView, Id, QuestionField, StoredCell } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import { nameOf } from '../memory/names.ts';
 import type { Reading } from '../memory/stage.ts';
@@ -7,12 +8,13 @@ import { checkedCell } from './plan.ts';
 import type { Plan, Question } from './plan.ts';
 
 export interface FileLimits { mostBytes: number; most: number }
+export type PictureAddress = (id: Id<'picture'>) => string;
 
 /** What whoever fills in the form gets to see. `gate` null: a stranger. */
-export function viewOf(stage: Reading, plan: Plan, gate: Gate | null, files: FileLimits): FormView {
-  const { title, intro, thanks, sendLabel, again, mayPrefill } = plan.form;
+export function viewOf(stage: Reading, plan: Plan, gate: Gate | null, files: FileLimits, addressOf: PictureAddress): FormView {
+  const { title, intro, thanks, sendLabel, again, mayPrefill, look } = plan.form;
   return {
-    title, intro, thanks, sendLabel, again, mayPrefill, timeZone: stage.schema.timeZone,
+    title, intro, thanks, sendLabel, again, mayPrefill, ...(look ? { look: shownLook(look, addressOf) } : {}), timeZone: stage.schema.timeZone,
     questions: plan.questions.map((question) => shownQuestion(stage, question, gate, mayPrefill)),
     files: plan.questions.some(({ field }) => field.type === 'attachment') ? files : { mostBytes: 0, most: 0 },
   };

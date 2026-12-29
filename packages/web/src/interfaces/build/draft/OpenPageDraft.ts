@@ -1,4 +1,4 @@
-import type { PageConfig, PageDraft } from '@sharetable/shared';
+import type { PageConfig, PageDraft } from '@toastable/shared';
 import { OpenDraft } from '../../../drafts/OpenDraft.ts';
 import type { DraftServer, DraftState } from '../../../drafts/OpenDraft.ts';
 import { settled } from './used.ts';

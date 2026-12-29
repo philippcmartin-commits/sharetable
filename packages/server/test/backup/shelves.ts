@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { afterAll } from 'vitest';
-import type { BackupProblem } from '@sharetable/shared';
+import type { BackupProblem } from '@toastable/shared';
 import { newKeyFile } from '../../src/backup/keyFile.ts';
 import { takeRound } from '../../src/backup/round.ts';
 import type { FolderOutcome, RoundJob } from '../../src/backup/round.ts';
@@ -36,7 +36,7 @@ export function contentOf(root: string): Record<string, string> {
 /** A data folder with an open database and files, without a server. The thread is left out too: the same work, in small steps that a test can stop. */
 export function place() {
   const [data, target] = [dataFolder(), dataFolder()];
-  const db = openDatabase(join(data, 'sharetable.db'));
+  const db = openDatabase(join(data, 'toastable.db'));
   open.push(db);
   db.exec(`INSERT INTO workspaces VALUES ('wsp', 'Studio', 1, 't', NULL); INSERT INTO bases (id, workspace_id, name, time_zone, position, created_at) VALUES ('bas', 'wsp', 'Work', 'UTC', 1, 't');
     INSERT INTO tables (id, base_id, name, position, created_at) VALUES ('tbl', 'bas', 'Tasks', 1, 't'); INSERT INTO fields (id, table_id, name, type, options, position, created_at) VALUES ('fld', 'tbl', 'Files', 'attachment', '{}', 1, 't');`);

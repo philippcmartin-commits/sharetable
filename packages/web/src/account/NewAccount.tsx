@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
@@ -27,7 +27,7 @@ export function Setup({ secret, purpose }: { secret: string; purpose: Purpose | 
   const [password, setPassword] = useState('');
   const { busy, submit, error, errorAt } = useSubmit(async () => { await call('setup', { body: { code: code.trim(), email, name, password } }); await done({ page: 'firstSteps', purpose, step: null, secret: '' }); });
   return (
-    <Front title={t('Set up ShareTable')} below={t('This account can manage users and settings. You can give others the same rights later.')}>
+    <Front title={t('Set up Toastable')} below={t('This account can manage users and settings. You can give others the same rights later.')}>
       <form onSubmit={(event) => { event.preventDefault(); submit(); }}>
         <TextField label={t('Setup code')} hint={t('The server shows it in its window when it starts.')} autoComplete="off" required autoFocus={!secret} value={code} onChange={setCode} error={errorAt('code')} />
         <TextField label={t('Your name')} autoComplete="name" required autoFocus={Boolean(secret)} value={name} onChange={setName} error={errorAt('name')} />

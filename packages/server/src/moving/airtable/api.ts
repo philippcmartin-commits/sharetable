@@ -1,4 +1,4 @@
-import type { MoveProblem } from '@sharetable/shared';
+import type { MoveProblem } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import { WebClient } from '../web/client.ts';
 import type { WebOptions } from '../web/client.ts';

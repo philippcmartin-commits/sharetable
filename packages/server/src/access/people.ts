@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Actor, Id, PeopleAnswer, Scope } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Actor, Id, PeopleAnswer, Scope } from '@toastable/shared';
 import type { AccessStore } from '../data/access/store.ts';
 import type { Breaks } from '../data/moving/pace.ts';
 import { rightsAt } from './decide.ts';

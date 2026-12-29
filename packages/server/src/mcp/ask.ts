@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
-import { AppError, ROUTES, isId } from '@sharetable/shared';
-import type { AnswerOf, ApiErrorBody, Route, RouteName, ThroughAi } from '@sharetable/shared';
+import { AppError, ROUTES, isId } from '@toastable/shared';
+import type { AnswerOf, ApiErrorBody, Route, RouteName, ThroughAi } from '@toastable/shared';
 import { throughAi } from '../http/throughAi.ts';
 import { kindsOf } from '../http/params.ts';
 

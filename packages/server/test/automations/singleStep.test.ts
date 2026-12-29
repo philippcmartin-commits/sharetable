@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, OutputRecord, Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, OutputRecord, Step } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { p, t, tables } from '../records/fixture.ts';
 import { call, create, from, item, runWorld, say, step, text } from './running.ts';

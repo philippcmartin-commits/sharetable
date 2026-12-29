@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, CreatedSync, Id, SyncView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, CreatedSync, Id, SyncView } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { Dialog } from '../../parts/Dialog.tsx';
 import { basePlace, goTo } from '../../state/place.ts';

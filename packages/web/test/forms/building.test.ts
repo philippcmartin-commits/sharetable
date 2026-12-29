@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, FieldDescription, FormField, TableDescription } from '@sharetable/shared';
-import { byLink, movedQuestion, newForm, newQuestion, problemOf, tableBefore, waitingFor, whyNotAsked } from '../../src/forms/build/questions.ts';
+import type { BaseDescription, FieldDescription, FormField, TableDescription } from '@toastable/shared';
+import { ALL_RECORDS, besideFields, byLink, choiceOf, movedQuestion, needsChoice, newForm, newQuestion, problemOf, tableBefore, waitingFor, whyNotAsked } from '../../src/forms/build/questions.ts';
 
 const field = (name: string, type = 'text', options: object = {}, access = 'editable') => ({ id: `fld${name}`, tableId: 'tblA', name, type, options, access }) as unknown as FieldDescription;
 const table = { id: 'tblA', name: 'A', primaryFieldId: 'fldName', fields: [field('Name'), field('State', 'singleSelect', { options: [{ id: 'opt1', name: 'Open' }] }), field('Client', 'link', { tableId: 'tblB', single: true }),
   field('Lead', 'singleUser'), field('Sum', 'formula'), field('Secret', 'number', {}, 'readOnly'), field('Kind', 'multiSelect', { options: [] }), field('Made', 'createdTime')] } as unknown as TableDescription;
-const base = { tables: [table, { id: 'tblB', name: 'Clients', fields: [field('City')] }] } as unknown as BaseDescription;
+const base = { tables: [table, { id: 'tblB', name: 'Clients', primaryFieldId: 'fldCompany', fields: [field('Company'), field('City'), field('Boss', 'singleUser'), field('Kept', 'attachment')] }] } as unknown as BaseDescription;
 const on = (...ids: string[]) => ({ match: 'all', items: ids.map((id) => ({ fieldId: `fld${id}`, operator: 'isNotEmpty' })) }) as unknown as FormField['showIf'];
 const ask = (id: string, more: Partial<FormField> = {}): FormField => ({ ...newQuestion(`fld${id}`), ...more });
 const idsOf = (moved: ReturnType<typeof movedQuestion>) => ('fields' in moved ? moved.fields.map(({ fieldId }) => fieldId.slice(3)).join(' ') : moved.inTheWay);
@@ -49,11 +49,28 @@ describe('what is wrong with a question', () => {
     expect(problem(ask('Secret', { asked: false, defaultValue: 1 }))).toBeNull();
   });
 });
+describe('which records may be chosen', () => {
+  const link = table.fields.find(({ name }) => name === 'Client');
+  it('is open, all or some', () => {
+    expect([ask('Client'), ask('Client', { linkChoices: ALL_RECORDS }), ask('Client', { linkChoices: on('City') })].map((one) => [choiceOf(one), needsChoice(one, link)])).toEqual([['none', true], ['all', false], ['some', false]]);
+    expect([needsChoice(ask('Name'), table.fields[0]), needsChoice(ask('Client', { asked: false }), link)]).toEqual([false, false]);
+  });
+  it('offers to show only what says something by itself, and says when it is gone', () => {
+    const clients = base.tables[1] as TableDescription;
+    expect(besideFields(clients).map(({ name }) => name)).toEqual(['City']);
+    const problem = (linkShows: string) => { const one = ask('Client', { linkChoices: ALL_RECORDS, linkShows: linkShows as FormField['fieldId'] }); return problemOf([one], one, table, base); };
+    expect([problem('fldCity'), problem('fldGone')]).toEqual([null, 'The field that it shows beside the names is gone. Choose another one.']);
+  });
+});
 describe('what a link shows and leaves out', () => {
   const fields = [ask('Name', { label: 'Your name' }), ask('Client', { label: 'Company', linkChoices: on('City'), required: true }), ask('Lead', { required: true }), ask('State', { asked: false, defaultValue: 'opt1' })];
   it('names linked records, people and names of fields', () => {
     expect(byLink({ fields, mayPrefill: false }, table, base)).toEqual({ records: [{ name: 'Company', table: 'Clients' }], renamed: [], leftOut: ['Lead'], missing: ['Lead'] });
     expect(byLink({ fields, mayPrefill: true }, table, base).renamed).toEqual(['Name', 'Client']);
+  });
+  it('asks for a link once all records may be chosen, and names what stands beside the names', () => {
+    expect(byLink({ fields: [ask('Client', { linkChoices: ALL_RECORDS, linkShows: 'fldCity' })], mayPrefill: false }, table, base))
+      .toEqual({ records: [{ name: 'Client', table: 'Clients', beside: 'City' }], renamed: [], leftOut: [], missing: [] });
   });
   it('leaves out a link without a filter', () => { expect(byLink({ fields: [ask('Client')], mayPrefill: true }, table, base)).toEqual({ records: [], renamed: [], leftOut: ['Client'], missing: [] }); });
 });

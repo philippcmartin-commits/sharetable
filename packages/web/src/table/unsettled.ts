@@ -1,4 +1,4 @@
-import type { ApiRecord, BaseDescription } from '@sharetable/shared';
+import type { ApiRecord, BaseDescription } from '@toastable/shared';
 import { holdPage } from '../state/leaving.ts';
 import { createStore } from '../state/store.ts';
 import type { Edit } from './Changes.ts';

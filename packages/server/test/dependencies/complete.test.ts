@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { FIELD_OPTIONS, automationDefinitionSchema, extensionUseSchema, newId, pageConfigSchema, viewConfigSchema } from '@sharetable/shared';
-import type { ExtensionUse, Field, Id, PageConfig, ViewConfig } from '@sharetable/shared';
+import { FIELD_OPTIONS, automationDefinitionSchema, extensionUseSchema, newId, pageConfigSchema, viewConfigSchema } from '@toastable/shared';
+import type { ExtensionUse, Field, Id, PageConfig, ViewConfig } from '@toastable/shared';
 import { automationUses } from '../../src/data/dependencies/automations.ts';
 import { webOf } from '../../src/data/dependencies/fields.ts';
 import { rolesInExtension, rolesInPage, rolesInView } from '../../src/data/dependencies/looks.ts';

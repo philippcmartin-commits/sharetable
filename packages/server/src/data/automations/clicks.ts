@@ -1,5 +1,5 @@
-import { AppError, phrase } from '@sharetable/shared';
-import type { ClickState, Id, Permission, RunSettings, Said } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { ClickState, Id, Permission, RunSettings, Said } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';
@@ -43,6 +43,7 @@ export function click(store: RecordStore, gate: Gate, place: ButtonPlace, fieldI
     if (field?.type !== 'button' || request.sight.field(tableId, fieldId) === 'hidden') throw new AppError('notFound', 'This button does not exist', { path: ['fieldId'] });
     // A page says for each field whether its readers may use it. A button that is only shown is there to be seen.
     if (gate.door.via === 'page' && request.sight.field(tableId, fieldId) !== 'editable') throw noChange(['fieldId']);
+    if (field.options.address) return refuse(phrase('This button opens an address and starts nothing'));
     return field.options.automationId;
   };
   return accept(store, gate, place, { needed: 'record.update', placeId: fieldId, find }, limits);

@@ -1,5 +1,5 @@
-import { mentionsIn } from '@sharetable/shared';
-import type { Id, NamedUser, NotificationReason } from '@sharetable/shared';
+import { mentionsIn } from '@toastable/shared';
+import type { Id, NamedUser, NotificationReason } from '@toastable/shared';
 import { mayNameHere } from '../comments/mentions.ts';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';

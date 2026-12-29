@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { SyncRouteName } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { SyncRouteName } from '@toastable/shared';
 import { MARK } from './cast.ts';
 import type { Send, Site, Things } from './cast.ts';
 import { everyRoute, inBase, inTable } from './matrix.ts';

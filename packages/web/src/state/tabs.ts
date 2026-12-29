@@ -1,6 +1,6 @@
 /** All tabs of this browser share one session. This is how they hear of each other. */
 type News = 'signedIn' | 'signedOut';
-const channel = typeof document === 'undefined' ? null : new BroadcastChannel('sharetable');
+const channel = typeof document === 'undefined' ? null : new BroadcastChannel('toastable');
 /** The other tabs, not this one. */
 export const tellTabs = (news: News): void => { channel?.postMessage(news); };
 export function hearTabs(hear: (news: News) => void): () => void {

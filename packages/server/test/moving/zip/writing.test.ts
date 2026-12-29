@@ -7,7 +7,7 @@ import { MoveEnded } from '../../../src/data/moving/progress.ts';
 import { openParcel, unzipParcel } from '../../../src/moving/zip/parcel.ts';
 import { ZipWriter } from '../../../src/moving/zip/write.ts';
 
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-zip-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-zip-'));
 afterAll(() => { rmSync(folder, { recursive: true, force: true }); });
 const NOW = Date.parse('2026-12-26T10:30:00.000Z');
 const file = (name: string, content: string | Buffer): string => { const path = join(folder, name); writeFileSync(path, content); return path; };

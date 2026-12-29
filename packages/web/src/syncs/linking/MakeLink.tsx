@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { list, t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, SyncView, TableDescription } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, SyncView, TableDescription } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { DependenciesDialog } from '../../dependencies/DependenciesDialog.tsx';
 import { FilterFormContext, useFilterForm } from '../../filter/filterForm.ts';

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import type { LogEntry } from '../../src/http/ports.ts';
 import { LINES_PER_MINUTE, RequestLog } from '../../src/http/requestLog.ts';
 

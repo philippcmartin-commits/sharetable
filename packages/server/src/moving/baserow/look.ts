@@ -1,5 +1,5 @@
-import { toldLeft } from '@sharetable/shared';
-import type { BaserowLook, LeftOut } from '@sharetable/shared';
+import { toldLeft } from '@toastable/shared';
+import type { BaserowLook, LeftOut } from '@toastable/shared';
 import { Leftovers } from '../../data/moving/parcel/left.ts';
 import { cellIn, filesShape } from './assumptions.ts';
 import { planFields } from './computed.ts';

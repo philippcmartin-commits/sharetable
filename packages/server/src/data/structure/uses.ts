@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { Id, Warnings } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Id, Warnings } from '@toastable/shared';
 import { warningsAbout } from '../automations/uses.ts';
 import { fieldWarnings } from '../dependencies/warnings.ts';
 import { placeWarnings } from '../extensions/uses.ts';

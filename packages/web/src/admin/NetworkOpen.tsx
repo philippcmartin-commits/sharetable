@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { NetworkAnswer } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { NetworkAnswer } from '@toastable/shared';
 import { Button, IconButton } from '../parts/Button.tsx';
 import { COPY_BY_HAND, copyText } from '../parts/copyText.ts';
 import { QrCode } from '../parts/QrCode.tsx';
@@ -37,8 +37,8 @@ export function NetworkOpen({ now: { network, addresses, problem, authority, joi
         <section className={styles['group']} aria-label={t('Link to join')}>
           <h3>{t('Link to join')}</h3>
           {network.kind === 'certificate' ? (
-            <p>{t('For another computer: opened in the ShareTable app, it checks and installs the certificate by itself.')} {t('So pass it on in a way you trust, because whoever changes it on the way can send others somewhere else.')}</p>
-          ) : <p>{t('For another computer: it opens this ShareTable in the app or in a browser.')}</p>}
+            <p>{t('For another computer: opened in the Toastable app, it checks and installs the certificate by itself.')} {t('So pass it on in a way you trust, because whoever changes it on the way can send others somewhere else.')}</p>
+          ) : <p>{t('For another computer: it opens this Toastable in the app or in a browser.')}</p>}
           <CopyLink link={joinLink} name={t('Link to join')} />
           <p className={styles['small']}>{t('It is for a computer and not for a person. Somebody without an account needs an invite, and its link does the same.')}</p>
         </section>
@@ -65,7 +65,7 @@ export function NetworkOpen({ now: { network, addresses, problem, authority, joi
         </section>
       )}
       {isAsking && network.kind === 'certificate' && (
-        <Sure title={t('Make a new certificate?')} button={t('Make a new one')} text={t('Every device has to install the new one before it can open ShareTable again. The old one stops counting at once.')}
+        <Sure title={t('Make a new certificate?')} button={t('Make a new one')} text={t('Every device has to install the new one before it can open Toastable again. The old one stops counting at once.')}
           onYes={() => onNewCertificate(network.port)} onClose={() => { setAsking(false); }} />
       )}
     </>
@@ -75,7 +75,7 @@ function download(certificate: string): void {
   const url = URL.createObjectURL(new Blob([certificate], { type: 'application/x-x509-ca-cert' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'sharetable.crt';
+  link.download = 'toastable.crt';
   link.click();
   setTimeout(() => { URL.revokeObjectURL(url); }, 10_000);
 }

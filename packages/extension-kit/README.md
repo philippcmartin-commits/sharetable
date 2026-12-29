@@ -8,7 +8,7 @@ Everything between the files of an extension and what people see of it (decision
 | `src/framePage.ts` | server | `framePage()`: the page of the closed frame with its headers. The same for all extensions |
 | `src/host` | app in the browser | `openFrame()`: makes the frame and holds it to what was chosen |
 | `src/frame` | the page of the frame | What runs in there, around the extension |
-| `src/api` | extensions | `@sharetable/extension`: hooks and parts |
+| `src/api` | extensions | `@toastable/extension`: hooks and parts |
 | `src/typings/extension.d.ts` | the editor | Its types as text for people and AIs |
 | `src/builtIn.ts` | `translate`, `frame` | What both agree on about the script |
 | `src/ownFiles.ts` | server | Where the files of this package are, from the source and in the program that was built |

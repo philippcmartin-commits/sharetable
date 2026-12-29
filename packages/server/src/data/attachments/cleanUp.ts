@@ -2,6 +2,7 @@ import { setImmediate } from 'node:timers/promises';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import type { FileFolder } from '../files/folder.ts';
+import { forgetUnusedPictures } from '../looks/cleanUp.ts';
 import { prepared } from '../memory/statements.ts';
 
 const HOUR = 3_600_000;
@@ -18,7 +19,7 @@ interface CleanUp {
 }
 
 /**
- * The hourly job. Removes files that no cell has named for `keepDays`, waiting files nobody saved, and files without a row. Those that a snapshot names stay.
+ * The hourly job. Removes files that no cell has named for `keepDays`, waiting files nobody saved, pictures that no look has, and files without a row. Those that a snapshot names stay.
  * Records in the trash and cells of fields in the trash still count. When they are removed for good, their rows go with them and the files follow here.
  * Safe at any time, also during uploads. What fails, for example because a program holds the file, is tried again next time.
  */
@@ -40,10 +41,13 @@ export async function removeUnusedFiles({ db, files, nowMs, keepDays }: CleanUp)
     await setImmediate();
   }
 
+  const pictures = forgetUnusedPictures(db, { now: time(0), neverUsed: time(WAITING_HOURS * HOUR), noLongerUsed: time(keepDays * 24 * HOUR) });
+  for (const name of pictures) await gone(name);
+
   // No rows at all, but files: more likely a database that was replaced than one where every file was removed.
-  if (!prepared(db, 'SELECT 1 FROM attachments LIMIT 1').get()) return result;
+  if (pictures.length === 0 && !prepared(db, 'SELECT 1 FROM attachments UNION ALL SELECT 1 FROM pictures LIMIT 1').get()) return result;
   for await (const name of files.names()) {
-    if (!isKept(name) && !prepared(db, 'SELECT 1 FROM attachments WHERE storage_name = ?').get(name)) await attempt(() => files.removeOld(name, nowMs - STRAY_HOURS * HOUR));
+    if (!isKept(name) && !prepared(db, 'SELECT 1 FROM attachments WHERE storage_name = ?1 UNION ALL SELECT 1 FROM pictures WHERE storage_name = ?1').get(name)) await attempt(() => files.removeOld(name, nowMs - STRAY_HOURS * HOUR));
   }
   return result;
 }

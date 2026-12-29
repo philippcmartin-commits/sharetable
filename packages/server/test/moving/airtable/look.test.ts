@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { AirtableLook, LeftOut } from '@sharetable/shared';
+import type { AirtableLook, LeftOut } from '@toastable/shared';
 import { sendJson } from '../web/client.ts';
 import { id, inventedBase, T } from './base.ts';
 import { TOKEN } from './fake.ts';

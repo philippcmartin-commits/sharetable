@@ -1,4 +1,4 @@
-import type { InterfaceSummary } from '@sharetable/shared';
+import type { InterfaceSummary } from '@toastable/shared';
 import { may } from '../../structure/rights.ts';
 
 export const mayOpenLinks = (inside: InterfaceSummary): boolean => may(inside, 'interface.share');

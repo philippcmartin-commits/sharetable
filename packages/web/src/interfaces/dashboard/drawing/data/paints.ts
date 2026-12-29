@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { ChartGroup } from '@sharetable/shared';
+import type { ChartGroup } from '@toastable/shared';
 
 /** `hue`: what people chose for the option. `slot`: one of the colours in `tokens.css`, from 1. */
 export type Paint = { hue: string } | { slot: number } | 'other' | 'empty';

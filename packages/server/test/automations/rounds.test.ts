@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setImmediate } from 'node:timers/promises';
-import { DEFAULT_RUN_SETTINGS } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { DEFAULT_RUN_SETTINGS } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { Matcher } from '../../src/automation/matching/matcher.ts';
 import { recalculate } from '../../src/data/calculation/recalculate.ts';
@@ -20,7 +20,7 @@ const records = (w: MatchingWorld, on: Id<'automation'>) => w.started(on).map(({
 
 describe('rounds', () => {
   it('a crash between two slices loses nothing and starts nothing twice', async () => {
-    const folder = mkdtempSync(join(tmpdir(), 'sharetable-matching-'));
+    const folder = mkdtempSync(join(tmpdir(), 'toastable-matching-'));
     try {
       const file = join(folder, 'work.db');
       const w = matchingWorld({ file });

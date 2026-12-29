@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Condition, FieldDescription, Operator } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Condition, FieldDescription, Operator } from '@toastable/shared';
 import { IconButton } from '../parts/Button.tsx';
 import { Select } from '../parts/Select.tsx';
 import { operatorName, operatorsOf, valueKind, withOperator } from './conditions.ts';

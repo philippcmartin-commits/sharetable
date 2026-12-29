@@ -12,7 +12,7 @@ const manifest = (more: object = {}, may: readonly string[] = ['update']): strin
   needs: { tables: [{ key: 'jobs', label: 'Jobs', fields: [{ key: 'title', label: 'Title', types: ['text'] }, { key: 'ready', label: 'Ready', types: ['checkbox'] }], may, ...more }], settings: [{ key: 'greeting', label: 'Greeting', type: 'text', default: 'Hello' }] },
 }, null, 2);
 const APP = `import { useState } from 'react';
-import { Button, useRecords, useSettings, useUpdate } from '@sharetable/extension';
+import { Button, useRecords, useSettings, useUpdate } from '@toastable/extension';
 import { Heading } from './Heading';
 
 export default function App() {

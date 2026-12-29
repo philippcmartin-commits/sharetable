@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, TableDescription, ViewConfig } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, TableDescription, ViewConfig } from '@toastable/shared';
 import { firstFields } from '../boards/cards/cardFields.ts';
 import { coverFields, dateFields, stackFields } from '../boards/fits.ts';
 import { newForm } from '../forms/build/questions.ts';

@@ -1,8 +1,8 @@
 import { Readable } from 'node:stream';
 import type { FastifyInstance } from 'fastify';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AppError, newId, routeList } from '@sharetable/shared';
-import type { Permission, RouteName } from '@sharetable/shared';
+import { AppError, newId, routeList } from '@toastable/shared';
+import type { Permission, RouteName } from '@toastable/shared';
 import { FileAnswer, SessionAnswer, fileHeaders } from '../../src/http/answers.ts';
 import type { AuditEntry, LogEntry, Ports, SignedIn } from '../../src/http/ports.ts';
 import { REQUESTS_PER_MINUTE } from '../../src/http/limits.ts';
@@ -268,7 +268,7 @@ describe('the audit log', () => {
     expect(audits.map(({ details }) => details)).toEqual([{ count: 1, result: 'done' }, { result: 'done' }]);
   });
   it('names only an ID that was checked as the target', async () => {
-    const secret = 'sharetable_token_abcdefghijklmnopqrstuvwxyz012345';
+    const secret = 'toastable_token_abcdefghijklmnopqrstuvwxyz012345';
     expect((await send('DELETE', `/api/v1/me/tokens/${secret}`)).code).toBe('notFound');
     const target = newId('user');
     state.confirmed = false;

@@ -1,4 +1,4 @@
-import type { Id, RunList, RunSummary } from '@sharetable/shared';
+import type { Id, RunList, RunSummary } from '@toastable/shared';
 import { isOver } from '../testing/results.ts';
 
 export type RunFilter = 'all' | 'failed' | 'running';

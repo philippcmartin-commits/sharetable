@@ -1,5 +1,5 @@
 import { expect, it, describe } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Stage } from '../../src/data/memory/stage.ts';
 import { createIn } from '../../src/data/records/create.ts';
 import { keepUnseen } from '../../src/data/records/order.ts';

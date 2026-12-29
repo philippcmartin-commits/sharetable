@@ -1,5 +1,5 @@
-import { AppError, EMPTY_DRAFT, newId, readDraft } from '@sharetable/shared';
-import type { AutomationDraft, AutomationSummary, AutomationView, BodyOf, DraftStep, Id, RunStatus, Step } from '@sharetable/shared';
+import { AppError, EMPTY_DRAFT, newId, readDraft } from '@toastable/shared';
+import type { AutomationDraft, AutomationSummary, AutomationView, BodyOf, DraftStep, Id, RunStatus, Step } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { saidNow } from '../../language/said.ts';

@@ -1,5 +1,5 @@
-import { COMPUTED_TYPES } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { isWorkedOut } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Stage } from '../memory/stage.ts';
 import type { RecordStore } from '../records/store.ts';
 import { planOf } from './plan.ts';
@@ -24,7 +24,7 @@ export async function recalculateInSlices(store: RecordStore, baseId: Id<'base'>
 export async function calculateAll(store: RecordStore, baseId: Id<'base'>, begin: (records: number) => void, onSlice: (records: number) => void): Promise<void> {
   const schema = store.memory.schema(baseId);
   if (!schema) return;
-  const rounds = roundsOf(planOf(schema), (id) => { const field = schema.fields.get(id); return field && COMPUTED_TYPES.has(field.type) ? field.tableId : null; });
+  const rounds = roundsOf(planOf(schema), (id) => { const field = schema.fields.get(id); return field && isWorkedOut(field) ? field.tableId : null; });
   for (const { tableId } of rounds) await store.memory.ready(tableId);
   const hold = store.memory.hold(baseId);
   begin(rounds.reduce((sum, { tableId }) => sum + (hold?.table(tableId)?.size ?? 0), 0));

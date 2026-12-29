@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { listRecordsSchema, newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { listRecordsSchema, newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import { listRecords } from '../../src/data/query/list.ts';
 import { options, p, t, tables, users } from '../records/fixture.ts';

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { DashboardItem, ItemAnswer, TableDescription } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { DashboardItem, ItemAnswer, TableDescription } from '@toastable/shared';
 import { measureOf, shortText, valueText } from './data/measure.ts';
 import styles from './Drawing.module.css';
 

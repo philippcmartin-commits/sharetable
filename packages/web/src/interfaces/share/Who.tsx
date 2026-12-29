@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { list, t, tCount } from '@sharetable/shared';
-import type { Id, InterfaceSummary, PeopleAnswer, RoleGrantEntry, RoleSummary, SharedPerson, SharingAnswer } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { Id, InterfaceSummary, PeopleAnswer, RoleGrantEntry, RoleSummary, SharedPerson, SharingAnswer } from '@toastable/shared';
 import { concernedBy, principalName, roleName, roleOptions } from '../../access/principals.ts';
 import type { RoleRef } from '../../access/principals.ts';
 import { losesText, signOutText } from '../../admin/signOutText.ts';

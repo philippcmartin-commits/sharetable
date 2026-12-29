@@ -15,19 +15,19 @@ export interface Computer {
   /** `asks`: for an administrator. `byHand`: somebody has to type a command. `none`: nothing to do, this system asks by itself when it is time. */ readonly firewall: 'asks' | 'byHand' | 'none';
   /**
    * What an administrator has to type. `name`: of the firewall. null: none was found that is switched on, so nothing has to be typed; there may be one that
-   * ShareTable doesn't know.
+   * Toastable doesn't know.
    */
   firewallByHand(port: number): Promise<{ name: string | null; open: string; close: string }>;
   /** Browsers of this account believe this authority from now on. The system asks the person itself. */ trust(pem: string): Promise<Done>;
   distrust(pem: string): Promise<Done>;
   /** The same as a line to type. Empty where it was never done from here. */ distrustByHand(pem: string): string;
-  /** "ShareTable" in the menu, links that begin with `sharetable:`, and on Windows a line in its list of programs. */ addToMenu(place: Place): Promise<void>;
-  /** Only if it leads to this one: there may be a second ShareTable on the computer. */ removeFromMenu(place: Place): Promise<void>;
-  /** `icon`: "ShareTable" on the desktop, the same as in the menu. `dock`: a Mac has the Dock in its place, and only the person can put something there. */ readonly desktop: 'icon' | 'dock';
+  /** "Toastable" in the menu, links that begin with `toastable:`, and on Windows a line in its list of programs. */ addToMenu(place: Place): Promise<void>;
+  /** Only if it leads to this one: there may be a second Toastable on the computer. */ removeFromMenu(place: Place): Promise<void>;
+  /** `icon`: "Toastable" on the desktop, the same as in the menu. `dock`: a Mac has the Dock in its place, and only the person can put something there. */ readonly desktop: 'icon' | 'dock';
   /** Whether an icon is there that leads to this one, however it came there. */ hasDesktopIcon(place: Place): Promise<boolean>;
   /** With `dock`: shows the app in its folder, from where the person pulls it over. */ addToDesktop(place: Place): Promise<void>;
   /** Only if it leads to this one. */ removeFromDesktop(place: Place): Promise<void>;
-  /** The window of the setup and the app, for their own pages. ShareTable itself opens with `openTab`. */ showWindow(url: string): void;
+  /** The window of the setup and the app, for their own pages. Toastable itself opens with `openTab`. */ showWindow(url: string): void;
   /** The browsers that are on this computer. */ browsers(): readonly BrowserName[];
   /** The one that this computer opens websites with. null: nobody can tell, or it is one we don't know. */ usualBrowser(): Promise<BrowserName | null>;
   /**

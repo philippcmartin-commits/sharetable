@@ -3,7 +3,7 @@ import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { PARCEL_LIMITS, phrase } from '@sharetable/shared';
+import { PARCEL_LIMITS, phrase } from '@toastable/shared';
 import type { FileFolder } from '../../data/files/folder.ts';
 import type { ParcelTarget } from '../../data/moving/parcel/source.ts';
 import type { Room } from '../files/place.ts';

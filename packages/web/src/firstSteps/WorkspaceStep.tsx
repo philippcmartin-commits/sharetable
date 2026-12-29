@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { list, t } from '@sharetable/shared';
-import type { WorkspaceSummary } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { WorkspaceSummary } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { FormError } from '../parts/FormError.tsx';

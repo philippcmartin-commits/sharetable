@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { FIELD_ACCESS, newId } from '@sharetable/shared';
-import type { AccessAnswer, FieldDescription, PeopleAnswer, RoleGrantEntry, RoleSummary, TableDescription } from '@sharetable/shared';
+import { FIELD_ACCESS, newId } from '@toastable/shared';
+import type { AccessAnswer, FieldDescription, PeopleAnswer, RoleGrantEntry, RoleSummary, TableDescription } from '@toastable/shared';
 import { FIELD_ACCESSES, fieldRuleRows, peopleRows, recordRuleRows, recordsText, separateRows } from '../../src/access/accessRows.ts';
 
 const ada = newId('user');

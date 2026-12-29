@@ -20,6 +20,8 @@
   --on-accent: light-dark(#ffffff, #0d211a);
   --accent-soft: light-dark(#dcece4, #21382f);
   --accent-ink: light-dark(#134f3c, #a6e0c7);
+  /* Text in the accent colour on any ground. A chosen accent can be too pale for it (accent.ts). */
+  --accent-text: light-dark(#17614a, #7fcfae);
 
   --danger: light-dark(#b1271b, #f19a8f);
   --danger-soft: light-dark(#fbe7e4, #3d211e);

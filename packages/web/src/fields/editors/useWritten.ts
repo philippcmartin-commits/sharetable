@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { say } from '../../parts/Toasts.tsx';
 import { holdPage } from '../../state/leaving.ts';
 import type { After, CellEditorProps } from '../types.ts';

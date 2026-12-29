@@ -1,5 +1,5 @@
-import { durationText, fixed, percentOf } from '@sharetable/shared';
-import type { CellError, CellLook, FrameField, ReadAttachment, ReadCell, ReadLink, ReadLookup, ReadSelect, ReadUser, Scalar } from '@sharetable/shared';
+import { durationText, fixed, percentOf } from '@toastable/shared';
+import type { CellError, CellLook, FrameField, ReadAttachment, ReadCell, ReadLink, ReadLookup, ReadSelect, ReadUser, Scalar } from '@toastable/shared';
 
 /** One value of a cell. Selects, people, records and files are objects. */
 export type Item = Scalar | CellError | ReadSelect | ReadUser | ReadLink | ReadAttachment;

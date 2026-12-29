@@ -1,7 +1,7 @@
 import { posix } from 'node:path';
 import shadowed from 'sucrase/dist/identifyShadowedGlobals.js';
 import { parse } from 'sucrase/dist/parser/index.js';
-import { BUILT_IN } from '../builtIn.ts';
+import { BUILT_IN, FORMER_API } from '../builtIn.ts';
 import { Mistake, lineAt } from './problems.ts';
 
 const ENDINGS = ['', '.tsx', '.ts', '.jsx', '.js', '.json', '/index.tsx', '/index.ts', '/index.jsx', '/index.js'];
@@ -25,8 +25,9 @@ export function importsIn(code: string): Asked[] {
 
 /** The path of the file that is meant, or one of `BUILT_IN`. */
 export function resolveImport(from: string, { name, line }: Asked, paths: ReadonlySet<string>): string {
+  if (name === FORMER_API) return '@toastable/extension';
   if ((BUILT_IN as readonly string[]).includes(name)) return name;
-  if (!name.startsWith('.')) throw new Mistake(from, line, `"${name.slice(0, 200)}" is not there. An extension can import its own files, react and @sharetable/extension. Put a library in as a file that is bundled already.`);
+  if (!name.startsWith('.')) throw new Mistake(from, line, `"${name.slice(0, 200)}" is not there. An extension can import its own files, react and @toastable/extension. Put a library in as a file that is bundled already.`);
   const plain = posix.join(posix.dirname(from), name);
   if (plain.startsWith('..')) throw new Mistake(from, line, `"${name.slice(0, 200)}" is outside of the extension`);
   // Also `./list.js` for `list.ts`, as TypeScript has it.

@@ -1,4 +1,4 @@
-import { SCRIPT_REFERENCE } from '@sharetable/script-runner/reference';
+import { SCRIPT_REFERENCE } from '@toastable/script-runner/reference';
 import { describe, expect, it } from 'vitest';
 import { ABSENT } from '../../../src/automations/script/code/absent.ts';
 import { treeOf } from '../../../src/automations/script/code/nodes.ts';

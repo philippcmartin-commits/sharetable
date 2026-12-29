@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { LiveDoor } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { LiveDoor } from '@toastable/shared';
 import { behindPage } from '../../src/api/door.ts';
 import { doomed } from '../../src/table/askDelete.ts';
 import { Changes } from '../../src/table/Changes.ts';

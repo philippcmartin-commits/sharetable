@@ -1,5 +1,5 @@
-import { SCOPED_PERMISSIONS, t, TOKEN_RIGHT_PERMISSIONS, tokenWrites } from '@sharetable/shared';
-import type { Actor, Id, PageConfig, Permission, Reason, ScopedPermission, TokenRight, ViewingAs, ViewingPlan } from '@sharetable/shared';
+import { SCOPED_PERMISSIONS, t, TOKEN_RIGHT_PERMISSIONS, tokenWrites } from '@toastable/shared';
+import type { Actor, Id, PageConfig, Permission, Reason, ScopedPermission, TokenRight, ViewingAs, ViewingPlan } from '@toastable/shared';
 import type { Place, RecordRule, RoleRef } from '../data/access/rows.ts';
 import { personIn } from './reader.ts';
 import type { Reader } from './reader.ts';
@@ -76,15 +76,16 @@ export function plannedWho(reader: Reader, { interfaceId, role, groupId, limits 
 }
 
 /**
- * A stranger who looks at an interface by link. Nobody's grants count, so only rules for everyone apply, and none of whoever made the link.
- * The stored link counts as well as the actor, so neither can widen the other.
+ * A stranger with a link to an interface. Nobody's grants count, so only rules for everyone apply, and none of whoever made the link.
+ * The stored link counts as well as the actor, so neither can widen the other. It says whether they may change something: then what each page allows.
  */
 function byLink(reader: Reader, actor: Extract<Actor, { kind: 'viewLink' }>): Who {
   const stored = reader.store.viewLink(actor.viewLinkId);
   if (!stored?.isOn || stored.interfaceId !== actor.interfaceId) return nobody(t('This link is closed'));
   // A form takes answers in. It has links of its own.
   const opens: OpenByLink['opens'] = (pageId, type) => actor.pageIds.includes(pageId) && type !== 'form' && (type === 'extension' ? stored.pages.get(pageId)?.extension === true : stored.pages.has(pageId));
-  return { person: null, fixed: new Set(['record.read']), nothing: null, readOnly: true, link: { interfaceId: stored.interfaceId, opens }, chosen: notChosen, limit: noLimit };
+  const fixed = new Set<ScopedPermission>(['record.read', ...(stored.mayChange ? ['record.create', 'record.update'] as const : []), ...(stored.mayDelete ? ['record.delete'] as const : [])]);
+  return { person: null, fixed, nothing: null, readOnly: !stored.mayChange, link: { interfaceId: stored.interfaceId, opens }, chosen: notChosen, limit: noLimit };
 }
 
 /** What an account has by itself, without token or "view as". */

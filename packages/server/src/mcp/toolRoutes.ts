@@ -1,4 +1,4 @@
-import type { RouteName } from '@sharetable/shared';
+import type { RouteName } from '@toastable/shared';
 
 /**
  * Which routes stand behind which tool. A tool reaches nothing else: `ask.ts` refuses it, and so does the compiler. Users, roles, rules, tokens,

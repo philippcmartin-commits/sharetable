@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id } from '@toastable/shared';
 import { Failed, Loading } from '../../parts/Loading.tsx';
 import { Select } from '../../parts/Select.tsx';
 import { TextField } from '../../parts/TextField.tsx';

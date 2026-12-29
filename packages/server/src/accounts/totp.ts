@@ -40,4 +40,4 @@ export function base32(bytes: Buffer): string {
 
 /** Goes into the QR code. SHA-1 is what every authenticator app understands, and inside an HMAC it is still safe. */
 export const totpLink = (secretText: string, email: string): string =>
-  `otpauth://totp/ShareTable:${encodeURIComponent(email)}?secret=${secretText}&issuer=ShareTable&algorithm=SHA1&digits=${DIGITS}&period=${STEP_SECONDS}`;
+  `otpauth://totp/Toastable:${encodeURIComponent(email)}?secret=${secretText}&issuer=Toastable&algorithm=SHA1&digits=${DIGITS}&period=${STEP_SECONDS}`;

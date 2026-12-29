@@ -1,4 +1,4 @@
-import type { Id, RecordEvent } from '@sharetable/shared';
+import type { Id, RecordEvent } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import type { AutomationView, CreatedSync, MoveState } from '@sharetable/shared';
+import type { AutomationView, CreatedSync, MoveState } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { mailStep, say, studio } from '../automationMail/studio.ts';
 import { ask } from '../forms/house.ts';

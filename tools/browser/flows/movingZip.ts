@@ -41,7 +41,7 @@ async function downloaded(page: Page): Promise<string> {
 async function movedIn(stage: Stage, page: Page, file: string): Promise<void> {
   await page.goto(stage.site.url);
   await toChoices(page);
-  await page.getByRole('link', { name: /^ZIP file of ShareTable/ }).click();
+  await page.getByRole('link', { name: /^ZIP file of Toastable/ }).click();
   const input = page.locator('#main input[type=file]');
   await input.setInputFiles({ name: 'notes.zip', mimeType: 'application/zip', buffer: Buffer.from('Name,City') });
   await page.getByText('This is not a ZIP file.').waitFor();
@@ -50,7 +50,7 @@ async function movedIn(stage: Stage, page: Page, file: string): Promise<void> {
   await page.getByRole('alert').first().waitFor();
   await page.getByRole('button', { name: 'Take other.zip off the list' }).click();
   await input.setInputFiles(file);
-  await page.getByText(/^The base “Productions”, written by ShareTable on /).waitFor();
+  await page.getByText(/^The base “Productions”, written by Toastable on /).waitFor();
   await page.getByRole('row', { name: /^Projects \d+ \d+ 60$/ }).waitFor();
   await page.reload();
   await page.getByRole('row', { name: /^Projects \d+ \d+ 60$/ }).waitFor();
@@ -67,7 +67,7 @@ async function movedIn(stage: Stage, page: Page, file: string): Promise<void> {
 async function narrow(stage: Stage, file: string): Promise<void> {
   const page = await stage.signIn('ada', '/', { width: 320, height: 640 });
   await toChoices(page);
-  await page.getByRole('link', { name: /^ZIP file of ShareTable/ }).click();
+  await page.getByRole('link', { name: /^ZIP file of Toastable/ }).click();
   await page.locator('#main input[type=file]').setInputFiles(file);
   await page.getByRole('heading', { name: 'What is in it' }).waitFor();
   for (const scheme of ['light', 'dark'] as const) { await page.emulateMedia({ colorScheme: scheme }); await fits(page); }

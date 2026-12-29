@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Statements } from './statements.ts';
 
 /** Secrets of scripts, as far as being in a group gives the use of them (decision 024). */

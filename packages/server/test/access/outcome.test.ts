@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SEPARATE_PERMISSIONS } from '@sharetable/shared';
-import type { FieldAccess, Id, RightsChange } from '@sharetable/shared';
+import { SEPARATE_PERMISSIONS } from '@toastable/shared';
+import type { FieldAccess, Id, RightsChange } from '@toastable/shared';
 import { rightsAt } from '../../src/access/decide.ts';
 import { accessNewsOf } from '../../src/access/news.ts';
 import { outcomeOf } from '../../src/access/outcome.ts';

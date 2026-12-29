@@ -1,4 +1,4 @@
-import type { Id, MoveState } from '@sharetable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { studio } from '../pages/studio.ts';
 
 /** The studio with short ways to take and restore snapshots. */

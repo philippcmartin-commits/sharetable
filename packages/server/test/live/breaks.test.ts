@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LIVE_CLOSE } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { LIVE_CLOSE } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { Turns } from '../../src/data/query/turns.ts';
 import { recalculate } from '../../src/data/calculation/recalculate.ts';
 import { deleteRecords, updateRecords } from '../../src/data/records/write.ts';

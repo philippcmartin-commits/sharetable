@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { AirtableBases, AirtableLook } from '@sharetable/shared';
+import type { AirtableBases, AirtableLook } from '@toastable/shared';
 import type { WayProps } from '../MovingIn.tsx';
 import { ownTimeZone } from '../NewBase.tsx';
 import { starterFor } from '../starting.ts';

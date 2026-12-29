@@ -1,5 +1,5 @@
-import { READ_ONLY_TYPES, t } from '@sharetable/shared';
-import type { FieldDescription, FieldType } from '@sharetable/shared';
+import { READ_ONLY_TYPES, t } from '@toastable/shared';
+import type { FieldDescription, FieldType } from '@toastable/shared';
 import type { IconName } from '../parts/Icon.tsx';
 
 export const FIELD_ICONS: Readonly<Record<FieldType, IconName>> = {

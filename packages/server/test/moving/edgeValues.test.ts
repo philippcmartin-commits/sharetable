@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { office } from '../automationApi/office.ts';
 import { wizard } from './files/importing.ts';
@@ -18,7 +18,7 @@ it('values at the edge that no request would save', async () => {
     line({ [name.id]: 'nr' }, { number: 9_007_199_254_740_991 }), line({ [name.id]: '\ud800 alone' }), line({ [name.id]: 'long'.repeat(100_000) }), line({ [name.id]: '=cmd|1!A1' }),
   ];
   for (const [nr, record] of lines.entries()) {
-    const parcel = { format: 'sharetable-parcel', version: 1, from: { program: 'x', id: null, readAt: '2026-12-01T10:00:00.000Z' }, base: { name: `B${nr}`, timeZone: 'UTC' }, people: [], tables: [{ ...one, records: 1 }], automations: [], interfaces: [], left: [] };
+    const parcel = { format: 'toastable-parcel', version: 1, from: { program: 'x', id: null, readAt: '2026-12-01T10:00:00.000Z' }, base: { name: `B${nr}`, timeZone: 'UTC' }, people: [], tables: [{ ...one, records: 1 }], automations: [], interfaces: [], left: [] };
     const { path } = await w.begin({ 'x.zip': craft([{ name: 'parcel.json', text: JSON.stringify(parcel) }, { name: `records/${one.id}.jsonl`, text: JSON.stringify(record) }]) });
     const state = await w.start(path);
     if (state.status !== 'ready') { await s.send('ada', 'DELETE', path); continue; }

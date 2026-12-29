@@ -1,4 +1,4 @@
-import type { AccessNews, Actor, Id, Scope, SeparatePermission } from '@sharetable/shared';
+import type { AccessNews, Actor, Id, Scope, SeparatePermission } from '@toastable/shared';
 import type { AccessStore } from '../data/access/store.ts';
 import { rightsAt } from './decide.ts';
 import { knownIn } from './people.ts';

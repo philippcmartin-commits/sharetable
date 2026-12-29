@@ -1,5 +1,5 @@
-import { tCount } from '@sharetable/shared';
-import type { AutomationDefinition, Id, Permission, Said, Scope } from '@sharetable/shared';
+import { tCount } from '@toastable/shared';
+import type { AutomationDefinition, Id, Permission, Said, Scope } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { quoted } from '../../language/said.ts';
 import { prepared } from '../memory/statements.ts';

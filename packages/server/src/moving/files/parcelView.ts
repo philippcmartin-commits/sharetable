@@ -1,5 +1,5 @@
-import { IMPORT_LIMITS, parcelSchema, phrase, saidIn } from '@sharetable/shared';
-import type { ParcelFileView } from '@sharetable/shared';
+import { IMPORT_LIMITS, parcelSchema, phrase, saidIn } from '@toastable/shared';
+import type { ParcelFileView } from '@toastable/shared';
 import { readJson } from '../../data/moving/parcel/json.ts';
 import { BrokenParcel } from '../../data/moving/parcel/source.ts';
 import { asValue } from '../../language/said.ts';

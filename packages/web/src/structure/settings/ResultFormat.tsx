@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ResultFormat as Format } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ResultFormat as Format } from '@toastable/shared';
 import { Select } from '../../parts/Select.tsx';
 import { Clock, DateFormat } from './DateSettings.tsx';
 import { Currency, Duration, Precision } from './NumberSettings.tsx';

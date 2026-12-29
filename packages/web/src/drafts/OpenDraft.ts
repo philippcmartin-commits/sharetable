@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { isPassing } from '../api/patiently.ts';
 import { holdPage } from '../state/leaving.ts';

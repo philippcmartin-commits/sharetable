@@ -1,6 +1,6 @@
 import { createContext } from 'react';
-import { locale } from '@sharetable/shared';
-import type { ReadComment } from '@sharetable/shared';
+import { locale } from '@toastable/shared';
+import type { ReadComment } from '@toastable/shared';
 import type { Person } from './mentioning.ts';
 
 /** Who wrote under this record. A page of an interface has no list of people, so these are offered behind an "@" there. */

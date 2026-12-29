@@ -1,4 +1,4 @@
-import type { CsvFile, Id, ImportFileChange, ImportView, ParcelFileView } from '@sharetable/shared';
+import type { CsvFile, Id, ImportFileChange, ImportView, ParcelFileView } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { withHelp } from '../problems.ts';
 

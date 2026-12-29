@@ -1,4 +1,4 @@
-import type { FieldDescription, Id, TableDescription, ViewDescription } from '@sharetable/shared';
+import type { FieldDescription, Id, TableDescription, ViewDescription } from '@toastable/shared';
 import type { Linking } from '../syncs/linking/items.ts';
 
 /** Which question about the structure of the open base is on the screen. `onSaved` runs when the base is loaded again. */
@@ -13,4 +13,5 @@ export type Asking =
   | { kind: 'renameView'; table: TableDescription; view: ViewDescription }
   /** Only asked when something needs the view: `warnings` says what. */ | { kind: 'deleteView'; table: TableDescription; view: ViewDescription; warnings: string[] }
   /** As a CSV file. null: the whole table. */ | { kind: 'export'; table: TableDescription; view: ViewDescription | null }
-  | { kind: 'base' | 'duplicateBase' | 'baseAsFile' | 'deleteBase' };
+  /** Without an account. null: tables of the base to choose from. */ | { kind: 'shareByLink'; table: TableDescription | null }
+  | { kind: 'base' | 'baseLook' | 'duplicateBase' | 'baseAsFile' | 'deleteBase' };

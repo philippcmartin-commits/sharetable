@@ -1,6 +1,6 @@
 import { createHmac, randomBytes } from 'node:crypto';
-import { READ_ONLY_TYPES, fieldsInFilter, isId, ruleFilterSchema, sourcesIn } from '@sharetable/shared';
-import type { Field, Id, PageConfig } from '@sharetable/shared';
+import { READ_ONLY_TYPES, fieldsInFilter, isId, ruleFilterSchema, sourcesIn } from '@toastable/shared';
+import type { Field, Id, PageConfig } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import { prepared } from '../memory/statements.ts';
@@ -26,13 +26,14 @@ export function drawnOn(schema: BaseSchema, ids: Iterable<Id<'field'>>): Drawn {
 /** A field in memory is never changed in place, so a formula is read once. */
 const read = new WeakMap<Field, Id<'field'>[]>();
 function behind(field: Field): Id<'field'>[] {
-  const known = read.get(field) ?? namedIn(field);
+  // Strangers don't get buttons, so nothing is behind one.
+  const known = read.get(field) ?? (field.type === 'button' ? [] : namedIn(field));
   read.set(field, known);
   return known;
 }
 
 /** What rules say to everybody, also to strangers. `text`: all of it, to find out whether it is still the same. */
-interface EveryoneRules { text: string; records: ReadonlyMap<string, unknown>; hidden: ReadonlySet<string> }
+export interface EveryoneRules { text: string; records: ReadonlyMap<string, unknown>; hidden: ReadonlySet<string> }
 export function everyoneRules(db: Database, baseId: Id<'base'>): EveryoneRules {
   const records = prepared(db, `SELECT r.table_id AS id, r.records FROM record_rules r JOIN tables t ON t.id = r.table_id
     WHERE r.principal_type = 'everyone' AND r.principal_id = '' AND t.base_id = ? ORDER BY r.table_id`).all(baseId).map((row) => [String(row['id']), String(row['records'])] as const);
@@ -47,9 +48,17 @@ export function everyoneRules(db: Database, baseId: Id<'base'>): EveryoneRules {
  * strangers may see something nobody said yes to. Names, choices and values aren't part of it: writing into a field that is shown is no secret.
  * The whole digest: from a short one somebody could work out a harmless and a harmful formula that have the same.
  */
-export function fingerprintOf(schema: BaseSchema, page: PageConfig, rules: EveryoneRules): string {
-  const drawn = drawnOn(schema, fieldsNamed(page));
-  for (const { source } of sourcesIn(page)) drawn.tables.add(source.tableId);
+export function fingerprintOf(schema: BaseSchema, whole: PageConfig, rules: EveryoneRules): string {
+  const page = withoutOpening(whole);
+  return digestOf({ page, ...decidedBy(schema, fieldsNamed(page), sourcesIn(page).map(({ source }) => source.tableId), rules) });
+}
+/** What decides which records such a condition lets through, besides its own text. null: there is none, so all of them. */
+export const digestOfCondition = (schema: BaseSchema, condition: unknown, rules: EveryoneRules): string | null =>
+  (condition ? digestOf({ condition, ...decidedBy(schema, readBy(condition), [], rules) }) : null);
+
+function decidedBy(schema: BaseSchema, ids: readonly Id<'field'>[], tables: readonly Id<'table'>[], rules: EveryoneRules): { fields: string[]; records: [string, unknown][]; hidden: Id<'field'>[] } {
+  const drawn = drawnOn(schema, ids);
+  for (const id of tables) drawn.tables.add(id);
   // Of what is there. When something in the trash goes for good, its rules go too, and that must close nothing.
   const recordsOf = (tables: ReadonlySet<Id<'table'>>): [string, unknown][] => [...tables].filter((id) => schema.tables.has(id) && rules.records.has(id)).toSorted().map((id) => [id, rules.records.get(id)]);
   let records = recordsOf(drawn.tables);
@@ -62,8 +71,10 @@ export function fingerprintOf(schema: BaseSchema, page: PageConfig, rules: Every
     records = recordsOf(drawn.tables);
   }
   const fields = [...drawn.fields].toSorted();
-  return digestOf({ page, fields: fields.map((id) => `${id} ${howItIsFilled(schema, id)}`), records, hidden: fields.filter((id) => rules.hidden.has(id) && schema.fields.has(id)) });
+  return { fields: fields.map((id) => `${id} ${howItIsFilled(schema, id)}`), records, hidden: fields.filter((id) => rules.hidden.has(id) && schema.fields.has(id)) };
 }
+/** Strangers get no buttons. Those that start automations have always counted, and leaving them out now would close links for nothing. */
+const withoutOpening = (page: PageConfig): PageConfig => ('buttons' in page ? { ...page, buttons: page.buttons.filter(({ automationId }) => automationId) } : page);
 /** Wherever they stand in the settings, so a new kind of page needs nothing here. */
 const fieldsNamed = (page: PageConfig): Id<'field'>[] => [...new Set(JSON.stringify(page).match(/fld\w+/g))].flatMap((id) => (isId('field', id) ? [id] : []));
 
@@ -85,4 +96,4 @@ function readBy(rule: unknown): Id<'field'>[] {
 /** Another one after each start. Without it somebody could try out what a hidden formula says until the fingerprint is the same. */
 const KEY = randomBytes(32);
 /** What the window sends back, so that the yes is about what was on the screen. */
-export const versionFor = (pageId: Id<'page'>, fingerprint: string): string => createHmac('sha256', KEY).update(JSON.stringify([pageId, fingerprint])).digest('base64url');
+export const versionFor = (pageId: /** null: of several pages that aren't made yet. */ Id<'page'> | null, fingerprint: string): string => createHmac('sha256', KEY).update(JSON.stringify([pageId, fingerprint])).digest('base64url');

@@ -1,4 +1,4 @@
-import type { Id, UserView } from '@sharetable/shared';
+import type { Id, UserView } from '@toastable/shared';
 import type { UserStatus } from '../data/accounts/users.ts';
 import { recorded } from './audit.ts';
 import { callerId, missing } from './context.ts';

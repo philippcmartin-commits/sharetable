@@ -1,5 +1,5 @@
-import { AppError, THIS_COMPUTER } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError, THIS_COMPUTER } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { UserRow } from '../data/accounts/users.ts';
 import { timeAt } from './context.ts';
 import type { Accounts } from './context.ts';

@@ -1,5 +1,5 @@
-import { asksForUser, expressionSchema, fieldsInFilter, isId, leavesOf, phrase, READ_ONLY_TYPES, readDraft, stepSchema, triggerSchema } from '@sharetable/shared';
-import type { AutomationDefinition, AutomationDraft, AutomationProblem, DraftStep, Expression, Field, FieldWrite, FilterGroup, Id, Said, Step, Trigger } from '@sharetable/shared';
+import { asksForUser, expressionSchema, fieldsInFilter, isId, leavesOf, phrase, READ_ONLY_TYPES, readDraft, stepSchema, triggerSchema } from '@toastable/shared';
+import type { AutomationDefinition, AutomationDraft, AutomationProblem, DraftStep, Expression, Field, FieldWrite, FilterGroup, Id, Said, Step, Trigger } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Unsaid } from '../../language/said.ts';
 import type { BaseSchema } from '../memory/schema.ts';

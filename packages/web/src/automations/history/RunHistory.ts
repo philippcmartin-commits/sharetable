@@ -1,4 +1,4 @@
-import type { Id, RunList, RunSummary } from '@sharetable/shared';
+import type { Id, RunList, RunSummary } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 import { isPassing } from '../../api/patiently.ts';
 import type { News } from '../../state/live.ts';

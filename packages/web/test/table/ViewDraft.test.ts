@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TableDescription, ViewConfig, ViewDescription } from '@sharetable/shared';
+import type { TableDescription, ViewConfig, ViewDescription } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { ViewDraft } from '../../src/table/ViewDraft.ts';
 

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Id, RunList, RunSummary } from '@sharetable/shared';
+import type { Id, RunList, RunSummary } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { countNew, withFirst } from '../../src/automations/history/newest.ts';
 import type { RunFilter } from '../../src/automations/history/newest.ts';

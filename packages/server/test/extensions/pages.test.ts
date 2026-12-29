@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { refused } from '../automationApi/office.ts';
 import { source, when } from '../pages/studio.ts';
 import { COLOUR, filesWith, TASKS, workshop } from './workshop.ts';
@@ -22,7 +22,7 @@ describe('a page with an extension', () => {
     expect(view).toMatchObject({ extension: { name: 'Board', version: 1 }, problems: [], parts: [{ item: 0, table: { id: w.tasks } }], config: { type: 'extension', extensionId: extension, sources: [{ key: 'tasks', fields: { title: [w.name] } }] } });
     expect(view.extension).toEqual({ name: 'Board', version: 1 });
     const { body } = await code(page);
-    expect(body).toEqual({ name: 'Board', version: 1, code: expect.stringMatching(/^sharetableStart\(.*=> null/s), css: expect.any(String), manifest: expect.objectContaining({ name: 'Board', description: '' }) });
+    expect(body).toEqual({ name: 'Board', version: 1, code: expect.stringMatching(/^toastableStart\(.*=> null/s), css: expect.any(String), manifest: expect.objectContaining({ name: 'Board', description: '' }) });
     expect(JSON.stringify([view, body])).not.toMatch(/\b(Notes|Log|Ada|private|For builders)\b/);
     expect(JSON.stringify(view)).not.toMatch(/\bTasks\b/);
     const { body: found } = await rows('guest', w.tasks, `page=${page}&item=0`);

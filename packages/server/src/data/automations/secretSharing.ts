@@ -1,4 +1,4 @@
-import type { Id, PeopleAnswer, SecretSharing } from '@sharetable/shared';
+import type { Id, PeopleAnswer, SecretSharing } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

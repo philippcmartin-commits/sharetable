@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { ExtensionFile } from '@sharetable/shared';
+import type { ExtensionFile } from '@toastable/shared';
 import { translate } from '../../src/translate/translate.ts';
 import { MANIFEST, extension } from './files.ts';
 

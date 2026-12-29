@@ -1,4 +1,4 @@
-import type { ExportSeparator } from '@sharetable/shared';
+import type { ExportSeparator } from '@toastable/shared';
 
 /**
  * Where a cell begins inside of a text: in programs that part cells by another sign than this file, such as Excel on a German Windows, the quotes of

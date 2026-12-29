@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { BaseDescription, Condition, FieldDescription } from '@sharetable/shared';
+import type { BaseDescription, Condition, FieldDescription } from '@toastable/shared';
 import { filterWords } from '../../src/interfaces/filterWords.ts';
 
 const base = { id: 'appA', tables: [] } as unknown as BaseDescription;

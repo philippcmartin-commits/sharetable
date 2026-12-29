@@ -14,8 +14,8 @@ afterEach(() => { for (const end of ends.splice(0)) end(); });
 
 export interface Seen { method: string; url: string; headers: string[]; body: string }
 type Answers = (request: IncomingMessage, response: ServerResponse) => void;
-/** What a ShareTable answers at its door, as far as somebody without an account can see it. */
-const likeShareTable = (certificate: string): Answers => ({ url }, response) => {
+/** What a Toastable answers at its door, as far as somebody without an account can see it. */
+const likeToastable = (certificate: string): Answers => ({ url }, response) => {
   if (url === '/join/certificate') response.writeHead(200, { 'content-type': 'application/x-x509-ca-cert' }).end(certificate);
   else if (url === '/api/v1/setup') response.writeHead(200, { 'content-type': 'application/json' }).end('{"needed":false}');
   else response.writeHead(404).end();
@@ -23,7 +23,7 @@ const likeShareTable = (certificate: string): Answers => ({ url }, response) => 
 interface Door { origin: string; port: number; link: JoinLink; authority: string; /** Everything that arrived. */ seen: Seen[] }
 
 /** A door on this computer, with the certificates that the server itself makes. `handsOut`: another certificate than the one it uses. */
-export async function door({ authority = makeAuthority(['studio-pc', 'studio-pc.local', 'localhost'], new Date()), handsOut = authority.certificate, hosts = ['127.0.0.1', 'localhost'], answers = likeShareTable(handsOut) }: {
+export async function door({ authority = makeAuthority(['studio-pc', 'studio-pc.local', 'localhost'], new Date()), handsOut = authority.certificate, hosts = ['127.0.0.1', 'localhost'], answers = likeToastable(handsOut) }: {
   authority?: { certificate: string; privateKey: string }; handsOut?: string; hosts?: string[]; answers?: Answers;
 } = {}): Promise<Door> {
   const seen: Seen[] = [];
@@ -50,7 +50,7 @@ export const limit = (tag: number, content: string | Buffer): Buffer => sequence
 export const extension = (id: string, critical: boolean, value: Buffer): Buffer => sequence(objectId(id), ...(critical ? [yes] : []), bytes(value));
 
 /** An authority as somebody could make it who wants to be trusted for more than one computer. Without anything given it is a good one. */
-export function madeByHand({ names = ['studio-pc.local'], addresses = PRIVATE, limits, isCritical = true, name = 'ShareTable on studio-pc.local (abc123)', days = 300, basic, usage, purposes = SERVERS, more = [], curve = 'P-256' }: Wanted = {}): { certificate: string; privateKey: string } {
+export function madeByHand({ names = ['studio-pc.local'], addresses = PRIVATE, limits, isCritical = true, name = 'Toastable on studio-pc.local (abc123)', days = 300, basic, usage, purposes = SERVERS, more = [], curve = 'P-256' }: Wanted = {}): { certificate: string; privateKey: string } {
   const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: curve });
   const subject = sequence(set(sequence(objectId('2.5.4.3'), text(name))));
   const list = limits === undefined ? sequence(wrapped(0, ...names.map((one) => limit(2, one)), ...addresses.map((one) => limit(7, Buffer.from(one, 'hex'))))) : limits;

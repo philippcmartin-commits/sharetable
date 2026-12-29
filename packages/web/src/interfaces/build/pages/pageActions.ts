@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, InterfaceSummary, PageSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, InterfaceSummary, PageSummary } from '@toastable/shared';
 import { call } from '../../../api/call.ts';
 import { say, tell } from '../../../parts/Toasts.tsx';
 import { askBeforeOpening } from '../../../state/openQuestion.ts';

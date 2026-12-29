@@ -1,5 +1,5 @@
-import { AppError, summariesOf } from '@sharetable/shared';
-import type { Field, StoredCell, Summary, SummaryShape, SummaryValue } from '@sharetable/shared';
+import { AppError, summariesOf } from '@toastable/shared';
+import type { Field, StoredCell, Summary, SummaryShape, SummaryValue } from '@toastable/shared';
 import { behaviourOf, isEmptyCell, itemsOf } from '../cells/context.ts';
 import type { CellContext } from '../cells/context.ts';
 import type { Path } from '../records/values.ts';

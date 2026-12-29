@@ -3,7 +3,7 @@
  * Its settings hold the IDs that somebody could have found out elsewhere. All data is invented.
  */
 import { useEffect, useState } from 'react';
-import { Button, useRecords, useSettings } from '@sharetable/extension';
+import { Button, useRecords, useSettings } from '@toastable/extension';
 
 let port = null;
 const heard = [];

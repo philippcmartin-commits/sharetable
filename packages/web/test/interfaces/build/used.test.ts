@@ -1,6 +1,6 @@
-import { pageConfigSchema } from '@sharetable/shared';
+import { pageConfigSchema } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
-import type { PageConfig } from '@sharetable/shared';
+import type { PageConfig } from '@toastable/shared';
 import { placeOf, problemsIn } from '../../../src/interfaces/build/draft/places.ts';
 import { shownPage } from '../../../src/interfaces/build/draft/shownPage.ts';
 import { partAt, settled, stillUsing, withoutField, withPart } from '../../../src/interfaces/build/draft/used.ts';

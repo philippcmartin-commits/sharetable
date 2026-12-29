@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { MenuButton } from '../../parts/Menu.tsx';
 import type { MenuItem } from '../../parts/Menu.tsx';
 import { mayOpenAddresses, mayOpenSecrets } from '../../structure/rights.ts';

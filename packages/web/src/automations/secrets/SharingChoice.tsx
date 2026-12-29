@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, PeopleAnswer, SecretSharing } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, PeopleAnswer, SecretSharing } from '@toastable/shared';
 import { grantPrincipalOptions } from '../../access/principals.ts';
 import { call } from '../../api/call.ts';
 import { ChoiceList } from '../../parts/ChoiceList.tsx';

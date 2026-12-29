@@ -1,4 +1,4 @@
-import type { Actor, Cause, Door, Id, TableAccess } from '@sharetable/shared';
+import type { Actor, Cause, Door, Id, TableAccess } from '@toastable/shared';
 import type { Gate, LinkSight } from '../data/gate.ts';
 import type { AccessStore } from '../data/access/store.ts';
 import { linkSight } from './links.ts';
@@ -72,6 +72,7 @@ function causeOf(actor: Actor, via: Cause['via']): Cause {
     case 'user': return { userId: actor.userId, via };
     case 'token': return { userId: actor.userId, via, tokenId: actor.tokenId, ...(actor.ai ? { tokenName: actor.ai.tokenName } : {}) };
     case 'automation': return { userId: actor.startedBy, via, automation: { automationId: actor.automationId, runId: actor.runId, depth: actor.depth }, ...(actor.byStranger ? { byStranger: true } : {}) };
+    case 'viewLink': return { userId: null, via: 'link', viewLinkId: actor.viewLinkId, byStranger: true };
     default: return { userId: null, via };
   }
 }

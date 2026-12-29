@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { isGroup, MAX_FILTER_DEPTH, t } from '@sharetable/shared';
-import type { Group } from '@sharetable/shared';
+import { isGroup, MAX_FILTER_DEPTH, t } from '@toastable/shared';
+import type { Group } from '@toastable/shared';
 import { Button, IconButton } from '../parts/Button.tsx';
 import { Select } from '../parts/Select.tsx';
 import type { Problem } from './conditions.ts';

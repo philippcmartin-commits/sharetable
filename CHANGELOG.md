@@ -1,52 +1,83 @@
 # What is new
 
-For people who use ShareTable and for those who run it. The page "What's new" in the app shows this file, so write it in plain words, without names of files.
+For people who use Toastable and for those who run it. The page "What's new" in the app shows this file, so write it in plain words, without names of files.
 
 Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this order: `### New`, `### Changed`, `### Fixed`, `### Security`. Each line begins with `- `. "(step 11)" at its end: it brings this step of the database. How versions are numbered: `docs/decisions/023-versions-and-own-changes.md`.
 
 ## Not released yet
 
+## 0.6.0 (2026-12-29)
+
+### New
+
+- The setup helps you to put Toastable on a rented server, step by step. On Linux one command does it: it makes an account without rights, installs Toastable, and gets the certificate for your address.
+- Forms, interfaces and bases can have their own colours and a logo, forms and interfaces also a picture on top. Text stays readable in light and dark. (step 23)
+- The pages of an interface can stand at the side, on top or be hidden, and "Only this page" hides everything around a page or table.
+- Share a table or a whole base by link: "Share by link…" in its menu makes an interface and the link in one step. (step 24)
+- People with a link can change something without an account, if you allow it. The history names the link.
+- Fields with a time can have a time zone of their own, and a base has one that all others follow. A clock beside a field says when it shows another zone than its base.
+- A button can open an address that a formula works out for each record, for example a search in a map. On a page it can also open another page of the interface.
+- "Show only if": in the window of a record a field can depend on the values of others, in a view and on a page. It follows while you write.
+
+### Changed
+
+- A new logo: a table with toast and a free chair.
+- Forms ask which linked records may be chosen, with "All records" as one click, and can show a second field beside the name. The sidebar remembers whether it is open.
+- The setup file for Linux on ARM processors is called `Toastable-Setup-arm64.run`, and either file says which one fits.
+- Charts put days together by the time zone that the field shows, like the cells. Before, they went by the zone of the base.
+- ShareTable is called Toastable now. If you have ShareTable: make a backup, remove it with its setup, install Toastable, and bring the backup back. Settings from the environment begin with `TOASTABLE_`.
+
+### Fixed
+
+- "open-for-proxy" of an installed Toastable takes the option "--before", as the guide says.
+- A synced table shows the same times as its source, also if the two bases have different time zones. Tables that are synced already are put right by the update. (step 25)
+
+### Security
+
+- Changing by link is off until somebody allows it in the settings. Existing links stay for looking only.
+- A lookup shows nothing of a field that has become a button. Time zones that can't be displayed are refused.
+
 ## 0.5.0 (2026-12-28)
 
 ### New
 
-- An address on the internet: in the setup and in the app you type your domain and a word in front of it, and people anywhere open ShareTable at an address such as app.example.com. It uses a free tunnel of Cloudflare, where your domain has to be managed. You still decide in ShareTable who may see what.
+- An address on the internet: in the setup and in the app you type your domain and a word in front of it, and people anywhere open Toastable at an address such as app.example.com. It uses a free tunnel of Cloudflare, where your domain has to be managed. You still decide in Toastable who may see what.
 
 ### Fixed
 
 - On Linux scripts run now. Before, the program that runs them ended at once.
-- A repair no longer says now and then that ShareTable doesn't answer although it runs.
+- A repair no longer says now and then that Toastable doesn't answer although it runs.
 
 ### Security
 
-- An address on the internet is only opened once everybody who manages ShareTable has a second factor.
+- An address on the internet is only opened once everybody who manages Toastable has a second factor.
 
 ## 0.4.0 (2026-12-28)
 
 ### New
 
-- Repairing: if ShareTable no longer starts or a part of it is missing, open the setup file of the same version and choose “Repair”. It puts back the program files, what starts them and the entry in the menu, and says what it did. Your tables are copied first and stay as they are.
-- If ShareTable no longer knows where your tables are, the setup file asks you for their folder. It never begins with empty tables without saying so.
-- “Send an error report” where something fails, in the app and in the setup: it shows all of the report, without names, contents or addresses, and opens your own mail program. ShareTable itself sends nothing, and an admin can switch it off.
-- ShareTable on the desktop, if you want it: the setup asks, and the app has a switch for it. On a Mac it says how to put it into the Dock.
-- The app shows at one look since when ShareTable runs, who can come in, the last good backup and the free space.
-- “Copies of your tables” in the app shows the last backups and snapshots. To bring something back you sign in to ShareTable as before.
+- Repairing: if Toastable no longer starts or a part of it is missing, open the setup file of the same version and choose “Repair”. It puts back the program files, what starts them and the entry in the menu, and says what it did. Your tables are copied first and stay as they are.
+- If Toastable no longer knows where your tables are, the setup file asks you for their folder. It never begins with empty tables without saying so.
+- “Send an error report” where something fails, in the app and in the setup: it shows all of the report, without names, contents or addresses, and opens your own mail program. Toastable itself sends nothing, and an admin can switch it off.
+- Toastable on the desktop, if you want it: the setup asks, and the app has a switch for it. On a Mac it says how to put it into the Dock.
+- The app shows at one look since when Toastable runs, who can come in, the last good backup and the free space.
+- “Copies of your tables” in the app shows the last backups and snapshots. To bring something back you sign in to Toastable as before.
 - “Something isn’t right” in the app has a button for each of the usual troubles: restart, another browser, others can’t get in, a forgotten password, a repair, an error report. It says so before others are disconnected.
 - Starting with the computer is your choice, in the setup and with a switch in the app. An update and a repair keep it.
 
 ### Changed
 
-- ShareTable opens in the browser you use for websites, in an ordinary tab, on Windows, Mac and Linux. In the app you can choose another one with “Open ShareTable with”.
-- The window of the setup stays open and says where ShareTable has opened. If nothing arrives within 20 seconds, it offers your other browsers and an address to copy.
+- Toastable opens in the browser you use for websites, in an ordinary tab, on Windows, Mac and Linux. In the app you can choose another one with “Open Toastable with”.
+- The window of the setup stays open and says where Toastable has opened. If nothing arrives within 20 seconds, it offers your other browsers and an address to copy.
 
 ### Fixed
 
-- A newer setup file also updates a ShareTable that is damaged. Before, it could take it for a new computer.
+- A newer setup file also updates a Toastable that is damaged. Before, it could take it for a new computer.
 - A browser that blocks cookies says so and shows which address to allow. Before, the page stayed white, also at the end of the installation.
-- If ShareTable no longer finds your tables, or they are damaged, it says so and asks where they are, or shows how to bring back a backup. Before, it could start with empty tables as if you had never had any.
-- If your tables are on a disk that isn’t connected yet when the computer starts, ShareTable waits a few minutes for it.
-- On Windows, ShareTable could stop when another program was just reading one of its small files.
-- If something else on the computer already starts under the name ShareTable, that is no longer replaced or started in its place.
+- If Toastable no longer finds your tables, or they are damaged, it says so and asks where they are, or shows how to bring back a backup. Before, it could start with empty tables as if you had never had any.
+- If your tables are on a disk that isn’t connected yet when the computer starts, Toastable waits a few minutes for it.
+- On Windows, Toastable could stop when another program was just reading one of its small files.
+- If something else on the computer already starts under the name Toastable, that is no longer replaced or started in its place.
 - When there is too little space for the copy before an update, the setup says so.
 
 ### Security
@@ -57,34 +88,34 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 
 ### New
 
-- One file to install ShareTable: open it and answer a few questions. It makes a new ShareTable or connects this computer to one that exists.
-- The ShareTable app: it shows whether your ShareTable runs, its address and the link for others, starts and stops it, and opens the ShareTables of others that you use.
-- The first steps: after the first account ShareTable leads you through letting others in, backups and the first workspace. Each step can be left out and is found again under “Users and settings”.
+- One file to install Toastable: open it and answer a few questions. It makes a new Toastable or connects this computer to one that exists.
+- The Toastable app: it shows whether your Toastable runs, its address and the link for others, starts and stops it, and opens the Toastables of others that you use.
+- The first steps: after the first account Toastable leads you through letting others in, backups and the first workspace. Each step can be left out and is found again under “Users and settings”.
 - Links to look at an interface: anybody who has one sees the pages you choose, on a computer or a phone, without an account and without being able to change anything. Before a link is made you see the pages as strangers will, and read which fields they show. (step 21)
 - Such a link can have a password, ends after 90 days unless you choose something else, and can be switched off at any moment. An extension runs there only if you allow it for its page. Whoever manages the settings has to allow these links first, under “Interfaces by link”.
 - Such a link never shows more than somebody with the right for it has looked at: if somebody else changes a page, or a formula behind one of its fields, the page is left out until it is confirmed. Before such a change the app says so. The same goes for a field or a rule that changed while a part of the page was in the trash.
 - One link brings another computer here. Each invite has it, also the one by email, and the page “Network” has one without an invite. In a browser it shows a page that says what to do.
 - Share an interface with somebody by email: enter the address, choose a role and send one link. Whoever accepts lands right in that interface. (step 22)
 - Clients see only what is theirs: for each table you say which records a client may see, the window tells you what stays open, and you can look at the pages as they will before the invite goes out.
-- Nothing opens to clients by accident: before you publish a page, bring something back from the trash or remove a rule, ShareTable says which tables people from outside would see whole. When you publish, you can limit them right there, and read what it means for everybody with a link.
+- Nothing opens to clients by accident: before you publish a page, bring something back from the trash or remove a rule, Toastable says which tables people from outside would see whole. When you publish, you can limit them right there, and read what it means for everybody with a link.
 - An invite also works for somebody who has an account by now, and an account made by signing in with a provider takes an open invite along.
 - An interface can have a picture, made of an icon and a colour. People from outside see it with the name of the interface, and no longer the name of the base.
-- ShareTable can be removed in its app, too. Your tables stay, and the app says where.
+- Toastable can be removed in its app, too. Your tables stay, and the app says where.
 - Extensions can show small previews of files, and open them large in the app, where they can be downloaded.
 - A dashboard for your clients as an example of an extension: progress, files, what they have to approve, and a form for wishes. A guide says how each client sees only what is theirs, with an account or by link.
 
 ### Changed
 
 - Whoever has only one interface opens it at once after signing in, without the list.
-- Whoever invites somebody while only this computer reaches ShareTable is told so, instead of getting a link that doesn’t work for the other person.
-- Installing ShareTable over tables that are there copies them first, as an update does.
+- Whoever invites somebody while only this computer reaches Toastable is told so, instead of getting a link that doesn’t work for the other person.
+- Installing Toastable over tables that are there copies them first, as an update does.
 
 ### Fixed
 
 - PDF files also open in browsers from 2024.
 - After choosing another port for the network, the page no longer shows the problem of the port before.
 - The installation also refuses network drives that have a letter, and Google Drive. Both damage tables.
-- Installing ShareTable a second time in another folder no longer keeps the first one from starting: the installation says where that one is.
+- Installing Toastable a second time in another folder no longer keeps the first one from starting: the installation says where that one is.
 
 ### Security
 
@@ -103,9 +134,9 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 - In a synced table, "Add a link to another table" is in the menu of each field, also with a new table.
 - "Show dependencies" in the menu of a column: what uses this field, what it uses itself, and from there step by step further. The dialogs for changing and deleting a field have it, too.
 - A guide for beginners, `START-HERE.md`, also in the folder of the installer.
-- Documentation for developers, and a guide with which an AI can set ShareTable up.
+- Documentation for developers, and a guide with which an AI can set Toastable up.
 - "What's new" in the menu at your name: what each version brought. After an update a small dot leads there once.
-- ShareTable can look once a day whether there is a newer version. It is off until an admin switches it on, and it never installs anything by itself.
+- Toastable can look once a day whether there is a newer version. It is off until an admin switches it on, and it never installs anything by itself.
 - Whoever changes their own copy can add tables to its database that later updates leave alone.
 - Secrets for scripts can be shared: only you, people and groups that you choose, or everybody who may write scripts in the base. The secrets you have stay shared with everybody. (step 13)
 - API tokens for single tables, also for connecting an AI: for each table you choose what the token may do, such as only read or only add. Tokens you have keep exactly what they had. (step 14)
@@ -122,7 +153,7 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 - The search in a table finds numbers and dates as you see them, such as 9.180,50 or 19.04.2026 in German, and still as digits with a point and as 2026-04-19.
 - An address that a formula or a lookup makes is a link, if it is the whole text and begins with `https:`, `http:` or `mailto:`.
 - A link field that takes one record saves at once when you choose one, and the new one replaces the old. Until now you could choose two, and saving was refused.
-- ShareTable can send invites and links for a new password by email, and whoever forgot their password can ask for one on the page to sign in. For that an admin enters a mail server and the address of the app on the page "Email". Owners and admins get no link this way. After every change of a password an email says so. (step 17)
+- Toastable can send invites and links for a new password by email, and whoever forgot their password can ask for one on the page to sign in. For that an admin enters a mail server and the address of the app on the page "Email". Owners and admins get no link this way. After every change of a password an email says so. (step 17)
 - Automations can notify people: in their notifications, and by email for those who want that. Everybody reads only the values that they may see. (step 18)
 - Automations can send emails to any address, with values from the records, once an admin has entered a mail server. That needs the new right "Send emails", which only Owners have at first. Limits keep a wrong automation from sending too much. A test shows the email instead of sending it, and the history says who got it.
 - "Access" in the menu of a workspace: roles and separate rights for all its bases, which base has something different, and why somebody may do what where.
@@ -156,7 +187,7 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 - Choosing another mail server needs the right to manage people beside the right to manage settings, because links for passwords go through it. So does saying that a provider checks a second factor.
 - Whoever restores a snapshot owns the new base only if they have all rights of an Owner in the old one. Before, somebody with a role of your own that has no export could get it that way.
 - A server behind two programs, such as Cloudflare and then nginx, can be told so. Before, all visitors counted as one there, and one of them could lock out the others.
-- On Linux and Mac no other account of the computer can read the files of ShareTable, also in a folder that was there before.
+- On Linux and Mac no other account of the computer can read the files of Toastable, also in a folder that was there before.
 - Somebody who builds automations but may not use a secret could find it out letter by letter, if a script with this secret writes something to its console that they decide, such as the name of a record. Only a whole secret is hidden now, and where a very long line of the console is cut, a little more of it is left out. If people you don't trust with your secrets could do this, give those secrets new values.
 - What is left of a deleted secret is wiped from the files by itself, even if another program was holding them at that moment. It was encrypted before, too.
 - A text with a quote in front of a formula could still be run by a spreadsheet program that parts the cells of an exported CSV file by semicolons. Such texts are marked now, too. Files you exported before stay as they are, so export again what you want to open there.

@@ -1,5 +1,5 @@
-import { AppError, nameSchema, newId, phrase } from '@sharetable/shared';
-import type { Id, Said, SsoFinished, TieWay } from '@sharetable/shared';
+import { AppError, nameSchema, newId, phrase } from '@toastable/shared';
+import type { Id, Said, SsoFinished, TieWay } from '@toastable/shared';
 import { writeAudit } from '../accounts/audit.ts';
 import { timeAt } from '../accounts/context.ts';
 import type { Accounts } from '../accounts/context.ts';

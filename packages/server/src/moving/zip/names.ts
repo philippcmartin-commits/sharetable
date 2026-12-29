@@ -1,4 +1,4 @@
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import { asValue } from '../../language/said.ts';
 import { BrokenZip } from './format.ts';
 

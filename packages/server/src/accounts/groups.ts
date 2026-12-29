@@ -1,5 +1,5 @@
-import { AppError, newId } from '@sharetable/shared';
-import type { BodyOf, GroupView, Id, RightsChange } from '@sharetable/shared';
+import { AppError, newId } from '@toastable/shared';
+import type { BodyOf, GroupView, Id, RightsChange } from '@toastable/shared';
 import { revisionOf } from '../data/revision.ts';
 import { recorded } from './audit.ts';
 import { callerId, missing, timeAt } from './context.ts';

@@ -6,6 +6,7 @@ import type { FilterGroup } from '../model/filters.ts';
 import { idSchema } from '../model/ids.ts';
 import type { Id } from '../model/ids.ts';
 import { nameSchema } from '../model/names.ts';
+import { timeZoneSchema } from '../model/dates.ts';
 import type { SyncHow, SyncLack, SyncLogKind, SyncReason } from '../model/syncs.ts';
 import { phrase } from '../language/speech.ts';
 
@@ -20,12 +21,16 @@ const fields = z.array(chosen).min(1).max(SYNC_LIMITS.fields)
   .refine((list) => new Set(list.map(({ fieldId }) => fieldId)).size === list.length, phrase('A field can go along once'));
 /** Without "current user", because they are the same for everyone. null: every record. */
 const conditions = storedFilterSchema.nullable();
+/** In which zone the copy shows a field whose source names none (decision 035). `source`: in that of the base of the source, also when it gets another one. */
+const zone = z.strictObject({ fieldId: idSchema('field'), timeZone: z.union([z.literal('source'), timeZoneSchema]), /** Written into the field of the source, where it counts for every sync of it. */ inSource: z.boolean().default(false) });
+export type SyncZoneChoice = z.output<typeof zone>;
+const zones = z.array(zone).max(SYNC_LIMITS.fields).refine((list) => new Set(list.map(({ fieldId }) => fieldId)).size === list.length, phrase('A field can go along once'));
 const may = { mayCreate: z.boolean(), mayDelete: z.boolean(), /** Options added in the copy. */ mayAddOptions: z.boolean() };
 
 /** `fields` in the order they get in the copy. Its first field that can name records does so, unless the one that names them in the source goes along. */
 const oneTable = {
   sourceTableId: idSchema('table'), /** Of the new table. Without one: as in the source. */ name: nameSchema(255).optional(), fields,
-  conditions: conditions.default(null), mayCreate: may.mayCreate.default(false), mayDelete: may.mayDelete.default(false), mayAddOptions: may.mayAddOptions.default(false),
+  conditions: conditions.default(null), mayCreate: may.mayCreate.default(false), mayDelete: may.mayDelete.default(false), mayAddOptions: may.mayAddOptions.default(false), zones: zones.default([]),
 };
 const alongSchema = z.strictObject(oneTable);
 /** One table that gets a sync of its own. */ export type SyncedAlong = z.output<typeof alongSchema>;
@@ -37,6 +42,7 @@ export type CreateSync = z.output<typeof createSyncSchema>;
 /** Only what is sent is changed. `fields` is the complete list. A field that isn't in it any more stays in the copy as an ordinary one with its values. */
 export const changeSyncSchema = z.strictObject({
   fields: fields.optional(), conditions: conditions.optional(), mayCreate: may.mayCreate.optional(), mayDelete: may.mayDelete.optional(), mayAddOptions: may.mayAddOptions.optional(),
+  /** Only for the fields in it. */ zones: zones.optional(),
   /** New syncs for tables that a link of this one leads to. Its names become links with it. Only for whoever keeps this sync. */ along: along.optional(),
 });
 export type ChangeSync = z.output<typeof changeSyncSchema>;
@@ -63,6 +69,7 @@ export interface SyncOffer {
     /** A rule hides it, or something it shows, from somebody in the source. */ isLimited: boolean; /** Only for a link. */ link?: SyncOfferLink;
   }[];
   /** A rule or a role hides some of its records from somebody in the source, or lets them open this table only. */ isLimited: boolean;
+  /** Of the two bases. null: this person can't make a sync there. */ zones: { source: string; copy: string } | null;
   /** What is missing for any sync of this table into this base. */ missing: SyncLack[];
   /** What is missing for each kind of change that may go back. */ missingFor: { mayCreate: SyncLack[]; mayDelete: SyncLack[]; mayAddOptions: SyncLack[] };
 }
@@ -82,12 +89,20 @@ export interface SyncView {
   /** null: this person can't open the table, or it is in the trash. */ source: SyncPlace | null; copy: SyncPlace | null;
   state: 'on' | 'paused'; /** null while it is on. */ reason: SyncReason | null;
   /** With whose rights it works. null: the person can't be named here. */ keeper: NamedUser | null; isMine: boolean;
-  fields: { sourceFieldId: Id<'field'> | null; fieldId: Id<'field'> | null; how: SyncHow; goesBack: boolean }[]; /** There are more, which this person sees on neither side. */ hasHiddenFields?: true;
+  fields: { sourceFieldId: Id<'field'> | null; fieldId: Id<'field'> | null; how: SyncHow; goesBack: boolean;
+    /** What was chosen for a field whose source names no zone. */ zone?: SyncZoneChoice['timeZone'] }[]; /** There are more, which this person sees on neither side. */ hasHiddenFields?: true;
   /** null: none, or `hasHiddenConditions`. */ conditions: FilterGroup | null; /** There are some, about fields this person can't see. */ hasHiddenConditions?: true;
   mayCreate: boolean; mayDelete: boolean; mayAddOptions: boolean; /** Links of the copy that follow names, as far as this person sees both fields. */ names: SyncNames[];
+  /** Fields with a time whose zone nobody has chosen, although the clocks of the two bases differ. null: there is nothing to ask. */ zones: SyncZones | null;
   /** While all records are compared, also when the copy is filled. `share`: from 0 to 1 in tenths, for whoever doesn't see all records of both tables. */
   progress: { done: number; total: number } | { share: number } | null;
   /** What this person is missing to change it, to let it go on or to take it over. Empty: they can. */ missing: SyncLack[];
+}
+
+/** The copy shows these times as the base of the source does, until somebody says otherwise. */
+export interface SyncZones {
+  /** Of the two bases. null: this person can't open that one. */ source: string | null; copy: string | null;
+  /** This person may write a zone into the fields of the source. */ mayWrite: boolean; fields: { sourceFieldId: Id<'field'> | null; fieldId: Id<'field'> | null }[];
 }
 
 /** What happened. Record and field are those of the asked base. */

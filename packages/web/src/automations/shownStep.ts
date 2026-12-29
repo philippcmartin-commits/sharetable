@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { basePlace, goTo } from '../state/place.ts';
 import type { StepId } from './draft/tree.ts';
 

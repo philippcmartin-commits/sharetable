@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id, RunSettings } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, RunSettings } from '@toastable/shared';
 import { runIn } from '../data/automations/history.ts';
 import { storedMailServer } from '../data/mail/server.ts';
 import { queueStepMail, testedMail } from '../data/mail/stepMails.ts';

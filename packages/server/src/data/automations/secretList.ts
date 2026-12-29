@@ -1,4 +1,4 @@
-import type { AutomationDraft, Id, SecretSummary, SecretUse } from '@sharetable/shared';
+import type { AutomationDraft, Id, SecretSummary, SecretUse } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import { scriptsIn, secretsNamedIn } from './scripts.ts';

@@ -1,4 +1,4 @@
-import type { Cause, CellChange, Field, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import type { Cause, CellChange, Field, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { TextLookups } from '../cells/convert.ts';
 import { cellOf, isEmptyCell } from '../cells/context.ts';

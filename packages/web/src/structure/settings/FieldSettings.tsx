@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import type { Around, FieldDraft, Settings } from '../field/fieldDraft.ts';
 import { ButtonSettings } from './ButtonSettings.tsx';
-import { DateFormat, DateTimeSettings } from './DateSettings.tsx';
+import { DateFormat, DateTimeSettings, ZoneSetting } from './DateSettings.tsx';
 import type { WrongFormula } from './FormulaEditor.tsx';
 import { FormulaSettings, RollupSettings } from './FormulaSettings.tsx';
 import { LinkedSettings } from './LinkedSettings.tsx';
@@ -31,11 +31,17 @@ export function FieldSettings({ base, table, saved, draft, wrong, many, onMany, 
     case 'lookup': case 'count': return <LinkedSettings base={base} table={table} options={draft.options} onChange={onChange} />;
     case 'rollup': return <RollupSettings base={base} table={table} options={draft.options} wrong={wrong} onChange={onChange} />;
     case 'formula': return <FormulaSettings fields={others} options={draft.options} wrong={wrong} onChange={onChange} />;
-    case 'button': return <ButtonSettings base={base} tableId={table.id} options={draft.options} onChange={onChange} />;
-    case 'createdTime': return <WithTime value={draft.options.withTime} onChange={(withTime) => { onChange({ withTime }); }} />;
+    case 'button': return <ButtonSettings base={base} tableId={table.id} fields={others} options={draft.options} wrong={wrong} onChange={onChange} />;
+    case 'createdTime': return (
+      <>
+        <WithTime value={draft.options.withTime} onChange={(withTime) => { onChange({ ...draft.options, withTime }); }} />
+        <ZoneSetting base={base} value={draft.options.timeZone ?? null} onChange={(timeZone) => { onChange({ ...draft.options, timeZone }); }} />
+      </>
+    );
     case 'modifiedTime': return (
       <>
         <WithTime value={draft.options.withTime} onChange={(withTime) => { onChange({ ...draft.options, withTime }); }} />
+        <ZoneSetting base={base} value={draft.options.timeZone ?? null} onChange={(timeZone) => { onChange({ ...draft.options, timeZone }); }} />
         <WatchedFields table={{ ...table, fields: others }} watched={draft.options.watchedFieldIds} onChange={(watchedFieldIds) => { onChange({ ...draft.options, watchedFieldIds }); }} />
       </>
     );

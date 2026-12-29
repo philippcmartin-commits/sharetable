@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { PageConfig, PageView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { PageConfig, PageView } from '@toastable/shared';
 import { Icon } from '../parts/Icon.tsx';
 import { RichText } from '../parts/RichText.tsx';
 import { PageHead } from './PageHead.tsx';

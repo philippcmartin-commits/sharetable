@@ -20,6 +20,9 @@ main { flex: 1; width: 100%; max-width: 44rem; margin: 0 auto; padding: 1rem 1.5
 h1 { margin: 0 0 .75rem; font-size: 1.625rem; line-height: 1.25; text-wrap: balance; }
 h2 { margin: 2rem 0 .5rem; font-size: 1.125rem; line-height: 1.3; }
 p { margin: 0 0 .75rem; }
+.steps { margin: 0; padding-left: 1.5rem; }
+.steps > li::marker { font-weight: 600; }
+.steps > li > h2 { margin-top: 1.25rem; }
 .soft { color: var(--ink-soft); }
 a { color: var(--accent); text-underline-offset: .15em; }
 button, .button { display: inline-block; min-height: 2.5rem; padding: .5rem 1rem; border: 1px solid var(--line-control); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; text-decoration: none;

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LiveMessage } from '@sharetable/shared';
+import type { LiveMessage } from '@toastable/shared';
 import { TableData } from '../../src/table/TableData.ts';
 import { FakeServer } from './fakeServer.ts';
 

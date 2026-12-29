@@ -6,7 +6,7 @@ import type { StructureParts } from '../structure.ts';
 import { openApiDocument } from './build.ts';
 
 /** The route `readOpenApi`: the OpenAPI file of one base, from the same `readBase` as the page in the browser. */
-export function openApiHandlers(context: StructureParts): Pick<Handlers, 'readOpenApi'> {
+export function openApiHandlers(context: Omit<StructureParts, 'uploads'>): Pick<Handlers, 'readOpenApi'> {
   return {
     readOpenApi: (input) => {
       const builder: Builder = {

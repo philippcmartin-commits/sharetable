@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id, TiesAnswer } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, TiesAnswer } from '@toastable/shared';
 import { recorded } from '../accounts/audit.ts';
 import { missing } from '../accounts/context.ts';
 import type { Own } from '../accounts/context.ts';

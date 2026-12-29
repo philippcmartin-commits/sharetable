@@ -1,5 +1,5 @@
-import { list, t } from '@sharetable/shared';
-import type { ChosenTableView, TokenRight, TokenView } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { ChosenTableView, TokenRight, TokenView } from '@toastable/shared';
 
 export type TokenRights = Pick<TokenView, 'canWrite' | 'canWriteScripts'>;
 /** A token that only reads writes no scripts either. Allowing changes again doesn't bring scripts back by itself. */

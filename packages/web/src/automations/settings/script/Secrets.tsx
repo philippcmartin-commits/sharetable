@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { call } from '../../../api/call.ts';
 import { Button, IconButton } from '../../../parts/Button.tsx';
 import { ChoiceList } from '../../../parts/ChoiceList.tsx';

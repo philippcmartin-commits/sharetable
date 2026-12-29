@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { VIEW_BY_LINK, t } from '@sharetable/shared';
+import { VIEW_BY_LINK, t } from '@toastable/shared';
 import { ErrorBoundary } from './shell/ErrorBoundary.tsx';
 import { startLanguage } from './state/language.ts';
 import './look/base.css';

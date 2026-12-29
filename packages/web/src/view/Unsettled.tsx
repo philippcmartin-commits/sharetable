@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaseDescription, FieldDescription } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { CellView } from '../fields/CellView.tsx';
 import { guess } from '../fields/guess.ts';

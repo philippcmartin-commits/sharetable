@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { AddressList } from '../automations/secrets/AddressList.tsx';
 import { addressText } from '../automations/secrets/addresses.ts';

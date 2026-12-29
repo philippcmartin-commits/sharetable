@@ -1,5 +1,5 @@
 /**
- * One link with which another computer finds this ShareTable, knows its certificate and accepts an invite (decision 030). Everything but the address stands
+ * One link with which another computer finds this Toastable, knows its certificate and accepts an invite (decision 030). Everything but the address stands
  * behind "#", so no server and no log on the way ever sees it.
  */
 export interface JoinLink {
@@ -11,8 +11,8 @@ export interface JoinLink {
 
 /** Where the door with an own certificate hands out the one of its authority, as PEM and to anybody. Whoever asks compares it with the fingerprint in the link. */
 export const JOIN_CERTIFICATE = '/join/certificate';
-/** Opens a link in the ShareTable app of this computer. What comes behind the scheme can be made by any website, so the app reads it like something pasted. */
-export const inApp = (joinLink: string): string => `sharetable:${joinLink}`;
+/** Opens a link in the Toastable app of this computer. What comes behind the scheme can be made by any website, so the app reads it like something pasted. */
+export const inApp = (joinLink: string): string => `toastable:${joinLink}`;
 
 const VERSION = '1';
 const LONGEST = 2000;
@@ -20,7 +20,7 @@ const MOST_OTHERS = 5;
 const FINGERPRINT = /^[0-9a-f]{64}$/;
 const SECRET = /^[A-Za-z0-9_-]{16,200}$/;
 
-/** null: not an address that a ShareTable for others can have. */
+/** null: not an address that a Toastable for others can have. */
 function originOf(text: string): string | null {
   if (!URL.canParse(text)) return null;
   const { protocol, origin, username, password } = new URL(text);

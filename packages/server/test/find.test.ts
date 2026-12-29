@@ -6,7 +6,7 @@ import type { Project } from '../../../tools/find/project.ts';
 const files: Record<string, string> = {
   'packages/server/src/doors/open.ts': '/** Opens a door once. */\nexport function openDoor(key: string): boolean {\n  return key !== \'\';\n}\n',
   'packages/server/src/doors/close.ts': 'import { openDoor } from \'./open.ts\';\nexport const closeDoor = () => !openDoor(\'a\');\n',
-  'packages/web/src/hall/Hall.tsx': 'import type { Key } from \'@sharetable/shared\';\nimport { closeDoor } from \'@sharetable/server\';\nexport default function Hall() { return closeDoor(); }\n',
+  'packages/web/src/hall/Hall.tsx': 'import type { Key } from \'@toastable/shared\';\nimport { closeDoor } from \'@toastable/server\';\nexport default function Hall() { return closeDoor(); }\n',
   'packages/server/test/doors.test.ts': 'import { openDoor } from \'../src/doors/open.ts\';\n',
 };
 const project: Project = {

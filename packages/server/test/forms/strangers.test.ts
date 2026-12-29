@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { SECRET_WORD, ask, house, when } from './house.ts';
 import type { House, Kind } from './house.ts';
 
@@ -120,7 +120,7 @@ describe('a closed link', () => {
     await h.must('ada', 'PUT', `${h.table}/views/${(await h.must('ada', 'GET', `${h.inBase}/form-links`)).links.find((link: { id: string }) => link.id === personal.id).formId}`, { personal: true });
     expect((await h.fill(full.secret, {})).status).toBe(200);
     h.clock.ms += 60_000;
-    const never = `sharetable_form_${'A'.repeat(43)}`;
+    const never = `toastable_form_${'A'.repeat(43)}`;
     const answersTo = async (secret: string) => {
       const startedAt = starts.get(secret) ?? '1.x';
       return [

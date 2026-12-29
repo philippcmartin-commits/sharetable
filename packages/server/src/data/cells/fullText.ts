@@ -1,4 +1,5 @@
-import type { Field, StoredCell } from '@sharetable/shared';
+import { isTime, zoneOf } from '@toastable/shared';
+import type { Field, StoredCell } from '@toastable/shared';
 import { zoned } from '../../time/zones.ts';
 import { isCellError, isEmptyCell, itemsOf, lookOf } from './context.ts';
 import type { CellContext } from './context.ts';
@@ -51,12 +52,6 @@ function durationWhole(value: number, usual: string): string {
   return `${value < 0 ? '-' : ''}${durationText(whole, 'h:mm:ss')}${plainNumber(trusted(exact - whole)).slice(1)}`;
 }
 
-/** Fields that show a time of the day. */
-export const isTime = (field: Field): boolean => field.type === 'dateTime' || ((field.type === 'createdTime' || field.type === 'modifiedTime') && field.options.withTime)
-  || ((field.type === 'formula' || field.type === 'rollup') && field.options.result === 'dateTime');
-/** The zone a field shows its times in. */
-export const zoneOf = (field: Field, context: CellContext): string =>
-  (field.type === 'dateTime' || field.type === 'formula' || field.type === 'rollup' ? field.options.timeZone : null) ?? context.timeZone;
 function withSeconds(field: Field, iso: string, context: CellContext): string {
   const { second, millisecond } = zoned(Date.parse(iso), zoneOf(field, context));
   const seconds = second + millisecond === 0 ? '' : `:${String(second).padStart(2, '0')}${millisecond === 0 ? '' : `.${String(millisecond).padStart(3, '0')}`}`;

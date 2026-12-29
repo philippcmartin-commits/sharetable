@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react';
-import { VIEW_BY_LINK } from '@sharetable/shared';
+import { VIEW_BY_LINK } from '@toastable/shared';
+import { keptPlain } from '../../state/plain.ts';
 import type { PageWay } from '../way.ts';
 
 type Spot = PageWay['spot'];
@@ -32,7 +33,7 @@ export function useAddress(): { secret: string; at: PlaceByLink; go: (to: PlaceB
     return {
       secret, at: { pageId, spot },
       go(to, { replace = false } = {}) {
-        history[replace ? 'replaceState' : 'pushState']({ spot: to.spot }, '', to.pageId === null ? `${VIEW_BY_LINK}#${secret}` : addressIn(secret, to.pageId));
+        history[replace ? 'replaceState' : 'pushState']({ spot: to.spot }, '', keptPlain(to.pageId === null ? `${VIEW_BY_LINK}#${secret}` : addressIn(secret, to.pageId)));
         tellAll();
       },
     };

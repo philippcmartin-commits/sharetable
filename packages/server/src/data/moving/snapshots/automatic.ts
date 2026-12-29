@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { dayOf } from '../../../time/zones.ts';
 import type { Database } from '../../../db/open.ts';
 import { prepared } from '../../memory/statements.ts';

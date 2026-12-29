@@ -1,5 +1,5 @@
-import { LIST_LIMITS } from '@sharetable/shared';
-import type { Field, ListGroup, StoredCell, SummaryValue } from '@sharetable/shared';
+import { LIST_LIMITS } from '@toastable/shared';
+import type { Field, ListGroup, StoredCell, SummaryValue } from '@toastable/shared';
 import type { Placed } from './order.ts';
 import type { Turns } from './turns.ts';
 

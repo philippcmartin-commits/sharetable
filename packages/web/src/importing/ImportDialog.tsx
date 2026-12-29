@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { t, tableNameFromFile, tCount, uniqueColumnNames } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, Id, Separator } from '@sharetable/shared';
+import { t, tableNameFromFile, tCount, uniqueColumnNames } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, Id, Separator } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { SnapshotFirst } from '../moving/snapshots/SnapshotFirst.tsx';
 import { Button } from '../parts/Button.tsx';

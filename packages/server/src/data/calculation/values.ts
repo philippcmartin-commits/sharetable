@@ -1,4 +1,4 @@
-import type { Field, StoredCell } from '@sharetable/shared';
+import type { Field, StoredCell } from '@toastable/shared';
 import type { TypeInfo } from '../../formula/compile.ts';
 import type { StaticType } from '../../formula/functionTypes.ts';
 import { FormulaDate, FormulaError } from '../../formula/values.ts';

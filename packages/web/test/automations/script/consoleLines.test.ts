@@ -1,4 +1,4 @@
-import type { DraftStep, RunStep, RunView } from '@sharetable/shared';
+import type { DraftStep, RunStep, RunView } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { linesOf, placedError, shownTest } from '../../../src/automations/script/consoleLines.ts';
 import { draft, step } from '../invented.ts';

@@ -8,7 +8,7 @@ You need the right to make a base in the workspace. Then “Move a base here” 
 
 **This was only tested against an imitation of Airtable, never with the real one.** Compare the numbers of records and a few of them before you rely on it.
 
-ShareTable reads the base with a personal access token, which is like a key for one purpose. Make it at `airtable.com/create/tokens`, with access to only the bases you want to move and these rights:
+Toastable reads the base with a personal access token, which is like a key for one purpose. Make it at `airtable.com/create/tokens`, with access to only the bases you want to move and these rights:
 
 | Right | For |
 |---|---|
@@ -18,7 +18,7 @@ ShareTable reads the base with a personal access token, which is like a key for 
 
 In a base of a company, an admin of Airtable may have switched off access with tokens. Then Airtable refuses it, whatever rights it has.
 
-ShareTable forgets the token as soon as the import is over. Delete it in Airtable then.
+Toastable forgets the token as soon as the import is over. Delete it in Airtable then.
 
 - Comments take long, because Airtable gives them out record by record. You can leave them out.
 - Automations come along switched off, if Airtable shows them to your token. Interfaces and forms stay behind.
@@ -29,11 +29,11 @@ ShareTable forgets the token as soon as the import is over. Delete it in Airtabl
 
 ## CSV files
 
-Up to 50 files at once, each becomes a table. ShareTable guesses the encoding, the separator and the type of each column, and you can change all of it before you start. If the values of a column are the names of records in another file, a link is offered.
+Up to 50 files at once, each becomes a table. Toastable guesses the encoding, the separator and the type of each column, and you can change all of it before you start. If the values of a column are the names of records in another file, a link is offered.
 
 Days like 01/02/2026 and numbers like 52.520 can mean two things. If nothing in the column says which, you are asked, and nothing starts without an answer.
 
-ShareTable takes a column for text if it isn't sure: numbers in groups such as 192.168.100.200 or 301 234 567 can be addresses or phone numbers. If they are amounts, choose “Number”.
+Toastable takes a column for text if it isn't sure: numbers in groups such as 192.168.100.200 or 301 234 567 can be addresses or phone numbers. If they are amounts, choose “Number”.
 
 Before the start you see if a quotation mark is missing in a file, with its line, or if some characters can't be read. The report says how many values of a column are not quite as they were, with a few examples: digits that a number can't keep, line breaks in text of one line, times that the clocks skip or show twice, choices that differ only in capitals.
 
@@ -50,7 +50,7 @@ Enter the address of your server, and one of these:
 | Email and password | Tables, fields, rows, files, views, and the addresses of people, so that they are matched with accounts here | Not possible with a second factor |
 | Database token | Tables, fields, rows and files | Views, the name of the database, addresses of people |
 
-ShareTable forgets the token or password as soon as the import is over.
+Toastable forgets the token or password as soon as the import is over.
 
 - Never read: passwords in password fields, comments, the history, the trash, webhooks, roles, and what buttons do.
 - Filters of views don't come along. The report has them, so that you can set them again.
@@ -62,7 +62,7 @@ ShareTable forgets the token or password as soon as the import is over.
 
 ## A whole base as a ZIP file
 
-Whoever may manage the access of a base and export it can download it as a ZIP file and bring it into another ShareTable: “Download as a ZIP file” in the menu of the base, with the attached files or without them. Whoever has the file can read everything in it. Inside are text files that other programs can read too. Secrets of scripts, links for forms, roles and tokens are not in it.
+Whoever may manage the access of a base and export it can download it as a ZIP file and bring it into another Toastable: “Download as a ZIP file” in the menu of the base, with the attached files or without them. Whoever has the file can read everything in it. Inside are text files that other programs can read too. Secrets of scripts, links for forms, roles and tokens are not in it.
 
 ## Any other program
 

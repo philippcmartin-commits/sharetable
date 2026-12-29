@@ -1,5 +1,5 @@
 // Written by `node tools/build/words.ts`.
-import type { Words } from '@sharetable/shared';
+import type { Words } from '@toastable/shared';
 import de_serverAccess from '../de/server/access.json' with { type: 'json' };
 import de_serverAccounts from '../de/server/accounts.json' with { type: 'json' };
 import de_serverAutomation from '../de/server/automation.json' with { type: 'json' };

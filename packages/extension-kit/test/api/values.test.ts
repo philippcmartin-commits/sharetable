@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { CellLook, ReadCell } from '@sharetable/shared';
+import type { CellLook, ReadCell } from '@toastable/shared';
 import { textOf } from '../../src/api/values.ts';
 
 const REC = 'recAAAAAAAAAAAAAA';

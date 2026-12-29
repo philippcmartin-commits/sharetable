@@ -1,10 +1,11 @@
 import { cpSync } from 'node:fs';
-import { TOKEN_RIGHTS, newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { TOKEN_RIGHTS, newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { StartOptions } from '../../src/app/start.ts';
 import type { Database } from '../../src/db/open.ts';
 import { ADMIN, dataFolder, startIn } from '../app/client.ts';
 import { PASSWORD } from '../accounts/world.ts';
+import { sentPicture } from '../looks/picture.ts';
 
 /** Everyone who could send a request. */
 export const ACTORS = [
@@ -135,9 +136,12 @@ async function build() {
   // What the form shows to strangers has no mark: its own words, and the one record that it offers.
   const placeName = String(db.prepare('SELECT primary_field_id FROM tables WHERE id = ?').get(placesTable)?.['primary_field_id']);
   await must('boss', 'POST', `/bases/${base}/tables/${placesTable}/records`, { records: ['Open house', `${MARK} House`].map((name) => ({ fields: { [placeName]: name } })) });
+  const picture = (await must('boss', 'POST', `/bases/${base}/pictures?place=${base}`, sentPicture())).id as string;
+  await must('boss', 'PATCH', `/bases/${base}`, { look: { logo: picture } });
+  await must('boss', 'PATCH', `/bases/${base}/interfaces/${portal}`, { look: { banner: picture } });
   const question = (fieldId: string, label: string, more = {}) => ({ fieldId, label, required: false, showIf: null, linkChoices: null, ...more });
   const offered = { match: 'all', items: [{ fieldId: placeName, operator: 'contains', value: 'Open' }] };
-  const formParts = { title: 'Say hello', intro: '', thanks: 'Thank you', fields: [question(nameField, 'Your name'), question(filesField, 'Your files'), question(linkField, 'Where', { linkChoices: offered })] };
+  const formParts = { title: 'Say hello', intro: '', thanks: 'Thank you', look: { logo: picture }, fields: [question(nameField, 'Your name'), question(filesField, 'Your files'), question(linkField, 'Where', { linkChoices: offered })] };
   const form = (await must('boss', 'POST', `${inTable}/views`, { name: `${MARK} Form`, config: { type: 'form', ...formParts } })).id as string;
   const formPage = newId('page');
   const formPageConfig = JSON.stringify({ type: 'form', tableId: table, ...formParts });
@@ -171,12 +175,16 @@ async function build() {
     numbers: pageOf('Numbers', { type: 'dashboard', items: [{ kind: 'number', title: 'How many', width: 3, height: 'low', source: from, measure: { how: 'count', fieldId: null } }] }),
     files: pageOf('Files', { type: 'record', source: { ...from, fields: [{ fieldId: filesField, editable: false }] }, buttons: [] }),
     actions: pageOf('Actions', { type: 'record', source: from, buttons: [{ id: 'go', label: 'Go', automationId: automation }] }),
+    changed: pageOf('Changed', { type: 'record', source: { ...from, fields: [{ fieldId: linkField, editable: true, linkChoices: offered }], allowCreate: true, allowDelete: true }, buttons: [] }),
   };
   // Everybody with the link looks at all of them, and whoever changes it is asked for nothing that they lack.
-  db.prepare("INSERT INTO settings (key, value) VALUES ('viewLinks', 'true')").run();
+  db.prepare("INSERT INTO settings (key, value) VALUES ('viewLinks', 'true'), ('viewLinksMayChange', 'true')").run();
   const linked = Object.values(pages).map((pageId) => ({ pageId, extension: true }));
   const { versions } = await must('boss', 'POST', `/bases/${base}/interfaces/${portal}/view-links/preview`, { pages: linked });
   const viewLink = await must('boss', 'POST', `/bases/${base}/interfaces/${portal}/view-links`, { name: `${MARK} For clients`, expiresAt: null, pages: linked.map((page) => ({ ...page, ...versions.find(({ pageId }: { pageId: string }) => pageId === page.pageId) })) });
+  const changing = { pages: [{ pageId: pages.changed }], mayChange: true, mayDelete: true };
+  const seen = (await must('boss', 'POST', `/bases/${base}/interfaces/${portal}/view-links/preview`, changing)).versions;
+  const changeSecret = String((await must('boss', 'POST', `/bases/${base}/interfaces/${portal}/view-links`, { ...changing, name: `${MARK} For helpers`, expiresAt: null, pages: seen })).secret);
   await must('boss', 'POST', `/bases/${base}/snapshots`, { name: `${MARK} Before` });
   await running.parts.moving.settled();
   const snapshot = String(db.prepare('SELECT id FROM snapshots').get()?.['id']);
@@ -185,7 +193,7 @@ async function build() {
     snapshot, extension, goneExtension, extensionPlace,
     ...place, base, otherBase, goneBase, table, goneTable, placesTable, nameField, notesField, filesField, record, goneRecord, attachment, comment, view, crew, quiet, grants, rule, separate, role, people,
     automation, run, button, secret, portal, pages,
-    linkField, form, formPage, formLink: String(formLink.id), formSecret: String(formLink.secret), viewLink: String(viewLink.id), viewSecret: String(viewLink.secret),
+    linkField, picture, form, formPage, formLink: String(formLink.id), formSecret: String(formLink.secret), viewLink: String(viewLink.id), viewSecret: String(viewLink.secret), changeSecret,
     inviteSecret: String(invite.secret), resetSecret: String(reset.secret), inTable,
   } };
 }

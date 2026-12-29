@@ -56,8 +56,10 @@ import { interfaceReader } from './browser/flows/interfaceReader.ts';
 import { keys } from './browser/flows/keys.ts';
 import { languages } from './browser/flows/languages.ts';
 import { large } from './browser/flows/large.ts';
+import { linkEditing } from './browser/flows/linkEditing.ts';
 import { links } from './browser/flows/links.ts';
 import { logs } from './browser/flows/logs.ts';
+import { looks } from './browser/flows/looks.ts';
 import { mailLinks } from './browser/flows/mailLinks.ts';
 import { movingFiles } from './browser/flows/movingFiles.ts';
 import { movingZip } from './browser/flows/movingZip.ts';
@@ -67,6 +69,8 @@ import { network } from './browser/flows/network.ts';
 import { interfaceRights } from './browser/flows/interfaceRights.ts';
 import { otherBrowser } from './browser/flows/otherBrowser.ts';
 import { overview } from './browser/flows/overview.ts';
+import { pageButtons } from './browser/flows/pageButtons.ts';
+import { showingFields } from './browser/flows/showingFields.ts';
 import { phone } from './browser/flows/phone.ts';
 import { rights } from './browser/flows/rights.ts';
 import { scriptCode } from './browser/flows/scriptCode.ts';
@@ -80,6 +84,7 @@ import { structure } from './browser/flows/structure.ts';
 import { syncBothWays } from './browser/flows/syncBothWays.ts';
 import { syncLinks } from './browser/flows/syncLinks.ts';
 import { syncOneWay } from './browser/flows/syncOneWay.ts';
+import { timeZones } from './browser/flows/timeZones.ts';
 import { together } from './browser/flows/together.ts';
 import { tokens } from './browser/flows/tokens.ts';
 import { viewLink } from './browser/flows/viewLink.ts';
@@ -100,17 +105,17 @@ import { report, root } from './files.ts';
  * `--built` first puts the program together as it is installed, and starts that instead of the source. */
 const FLOWS: Record<string, Flow> = {
   ai, api, backups, begin, firstSteps, editing, kept, keys, focus, links, together, rights, access, workspaceAccess,
-  admin, logs, network, signing, snapshots, structure, fields, defaults, windows, writing, importing, exporting, helping, boards, formBuild, formLink, viewLink, automation, automationEdits, automationInputs,
+  admin, logs, network, signing, snapshots, structure, fields, defaults, windows, writing, importing, exporting, helping, boards, formBuild, formLink, looks, viewLink, linkEditing, automation, automationEdits, automationInputs,
   automationMail, automationPhone, automationRuns, automationUses, automationWhole, scriptCode, scriptRuns, scriptSecrets, buttons,
-  interfaceBuild, interfaceEdits, interfaceRights, interfaceReader, interfacePhone, interfaceForm, interfaceNews, shareInterface, phone, large,
+  interfaceBuild, interfaceEdits, pageButtons, showingFields, interfaceRights, interfaceReader, interfacePhone, interfaceForm, interfaceNews, shareInterface, phone, large,
   movingAirtable, movingBaserow, movingFiles, movingZip,
   daily, overview, duplicating, clientDashboard, clientLink, extensionFrame, extensionKeys, extensionRights, extensionWrite,
-  syncOneWay, syncBothWays, syncLinks,
+  syncOneWay, syncBothWays, syncLinks, timeZones,
   fieldDependencies, languages, tokens,
   whatsNew, sso, mailLinks, guidedSetup, cookiesBlocked, otherBrowser, errorReport, desktopApp,
 };
 const AT_ONCE = 3;
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-flows-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-flows-'));
 const app = join(folder, 'app');
 const isBuilt = process.argv.includes('--built');
 const isOlder = process.argv.includes('--older');

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { BackupsAnswer, BackupsInput } from '@sharetable/shared';
+import type { BackupsAnswer, BackupsInput } from '@toastable/shared';
 import { call } from '../api/call.ts';
 
 export interface BackupsNow { now: BackupsAnswer; /** Shows this answer as soon as it is there. */ show: (asked: Promise<BackupsAnswer>) => Promise<void>; change: (body: BackupsInput) => Promise<void> }

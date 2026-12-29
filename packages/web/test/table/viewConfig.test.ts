@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TableDescription, ViewDescription } from '@sharetable/shared';
+import type { TableDescription, ViewDescription } from '@toastable/shared';
 import { askFor, bothOf, defaultsFor } from '../../src/table/viewConfig.ts';
 import type { ListConfig } from '../../src/table/viewConfig.ts';
 

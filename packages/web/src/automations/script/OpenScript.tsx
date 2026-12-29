@@ -1,5 +1,5 @@
 import { Suspense, lazy, useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import type { ScriptStep } from '../draft/scripts.ts';
 import styles from './OpenScript.module.css';

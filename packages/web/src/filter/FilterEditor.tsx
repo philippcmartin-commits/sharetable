@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Condition, FilterGroup, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Condition, FilterGroup, TableDescription } from '@toastable/shared';
 import { IconButton } from '../parts/Button.tsx';
 import { Select } from '../parts/Select.tsx';
 import { complete, firstProblem, newCondition, operatorsOf } from './conditions.ts';

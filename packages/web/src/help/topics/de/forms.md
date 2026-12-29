@@ -1,6 +1,6 @@
 # Formulare
 
-Ein Formular ist eine Ansicht einer Tabelle vom Typ **Formular**. Es stellt Fragen in einer Reihenfolge; jede Antwort wird ein Feld eines neuen Datensatzes. Wer zur Base gehört, füllt es in der App aus; ein Formular kann auch eine Seite eines Interfaces sein; und mit einem Link kann es jede Person öffnen.
+Ein Formular ist eine Ansicht einer Tabelle vom Typ **Formular**. Jede Antwort wird ein Feld eines neuen Datensatzes. Wer zur Base gehört, füllt es in der App aus; es kann auch eine Seite eines Interfaces sein, und mit einem Link kann es jede Person öffnen.
 
 ## Bauen
 
@@ -10,6 +10,8 @@ Eine Frage beginnt mit dem, was unter **Vorgeschlagene Antwort** steht, sonst mi
 
 Felder, die beim Bauen ohne Frage ausgefüllt wurden, schreibt der Server. Wer über einen Link ausfüllt, erfährt nie, dass es sie gibt.
 
+Bei einer Frage nach verknüpften Datensätzen steht: **Welche Datensätze dürfen gewählt werden?** Ohne Antwort fehlt sie über einen Link und auf Seiten. **Neben dem Namen gezeigt** fügt ein Feld hinzu, das gleichnamige Datensätze unterscheidet, und alle, die ausfüllen, können es lesen.
+
 ## Der Link
 
 Der Button **Links** öffnet **Links zu diesem Formular**. **Neuer Link** erstellt eine Adresse, die ohne Konto funktioniert. Wer sie hat, sieht die Fragen, die Optionen darin und ein „Danke“, und sonst nichts von der Base: keine Namen von Personen, keinen Namen der Tabelle oder der Base, keine Zahlen. Personenfelder werden über einen Link nie abgefragt.
@@ -18,4 +20,4 @@ Ein Link zeigt das Formular so, wie es beim Veröffentlichen war. Nach Änderung
 
 Gegen Bots gibt es Grenzen pro Adresse und pro Link, ein Feld, das kein Mensch sieht, und eine Mindestzeit zwischen Öffnen und Abschicken. Eine Datei, die jemand hinzufügt, aber nie abschickt, wird nach einem Tag gelöscht. Wenn Antworten eine Automatisierung starten, die eine E-Mail an eine Adresse aus dem Formular sendet, bestimmen Fremde, wer sie bekommt: Formuliere sie deshalb so, dass sie niemandem schadet, der nie darum gebeten hat.
 
-<!-- from 4feb1ab79303 -->
+<!-- from 705f00bcfd8f -->

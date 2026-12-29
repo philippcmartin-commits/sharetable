@@ -1,4 +1,4 @@
-import type { SsoLeaving, SsoOffer } from '@sharetable/shared';
+import type { SsoLeaving, SsoOffer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { useLoad } from '../parts/useLoad.ts';
 import { placeFrom } from '../state/place.ts';

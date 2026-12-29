@@ -1,5 +1,5 @@
-import { DEPENDENCY_LIMITS } from '@sharetable/shared';
-import type { DependencyGroup, DependencyItem, DependencyKind, DependencySide, FieldDependencies, Id } from '@sharetable/shared';
+import { DEPENDENCY_LIMITS } from '@toastable/shared';
+import type { DependencyGroup, DependencyItem, DependencyKind, DependencySide, FieldDependencies, Id } from '@toastable/shared';
 import { missing } from '../structure/request.ts';
 import type { Builder, StructureContext } from '../structure/request.ts';
 import { automationUses, scriptGuesses } from './automations.ts';

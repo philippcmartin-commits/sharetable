@@ -1,4 +1,4 @@
-import type { BodyOf, Id, PublishClient, PublishPlan } from '@sharetable/shared';
+import type { BodyOf, Id, PublishClient, PublishPlan } from '@toastable/shared';
 import { choicesOf } from '../../share/draft.ts';
 import type { Limit } from '../../share/draft.ts';
 

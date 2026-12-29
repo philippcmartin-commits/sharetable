@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { RecordNotifications } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { RecordNotifications } from '@toastable/shared';
 
 /** What somebody chose for one record. `base`: nothing of its own. */
 export type RecordChoice = 'base' | 'mentions' | 'comments' | 'nothing';

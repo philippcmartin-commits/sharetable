@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "ShareTable",
-  "short_name": "ShareTable",
+  "name": "Toastable",
+  "short_name": "Toastable",
   "description": "Tables, forms and automations on your own server",
   "start_url": "/",
   "scope": "/",

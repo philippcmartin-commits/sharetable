@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Field, Id, TableAccess } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Field, Id, TableAccess } from '@toastable/shared';
 import type { TableSchema } from '../memory/schema.ts';
 import { unknownField } from '../records/values.ts';
 import type { Path, SentFields } from '../records/values.ts';

@@ -64,7 +64,7 @@ const home = (page: Page): Promise<void> => page.getByRole('heading', { name: /^
 async function connectProvider(stage: Stage, page: Page): Promise<void> {
   await page.goto(`${stage.site.url}/admin/sign-in`);
   await page.getByText('Until then nobody sees a provider.').waitFor();
-  const address = page.getByLabel('Address of this ShareTable');
+  const address = page.getByLabel('Address of this Toastable');
   assert.equal(await address.inputValue(), stage.site.url);
   await address.fill('tables');
   await page.getByRole('button', { name: 'Save' }).click();
@@ -103,7 +103,7 @@ async function connectAccount(stage: Stage, page: Page, name: string): Promise<v
 async function signIn(stage: Stage, page: Page): Promise<void> {
   await page.getByRole('button', { name: ADA.name }).click();
   await page.getByRole('menuitem', { name: 'Sign out' }).click();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   await page.goto(`${stage.site.url}${stage.projects}`);
   await page.getByRole('button', { name: WITH }).click();
   await choose(page, ADA.name);
@@ -198,7 +198,7 @@ async function stranger(stage: Stage): Promise<void> {
   await choose(page, 'Somebody Else');
   await page.getByRole('alert').getByText('Nobody here is connected with this account.').waitFor();
   await page.getByRole('button', { name: 'Back' }).click();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   // Loaded once more, or opened by somebody who began nothing.
   await page.goto(`${stage.site.url}/sso`);
   await page.getByText('This sign-in is over. Start again.').waitFor();

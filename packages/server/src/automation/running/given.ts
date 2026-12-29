@@ -1,8 +1,7 @@
-import { isId } from '@sharetable/shared';
-import type { DateOperand, Field, Operand, Operator } from '@sharetable/shared';
+import { isId, zoneOf } from '@toastable/shared';
+import type { DateOperand, Field, Operand, Operator } from '@toastable/shared';
 import { behaviourOf, isCellError, shownField } from '../../data/cells/context.ts';
 import { instantFrom } from '../../data/cells/validate.ts';
-import { zoneOf } from '../../data/cells/fullText.ts';
 import type { BaseSchema } from '../../data/memory/schema.ts';
 import { dayOf } from '../../time/zones.ts';
 import { StepFailure } from './failures.ts';

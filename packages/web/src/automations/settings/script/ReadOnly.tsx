@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { ScriptStep } from '../../draft/scripts.ts';
 import { useScope } from '../../editing.ts';
 import { pillName, pillText } from '../../values/pillNames.ts';

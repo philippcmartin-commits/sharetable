@@ -1,5 +1,5 @@
 import { constants } from 'node:os';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { script, standIn } from '../scripts/world.ts';
 import { house } from './house.ts';

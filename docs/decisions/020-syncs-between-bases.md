@@ -16,11 +16,11 @@ A sync keeps a table of one base (the **source**) in another base (the **copy**)
 |---|---|
 | Text, numbers, dates, choices, checkbox, address fields, people | the same type; can go back |
 | Links | a link if the linked table is synced from the same base into the same base, by the same keeper; then it can go back. Otherwise the names as text, read only |
-| Formula, rollup, lookup, count, created, modified, number | the value, read only |
+| Formula, rollup, lookup, count, created, modified, number | the value, read only; a time in the zone of the source |
 | Files | the same files, stored once if the disk can; can go back |
 | Button | left out |
 
-Type and options of a synced field follow the source and can't be changed in the copy; its name and place can. If people changed a value in the copy that the source doesn't have yet when a field gets another type, the value goes along as one of the new type. Where it doesn't fit without a loss, or the source changed as well, or the history no longer says whether it did, the source wins as in every conflict. An option that somebody adds in the copy goes back only if the keeper may change the source's structure and the sync allows it.
+Type and options of a synced field follow the source and can't be changed in the copy; its name and place can. Fields with a time show the zone of the source, or the one that somebody chose for this sync (decision 035). If people changed a value in the copy that the source doesn't have yet when a field gets another type, the value goes along as one of the new type. Where it doesn't fit without a loss, or the source changed as well, or the history no longer says whether it did, the source wins as in every conflict. An option that somebody adds in the copy goes back only if the keeper may change the source's structure and the sync allows it.
 
 **How it works.** Events only say *which* records to look at. For each pair of records the sync remembers a fingerprint of every synced field from the last time both were equal. Comparing the three tells who changed something, so a round can be repeated, broken off and started late without doing anything twice:
 - only one side changed: the other gets it;

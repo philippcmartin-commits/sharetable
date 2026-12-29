@@ -1,5 +1,6 @@
-import { timeZoneSchema } from '@sharetable/shared';
-import type { ResultFormat } from '@sharetable/shared';
+import { timeZoneSchema } from '@toastable/shared';
+import type { ResultFormat, Said } from '@toastable/shared';
+import { ONE_ZONE } from '../../zoneNote.ts';
 import { at, numberAt, textAt } from '../loose.ts';
 
 type DateFormat = 'iso' | 'local' | 'friendly' | 'us' | 'european';
@@ -13,6 +14,7 @@ export function zoneOf(options: unknown): string | null {
   if (zone === undefined || zone === 'client') return null;
   return zone === 'utc' ? 'UTC' : timeZoneSchema.safeParse(zone).data ?? null;
 }
+export const zoneNotes = (options: unknown): Said[] => (textAt(options, 'timeZone') === 'client' ? [ONE_ZONE] : []);
 export const precisionOf = (options: unknown): number => Math.min(8, Math.max(0, Math.trunc(numberAt(options, 'precision') ?? 0)));
 const symbolOf = (options: unknown): string => textAt(options, 'symbol')?.trim().slice(0, 5) || '$';
 export const currencyOf = (options: unknown): { precision: number; symbol: string } => ({ precision: precisionOf(options), symbol: symbolOf(options) });

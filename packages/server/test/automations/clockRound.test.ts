@@ -1,5 +1,5 @@
 import { setImmediate } from 'node:timers/promises';
-import type { FilterGroup, Id, Operator, Trigger } from '@sharetable/shared';
+import type { FilterGroup, Id, Operator, Trigger } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { recalculateByClock } from '../../src/data/calculation/clock.ts';
 import { baseId, options, p, tables } from '../records/fixture.ts';

@@ -1,16 +1,13 @@
-import { INTERFACE_ICONS, t } from '@sharetable/shared';
-import type { InterfacePicture } from '@sharetable/shared';
+import { INTERFACE_ICONS, t } from '@toastable/shared';
+import type { InterfacePicture } from '@toastable/shared';
 import { HUES } from '../../../look/hues.ts';
 import { Icon } from '../../../parts/Icon.tsx';
 import { Select } from '../../../parts/Select.tsx';
 import { Setting } from '../../../structure/settings/Setting.tsx';
+import { ICON_NAMES } from '../../iconNames.ts';
 import styles from './PictureChoice.module.css';
 
 type Picture = NonNullable<InterfacePicture>;
-const NAMES: Readonly<Record<Picture['icon'], string>> = {
-  screen: t('Screen'), chart: t('Chart'), people: t('People'), person: t('Person'), calendar: t('Calendar'), kanban: t('Board'), gallery: t('Gallery'), table: t('Table'), form: t('Form'), star: t('Star'),
-  mail: t('Letter'), phone: t('Phone|picture'), currency: t('Money|picture'), clock: t('Clock'), checkbox: t('Check mark'), clipboard: t('Clipboard'),
-};
 /** A drawing and its colour, in front of the name of an interface. */
 export function PictureChoice({ picture, onChange }: { picture: InterfacePicture; onChange: (picture: InterfacePicture) => void }) {
   const color = picture?.color ?? 'blue';
@@ -20,8 +17,8 @@ export function PictureChoice({ picture, onChange }: { picture: InterfacePicture
       <div className={styles['icons']}>
         <label title={t('No picture')}><input type="radio" name="picture" aria-label={t('No picture')} checked={picture === null} onChange={() => { onChange(null); }} /><span><Icon name="cross" /></span></label>
         {INTERFACE_ICONS.map((icon) => (
-          <label key={icon} title={NAMES[icon]}>
-            <input type="radio" name="picture" aria-label={NAMES[icon]} checked={picture?.icon === icon} onChange={() => { onChange({ icon, color }); }} />
+          <label key={icon} title={ICON_NAMES[icon]}>
+            <input type="radio" name="picture" aria-label={ICON_NAMES[icon]} checked={picture?.icon === icon} onChange={() => { onChange({ icon, color }); }} />
             <span data-hue={color}><Icon name={icon} /></span>
           </label>
         ))}

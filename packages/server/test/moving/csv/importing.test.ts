@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { CsvFile, MoveState } from '@sharetable/shared';
+import type { CsvFile, MoveState } from '@toastable/shared';
 import { dataFolder, firstAdmin, startIn } from '../../app/client.ts';
 import type { Browser } from '../../app/client.ts';
 import type { Running } from '../../../src/app/start.ts';

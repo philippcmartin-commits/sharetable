@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
-import { speech, wordsFor } from '@sharetable/shared';
+import { speech, wordsFor } from '@toastable/shared';
 
 /** What stands in a place: `{name}`, or for `<link>these words</link>` a function that gets the words. */
 type Part = ReactNode | ((words: ReactNode) => ReactNode);

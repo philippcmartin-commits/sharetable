@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import { FIELD_TYPES } from '@sharetable/shared';
+import { FIELD_TYPES } from '@toastable/shared';
 import * as examples from '../../src/mcp/guide/examples.ts';
 import { GUIDE_TOPICS, guideText } from '../../src/mcp/guide/index.ts';
 import { USUAL_OPTIONS } from '../../src/mcp/tools/fieldOptions.ts';

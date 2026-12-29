@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { VIEW_LINK } from '@sharetable/shared';
+import { VIEW_LINK } from '@toastable/shared';
 import { addressOf, endOf, endText, fieldText, lastDayOf, openedText, stateOf, suggestedDay } from '../../../src/interfaces/share/links/linkWords.ts';
 
 it('suggests a last day and is open until it is over', () => {

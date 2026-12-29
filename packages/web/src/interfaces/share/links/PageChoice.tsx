@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { PageSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { PageSummary } from '@toastable/shared';
 import styles from './Links.module.css';
 
 /** The pages that are ticked, by ID. true: everybody may read the code of the extension that the page runs. */

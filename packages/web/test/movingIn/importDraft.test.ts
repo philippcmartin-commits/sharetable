@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { CsvFile, Id, ImportView, OfferedLink } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { CsvFile, Id, ImportView, OfferedLink } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import type { DraftMemory } from '../../src/movingIn/files/draftMemory.ts';
 import type { DraftServer } from '../../src/movingIn/files/draftServer.ts';

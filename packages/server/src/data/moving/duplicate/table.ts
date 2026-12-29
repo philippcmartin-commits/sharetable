@@ -1,6 +1,6 @@
 import type { SQLOutputValue } from 'node:sqlite';
-import { COMPUTED_TYPES, newId } from '@sharetable/shared';
-import type { Field, Id, StoredCell } from '@sharetable/shared';
+import { isWorkedOut, newId } from '@toastable/shared';
+import type { Field, Id, StoredCell } from '@toastable/shared';
 import { inTransaction, passingToDisk } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import { recalculateInSlices } from '../../calculation/slices.ts';
@@ -113,7 +113,7 @@ function open(store: RecordStore, request: TableRequest, copy: Copy, still: Data
     if (!store.memory.schema(baseId)?.tables.has(tableId) || !table.fields.every((field) => isThere.get(field.id))) throw new MoveEnded('changed');
     const name = freeName(db, 'tables', baseId, request.name);
     prepared(db, 'UPDATE tables SET base_id = ?, name = ?, unsettled = ? WHERE id = ?')
-      .run(baseId, name, Number(request.withRecords && table.fields.some((field) => COMPUTED_TYPES.has(field.type))), id);
+      .run(baseId, name, Number(request.withRecords && table.fields.some((field) => isWorkedOut(field))), id);
     placeAfter(db, 'tables', baseId, id, tableId);
     const [renewed, arrived] = [new Map(table.fields.map((field) => [field.id, renewal.id('field', field.id)])), new Map<Id<'field'>, Map<Id<'record'>, StoredCell>>()];
     for (const field of fields.values()) {
@@ -161,6 +161,6 @@ export const unsettledTables = (db: Database): TablePlace[] =>
 /** While the copy was made, records in other tables and the day may have changed. Now that everything reaches it as usual, one round over its results is enough. */
 export async function settleResults(store: RecordStore, { baseId, tableId }: TablePlace, onSlice: () => void): Promise<void> {
   const fields = store.memory.schema(baseId)?.tables.get(tableId)?.fields ?? [];
-  await recalculateInSlices(store, baseId, new Map([[tableId, fields.filter((field) => COMPUTED_TYPES.has(field.type)).map(({ id }) => id)]]), onSlice);
+  await recalculateInSlices(store, baseId, new Map([[tableId, fields.filter((field) => isWorkedOut(field)).map(({ id }) => id)]]), onSlice);
   inTransaction(store.db, () => { prepared(store.db, 'UPDATE tables SET unsettled = 0 WHERE id = ?').run(tableId); });
 }

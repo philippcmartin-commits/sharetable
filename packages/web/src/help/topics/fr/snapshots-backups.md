@@ -14,6 +14,6 @@ La page **Instantanés** d’une base en donne la liste. **Prendre un instantan�
 
 Avec un mot de passe, chaque copie est chiffrée. Le mot de passe n’est enregistré nulle part, alors notez-le ailleurs : sans lui, personne ne peut ouvrir une copie. Sans mot de passe, toute personne qui accède au dossier peut tout lire, et les secrets de l’installation sont laissés de côté ; il faut donc les saisir à nouveau après une restauration. **Sauvegarder maintenant** fait aussitôt une copie. **Jours à conserver** et l’heure se règlent sur la même page. Si l’ordinateur est éteint à cette heure-là, la copie est faite quand il est rallumé.
 
-Une sauvegarde se restaure sur l’ordinateur où tourne ShareTable, avec la commande `restore --from` et le dossier, jamais dans le navigateur. Ce qui s’y trouvait reste à côté. Tout le monde doit se reconnecter, et rien ne démarre tout seul tant que personne n’a dit que c’est avec cette copie qu’il faut continuer. Essayez une fois sur un autre ordinateur, pour savoir que cela fonctionne.
+Une sauvegarde se restaure sur l’ordinateur où tourne Toastable, avec la commande `restore --from` et le dossier, jamais dans le navigateur. Ce qui s’y trouvait reste à côté. Tout le monde doit se reconnecter, et rien ne démarre tout seul tant que personne n’a dit que c’est avec cette copie qu’il faut continuer. Essayez une fois sur un autre ordinateur, pour savoir que cela fonctionne.
 
-<!-- from 1857f5b59a5f -->
+<!-- from 394c870c0df8 -->

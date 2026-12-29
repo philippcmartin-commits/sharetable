@@ -18,6 +18,7 @@ A table of one base (the source) kept as a table in another one (the copy). Deci
 | `shapeChanges.ts` | Type and options follow the source, new options go back, fields are released |
 | `openChanges.ts` | `OpenChanges`: what people changed in the copy and the source doesn't have yet, before a field gets another type |
 | `making.ts` | Making, changing, pausing, taking over and ending a sync |
+| `zones.ts` | In which zone the copy shows times whose source names none: what is still to be asked, and the answer written into the source (decision 035) |
 | `rights.ts` | `lacksOf`: what a person is missing for a sync. `offerOf`: what a table offers to them |
 | `limits.ts` | What nobody may change in a copy, Owners neither |
 | `places.ts` | The other side by name, only for people who can open it |

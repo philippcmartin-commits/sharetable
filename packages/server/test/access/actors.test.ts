@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS, newId } from '@sharetable/shared';
-import type { Actor, Id } from '@sharetable/shared';
+import { INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS, newId } from '@toastable/shared';
+import type { Actor, Id } from '@toastable/shared';
 import { createWorld, everyone, is, signedIn, smallOffice, viewAs } from './world.ts';
 
 const all = [...SCOPED_PERMISSIONS, ...INSTALLATION_PERMISSIONS];

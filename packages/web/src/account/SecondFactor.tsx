@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { SessionInfo } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { SessionInfo } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';

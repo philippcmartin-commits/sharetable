@@ -1,5 +1,5 @@
-import type { AccessService, Id, InstallationPermission, RightsChange, Scope, ScopedPermission } from '@sharetable/shared';
-import { INSTALLATION_PERMISSIONS } from '@sharetable/shared';
+import type { AccessService, Id, InstallationPermission, RightsChange, Scope, ScopedPermission } from '@toastable/shared';
+import { INSTALLATION_PERMISSIONS } from '@toastable/shared';
 import { affectedBy, grantedTo, placesWithGrants, principalOf } from './change.ts';
 import type { Side } from './change.ts';
 import { decide, grantRightsIn, rightsIn } from './decide.ts';

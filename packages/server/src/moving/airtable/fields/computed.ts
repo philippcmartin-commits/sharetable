@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { ResultFormat, Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { ResultFormat, Said } from '@toastable/shared';
 import { translate } from '../formulas/translate.ts';
 import type { Kind } from '../formulas/kinds.ts';
 import { idFor } from '../ids.ts';

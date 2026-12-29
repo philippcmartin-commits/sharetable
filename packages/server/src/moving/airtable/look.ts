@@ -1,5 +1,5 @@
-import { phrase, toldLeft } from '@sharetable/shared';
-import type { AirtableLook, LeftOut, Parcel } from '@sharetable/shared';
+import { phrase, toldLeft } from '@toastable/shared';
+import type { AirtableLook, LeftOut, Parcel } from '@toastable/shared';
 import { Leftovers } from '../../data/moving/parcel/left.ts';
 import { AirtableApi, RECORDS_PER_PAGE, REQUESTS_PER_SECOND } from './api.ts';
 import type { Addresses } from './api.ts';

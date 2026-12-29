@@ -1,6 +1,6 @@
 # 008 Open source, and a place to plug in an AI
 
-Decided on 2026-12-25: ShareTable becomes open source, people can plug their own AI into it and build on top of it, and an organisation's admin can keep its MCP server up to date.
+Decided on 2026-12-25: Toastable becomes open source, people can plug their own AI into it and build on top of it, and an organisation's admin can keep its MCP server up to date.
 
 ## Open source
 
@@ -12,17 +12,17 @@ Decided on 2026-12-25: ShareTable becomes open source, people can plug their own
 
 | Who | How | Needs |
 |---|---|---|
-| Someone's assistant works with data and builds tables, views, automations, forms and pages | The MCP server inside ShareTable | A token of that person |
+| Someone's assistant works with data and builds tables, views, automations, forms and pages | The MCP server inside Toastable | A token of that person |
 | A program or script | REST API and the OpenAPI file | The same token |
-| A coding agent changes ShareTable itself | `CLAUDE.md` as the map, small files, checks that say what is wrong, decisions. `AGENTS.md` points to the map for other tools | The source |
+| A coding agent changes Toastable itself | `CLAUDE.md` as the map, small files, checks that say what is wrong, decisions. `AGENTS.md` points to the map for other tools | The source |
 
-ShareTable itself calls no AI and stores no key for one. So it stays free, and nothing leaves the computer unless the person connects something.
+Toastable itself calls no AI and stores no key for one. So it stays free, and nothing leaves the computer unless the person connects something.
 
 ## The MCP server
 
 How it was built is decision 019.
 
-- **Part of the server, not a program of its own** (`/mcp`, same address, HTTP). An update of ShareTable updates it too.
+- **Part of the server, not a program of its own** (`/mcp`, same address, HTTP). An update of Toastable updates it too.
 - **Always fits the organisation.** Tools are general (read a base, query, create, change fields, make an automation); which bases, tables and fields exist is answered live, as this person may see it. Nothing has to be generated again when a table changes.
 - **Made from `ROUTES`**, with the same schemas, handlers and checks as the API. No second way to the data. A test fails if a tool reaches more than its route.
 - **Admin page:** on or off (off at the start), which groups of tools there are (read, write records, change structure, automations), who is connected, and instructions of the organisation that every connected AI receives, for example names, rules and what never to touch. Bases can have their own. Every change is in the audit log.

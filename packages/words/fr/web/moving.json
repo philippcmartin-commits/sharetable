@@ -2,7 +2,7 @@
   "\"{name}\" as a ZIP file": "« {name} » en fichier ZIP",
   "Close": "Fermer",
   "Make the ZIP file": "Créer le fichier ZIP",
-  "The whole base in one file: tables, records, shared views, automations, scripts and interfaces. Another ShareTable can make a new base of it, and other programs can read the texts in it.": "Toute la base dans un seul fichier : tables, enregistrements, vues partagées, automatisations, scripts et interfaces. Un autre ShareTable peut en faire une nouvelle base, et d’autres programmes peuvent en lire les textes.",
+  "The whole base in one file: tables, records, shared views, automations, scripts and interfaces. Another Toastable can make a new base of it, and other programs can read the texts in it.": "Toute la base dans un seul fichier : tables, enregistrements, vues partagées, automatisations, scripts et interfaces. Un autre Toastable peut en faire une nouvelle base, et d’autres programmes peuvent en lire les textes.",
   "The file can become very large.": "Le fichier peut devenir très volumineux.",
   "Records only name their files then. Whoever moves the base in doesn’t get them.": "Les enregistrements ne mentionnent alors que le nom de leurs fichiers. La personne qui importe la base ne les reçoit pas.",
   "With attached files": "Avec les fichiers joints",

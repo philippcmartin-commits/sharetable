@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { MailProblem } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { MailProblem } from '@toastable/shared';
 
 const count = new Intl.NumberFormat(locale());
 
@@ -13,7 +13,7 @@ export const MAIL_PROBLEM_TEXTS: Record<MailProblem, string> = {
   senderRefused: t('The mail server refused the sender address. Check that this address may send through this server.'),
   recipientRefused: t('The mail server refused the recipient. Check your own address in your account and whether this server delivers to it.'),
   contentRefused: t('The mail server refused the mail. Check the sender address and the rules of the server.'),
-  notUnderstood: t('The mail server answered in a way ShareTable does not understand. Check that the host is a mail server and that the encryption fits its port.'),
+  notUnderstood: t('The mail server answered in a way Toastable does not understand. Check that the host is a mail server and that the encryption fits its port.'),
   stopped: t('The sending was stopped. Try again later.'),
   unconfirmed: t('The mail server got the whole mail but never said that it took it. It may have arrived, so it is not sent again.'),
 };

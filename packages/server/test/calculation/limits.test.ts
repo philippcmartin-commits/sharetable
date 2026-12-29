@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { Base, count, formula, ids, link, lookup, rollup } from './base.ts';
 

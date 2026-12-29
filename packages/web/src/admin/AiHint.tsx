@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Go } from '../shell/Go.tsx';
 import { useAiSettings } from './aiDoor.ts';
 

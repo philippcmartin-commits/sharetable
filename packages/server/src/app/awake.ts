@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { AwakeState } from '@sharetable/shared';
+import type { AwakeState } from '@toastable/shared';
 
 export interface AwakeCommand { file: string; args: readonly string[]; env?: Record<string, string> }
 /** What the helper says once the system has agreed. */
@@ -50,9 +50,9 @@ export class Awake {
 
 /** Asks twice, because the second answer is what the first one has set. The state belongs to the thread, so all of it is one script. 2147483649: stay awake until told otherwise, the screen may go off. */
 const WINDOWS = `$ErrorActionPreference = 'Stop'
-Add-Type -Namespace ShareTable -Name Power -MemberDefinition ('[System.Runtime.InteropServices.DllImport({0}kernel32.dll{0})] public static extern uint SetThreadExecutionState(uint flags);' -f [char]34)
-[void][ShareTable.Power]::SetThreadExecutionState(2147483649)
-if ([ShareTable.Power]::SetThreadExecutionState(2147483649) -ne 2147483649) { exit 1 }
+Add-Type -Namespace Toastable -Name Power -MemberDefinition ('[System.Runtime.InteropServices.DllImport({0}kernel32.dll{0})] public static extern uint SetThreadExecutionState(uint flags);' -f [char]34)
+[void][Toastable.Power]::SetThreadExecutionState(2147483649)
+if ([Toastable.Power]::SetThreadExecutionState(2147483649) -ne 2147483649) { exit 1 }
 [Console]::Out.Write('${AGREED}')
 [Console]::Out.Flush()
 [void][Console]::In.ReadToEnd()`;
@@ -66,7 +66,7 @@ export function commandFor(platform: NodeJS.Platform): AwakeCommand | null {
       return { file: join(root, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'), args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', WINDOWS], env: { SystemRoot: root, TEMP: tmpdir(), TMP: tmpdir() } };
     }
     case 'darwin': return { file: '/usr/bin/caffeinate', args: ['-i', '/bin/sh', '-c', WAIT] };
-    case 'linux': return { file: '/usr/bin/systemd-inhibit', args: ['--what=sleep', '--who=ShareTable', '--why=Others use its tables', '/bin/sh', '-c', WAIT] };
+    case 'linux': return { file: '/usr/bin/systemd-inhibit', args: ['--what=sleep', '--who=Toastable', '--why=Others use its tables', '/bin/sh', '-c', WAIT] };
     default: return null;
   }
 }

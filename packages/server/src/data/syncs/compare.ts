@@ -1,4 +1,4 @@
-import type { Id, StoredRecord } from '@sharetable/shared';
+import type { Id, StoredRecord } from '@toastable/shared';
 import { compileFilter } from '../filter/compile.ts';
 import type { Reading } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';

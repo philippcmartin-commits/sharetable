@@ -7,6 +7,7 @@
 .panel input { width: 100%; min-height: var(--control); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); }
 .panel ul { max-height: 18rem; margin-top: var(--s1); overflow: auto; }
 .panel li { display: flex; align-items: center; gap: var(--s1); min-height: 2rem; padding: 0 var(--s1); border-radius: var(--round); cursor: pointer; }
+.panel li small { min-width: 0; overflow: hidden; color: var(--ink-soft); text-overflow: ellipsis; white-space: nowrap; }
 .new { display: flex; align-items: center; gap: var(--s1); min-width: 0; white-space: pre; }
 .panel p { padding: var(--s2); color: var(--ink-soft); }
 .at { background: var(--hover); }

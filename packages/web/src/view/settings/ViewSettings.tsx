@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { BaseDescription, TableDescription } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaseDescription, TableDescription } from '@toastable/shared';
 import type { GridConfig } from '../../grid/columns.ts';
 import { FilterEditor } from '../../filter/FilterEditor.tsx';
 import { Button } from '../../parts/Button.tsx';
@@ -30,7 +30,7 @@ export function ViewSettings({ base, table, config, onChange }: { base: BaseDesc
       name: t('Dates|view'), icon: 'calendar' as const, count: 0, panel: () => <DatesPanel base={base} table={table} config={config} onChange={setBoard} />,
     }] : []),
     ...(config.type === 'kanban' || config.type === 'gallery' ? [{ name: t('Cover'), icon: 'gallery' as const, count: 0, panel: () => <CoverPanel table={table} config={config} onChange={setBoard} /> }] : []),
-    { name: t('Fields'), icon: 'eye', count: hidden, said: tCount(hidden, '{count} hidden', '{count} hidden'), panel: () => <FieldsPanel table={table} fields={config.fields} onChange={(fields) => { change({ fields }); }} /> },
+    { name: t('Fields'), icon: 'eye', count: hidden, said: tCount(hidden, '{count} hidden', '{count} hidden'), panel: () => <FieldsPanel base={base} table={table} fields={config.fields} onChange={(fields) => { change({ fields }); }} /> },
     { name: t('Filter'), icon: 'filter', count: conditionsIn(config.filter).length, panel: () => <FilterEditor base={base} table={table} mayUseMe filter={config.filter} onChange={(filter) => { change({ filter }); }} /> },
     ...(canGroup ? [{ name: t('Group|verb'), icon: 'group' as const, count: group.length, panel: () => <OrderPanel what="group" table={table} order={group} most={3} onChange={(next) => { change({ group: next }); }} /> }] : []),
     { name: t('Sort|verb'), icon: 'sort', count: config.sort.length, panel: () => <OrderPanel what="sort" table={table} order={config.sort} most={10} onChange={(sort) => { change({ sort }); }} /> },

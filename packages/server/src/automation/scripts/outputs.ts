@@ -1,5 +1,5 @@
-import { SCRIPT_MOST } from '@sharetable/shared';
-import type { Step } from '@sharetable/shared';
+import { SCRIPT_MOST } from '@toastable/shared';
+import type { Step } from '@toastable/shared';
 import { NestedTooDeep } from './secrets.ts';
 import type { Hiding } from './secrets.ts';
 

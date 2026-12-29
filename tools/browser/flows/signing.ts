@@ -30,7 +30,7 @@ async function enter(page: Page, { email, password }: { email: string; password:
 async function nothingUnsaved(stage: Stage, page: Page): Promise<void> {
   await cell(page, 0, 0).waitFor();
   await giveRole(stage, 'commenter');
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   assert(!/Productions|Budget/.test(await page.content()), 'Something of the page is still in memory');
   await giveRole(stage, 'creator');
   await enter(page, BEN);
@@ -50,7 +50,7 @@ async function samePerson(stage: Stage, page: Page): Promise<void> {
   // Nothing of the page can be seen or read out, and no connection goes on.
   const text = await page.locator('body').innerText();
   for (const secret of ['Productions', 'Projects', 'Half a sentence', 'Budget']) assert(!text.includes(secret), `"${secret}" can still be read`);
-  assert.equal(await page.title(), 'ShareTable');
+  assert.equal(await page.title(), 'Toastable');
   await until(() => Promise.resolve(sockets.map((socket) => socket.isClosed())), (closed) => closed.length > 0 && !closed.includes(false), 'Every live connection is closed');
   for (let press = 0; press < 10; press += 1) await page.keyboard.press('Escape');
   await cover(page).waitFor();
@@ -78,7 +78,7 @@ async function otherAccount(stage: Stage, page: Page): Promise<void> {
   await giveRole(stage, 'commenter');
   await cover(page).getByText('did not save is lost').waitFor();
   await cover(page).getByRole('button', { name: 'Use another account' }).click();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   await enter(page, ADA);
   await page.getByRole('heading', { name: 'Workspaces' }).waitFor();
   await page.goto(`${stage.site.url}${stage.projects}`);
@@ -94,7 +94,7 @@ async function otherTab(stage: Stage, page: Page): Promise<void> {
   await page.keyboard.type('Only for Ada');
   await second.getByRole('button', { name: ADA.name }).click();
   await second.getByRole('menuitem', { name: 'Sign out' }).click();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   await enter(second, BEN);
   await page.getByRole('button', { name: BEN.name }).waitFor();
   assert(!(await page.content()).includes('Only for Ada'), 'Ben sees what Ada wrote');
@@ -112,8 +112,8 @@ async function signOut(stage: Stage, page: Page): Promise<void> {
   await cell(page, 0, 0).waitFor();
   await page.unroute('**/api/v1/session');
   await message.getByRole('button', { name: 'Sign out' }).click();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   await page.goBack();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   assert(!(await page.content()).includes('Changed meanwhile'), 'The button "back" shows the page of before');
 }

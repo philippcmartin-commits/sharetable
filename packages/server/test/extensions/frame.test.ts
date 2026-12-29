@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { framePage } from '@sharetable/extension-kit';
+import { framePage } from '@toastable/extension-kit';
 import { firstAdmin, dataFolder, startIn } from '../app/client.ts';
 
 it('the page for extensions has a policy of its own and never belongs to the app, whoever opens it', async () => {

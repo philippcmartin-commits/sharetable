@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { SessionView, UserView } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { SessionView, UserView } from '@toastable/shared';
 import { deviceName } from '../account/deviceName.ts';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';

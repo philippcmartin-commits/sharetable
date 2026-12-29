@@ -1,5 +1,5 @@
-import { DEFAULT_RUN_SETTINGS, newId } from '@sharetable/shared';
-import type { AutomationDefinition, Expression, Id, RunSettings, RunStep, Step, TriggerData } from '@sharetable/shared';
+import { DEFAULT_RUN_SETTINGS, newId } from '@toastable/shared';
+import type { AutomationDefinition, Expression, Id, RunSettings, RunStep, Step, TriggerData } from '@toastable/shared';
 import { createAccessService } from '../../src/access/service.ts';
 import { Runner } from '../../src/automation/running/runner.ts';
 import type { ScriptRunner } from '../../src/automation/running/scripts.ts';

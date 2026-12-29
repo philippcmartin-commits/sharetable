@@ -1,5 +1,5 @@
-import { TOKEN_RIGHTS } from '@sharetable/shared';
-import type { ChosenTableView, TokenRight } from '@sharetable/shared';
+import { TOKEN_RIGHTS } from '@toastable/shared';
+import type { ChosenTableView, TokenRight } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { PRESET_TEXTS, RIGHT_TEXTS, presetOf, reachLines, rightsFor, rightsText, tableRightsText, withRight, withWriting } from '../../src/account/tokenRights.ts';
 

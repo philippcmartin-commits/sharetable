@@ -1,5 +1,5 @@
-import { newId, sourcesIn } from '@sharetable/shared';
-import type { AutomationMessage, Id } from '@sharetable/shared';
+import { newId, sourcesIn } from '@toastable/shared';
+import type { AutomationMessage, Id } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { countSending } from '../automations/sent.ts';

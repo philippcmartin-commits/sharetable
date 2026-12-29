@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { BackupsAnswer, Id } from '@sharetable/shared';
+import type { BackupsAnswer, Id } from '@toastable/shared';
 import type { KeyOptions } from '../../src/app/key/keyFile.ts';
 import { restore } from '../../src/app/restore.ts';
 import type { Screen } from '../../src/app/screen.ts';

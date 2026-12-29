@@ -1,5 +1,5 @@
-import { AppError, newId, phrase, t } from '@sharetable/shared';
-import type { Field, FieldDefault, FieldInput, Id, SavedField } from '@sharetable/shared';
+import { AppError, newId, phrase, t } from '@toastable/shared';
+import type { Field, FieldDefault, FieldInput, Id, SavedField } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { planOf } from '../calculation/plan.ts';
 import type { Gate } from '../gate.ts';

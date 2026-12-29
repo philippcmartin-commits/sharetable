@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, TableDescription, ViewDescription } from '@sharetable/shared';
+import type { BaseDescription, TableDescription, ViewDescription } from '@toastable/shared';
 import type { GridConfig } from '../../src/grid/columns.ts';
 import type { MenuItem } from '../../src/parts/Menu.tsx';
 import { baseMenu, newTableMenu, tableMenu, viewMenu } from '../../src/structure/placeMenus.ts';
@@ -47,7 +47,7 @@ describe('the menus of a table and the base', () => {
   it('offers a copy of the base only to whoever sees all of it and may make one beside it', () => {
     const items = (more: object, mayMake: boolean): string[] => labels(baseMenu({ ...base, ...more } as BaseDescription, nothing, mayMake));
     expect(items({ whole: true }, true)).toEqual(['Duplicate base']);
-    expect([items({ whole: true }, false), items({ permissions: ['base.manage', 'access.manage'] }, true)]).toEqual([[], ['Name and time zone', 'Move to trash']]);
+    expect([items({ whole: true }, false), items({ permissions: ['base.manage', 'access.manage'] }, true)]).toEqual([[], ['Name and time zone', 'Colour and logo', 'Move to trash']]);
   });
   it('offers a sync only to those who also manage access', () => {
     const items = (...permissions: string[]): string[] => labels(newTableMenu({ ...base, permissions } as unknown as BaseDescription, nothing));
@@ -64,7 +64,7 @@ describe('the menus of a table and the base', () => {
   it('are empty without the right to change them', () => {
     expect([tableMenu(base, table(['record.read']), nothing), baseMenu(base, nothing, false)]).toEqual([[], []]);
     expect(labels(tableMenu(base, table(['record.create']), nothing))).toEqual(['Import a CSV file']);
-    expect(labels(baseMenu({ ...base, permissions: ['base.manage'] } as BaseDescription, nothing, false))).toEqual(['Name and time zone']);
+    expect(labels(baseMenu({ ...base, permissions: ['base.manage'] } as BaseDescription, nothing, false))).toEqual(['Name and time zone', 'Colour and logo']);
   });
 });
 describe('exporting', () => {

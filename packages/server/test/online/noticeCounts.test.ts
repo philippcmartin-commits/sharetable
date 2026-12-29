@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { AutomationMessage, Expression, Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AutomationMessage, Expression, Step } from '@toastable/shared';
 import { join, noticeStep, studio } from '../automationMail/studio.ts';
 
 it('a person who is notified doesn’t learn how many records a hidden table has', async () => {

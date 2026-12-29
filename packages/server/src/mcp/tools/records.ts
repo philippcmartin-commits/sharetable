@@ -1,4 +1,4 @@
-import type { ApiRecord } from '@sharetable/shared';
+import type { ApiRecord } from '@toastable/shared';
 import { tool } from '../tool.ts';
 import type { Arguments, Tool } from '../tool.ts';
 import { CELLS, ONCE, RECORD, TABLE, at, sent, texts } from './shapes.ts';

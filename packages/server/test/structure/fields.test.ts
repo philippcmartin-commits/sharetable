@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AppError } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 import { input, workshop } from './workshop.ts';
 import type { Workshop } from './workshop.ts';
 

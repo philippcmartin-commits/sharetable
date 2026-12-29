@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { AI_GROUPS, AI_PATH, DEFAULT_AI_SETTINGS, baseInstructionsSchema } from '@sharetable/shared';
+import { AI_GROUPS, AI_PATH, DEFAULT_AI_SETTINGS, baseInstructionsSchema } from '@toastable/shared';
 import { AI_GROUP_TEXTS, INSTRUCTIONS_MOST, callsText, claudeCodeCommand, countText, doorAddress, isOnlyThisComputer, programText } from '../../src/admin/aiTexts.ts';
 
 it('has a sentence for every group, and a reason for those that are off at first', () => {
@@ -12,7 +12,7 @@ it('has the same limit and the same path as the server', () => {
   expect(doorAddress('https://tables.example.com')).toBe(`https://tables.example.com${AI_PATH}`);
 });
 it('gives a command with a place for the token', () => {
-  expect(claudeCodeCommand('http://localhost:4300/mcp')).toBe('claude mcp add --transport http sharetable http://localhost:4300/mcp --header "Authorization: Bearer YOUR_TOKEN"');
+  expect(claudeCodeCommand('http://localhost:4300/mcp')).toBe('claude mcp add --transport http toastable http://localhost:4300/mcp --header "Authorization: Bearer YOUR_TOKEN"');
 });
 it('knows which addresses end at this computer', () => {
   expect(['localhost', 'a.localhost', '127.0.0.1', '[::1]', 'studio-pc', '192.168.7.7', 'localhost.example.com', '127.example.com'].map(isOnlyThisComputer)).toEqual([true, true, true, true, false, false, false, false]);

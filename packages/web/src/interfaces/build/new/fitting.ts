@@ -1,6 +1,6 @@
-import type { BaseDescription, FieldDescription, TableDescription } from '@sharetable/shared';
-import { summariesOf } from '@sharetable/shared';
-import type { DashboardItem } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, TableDescription } from '@toastable/shared';
+import { summariesOf } from '@toastable/shared';
+import type { DashboardItem } from '@toastable/shared';
 import { isNumeric, lookOf } from '../../../fields/look.ts';
 
 type Table = Pick<TableDescription, 'fields'>;

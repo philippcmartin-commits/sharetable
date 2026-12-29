@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { CellChange, Id, StoredRecord } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { CellChange, Id, StoredRecord } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { LinkField } from '../memory/schema.ts';
 import type { Stage } from '../memory/stage.ts';

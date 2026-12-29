@@ -1,7 +1,7 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { Id, Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, Step } from '@toastable/shared';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Progress } from '../../../src/data/moving/progress.ts';
 import { updateRecords } from '../../../src/data/records/write.ts';

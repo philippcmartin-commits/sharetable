@@ -1,5 +1,5 @@
 import { setTimeout } from 'node:timers/promises';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { house } from '../house.ts';
 import type { House } from '../house.ts';

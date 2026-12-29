@@ -1,5 +1,5 @@
-import { AppError, newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError, newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';

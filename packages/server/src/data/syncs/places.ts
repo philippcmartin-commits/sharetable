@@ -1,4 +1,4 @@
-import type { Id, SyncNames, SyncPlace, SyncedTable } from '@sharetable/shared';
+import type { Id, SyncNames, SyncPlace, SyncedTable } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import { prepared } from '../memory/statements.ts';

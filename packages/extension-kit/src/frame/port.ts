@@ -1,5 +1,5 @@
-import { FRAME_LIMITS, readFrameMessage } from '@sharetable/shared';
-import type { FramePicture, FrameQuery, FrameSurroundings, FromFrame, ToFrame } from '@sharetable/shared';
+import { FRAME_LIMITS, readFrameMessage } from '@toastable/shared';
+import type { FramePicture, FrameQuery, FrameSurroundings, FromFrame, ToFrame } from '@toastable/shared';
 
 type ListNews = Extract<ToFrame, { kind: 'records' | 'noRecords' }>;
 type Asked = Extract<FromFrame, { kind: 'create' | 'update' | 'delete' }>;

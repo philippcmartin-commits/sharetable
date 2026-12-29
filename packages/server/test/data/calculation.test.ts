@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 import { formulaValueOf, typeInfoOf } from '../../src/data/calculation/values.ts';
 import { buildGraph, needsOf } from '../../src/data/calculation/dependencies.ts';
 import { roundsOf } from '../../src/data/calculation/slices.ts';

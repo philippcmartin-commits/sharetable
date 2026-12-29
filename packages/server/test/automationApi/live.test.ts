@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { create, from, say, update } from '../automations/running.ts';
 import { Screen, until } from '../live/screen.ts';

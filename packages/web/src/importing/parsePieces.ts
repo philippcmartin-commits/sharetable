@@ -1,4 +1,4 @@
-import { CsvParser, quoteNotes, spoken } from '@sharetable/shared';
+import { CsvParser, quoteNotes, spoken } from '@toastable/shared';
 
 export const MAX_ROWS = 200_000;
 

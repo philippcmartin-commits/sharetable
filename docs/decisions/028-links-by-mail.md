@@ -1,6 +1,6 @@
 # 028 Invites and new passwords by mail
 
-With a mail server and its own address entered (**Users and settings**, **Email**), ShareTable sends invites and links for a new password itself, and people who forgot their password can ask for one. Without them everything stays as it was: an admin gets a link and passes it on. A link that sets a password is a way in, so in doubt the stricter way was taken.
+With a mail server and its own address entered (**Users and settings**, **Email**), Toastable sends invites and links for a new password itself, and people who forgot their password can ask for one. Without them everything stays as it was: an admin gets a link and passes it on. A link that sets a password is a way in, so in doubt the stricter way was taken.
 
 ## When links are mailed
 

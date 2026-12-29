@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { usePlace } from '../state/place.ts';
 import { SignInSettings } from '../sso/Settings.tsx';
 import { signedInAs } from '../state/session.ts';

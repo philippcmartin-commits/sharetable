@@ -1,5 +1,5 @@
-import { locale, t, tCount } from '@sharetable/shared';
-import type { SnapshotSummary } from '@sharetable/shared';
+import { locale, t, tCount } from '@toastable/shared';
+import type { SnapshotSummary } from '@toastable/shared';
 import { sizeText } from '../../files/fileKinds.ts';
 
 /** Who took it, or why it was taken by itself. */

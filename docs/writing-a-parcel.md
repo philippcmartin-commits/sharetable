@@ -1,6 +1,6 @@
 # Writing a parcel
 
-A parcel is one whole base in a form that ShareTable takes in. Write one to bring data from a program that ShareTable can't read by itself. This page is for people who write programs, and for an AI that is asked to do it. A base of ShareTable can be downloaded as a parcel too, so the quickest way to see how something looks is to build it there and download it.
+A parcel is one whole base in a form that Toastable takes in. Write one to bring data from a program that Toastable can't read by itself. This page is for people who write programs, and for an AI that is asked to do it. A base of Toastable can be downloaded as a parcel too, so the quickest way to see how something looks is to build it there and download it.
 
 **For simple tables you don't need this.** Several CSV files become one base, with links between them.
 
@@ -22,7 +22,7 @@ All text is UTF-8. In a ZIP file only "stored" and "deflate" work, without a pas
 
 ```json
 {
-  "format": "sharetable-parcel", "version": 1,
+  "format": "toastable-parcel", "version": 1,
   "from": { "program": "My old program", "id": null, "readAt": "2026-12-26T09:00:00.000Z" },
   "base": { "name": "Studio", "timeZone": "Europe/Berlin" },
   "people": [{ "id": "usr00000000000001", "name": "Ada Example", "email": "ada@example.com" }],
@@ -77,7 +77,7 @@ All text is UTF-8. In a ZIP file only "stored" and "deflate" work, without a pas
 node tools/check-parcel.ts <folder or ZIP file>
 ```
 
-Run it in a copy of this repository, with its packages installed. It makes a base of the parcel in a new, empty ShareTable on this computer, throws that away, and says in words what is wrong. Nothing is sent anywhere. **Go on until it says GOOD** (exit code 0). What can't come along at all goes into `left`: then the check knows that it is on purpose, and the person reads why.
+Run it in a copy of this repository, with its packages installed. It makes a base of the parcel in a new, empty Toastable on this computer, throws that away, and says in words what is wrong. Nothing is sent anywhere. **Go on until it says GOOD** (exit code 0). What can't come along at all goes into `left`: then the check knows that it is on purpose, and the person reads why.
 
 ## The parts
 
@@ -105,8 +105,8 @@ Run it in a copy of this repository, with its packages installed. It makes a bas
 | `rollup` | as for a lookup, and `"formula": "SUM(values)"` | none |
 | `formula` | `{ "formula": "{fld00000000000013} * 2" }` | none |
 | `autonumber`, `createdBy` | `{}` | none, it comes from `number` and `createdBy` of the record |
-| `createdTime` | `{ "withTime": true }` | none, it comes from `createdAt` |
-| `modifiedTime`, `modifiedBy` | `{ "watchedFieldIds": null }`, and `"withTime"` for the time | none, it comes from `modifiedAt` and `modifiedBy` |
+| `createdTime` | `{ "withTime": true }`, and `"timeZone"` for one of its own | none, it comes from `createdAt` |
+| `modifiedTime`, `modifiedBy` | `{ "watchedFieldIds": null }`, and `"withTime"` for the time, `"timeZone"` as above | none, it comes from `modifiedAt` and `modifiedBy` |
 
 Colours: `blue`, `cyan`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`, `purple`, `gray`.
 
@@ -126,7 +126,7 @@ Colours: `blue`, `cyan`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`, `pu
 
 **Views, automations, interfaces** can be empty lists. Then each table gets a view with everything. For more, download a base that has them and look. Automations always arrive switched off.
 
-**`left`** says what the parcel could not take along: `where` in words, `what` (`field`, `formula`, `view`, `record`, `value`, `link`, `file`, `person`, `automation`, `step`, `interface`, `page`, `form` or `other`), `how` (`missing` or `changed`), `why`, and if possible `original`. A key `said` in the reports of ShareTable is for its own translations: leave it out. **Never leave something out in silence.** Never put a password, token or key into a parcel.
+**`left`** says what the parcel could not take along: `where` in words, `what` (`field`, `formula`, `view`, `record`, `value`, `link`, `file`, `person`, `automation`, `step`, `interface`, `page`, `form` or `other`), `how` (`missing` or `changed`), `why`, and if possible `original`. A key `said` in the reports of Toastable is for its own translations: leave it out. **Never leave something out in silence.** Never put a password, token or key into a parcel.
 
 **`counted`** is optional, and only for a program that reads the other one by itself: how much there was, also of what it had to leave out, such as `{ "fields": 12, "records": 340 }`. The report shows these numbers beside those of the new base. The names are `tables`, `fields`, `views`, `records`, `comments`, `links` (one with two sides counts once), `files`, `automations`, `interfaces` and `pages`.
 

@@ -57,7 +57,13 @@ export const linkNewRecordsSchema = z.strictObject({
 });
 export const deleteRecordsSchema = z.strictObject({ ids: z.array(recordId).min(1).max(MAX_BATCH) });
 
-export interface ApiRecord { id: string; number: number; revision: number; createdAt: string; fields: Record<string, unknown> }
+export interface ApiRecord {
+  id: string; number: number; revision: number; createdAt: string; fields: Record<string, unknown>;
+  /** Through a page: what its buttons open for this record, by the ID of the button. null: nothing. */ buttons?: Record<string, unknown>;
+  /** Through a page: fields that a condition hides now, as far as the browser can't work that out. */ hides?: Id<'field'>[];
+}
+/** Fields that a condition of the view hides in the window of this record, as far as the browser can't work that out. */
+export interface HiddenFieldsAnswer { fieldIds: Id<'field'>[] }
 /**
  * When the server read this, in milliseconds since 1970 with fractions. Only for putting answers and live messages in order, see `LiveMessage`.
  */
@@ -86,6 +92,7 @@ export interface HistoryEntry {
   via: Exclude<Cause['via'], 'clock'>;
   /** With "ai": the name of the token, for whoever may know who did it. */ tokenName?: string;
   /** The link it came through, for whoever may see the links of this table. Missing for everyone else, and when the link is deleted. */ formLink?: { id: Id<'formLink'>; name: string };
+  /** With "link": its name, for people of the base. Missing for everyone else, and when the link is deleted. */ viewLink?: string;
   /** By field ID. Only what the person can see now. */ changes: Record<string, HistoryChange>;
 }
 /**

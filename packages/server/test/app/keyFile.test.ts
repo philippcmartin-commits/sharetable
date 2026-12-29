@@ -117,7 +117,7 @@ it('a key that belongs to another database is noticed, and the right one works a
   expect(opening(folder, { protection: null })).toBe('');
 });
 
-it('SHARETABLE_KEY_FILE: only read, and nothing about the key is in the data folder', () => {
+it('TOASTABLE_KEY_FILE: only read, and nothing about the key is in the data folder', () => {
   const [folder, side, protection] = [dataFolder(), dataFolder(), pretend()];
   const [keyFile, key] = [join(side, 'key'), randomBytes(32)];
   expect(opening(folder, { keyFile, protection })).toMatch(/no such file/);

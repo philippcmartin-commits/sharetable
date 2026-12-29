@@ -1,5 +1,5 @@
-import { newId, readJoinLink } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId, readJoinLink } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { browser } from '../app/client.ts';
 import { office } from './office.ts';

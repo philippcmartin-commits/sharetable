@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id, RightsChange } from '@sharetable/shared';
+import type { Id, RightsChange } from '@toastable/shared';
 import { createWorld, signedIn, smallOffice } from './world.ts';
 
 /** A manager of users who is Editor in the base, someone they add to groups, and a workspace the manager knows nothing about. */

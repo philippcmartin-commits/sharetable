@@ -1,6 +1,6 @@
 import { constants } from 'node:os';
-import { DEFAULT_SCRIPT_LIMITS, newId } from '@sharetable/shared';
-import type { Id, RunStep, ScriptLimits, Step } from '@sharetable/shared';
+import { DEFAULT_SCRIPT_LIMITS, newId } from '@toastable/shared';
+import type { Id, RunStep, ScriptLimits, Step } from '@toastable/shared';
 import { afterEach } from 'vitest';
 import { createAccessService } from '../../src/access/service.ts';
 import type { ScriptRunner } from '../../src/automation/running/scripts.ts';

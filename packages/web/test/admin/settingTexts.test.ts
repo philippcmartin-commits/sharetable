@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS } from '@sharetable/shared';
+import { DEFAULT_SETTINGS } from '@toastable/shared';
 import { SETTING_GROUPS, SETTING_TEXTS } from '../../src/admin/settingTexts.ts';
 
 /** Has its own place, see `ListedSetting`. */

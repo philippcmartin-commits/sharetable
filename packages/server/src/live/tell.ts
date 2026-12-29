@@ -1,5 +1,5 @@
-import { LIVE_CLOSE } from '@sharetable/shared';
-import type { AccessService, Actor, Cause, Door, Id, LiveMessage } from '@sharetable/shared';
+import { LIVE_CLOSE } from '@toastable/shared';
+import type { AccessService, Actor, Cause, Door, Id, LiveMessage } from '@toastable/shared';
 import type { Gate } from '../data/gate.ts';
 import type { ReadLimits } from '../data/query/budget.ts';
 import { moment } from '../data/query/moment.ts';

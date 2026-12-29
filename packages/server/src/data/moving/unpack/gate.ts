@@ -1,5 +1,5 @@
-import { READ_ONLY_TYPES, SCOPED_PERMISSIONS } from '@sharetable/shared';
-import type { FieldAccess, Id, TableAccess } from '@sharetable/shared';
+import { READ_ONLY_TYPES, SCOPED_PERMISSIONS } from '@toastable/shared';
+import type { FieldAccess, Id, TableAccess } from '@toastable/shared';
 import type { Gate } from '../../gate.ts';
 import type { RecordStore } from '../../records/store.ts';
 

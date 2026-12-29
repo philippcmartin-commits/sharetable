@@ -1,25 +1,28 @@
 import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { timeOfCopy } from '@sharetable/shared';
-import type { BackupList } from '@sharetable/shared';
+import { timeOfCopy } from '@toastable/shared';
+import type { BackupList } from '@toastable/shared';
 import { readKeyFile } from './keyFile.ts';
 import { readList } from './list.ts';
-import { COPIES, DAMAGED, DATABASE, FILES, KEY, LEAVING, LIST, NOTE, PARTS, UNFINISHED, isCopyName, isFileName, isRestOfCopy, placeOfInstallation, stemIn } from './names.ts';
+import { COPIES, DAMAGED, DATABASE, FILES, KEY, LEAVING, LIST, NOTE, PARTS, UNFINISHED, isCopyName, isFileName, formerPlaceOf, isRestOfCopy, placeOfInstallation, stemIn } from './names.ts';
 import { drain, readPieces, sameSum, summing } from './pieces.ts';
 import type { OnBytes, Sum } from './pieces.ts';
 
 /** The place of one installation in a folder with backups. */
 export interface Shelf { root: string; installation: string }
-export const shelfIn = (folder: string, installation: string): Shelf => ({ root: join(folder, placeOfInstallation(installation)), installation });
+export function shelfIn(folder: string, installation: string): Shelf {
+  const [root, former] = [join(folder, placeOfInstallation(installation)), join(folder, formerPlaceOf(installation))];
+  return { root: !existsSync(root) && existsSync(former) ? former : root, installation };
+}
 export const fileOn = ({ root }: Shelf, name: string): string => join(root, FILES, stemIn(name).slice(0, 2), name);
 export const copyOn = ({ root }: Shelf, name: string, part = ''): string => join(root, COPIES, name, part);
 
 /** A real folder, not a link to one somewhere else. */
 const isFolder = (path: string): boolean => lstatSync(path, { throwIfNoEntry: false })?.isDirectory() ?? false;
 const namesIn = (path: string): string[] => (isFolder(path) ? readdirSync(path) : []);
-const NOTE_TEXT = `This folder has backups of ShareTable. The program makes and removes them by itself, so please change nothing in here.
+const NOTE_TEXT = `This folder has backups of Toastable. The program makes and removes them by itself, so please change nothing in here.
 
-To bring one back, install ShareTable and run this on the new computer, with an empty folder for the data:
+To bring one back, install Toastable and run this on the new computer, with an empty folder for the data:
 
   node packages/server/src/app/main.ts restore --from "<the folder that this folder is in>" --data "<empty folder>"
 

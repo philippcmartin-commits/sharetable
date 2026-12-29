@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { alertsOf } from '../data/automations/alerts.ts';
 import { daysInRules } from '../data/notifications/affected.ts';
 import { countUnread } from '../data/notifications/inbox.ts';

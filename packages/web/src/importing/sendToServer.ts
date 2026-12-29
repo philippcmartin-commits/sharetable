@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { fieldsOfRow } from './columns.ts';
 import type { Target } from './columns.ts';

@@ -1,6 +1,6 @@
 import type { KeyboardEvent, ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { DraftStep } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { DraftStep } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { Icon } from '../../parts/Icon.tsx';
 import type { IconName } from '../../parts/Icon.tsx';

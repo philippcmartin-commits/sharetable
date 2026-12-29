@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 
 type ImportId = Id<'import'>;
 type Begun = { id: ImportId; workspaceId: Id<'workspace'> };

@@ -7,6 +7,7 @@
 .veil { display: none; }
 .show { position: absolute; top: var(--s2); left: var(--s2); z-index: 5; display: flex; }
 .shell[data-sidebar='closed'] .main { --beside-button: 4.5rem; }
+.shell[data-sidebar='none'] .main { --beside-button: 0rem; }
 .skip { position: absolute; top: -4rem; left: var(--s2); z-index: 30; padding: var(--s2) var(--s3); border-radius: var(--round); background: var(--accent); color: var(--on-accent); }
 .skip:focus { top: var(--s2); }
 /* The buttons for the sidebar and the notifications stand above the heading of a page, where there is no room beside it. */

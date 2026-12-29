@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button, IconButton } from '../../parts/Button.tsx';
 import type { ConsoleLine, Shown } from './consoleLines.ts';
 import type { CodePlace } from './editor/marks.ts';

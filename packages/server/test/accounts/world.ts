@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
-import { newId } from '@sharetable/shared';
-import type { AccessService, Actor, Id, Permission, RightsChange, Scope } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AccessService, Actor, Id, Permission, RightsChange, Scope } from '@toastable/shared';
 import { accountData, passwordHasher, prepareSetup, resolveSession, setup, signIn } from '../../src/accounts/index.ts';
 import type { UserActor } from '../../src/accounts/context.ts';
 import type { Accounts, Caller, NewSession, Own } from '../../src/accounts/index.ts';

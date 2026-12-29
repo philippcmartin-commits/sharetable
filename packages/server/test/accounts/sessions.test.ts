@@ -10,7 +10,7 @@ describe('sessions', () => {
     const { secret, csrfToken, sessionId } = w.admin.session;
     expect(resolveSession(w.accounts, secret)).toMatchObject({ kind: 'full', actor: { kind: 'user', userId: w.admin.id, sessionId } });
     expect(resolveSession(w.accounts, `${secret}x`)).toBeNull();
-    expect(Buffer.from(secret.replace('sharetable_session_', ''), 'base64url')).toHaveLength(32);
+    expect(Buffer.from(secret.replace('toastable_session_', ''), 'base64url')).toHaveLength(32);
     const stored = JSON.stringify(w.db.prepare('SELECT * FROM sessions').all());
     expect(stored.includes(secret) || stored.includes(csrfToken)).toBe(false);
   });

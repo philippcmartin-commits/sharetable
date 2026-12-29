@@ -12,7 +12,7 @@ const PASSWORD = 'Invented words, 17 of them';
 export const backups: Flow = {
   name: 'a folder and a password for backups, one right now, a warning in the inbox, and going on with a restored one', records: 60,
   async run(stage) {
-    const home = mkdtempSync(join(tmpdir(), 'sharetable-flow-'));
+    const home = mkdtempSync(join(tmpdir(), 'toastable-flow-'));
     const target = join(home, 'copies');
     mkdirSync(target);
     let restored: Awaited<ReturnType<typeof start>> | undefined;
@@ -54,7 +54,7 @@ export const backups: Flow = {
       const ben = await stage.signIn('ben', '/admin/backups');
       assert.equal(await ben.getByRole('region', { name: 'Backups' }).count(), 0);
 
-      // At another computer, as far as ShareTable can tell.
+      // At another computer, as far as Toastable can tell.
       const data = join(home, 'data');
       const answers = ['1', PASSWORD];
       const next = async (): Promise<string> => answers.shift() ?? '';

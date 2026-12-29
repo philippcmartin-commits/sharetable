@@ -1,4 +1,4 @@
-import type { AccessService, AutomationView, Id } from '@sharetable/shared';
+import type { AccessService, AutomationView, Id } from '@toastable/shared';
 import type { AutomationService } from '../automation/service.ts';
 import { nextTimes } from '../automation/schedule/times.ts';
 import { createAutomation, listAutomations, moveAutomation, readAutomation, updateAutomation } from '../data/automations/definitions.ts';

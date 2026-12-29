@@ -1,4 +1,4 @@
-import type { CellChange, Field, Id, RecordEvent, StoredCell, StoredRecord } from '@sharetable/shared';
+import type { CellChange, Field, Id, RecordEvent, StoredCell, StoredRecord } from '@toastable/shared';
 import { lastNameOf } from '../../data/automations/eventDetails.ts';
 import type { WaitingEvent } from '../../data/automations/waiting.ts';
 import { cellOf } from '../../data/cells/context.ts';

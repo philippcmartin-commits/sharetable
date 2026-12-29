@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { Button } from './Button.tsx';
 import styles from './Loading.module.css';

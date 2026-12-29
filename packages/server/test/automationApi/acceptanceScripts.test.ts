@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { constants } from 'node:os';
 import { join } from 'node:path';
-import type { RunView } from '@sharetable/shared';
+import type { RunView } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { script } from '../scripts/world.ts';
 import { web } from '../scripts/web.ts';

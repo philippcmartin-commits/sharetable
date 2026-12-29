@@ -2,8 +2,8 @@ import { createWriteStream } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { newId, PARCEL_LIMITS, PARCEL_VERSION, phrase } from '@sharetable/shared';
-import type { Field, Id, ImportTable, Parcel, ParcelField, ParcelRecord, ParcelTable } from '@sharetable/shared';
+import { newId, PARCEL_LIMITS, PARCEL_VERSION, phrase } from '@toastable/shared';
+import type { Field, Id, ImportTable, Parcel, ParcelField, ParcelRecord, ParcelTable } from '@toastable/shared';
 import { Leftovers } from '../../data/moving/parcel/left.ts';
 import type { Progress } from '../../data/moving/progress.ts';
 import type { Room } from '../files/place.ts';
@@ -60,7 +60,7 @@ export async function writeCsvParcel({ room, tables, sources, base, by, now, pro
     }
   }
   const parcel: Parcel = {
-    format: 'sharetable-parcel', version: PARCEL_VERSION, from: { program: 'CSV files', id: null, readAt: now }, base,
+    format: 'toastable-parcel', version: PARCEL_VERSION, from: { program: 'CSV files', id: null, readAt: now }, base,
     people: [{ id: by, name: '', email: null }], tables: written, automations: [], interfaces: [], left: left.entries.slice(0, PARCEL_LIMITS.left),
   };
   const text = JSON.stringify(parcel);

@@ -1,5 +1,5 @@
-import { AppError, newId } from '@sharetable/shared';
-import type { Actor, BodyOf, Cause, Door, FormLinkView, Id, Permission, Scope } from '@sharetable/shared';
+import { AppError, newId } from '@toastable/shared';
+import type { Actor, BodyOf, Cause, Door, FormLinkView, Id, Permission, Scope } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import type { Reading } from '../memory/stage.ts';

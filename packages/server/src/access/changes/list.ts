@@ -1,5 +1,5 @@
-import type { AccessAnswer, Actor, Explanation, Id, Scope, SeparatePermission, WorkspaceAccessAnswer } from '@sharetable/shared';
-import { recordRuleSchema } from '@sharetable/shared';
+import type { AccessAnswer, Actor, Explanation, Id, Scope, SeparatePermission, WorkspaceAccessAnswer } from '@toastable/shared';
+import { recordRuleSchema } from '@toastable/shared';
 import { rightsAt } from '../decide.ts';
 import { explainGrants } from '../explain.ts';
 import { inChange, managesGrants, needGrants, sees } from './check.ts';

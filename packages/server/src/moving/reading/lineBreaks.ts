@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { ParcelField } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { ParcelField } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import { Examples } from './examples.ts';
 

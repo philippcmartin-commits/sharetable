@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { FormField, FormView, Id, PageDraft } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FormField, FormView, Id, PageDraft } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { refused } from '../automationApi/office.ts';
 import { ask, when } from '../forms/house.ts';

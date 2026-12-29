@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Actor, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, Id } from '@toastable/shared';
 import { MAX_WAITING_FILES } from '../../src/data/attachments/upload.ts';
 import type { SentFile } from '../../src/data/attachments/upload.ts';
 import type { Gate } from '../../src/data/gate.ts';

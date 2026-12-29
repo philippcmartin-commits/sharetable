@@ -1,5 +1,5 @@
-import { AppError, asksForUser, isGroup, operandProblemForField } from '@sharetable/shared';
-import type { FilterGroup, Id, OutputRecord } from '@sharetable/shared';
+import { AppError, asksForUser, isGroup, operandProblemForField } from '@toastable/shared';
+import type { FilterGroup, Id, OutputRecord } from '@toastable/shared';
 import { outputRecords } from './outputs.ts';
 import { compileFilter } from '../filter/compile.ts';
 import type { Gate } from '../gate.ts';

@@ -1,5 +1,5 @@
-import type { Id, SyncView } from '@sharetable/shared';
-import { SYNC_LIMITS, newId } from '@sharetable/shared';
+import type { Id, SyncView } from '@toastable/shared';
+import { SYNC_LIMITS, newId } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readSync } from '../../src/data/syncs/rows.ts';
 import { viewOf } from '../../src/data/syncs/views.ts';

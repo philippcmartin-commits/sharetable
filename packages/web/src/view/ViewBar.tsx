@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, TableDescription, ViewDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, TableDescription, ViewDescription } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { Button } from '../parts/Button.tsx';
+import { usePlain } from '../state/plain.ts';
 import { useStore } from '../state/store.ts';
 import { SyncButton } from '../syncs/SyncButton.tsx';
 import { maySave } from '../table/ViewDraft.ts';
@@ -18,6 +19,7 @@ export function ViewBar({ base, table, view, open, search, onSearch, children }:
   base: BaseDescription; table: TableDescription; view: ViewDescription; open: OpenTable; search: string; onSearch: (text: string) => void; children?: ReactNode;
 }) {
   const { busy } = useStore(open.changes.state);
+  if (usePlain()) return <h1 className="unseen">{table.name} / {view.name}</h1>;
   return (
     <header className={styles['bar']}>
       <h1>{table.name}<span> / {view.name}</span></h1>

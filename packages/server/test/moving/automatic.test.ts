@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { SnapshotSummary } from '@sharetable/shared';
+import type { SnapshotSummary } from '@toastable/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { hourly } from '../../src/app/jobs.ts';
 import { snapshotOffice } from './snapshotOffice.ts';

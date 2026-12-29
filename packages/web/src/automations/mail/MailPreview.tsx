@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { StepMail } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { StepMail } from '@toastable/shared';
 import { RichBlocks } from '../../parts/RichText.tsx';
 import { mailStateText, receiverText } from './mailOutput.ts';
 import type { MailOutput } from './mailOutput.ts';

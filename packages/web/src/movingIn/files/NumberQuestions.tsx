@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { numberMeanings } from '../../importing/numberMeanings.ts';
 import { Kinds } from '../Kinds.tsx';
 import type { NumberQuestion } from './sheets.ts';

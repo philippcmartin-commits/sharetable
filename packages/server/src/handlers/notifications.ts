@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { AccessService, Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AccessService, Id } from '@toastable/shared';
 import { baseNotifications, changeNotificationSettings, notificationSettings, recordNotifications, setBaseLevel, setRecordNotifications } from '../data/notifications/choices.ts';
 import { countUnread, listInbox, markRead } from '../data/notifications/inbox.ts';
 import type { ReadBudget } from '../data/query/budget.ts';

@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import { dayOf, newId } from '@sharetable/shared';
-import type { Id, OverviewAnswer, OverviewBase } from '@sharetable/shared';
+import { dayOf, newId } from '@toastable/shared';
+import type { Id, OverviewAnswer, OverviewBase } from '@toastable/shared';
 import type { Running } from '../../src/app/start.ts';
 import { PASSWORD } from '../accounts/world.ts';
 import { browser, dataFolder, firstAdmin, startIn } from '../app/client.ts';

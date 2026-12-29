@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { phrase } from '@sharetable/shared';
-import type { ParcelFile } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { ParcelFile } from '@toastable/shared';
 import { MoveEnded } from '../../../data/moving/progress.ts';
 import type { WebClient } from '../../web/client.ts';
 import { WebProblem } from '../../web/problem.ts';

@@ -1,4 +1,4 @@
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import { Untranslatable } from './parse.ts';
 
 /** What a part of a formula is, as far as it matters for the translation. `interval`: only good for moving a date. */

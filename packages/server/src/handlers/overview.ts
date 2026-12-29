@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { AccessService, OverviewContent, OverviewServer, OverviewWorkspace, Settings } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AccessService, OverviewContent, OverviewServer, OverviewWorkspace, Settings } from '@toastable/shared';
 import { currentSettings } from '../accounts/index.ts';
 import type { Accounts } from '../accounts/index.ts';
 import { maySettings } from '../accounts/permissions.ts';

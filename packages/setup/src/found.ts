@@ -9,7 +9,7 @@ import { isSameCommand } from './systems/system.ts';
 import { canGoBack, hasTables, isMoving, lackOf, lostTables } from './tables.ts';
 import type { Lack } from './tables.ts';
 
-/** What is left of a ShareTable that is or was installed in this folder. */
+/** What is left of a Toastable that is or was installed in this folder. */
 export interface Found {
   /** The one that ran last. null: nothing says it any more. */ version: string | null;
   settings: Settings | null;
@@ -41,10 +41,10 @@ function versionOf(place: Place): string | null {
 function hasProgram(place: Place, version: string): boolean {
   const folder = place.version(version);
   const files = [place.node(version), join(folder, 'server.js'), join(folder, 'manage.js'), place.command];
-  return files.every((file) => existsSync(file)) && (existsSync(place.launcher) || !existsSync(join(folder, 'ShareTable.exe')));
+  return files.every((file) => existsSync(file)) && (existsSync(place.launcher) || !existsSync(join(folder, 'Toastable.exe')));
 }
 
-/** What the settings are to be. Changes nothing. Never guesses a folder: with a wrong one people would see an empty ShareTable and think that their tables are gone. */
+/** What the settings are to be. Changes nothing. Never guesses a folder: with a wrong one people would see an empty Toastable and think that their tables are gone. */
 export function settingsFor(place: Place, { settings, asksForTables, lack }: Found, { tables, isEmpty = false, name, port }: Answer): Settings {
   if (settings !== null && !asksForTables) {
     if (tables !== undefined && resolve(tables) !== resolve(settings.data)) throw new Error(`The tables are in ${settings.data}, and they stay there. Leave out --data.`);
@@ -52,11 +52,11 @@ export function settingsFor(place: Place, { settings, asksForTables, lack }: Fou
   }
   if (tables === undefined) {
     if (settings !== null && lack !== null) throw lostTables(settings.data, lack);
-    throw new Refusal('tablesUnknown', 'The settings of this ShareTable are missing or damaged, so nobody but you knows where its tables are. Say it with --data');
+    throw new Refusal('tablesUnknown', 'The settings of this Toastable are missing or damaged, so nobody but you knows where its tables are. Say it with --data');
   }
   needFolderForData(place, tables);
   const data = resolve(tables);
-  if (!hasTables(data) && (!isEmpty || hasOtherThings(data))) throw new Refusal('tablesUnknown', `There are no whole tables of a ShareTable in ${data}`);
+  if (!hasTables(data) && (!isEmpty || hasOtherThings(data))) throw new Refusal('tablesUnknown', `There are no whole tables of a Toastable in ${data}`);
   // The address that people know, if the last start still says it.
   const known = Number(URL.parse(place.state?.url ?? '')?.port ?? '');
   return { ...(settings ?? { port: known > 0 ? known : port, name }), data };

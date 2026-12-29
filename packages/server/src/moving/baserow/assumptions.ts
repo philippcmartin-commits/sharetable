@@ -1,4 +1,4 @@
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import { amount, anything, byKey, flag, list, name, optional, thing, thingWith, whole, words } from './shapes.ts';
 import type { Of } from './shapes.ts';
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, NotificationLevel } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, NotificationLevel } from '@toastable/shared';
 import { FormError } from '../parts/FormError.tsx';
 import { BASE_LEVELS } from '../account/NotificationsChoices.ts';
 import { call } from '../api/call.ts';

@@ -23,6 +23,7 @@ export const recordRoutes = {
     guard: { ...needs('record.update'), also: 'record.create in the linked table, by a role of their own and not through a page' }, doors: true, body: linkNewRecordsSchema,
   },
   deleteRecords: { method: 'POST', path: `${records}/delete`, summary: 'Move 1 to 50 records to trash', guard: needs('record.delete'), doors: true, tokens: 'write', audit: 'deleteRecords', body: deleteRecordsSchema },
+  readHiddenFields: { method: 'GET', path: '/api/v1/bases/:baseId/tables/:tableId/views/:viewId/hidden/:recordId', summary: 'Which fields the conditions of a view hide for a record', guard: needs('record.read') },
   recordHistory: { method: 'GET', path: `${records}/:recordId/history`, summary: 'Changes to fields the user can see', guard: needs('record.read'), doors: true, tokens: 'read', query: recordHistorySchema },
   restoreValue: { method: 'POST', path: `${records}/:recordId/history/restore`, summary: 'Bring back one value from the history', guard: needs('record.update'), doors: true, body: restoreValueSchema },
   uploadAttachment: { method: 'POST', path: `${records}/:recordId/fields/:fieldId/attachments`, takes: 'file', summary: 'Upload one file (multipart)', guard: needs('record.update'), doors: true, tokens: 'write' },

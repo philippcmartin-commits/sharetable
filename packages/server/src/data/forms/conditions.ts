@@ -1,5 +1,5 @@
-import { compileAnswers, isGroup } from '@sharetable/shared';
-import type { AnswerContext, Condition, Field, FilterGroup, Id, StoredCell } from '@sharetable/shared';
+import { compileAnswers, isGroup } from '@toastable/shared';
+import type { AnswerContext, Condition, Field, FilterGroup, Id, StoredCell } from '@toastable/shared';
 import type { Reading } from '../memory/stage.ts';
 
 /** What is known of a field before anybody has answered: its value, that nothing is ever true of it, or that somebody will be asked. */

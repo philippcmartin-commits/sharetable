@@ -1,5 +1,5 @@
 import { setTimeout as wait } from 'node:timers/promises';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { Turns } from '../../src/data/extensions/turns.ts';
 import { filesWith, workshop } from './workshop.ts';

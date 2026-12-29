@@ -1,5 +1,5 @@
-import { automationDraftSchema, phrase, readDraft } from '@sharetable/shared';
-import type { AutomationDraft, Field, Id, Parcel, Said } from '@sharetable/shared';
+import { automationDraftSchema, phrase, readDraft } from '@toastable/shared';
+import type { AutomationDraft, Field, Id, Parcel, Said } from '@toastable/shared';
 import { inTransaction } from '../../../db/open.ts';
 import { asValue } from '../../../language/said.ts';
 import { createAutomation, problemsFor, updateAutomation } from '../../automations/definitions.ts';
@@ -48,7 +48,7 @@ export function connectButtons({ store: { db, memory }, baseId, left, renewal }:
   inTransaction(db, () => {
     for (const table of tables) for (const { there: { options }, field } of table.fields.values()) {
       const old = typeof options === 'object' && options !== null && 'automationId' in options ? options.automationId : null;
-      if (field.type !== 'button' || typeof old !== 'string') continue;
+      if (field.type !== 'button' || field.options.address || typeof old !== 'string') continue;
       const automationId = renewal.id('automation', old as Id<'automation'>);
       if (there.has(automationId)) writeField(db, { ...field, options: { ...field.options, automationId } } as Field);
       else left.add({ where: `${table.name} / ${field.name}`, what: 'field', how: 'changed', why: phrase('The automation of this button is not there') });

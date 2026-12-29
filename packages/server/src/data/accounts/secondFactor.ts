@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 
 /** The confirmed authenticator app and the recovery codes of a user. One that is being set up is kept in its session. */

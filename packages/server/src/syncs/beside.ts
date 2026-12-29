@@ -1,4 +1,4 @@
-import type { Id, SyncReason } from '@sharetable/shared';
+import type { Id, SyncReason } from '@toastable/shared';
 import type { RecordStore } from '../data/records/store.ts';
 import type { Holder } from '../data/syncs/rights.ts';
 import { workingBeside } from '../data/syncs/rows.ts';

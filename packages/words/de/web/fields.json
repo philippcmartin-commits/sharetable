@@ -3,11 +3,10 @@
   "Not checked": "Nicht angehakt",
   "{stars} of {most}": "{stars} von {most}",
   "There is no such option. Ask somebody who may change this field to add it.": "Diese Option gibt es nicht. Wer dieses Feld ändern darf, kann sie erstellen.",
-  "This is not a date": "Das ist kein Datum",
-  "This is not a date and time": "Das ist kein Datum mit Uhrzeit",
   "Calendar for {field} (Alt+Down)": "Kalender für {field} (Alt+Pfeil runter)",
   "Calendar": "Kalender",
   "Unnamed record": "Datensatz ohne Namen",
+  "Type at least two letters to search.": "Tippe mindestens zwei Buchstaben, um zu suchen.",
   "There are more. Type a part of the name.": "Es gibt noch mehr. Tippe einen Teil des Namens.",
   "Nothing found": "Nichts gefunden",
   "{field}, change": "{field}, ändern",
@@ -64,5 +63,13 @@
   "Changed at": "Geändert am",
   "Created by": "Erstellt von",
   "Changed by": "Geändert von",
-  "A new record in \"{table}\" can only be made in the other base that it comes from.": "Ein neuer Datensatz in „{table}“ lässt sich nur in der anderen Base erstellen, aus der die Tabelle kommt."
+  "A new record in \"{table}\" can only be made in the other base that it comes from.": "Ein neuer Datensatz in „{table}“ lässt sich nur in der anderen Base erstellen, aus der die Tabelle kommt.",
+  "This is not a date": "Das ist kein Datum",
+  "This is not a date and time": "Das ist kein Datum mit Uhrzeit",
+  "Now it is {time} there, on {day}.": "Jetzt ist es dort {time}, am {day}.",
+  "Shows times in {place}, not in {base} as the base": "Zeigt Uhrzeiten in {place}, nicht in {base} wie die Base",
+  "{from} in {one} is {to} on the next day in {other}.": "{from} in {one} ist {to} am nächsten Tag in {other}.",
+  "{from} in {one} is {to} on the day before in {other}.": "{from} in {one} ist {to} am Tag davor in {other}.",
+  "{from} in {one} is {to} in {other}.": "{from} in {one} ist {to} in {other}.",
+  "Not today, but for example on {day}:": "Heute nicht, aber zum Beispiel am {day}:"
 }

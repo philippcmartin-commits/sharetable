@@ -1,4 +1,4 @@
-import type { Id, NetworkAnswer } from '@sharetable/shared';
+import type { Id, NetworkAnswer } from '@toastable/shared';
 import type { Accounts } from '../accounts/context.ts';
 import { HOUR } from '../accounts/context.ts';
 import { offerForgotten, takeBackForgotten } from '../accounts/forgotten.ts';

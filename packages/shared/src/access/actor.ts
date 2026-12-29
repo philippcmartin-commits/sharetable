@@ -68,6 +68,12 @@ export interface TableAccess {
   /** Through a page: which records each link field may be given in addition to those it has. null: none. A field that is missing here takes every record that is visible as a link. */
   linkChoices?: ReadonlyMap<Id<'field'>, FilterGroup | null>;
   /** The order of the page, for requests that name none. It can use `doorFields`, which nobody else can ask for. */ doorSort?: readonly { fieldId: Id<'field'>; direction: 'asc' | 'desc' }[];
+  /**
+   * Through a page: conditions for showing a field that are worked out here for each record, because this person can't see all fields in them. null: never shown.
+   * `withholds`: somebody nobody knows, who doesn't get the value of a hidden field.
+   */
+  doorShowing?: readonly { fieldId: Id<'field'>; filter: FilterGroup | null }[]; withholds?: true;
+  /** Buttons of the page that open an address, worked out for each record that is sent. Missing: none, and in a draft nobody gets any. */ doorButtons?: readonly { id: string; formula: string; timeZone: string }[];
 }
 
 /**

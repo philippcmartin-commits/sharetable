@@ -1,4 +1,4 @@
-import type { Door, Id, Permission, Scope } from '@sharetable/shared';
+import type { Door, Id, Permission, Scope } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import type { RecordStore } from '../records/store.ts';

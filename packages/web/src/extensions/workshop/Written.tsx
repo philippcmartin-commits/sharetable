@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { ExtensionList, ExtensionSummary, Id, WorkspaceSummary } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { ExtensionList, ExtensionSummary, Id, WorkspaceSummary } from '@toastable/shared';
 import { addressOf, call } from '../../api/call.ts';
 import { Button } from '../../parts/Button.tsx';
 import { Icon } from '../../parts/Icon.tsx';

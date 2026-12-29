@@ -1,5 +1,5 @@
-import { READ_ONLY_TYPES, t } from '@sharetable/shared';
-import type { Id, TableDescription } from '@sharetable/shared';
+import { READ_ONLY_TYPES, t } from '@toastable/shared';
+import type { Id, TableDescription } from '@toastable/shared';
 import { ChoiceList } from '../../parts/ChoiceList.tsx';
 import { Select } from '../../parts/Select.tsx';
 import { Setting } from './Setting.tsx';

@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { AccountRouteName, CsrfToken, Id, IdKind, InstalledVersion } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AccountRouteName, CsrfToken, Id, IdKind, InstalledVersion } from '@toastable/shared';
 import * as accounts from '../accounts/index.ts';
 import type { Accounts, Caller, NewSession, Own } from '../accounts/index.ts';
 import { SessionAnswer } from '../http/answers.ts';

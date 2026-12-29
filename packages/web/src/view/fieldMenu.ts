@@ -1,5 +1,5 @@
-import { READ_ONLY_TYPES, t } from '@sharetable/shared';
-import type { TableDescription } from '@sharetable/shared';
+import { READ_ONLY_TYPES, t } from '@toastable/shared';
+import type { TableDescription } from '@toastable/shared';
 import { changedFields } from '../grid/columns.ts';
 import type { Column, GridConfig } from '../grid/columns.ts';
 import type { MenuItem } from '../parts/Menu.tsx';

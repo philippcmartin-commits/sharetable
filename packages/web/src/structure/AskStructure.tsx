@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import type { BaseDescription } from '@sharetable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { FaultBoundary } from '../reports/FaultBoundary.tsx';
 import type { Asking } from './asking.ts';
 

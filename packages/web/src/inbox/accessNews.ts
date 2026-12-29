@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AccessNews } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AccessNews } from '@toastable/shared';
 import { nameOfRole } from '../access/principals.ts';
 import { PERMISSION_TEXTS } from '../admin/permissionTexts.ts';
 import { basePlace, interfacePlace } from '../state/place.ts';

@@ -1,5 +1,5 @@
-import { list, t, tCount } from '@sharetable/shared';
-import type { ApiRecord, BaseDescription, TableDescription } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { ApiRecord, BaseDescription, TableDescription } from '@toastable/shared';
 import { useMemo, useRef } from 'react';
 import { messageOf } from '../api/ApiError.ts';
 import { copyKinds } from '../parts/copyText.ts';

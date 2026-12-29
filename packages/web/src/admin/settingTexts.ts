@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Settings } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Settings } from '@toastable/shared';
 
 /** One setting: what it is called, its unit, what it does, and what a new installation starts with. */
 export type SettingText =
@@ -117,6 +117,18 @@ export const SETTING_TEXTS: { [K in ListedSetting]: SettingText } = {
     kind: 'bool', label: t('Links to interfaces'), unit: '', default: false,
     text: t('Owners can make links with which anybody looks at pages of an interface without an account. Switched off, all these links are closed at once and stay in the lists.'),
   },
+  viewLinksMayChange: {
+    kind: 'bool', label: t('Changing something by link'), unit: '', default: false,
+    text: t('Links can also let people without an account change, create or delete records, where whoever makes the link allows it. Switched off, these links only show their pages.'),
+  },
+  linkChangesPerLink: {
+    kind: 'number', label: t('Changes by one link'), unit: t('per hour'), default: 1000, min: 1, max: 1_000_000,
+    text: t('How often something can be changed with one link, from all addresses together. Every try counts.'),
+  },
+  linkChangesPerAddress: {
+    kind: 'number', label: t('Changes from one address'), unit: t('per hour'), default: 200, min: 1, max: 100_000,
+    text: t('How often something can be changed by link from one internet address. People in one office often share an address.'),
+  },
   formAnswersPerAddress: {
     kind: 'number', label: t('Answers from one address'), unit: t('per hour'), default: 60, min: 1, max: 100_000,
     text: t('How often a form can be sent by link from one internet address. People in one office often share an address.'),
@@ -147,11 +159,11 @@ export const SETTING_TEXTS: { [K in ListedSetting]: SettingText } = {
   },
   keepAwake: {
     kind: 'bool', label: t('Keep this computer awake'), unit: '', default: false,
-    text: t('While ShareTable runs, the computer it runs on doesn’t go to sleep by itself. Closing a laptop still sends it to sleep, and its battery empties sooner.'),
+    text: t('While Toastable runs, the computer it runs on doesn’t go to sleep by itself. Closing a laptop still sends it to sleep, and its battery empties sooner.'),
   },
   errorReports: {
     kind: 'bool', label: t('Offer to send error reports'), unit: '', default: true,
-    text: t('When something fails, people with more than an interface can write to those who make ShareTable, with their own mail program. ShareTable itself sends nothing.'),
+    text: t('When something fails, people with more than an interface can write to those who make Toastable, with their own mail program. Toastable itself sends nothing.'),
   },
   formFilesMbPerDay: {
     kind: 'number', label: t('Files by link'), unit: t('MB per day'), default: 2000, min: 1, max: 1_000_000,
@@ -169,6 +181,6 @@ export const SETTING_GROUPS: readonly { title: string; keys: readonly ListedSett
   { title: t('Keeping'), keys: ['exportHours', 'snapshotsKept', 'trashDays', 'historyDays', 'runHistoryDays'] },
   { title: t('Automations'), keys: ['maxChainLength', 'maxRunsPerRecordPerMinute', 'parallelAutomations', 'clickPauseSeconds', 'mailReceivers', 'mailsPerAutomationPerHour', 'mailsPerDay', 'noticesPerAutomationPerHour'] },
   { title: t('Scripts'), keys: ['scriptSeconds', 'scriptMemoryMb', 'scriptFetches', 'scriptFetchSeconds'] },
-  { title: t('Interfaces by link'), keys: ['viewLinks'] },
+  { title: t('Interfaces by link'), keys: ['viewLinks', 'viewLinksMayChange', 'linkChangesPerLink', 'linkChangesPerAddress'] },
   { title: t('Forms by link'), keys: ['formAnswersPerAddress', 'formAnswersPerLink', 'formSearchesPerAddress', 'formSeconds', 'formFileMaxMb', 'formFilesPerAnswer', 'formFilesPerAddress', 'formFilesMbPerDay'] },
 ];

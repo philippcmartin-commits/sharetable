@@ -1,4 +1,4 @@
-import { clockIn, dayIn, locale, numberIn, t } from '@sharetable/shared';
+import { clockIn, dayIn, locale, numberIn, t } from '@toastable/shared';
 import { isCellError } from './look.ts';
 import type { Item, Look } from './look.ts';
 import { withPercent, withSymbol } from './numerals.ts';

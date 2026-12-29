@@ -1,4 +1,4 @@
-import type { AutomationDraft, AutomationView, BaseDescription, DraftStep, DraftTrigger, FieldDescription, Id } from '@sharetable/shared';
+import type { AutomationDraft, AutomationView, BaseDescription, DraftStep, DraftTrigger, FieldDescription, Id } from '@toastable/shared';
 
 /** An invented base: projects that belong to clients. */
 const field = (tableId: string, id: string, name: string, type: string, options: unknown = {}) =>

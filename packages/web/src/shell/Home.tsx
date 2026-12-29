@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, WorkspaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, WorkspaceSummary } from '@toastable/shared';
 import { call } from '../api/call.ts';
+import { BaseMark } from '../looks/BaseMark.tsx';
 import { Button } from '../parts/Button.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';
@@ -76,7 +77,7 @@ function Workspace({ workspace, ask }: { workspace: WorkspaceSummary; ask: (aski
       </header>}
       {(isOpen || may('base.manage')) && <ul>
         {workspace.bases.filter(({ onlyInterfaces }) => !onlyInterfaces).map((base) => (
-          <li key={base.id}><Go to={basePlace(base.id)}><Icon name="table" /><span>{base.name}</span></Go><MenuButton label={t('More about {name}', { name: base.name })} items={baseItems(base)} /></li>
+          <li key={base.id}><Go to={basePlace(base.id)}><BaseMark base={base} /><span>{base.name}</span></Go><MenuButton label={t('More about {name}', { name: base.name })} items={baseItems(base)} /></li>
         ))}
         {may('base.manage') && <li><button type="button" onClick={() => { ask({ kind: 'base', workspace }); }}><Icon name="plus" /><span>{t('New base')}</span></button></li>}
         {may('base.manage') && !signedInAs()?.viewingAs && <li className={styles['more']}><Go to={{ page: 'movingIn', workspaceId: workspace.id, from: null }}><Icon name="upload" /><span>{t('Move a base here')}</span></Go></li>}

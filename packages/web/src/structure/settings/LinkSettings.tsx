@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, Id } from '@toastable/shared';
 import { fieldIn } from '../../fields/look.ts';
 import { Select } from '../../parts/Select.tsx';
 import type { Around, OptionsOf } from '../field/fieldDraft.ts';

@@ -4,7 +4,7 @@
  * it is the list of what our frame has to refuse.
  */
 import React from 'react';
-import { openRecord, useCreate, useDelete, useRecords, useSettings, useTable, useUpdate } from '@sharetable/extension';
+import { openRecord, useCreate, useDelete, useRecords, useSettings, useTable, useUpdate } from '@toastable/extension';
 
 const add = (tag, properties = {}, attributes = {}) => {
   const element = document.createElement(tag);
@@ -37,8 +37,8 @@ const WAYS = {
     await loaded(frame);
     const { port1, port2 } = new MessageChannel();
     const answer = new Promise((resolve) => { port1.onmessage = (event) => { if (/trouble/.test(event.data)) resolve(JSON.parse(event.data).text); }; });
-    frame.contentWindow.postMessage('sharetable', '*', [port2]);
-    port1.postMessage({ kind: 'start', code: `sharetableStart({ start: 0, files: ['x'], lines: [1], imports: [[]] }, [() => { ${gatherText(stun)} }])`, css: '', now: { tables: [], settings: {}, person: {}, theme: 'light', timeZone: 'UTC' } });
+    frame.contentWindow.postMessage('toastable', '*', [port2]);
+    port1.postMessage({ kind: 'start', code: `toastableStart({ start: 0, files: ['x'], lines: [1], imports: [[]] }, [() => { ${gatherText(stun)} }])`, css: '', now: { tables: [], settings: {}, person: {}, theme: 'light', timeZone: 'UTC' } });
     return answer;
   },
   worker: (out) => new Promise((resolve, reject) => { const w = new Worker(blob(`fetch('${out}', { mode: 'no-cors' }); postMessage('RAN')`, 'text/javascript')); w.onmessage = () => resolve('RAN'); w.onerror = () => reject(new Error('refused')); }),

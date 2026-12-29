@@ -1,6 +1,6 @@
 # The server
 
-The page **This server**, in the settings of the installation, says how ShareTable is doing: the **Version**, **Running since**, the **Address in links** (the address that links and mails should use), the **Data folder**, how much the tables and the files take, and how much is **Free on the disk**. Below five gigabytes it warns: uploads and backups may fail.
+The page **This server**, in the settings of the installation, says how Toastable is doing: the **Version**, **Running since**, the **Address in links** (the address that links and mails should use), the **Data folder**, how much the tables and the files take, and how much is **Free on the disk**. Below five gigabytes it warns: uploads and backups may fail.
 
 **Overview**, on the first page and in the menu of a workspace, shows what is in the bases that you manage and see completely: records, data, files, changes per day and who made them. Open a base there to see its tables. **Data** is what stands in the cells; the database file also holds the history and indexes. People who only have an interface don't count as people with a role.
 
@@ -8,7 +8,7 @@ The page **This server** also shows **Who is here** — who has the app open, in
 
 ## Keeping awake
 
-Under **Staying awake**, **Keep this computer awake** stops the computer from going to sleep by itself. Closing a laptop still sends it to sleep, and its battery empties sooner. If the system doesn't allow it, the page says so, and the settings for saving energy have to be changed instead. While the computer sleeps, nobody can use ShareTable.
+Under **Staying awake**, **Keep this computer awake** stops the computer from going to sleep by itself. Closing a laptop still sends it to sleep, and its battery empties sooner. If the system doesn't allow it, the page says so, and the settings for saving energy have to be changed instead. While the computer sleeps, nobody can use Toastable.
 
 ## Logs
 

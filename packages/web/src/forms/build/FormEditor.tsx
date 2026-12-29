@@ -1,6 +1,9 @@
 import { useState } from 'react';
-import { list, t } from '@sharetable/shared';
-import type { BaseDescription, FormConfig, FormField, Id, TableDescription } from '@sharetable/shared';
+import { list, pictureAddress, shownLook, t } from '@toastable/shared';
+import type { BaseDescription, FormConfig, FormField, Id, TableDescription } from '@toastable/shared';
+import { styleOf } from '../../look/style.ts';
+import { Banner, Logo } from '../../looks/LookPictures.tsx';
+import type { LookPlace } from '../../looks/PictureField.tsx';
 import { say } from '../../parts/Toasts.tsx';
 import { useMedia } from '../../parts/useMedia.ts';
 import { RichText } from '../../parts/RichText.tsx';
@@ -14,7 +17,10 @@ import styles from './FormEditor.module.css';
 
 type FieldId = Id<'field'>;
 /** Building a form: how it will look, and beside it the settings of what is chosen. The same for a view and for a page; whoever shows it saves what `onChange` says. */
-export function FormEditor({ base, table, config, onChange }: { base: BaseDescription; table: TableDescription; config: FormConfig; onChange: (changes: Partial<FormConfig>) => void }) {
+export function FormEditor({ base, table, place = table.id, config, onChange }: {
+  base: BaseDescription; table: TableDescription; /** What decides who may bring pictures: the interface for its pages. */ place?: LookPlace; config: FormConfig;
+  onChange: (changes: Partial<FormConfig>) => void;
+}) {
   const [chosenId, setChosen] = useState<FieldId | null>(null);
   const [said, setSaid] = useState('');
   const isNarrow = useMedia('(max-width: 999px)');
@@ -47,16 +53,20 @@ export function FormEditor({ base, table, config, onChange }: { base: BaseDescri
     setSaid(ids.length === 1 && ids[0] ? t('{name} is in the form', { name: nameOf(ids[0]) }) : t('{count} questions are in the form', { count: ids.length }));
     if (ids.length === 1) setChosen(ids[0] ?? null);
   };
+  const change = (next: FormField): void => { onChange({ fields: fields.map((field) => (field.fieldId === next.fieldId ? next : field)) }); };
+  const look = shownLook(config.look ?? {}, (id) => pictureAddress(base.id, id));
   const drag = useDragOrder(fields.map(({ fieldId }) => fieldId), move);
   const settings = chosen && chosenField
     ? <QuestionSettings key={chosen.fieldId} base={base} table={table} fields={fields} question={chosen} field={chosenField} onRemove={() => { remove(chosen.fieldId); }}
-      onChange={(next: FormField) => { onChange({ fields: fields.map((field) => (field.fieldId === next.fieldId ? next : field)) }); }} />
-    : <FormSettings config={config} example={table.fields.find(({ id }) => id === (fields[0]?.fieldId ?? table.primaryFieldId))?.name ?? t('Name')} onChange={onChange} />;
+      onChange={change} />
+    : <FormSettings base={base} place={place} config={config} example={table.fields.find(({ id }) => id === (fields[0]?.fieldId ?? table.primaryFieldId))?.name ?? t('Name')} onChange={onChange} />;
   const isForm = !chosen || !chosenField;
   return (
     <div className={styles['editor']}>
-      <div className={styles['form']}>
+      <div className={styles['form']} style={config.look && styleOf(look, { isBehindCard: true })} data-width={look.width}>
         <div className={styles['head']} data-chosen={isForm || undefined} onClick={() => { setChosen(null); }}>
+          {look.banner && <div className={styles['top']}><Banner look={look} /></div>}
+          <Logo look={look} />
           <h2>{config.title || t('Form without a title')}</h2>
           {config.intro && <RichText text={config.intro} />}
           <button type="button" aria-pressed={isForm} onClick={() => { setChosen(null); }}>{t('Title, texts and button')}</button>
@@ -67,7 +77,7 @@ export function FormEditor({ base, table, config, onChange }: { base: BaseDescri
           {fields.map((question, index) => (
             <li key={question.fieldId}>
               <div {...drag(question.fieldId, true)}>
-                <QuestionCard base={base} table={table} fields={fields} question={question} field={fieldOf(question.fieldId)} isChosen={question.fieldId === chosenId} onChoose={() => { setChosen(question.fieldId); }}
+                <QuestionCard base={base} table={table} fields={fields} question={question} field={fieldOf(question.fieldId)} isChosen={question.fieldId === chosenId} onChoose={() => { setChosen(question.fieldId); }} onChange={change}
                   onUp={index > 0 ? () => { move(question.fieldId, fields[index - 1]?.fieldId ?? null); } : null}
                   onDown={index < fields.length - 1 ? () => { move(question.fieldId, fields[index + 2]?.fieldId ?? null); } : null} onRemove={() => { remove(question.fieldId); }} />
               </div>

@@ -1,4 +1,4 @@
-import type { RunSettings } from '@sharetable/shared';
+import type { RunSettings } from '@toastable/shared';
 import { enqueue } from '../../data/automations/queue.ts';
 import type { LiveAutomation } from '../../data/automations/rows.ts';
 import { due, earliest, forget, later, saveStart, setNext } from '../../data/automations/schedules.ts';

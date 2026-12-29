@@ -1,5 +1,5 @@
-import { AppError, extensionUseSchema, fieldsInFilter, newId, t } from '@sharetable/shared';
-import type { BodyOf, ExtensionCode, ExtensionPlaceSummary, ExtensionPlaceView, ExtensionUse, FilterGroup, Id, PageConfig, RestoreAnswer, TableAccess, TrashItem } from '@sharetable/shared';
+import { AppError, extensionUseSchema, fieldsInFilter, newId, t } from '@toastable/shared';
+import type { BodyOf, ExtensionCode, ExtensionPlaceSummary, ExtensionPlaceView, ExtensionUse, FilterGroup, Id, PageConfig, RestoreAnswer, TableAccess, TrashItem } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { saidNow } from '../../language/said.ts';

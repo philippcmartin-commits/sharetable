@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { blankAnswer, labelOf } from './answers.ts';
 import { QuestionInput } from './QuestionInput.tsx';

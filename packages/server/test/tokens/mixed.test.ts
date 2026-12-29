@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { must } from '../pentest/studio.ts';
 import { CLOSED, twoTables } from './two.ts';

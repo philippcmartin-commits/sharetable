@@ -1,4 +1,4 @@
-# ShareTable: map for AI and people
+# Toastable: map for AI and people
 
 Self-hosted database app (tables, views, forms, interfaces, automations, scripts, access rules). One Node process, one data folder.
 Read this file, look up the rest. Nobody needs to read the whole project, and no folder needs to be read file by file.
@@ -54,7 +54,7 @@ Start it with `node`, not `pnpm`: pnpm would use the Node it was installed with.
 | `node tools/check-flows.ts editing` | One way through the app in a real browser. They are in `tools/browser/flows`; `large` measures scrolling with 50,000 records and only runs by name; `--older` plays a browser of 2024 |
 | `node tools/build/program.ts` | The whole program in `dist/program`, as it is installed. `node tools/check-flows.ts --built begin scriptRuns` tries that instead of the source |
 | `node tools/build/release.ts` | What people download: the program with this Node and a file to install it, and beside it one file to double-click. For tests install with `--to`, `--data`, `--port` and `--no-autostart`, all in a temp folder |
-| `node tools/build/trySetup.ts <file>` | Tries the setup file that `release.ts` made beside the folder, such as `dist/ShareTable-Setup.exe`, in a temp folder and without a window |
+| `node tools/build/trySetup.ts <file>` | Tries the setup file that `release.ts` made beside the folder, such as `dist/Toastable-Setup.exe`, in a temp folder and without a window |
 | `node tools/build/updateTrial.ts <older version>` | Installs an older version in a temp folder, fills it, updates it to this one and compares the data. A folder, commit or tag |
 | `node tools/build/notes.ts <version> [files]` | The text for a release out of `CHANGELOG.md`, with SHA-256 sums |
 | `node tools/look/icons.ts` | Draws the icons for home screens again, after a change to `mark.svg` |

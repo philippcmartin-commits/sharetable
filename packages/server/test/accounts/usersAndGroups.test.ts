@@ -1,4 +1,4 @@
-import { newId, ROUTES } from '@sharetable/shared';
+import { newId, ROUTES } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { createGroup, listGroups, listUsers, removeGroup, removeUser, signIn, updateGroup, updateUser } from '../../src/accounts/index.ts';
 import { PASSWORD, add, addBase, addWorkspace, auditOf, codeOf, grantInstallation, grantRole, isOpen, tryAs, withAdmin } from './world.ts';

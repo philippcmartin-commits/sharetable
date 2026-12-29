@@ -1,4 +1,4 @@
-import type { DraftTrigger, TriggerType } from '@sharetable/shared';
+import type { DraftTrigger, TriggerType } from '@toastable/shared';
 import { newSchedule } from '../settings/schedule/scheduleDraft.ts';
 
 /** Another way to start. The table stays if the new way has one too, because it is mostly the same. */

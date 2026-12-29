@@ -1,4 +1,4 @@
-import type { ReadCell } from '@sharetable/shared';
+import type { ReadCell } from '@toastable/shared';
 import { isWritable } from '../fields/fieldTypes.ts';
 import { textOf } from '../fields/format.ts';
 import { itemsOf } from '../fields/look.ts';
@@ -14,9 +14,9 @@ import { fromTsv, toTsv } from './tsv.ts';
 
 /** Everything that copying, pasting, filling and clearing need. */
 export interface Sheet { /** Every record of the block has to be loaded. */ at: (place: number) => Known | null | undefined; columns: readonly Column[]; looks: readonly Look[]; lines: Lines; mayCreate: boolean }
-/** Cells as they are, for pasting inside of ShareTable. Files and links keep what they point at. */
+/** Cells as they are, for pasting inside of Toastable. Files and links keep what they point at. */
 export interface Copied { fields: CopiedField[]; rows: (ReadCell | null)[][]; text: string[][] }
-export const COPIED_TYPE = 'application/x-sharetable-cells';
+export const COPIED_TYPE = 'application/x-toastable-cells';
 /** More cells than this at once would only be an accident. */ export const MOST_CELLS = 200_000;
 
 /** The text of a cell. Several entries are separated by commas, and one that has a comma itself stands in quotes. */

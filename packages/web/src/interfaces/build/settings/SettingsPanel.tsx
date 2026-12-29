@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { DashboardItem } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DashboardItem } from '@toastable/shared';
 import { Button, IconButton } from '../../../parts/Button.tsx';
 import { useBuilding, usePart } from '../building.ts';
 import type { OpenPart } from '../building.ts';

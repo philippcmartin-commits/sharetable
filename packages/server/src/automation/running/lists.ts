@@ -1,4 +1,4 @@
-import type { Field, Step } from '@sharetable/shared';
+import type { Field, Step } from '@toastable/shared';
 import { compareKeys, sortKey } from '../../data/cells/compare.ts';
 import type { SortKey } from '../../data/cells/compare.ts';
 import { shownField } from '../../data/cells/context.ts';

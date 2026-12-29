@@ -1,5 +1,5 @@
-import { SCRIPT_MOST } from '@sharetable/shared';
-import type { ScriptError, ScriptLimits } from '@sharetable/shared';
+import { SCRIPT_MOST } from '@toastable/shared';
+import type { ScriptError, ScriptLimits } from '@toastable/shared';
 
 const count = (many: number, one: string): string => `${many.toLocaleString('en-US')} ${one}${many === 1 ? '' : 's'}`;
 const STAYS = 'What the script did before stays.';

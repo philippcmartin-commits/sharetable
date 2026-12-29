@@ -1,4 +1,4 @@
-import type { DraftStep, RunStep, RunView, StepStatus } from '@sharetable/shared';
+import type { DraftStep, RunStep, RunView, StepStatus } from '@toastable/shared';
 import { findStep, levelsIn } from '../draft/tree.ts';
 import type { StepId } from '../draft/tree.ts';
 import { isObject } from '../readable/cells.ts';

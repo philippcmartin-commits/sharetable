@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { ExtensionFiles, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { ExtensionFiles, Id } from '@toastable/shared';
 import { publishExtension, updateExtension } from '../../src/data/extensions/extensions.ts';
 import { refused } from '../automationApi/office.ts';
 import { filesWith, TASKS, workshop } from './workshop.ts';

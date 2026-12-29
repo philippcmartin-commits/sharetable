@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, BodyInput, Id, Scope } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, BodyInput, Id, Scope } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { scopeOptions } from './principals.ts';
 import type { GrantPrincipal } from './principals.ts';

@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldDescription, FilterGroup, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, FilterGroup, Id } from '@toastable/shared';
 import { FilterEditor } from '../../filter/FilterEditor.tsx';
 import { Select } from '../../parts/Select.tsx';
 import { firstTarget, linkedTable } from '../field/fieldDraft.ts';

@@ -1,4 +1,4 @@
-import type { BaseDescription, FieldDescription, Id } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, Id } from '@toastable/shared';
 import { dependentsOf } from '../../structure/field/dependents.ts';
 
 /** What stands between quotation marks or braces is a text or the name of a field, not a function. */

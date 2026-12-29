@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { locale } from '@sharetable/shared';
+import { locale } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { Bar } from '../dates/Bar.tsx';
 import type { BarText } from '../dates/barLook.ts';

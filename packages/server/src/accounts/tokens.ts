@@ -1,5 +1,5 @@
-import { AppError, newId } from '@sharetable/shared';
-import type { Actor, BodyOf, Id, TokenView } from '@sharetable/shared';
+import { AppError, newId } from '@toastable/shared';
+import type { Actor, BodyOf, Id, TokenView } from '@toastable/shared';
 import type { TokenContent } from '../data/accounts/tokens.ts';
 import { aiUseOf } from './ai.ts';
 import { recorded } from './audit.ts';

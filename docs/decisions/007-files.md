@@ -16,6 +16,8 @@ An `<img>` of the app shows such an image although it is a download, because bro
 
 **Files without a row** come from a crash between saving the file and saving the row, or from a record removed for good. The hourly job removes them after a day. It leaves them alone if the database has no attachment at all, because then the database was probably replaced.
 
+**Pictures of looks** (037) lie in the same folder, with a table of their own.
+
 ## Previews in the app
 
 Decided on 2026-12-25. Images and PDFs first.

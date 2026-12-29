@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BodyInput, SsoProviderView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BodyInput, SsoProviderView } from '@toastable/shared';
 
 export interface ProviderForm {
   name: string; issuer: string; clientId: string; /** Empty: the stored one stays. */ secret: string; ownNetwork: boolean;

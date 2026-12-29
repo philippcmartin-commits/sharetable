@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import type { BackupsAnswer } from '@sharetable/shared';
+import type { BackupsAnswer } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { office } from '../mail/office.ts';
 import { folder } from './shelves.ts';

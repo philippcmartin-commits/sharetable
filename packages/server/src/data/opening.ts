@@ -1,4 +1,4 @@
-import type { Actor, Id, PublishPlan } from '@sharetable/shared';
+import type { Actor, Id, PublishPlan } from '@toastable/shared';
 
 /** What a request says about tables that would be open: who sends it, and which ones are meant to be. */
 export interface Named { actor: Actor; open: readonly Id<'table'>[] }

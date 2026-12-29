@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { clockRounds } from '../../src/app/jobs.ts';
 import { refused } from '../automationApi/office.ts';

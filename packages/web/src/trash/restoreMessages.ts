@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { RestoreAnswer } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { RestoreAnswer } from '@toastable/shared';
 
 /** What to say after something was restored. */
 export function restoreMessages(itemName: string, answer: RestoreAnswer): string[] {

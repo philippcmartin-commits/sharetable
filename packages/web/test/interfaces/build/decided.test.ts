@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CoveredTable, FilterGroup, Id, PublishClient, PublishPlan } from '@sharetable/shared';
+import type { CoveredTable, FilterGroup, Id, PublishClient, PublishPlan } from '@toastable/shared';
 import { decided, keyOf, limitFor } from '../../../src/interfaces/build/publish/decided.ts';
 import type { Chosen } from '../../../src/interfaces/build/publish/decided.ts';
 

@@ -1,5 +1,5 @@
-import { isId, phrase, phraseCount } from '@sharetable/shared';
-import type { CellError, Id, ResultType, Scalar } from '@sharetable/shared';
+import { isId, phrase, phraseCount } from '@toastable/shared';
+import type { CellError, Id, ResultType, Scalar } from '@toastable/shared';
 import { dayOf } from '../time/zones.ts';
 import { calculate, finite } from './operators.ts';
 import { parseFormula } from './parse.ts';

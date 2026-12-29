@@ -60,7 +60,7 @@ async function byKeyboard(stage: Stage, page: Page): Promise<void> {
   await page.keyboard.press('Enter');
   await page.getByRole('heading', { name: 'What came along' }).waitFor();
   await page.getByRole('row', { name: /^Records 100 100/ }).waitFor();
-  await page.getByText(/^From ShareTable, as it was on /).waitFor();
+  await page.getByText(/^From Toastable, as it was on /).waitFor();
   const copyId = new URL(page.url()).pathname.split('/')[1];
   assert.notEqual(copyId, baseId);
   const copy = await ada.send<{ tables: { id: string; name: string; fields: { id: string; name: string }[] }[] }>('GET', `/bases/${copyId}`);

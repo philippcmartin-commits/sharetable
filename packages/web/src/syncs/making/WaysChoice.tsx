@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { SyncLack, SyncOffer } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SyncLack, SyncOffer } from '@toastable/shared';
 import { Check } from '../../structure/settings/Setting.tsx';
 import { canAddOptions, withGoingBack, withWays } from './draft.ts';
 import type { Offered, SyncDraft } from './draft.ts';

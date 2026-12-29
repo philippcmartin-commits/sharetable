@@ -1,4 +1,4 @@
-import { AppError, phrase } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
 import { COMMON_RUNS, COMMON_WORDS } from './commonWords.ts';
 
 /** The same number as in the request schema. Counted again here, because normalising can make a text shorter. */

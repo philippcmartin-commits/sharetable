@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useState } from 'react';
-import { numbersOf } from '@sharetable/shared';
-import type { BaseDescription, RunView } from '@sharetable/shared';
+import { numbersOf } from '@toastable/shared';
+import type { BaseDescription, RunView } from '@toastable/shared';
 import { namesIn } from '../readable/cells.ts';
 import type { Names } from '../readable/cells.ts';
 import { scopeOf } from '../values/scope.ts';

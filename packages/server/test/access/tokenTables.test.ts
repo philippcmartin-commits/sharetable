@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SCOPED_PERMISSIONS, TOKEN_RIGHTS, newId } from '@sharetable/shared';
-import type { Actor, ChosenTable, Id, Permission, TokenRight } from '@sharetable/shared';
+import { SCOPED_PERMISSIONS, TOKEN_RIGHTS, newId } from '@toastable/shared';
+import type { Actor, ChosenTable, Id, Permission, TokenRight } from '@toastable/shared';
 import { createAccessService } from '../../src/access/service.ts';
 import { createWorld, everyone, is, signedIn, smallOffice, viewAs } from './world.ts';
 

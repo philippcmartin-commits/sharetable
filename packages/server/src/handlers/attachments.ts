@@ -1,6 +1,6 @@
 import type { Readable } from 'node:stream';
-import { AppError, ROUTES } from '@sharetable/shared';
-import type { Door, Id } from '@sharetable/shared';
+import { AppError, ROUTES } from '@toastable/shared';
+import type { Door, Id } from '@toastable/shared';
 import { readAttachment } from '../data/attachments/read.ts';
 import { uploadAttachment } from '../data/attachments/upload.ts';
 import type { CellPlace, FileContext, SentFile } from '../data/attachments/upload.ts';

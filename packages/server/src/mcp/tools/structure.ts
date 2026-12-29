@@ -1,4 +1,4 @@
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 import type { Ask } from '../ask.ts';
 import { tool } from '../tool.ts';
 import type { Arguments, Said, Tool } from '../tool.ts';

@@ -1,4 +1,4 @@
-import type { Id, StoredRecord } from '@sharetable/shared';
+import type { Id, StoredRecord } from '@toastable/shared';
 import { linkRows, sideOf } from '../memory/linkRows.ts';
 import type { LinkRow } from '../memory/linkRows.ts';
 import { linkFieldsOf, linkFieldsTo } from '../memory/schema.ts';

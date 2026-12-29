@@ -1,4 +1,4 @@
-import type { Id, UsableExtension, UsableVersions } from '@sharetable/shared';
+import type { Id, UsableExtension, UsableVersions } from '@toastable/shared';
 import { useEffect } from 'react';
 import { call } from '../../api/call.ts';
 import { useLoad } from '../../parts/useLoad.ts';

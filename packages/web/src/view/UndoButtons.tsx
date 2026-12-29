@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { IconButton } from '../parts/Button.tsx';
 import { say, tell } from '../parts/Toasts.tsx';
 import { useStore } from '../state/store.ts';

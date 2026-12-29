@@ -4,6 +4,7 @@ import { fixed, percentOf } from '../model/numbers.ts';
 import { isCellError, isEmptyCell, itemsOf, lookOf } from './cells.ts';
 import type { CellContext } from './cells.ts';
 import { dayOf, zoned } from './days.ts';
+import { zoneOf } from './zones.ts';
 
 type DateFormat = Extract<Field, { type: 'date' }>['options']['format'];
 /** Making a formatter costs far more than using it, and a search formats every date of a table. */
@@ -46,10 +47,12 @@ function valueText(field: Field, value: string | number | boolean, context: Cell
     case 'singleUser': case 'multiUser': case 'createdBy': case 'modifiedBy': return context.user(value as `usr${string}`)?.name ?? '';
     case 'link': return context.linkName(value as `rec${string}`);
     case 'attachment': return context.file(value as `att${string}`)?.filename ?? '';
+    // Nobody reads the address on it.
+    case 'button': return '';
     case 'date': return dayText(String(value), field.options.format);
-    case 'dateTime': return timeText(String(value), field.options.timeZone ?? context.timeZone, field.options.format, field.options.hour12);
+    case 'dateTime': return timeText(String(value), zoneOf(field, context), field.options.format, field.options.hour12);
     case 'createdTime': case 'modifiedTime':
-      return field.options.withTime ? timeText(String(value), context.timeZone, 'iso', false) : dayOf(Date.parse(String(value)), context.timeZone);
+      return field.options.withTime ? timeText(String(value), zoneOf(field, context), 'iso', false) : dayOf(Date.parse(String(value)), zoneOf(field, context));
     case 'formula': case 'rollup':
       if (field.options.result === 'dateTime' && typeof value === 'string') return timeText(value, field.options.timeZone, 'iso', false);
       return typeof value === 'boolean' ? (value ? 'checked' : '') : String(value);
@@ -75,6 +78,7 @@ function signsOf(shown: Field): string | null {
     case 'currency': return `${DIGITS}.-+e${shown.options.symbol.toLowerCase()}`;
     case 'duration': return `${DIGITS}.-+e:`;
     case 'checkbox': return 'checked';
+    case 'button': return '';
     case 'date': return shown.options.format === 'friendly' ? null : DAY;
     case 'dateTime': return shown.options.format === 'friendly' ? null : `${DAY} :.apm`;
     case 'createdTime': case 'modifiedTime': return `${DAY} :.`;

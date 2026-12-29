@@ -1,5 +1,5 @@
-import { COMPUTED_TYPES, newId } from '@sharetable/shared';
-import type { Cause, FieldType, Id, RecordEvent, StoredCell } from '@sharetable/shared';
+import { COMPUTED_TYPES, newId } from '@toastable/shared';
+import type { Cause, FieldType, Id, RecordEvent, StoredCell } from '@toastable/shared';
 import { recalculate, recalculateFields } from '../../src/data/calculation/recalculate.ts';
 import type { Gate } from '../../src/data/gate.ts';
 import { Memory } from '../../src/data/memory/memory.ts';

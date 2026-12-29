@@ -1,4 +1,4 @@
-import type { ExportProblem, ExportWishes, Field, Id } from '@sharetable/shared';
+import type { ExportProblem, ExportWishes, Field, Id } from '@toastable/shared';
 import { CSV_START, csvLine } from '../files/csv.ts';
 import type { Gate } from '../gate.ts';
 import type { Reading } from '../memory/stage.ts';

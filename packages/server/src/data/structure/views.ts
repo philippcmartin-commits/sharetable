@@ -1,8 +1,10 @@
-import { AppError, asksForUser, fieldsInView, formProblem, newId, phrase, phraseCount, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { BodyOf, Field, FieldType, FilterGroup, FormField, Id, Said, ViewConfig } from '@sharetable/shared';
+import { AppError, asksForUser, fieldsInShowing, fieldsInView, formProblem, newId, phrase, phraseCount, READ_ONLY_TYPES } from '@toastable/shared';
+import type { BodyOf, Field, FieldType, FilterGroup, FormField, Id, Said, ViewConfig } from '@toastable/shared';
+import { canStandBeside } from '../forms/beside.ts';
 import { needFixedValues } from '../forms/publishing.ts';
 import { automationsUsing, namesFor } from '../automations/uses.ts';
 import type { Gate } from '../gate.ts';
+import { needOwnPictures } from '../looks/rows.ts';
 import { prepared } from '../memory/statements.ts';
 import { refuseReadOnly } from '../records/request.ts';
 import { viewRevision } from './describe.ts';
@@ -36,15 +38,24 @@ function needFittingView({ store }: Pick<StructureContext, 'store'>, { gate }: B
       filter(field.showIf, table.id);
       const link = seen(field.fieldId);
       if (field.linkChoices) { if (link?.type === 'link') filter(field.linkChoices, link.options.tableId); else refuse(phrase('Only a link field offers records'), 'fields'); }
+      if (field.linkShows) needBeside(link, seen(field.linkShows));
     }
+    needOwnPictures(store.db, schema.id, config.look, ['config', 'look']);
     return;
   }
   filter(config.filter, table.id);
+  if (!fieldsInShowing(config.fields).every(own)) refuse(phrase('The view uses a field that is not in this table'), 'fields');
+  for (const { showIf } of config.fields) filter(showIf, table.id);
   if (config.color?.by === 'conditions') for (const rule of config.color.rules) filter(rule.filter, table.id);
   if (config.color?.by === 'option') typed(config.color.fieldId, ['singleSelect'], phrase('Colours need a single select field'));
   if (config.type === 'kanban') typed(config.stackFieldId, ['singleSelect', 'singleUser', 'link'], phrase('This field cannot make stacks'));
   if (config.type === 'kanban' || config.type === 'gallery') typed(config.coverFieldId, ['attachment'], phrase('The cover needs a field with files'));
   if (config.type === 'calendar' || config.type === 'timeline') { typed(config.startFieldId, DATES, phrase('A date field is needed')); typed(config.endFieldId, DATES, phrase('A date field is needed')); }
+}
+
+function needBeside(link: Field | undefined, shows: Field | undefined): void {
+  if (link?.type !== 'link') refuse(phrase('Only a link field offers records'), 'fields');
+  else if (shows?.tableId !== link.options.tableId || !canStandBeside(shows)) refuse(phrase('This field cannot stand beside the name'), 'fields');
 }
 
 /** What isn't asked is written for everyone who sends the form, also for people without a right to the field. So whoever decides the value needs that right. */
@@ -90,7 +101,9 @@ export function updateView(context: StructureContext, builder: Builder, place: T
   if (!personal && !mayManage(open)) throw notAllowed(phrase('You can only make personal views'));
   // The answer that this person got leaves out conditions on such a field. Saving it back would remove them for everyone.
   const isSecret = (id: Id<'field'>): boolean => (open.schema.fields.has(id) ? !isReadable(gate, open.schema, id) : !open.access.permissions.has('access.manage') && isRuledInTrash(context.db, id));
-  if (usedIn(view.config).some(isSecret)) throw notAllowed(phrase('This view uses a field you cannot see, so you cannot change it'));
+  // A field that they can't see keeps its own condition anyway.
+  const showing = view.config && view.config.type !== 'form' ? fieldsInShowing(view.config.fields.filter(({ fieldId }) => !isSecret(fieldId))) : [];
+  if ([...usedIn(view.config), ...showing].some(isSecret)) throw notAllowed(phrase('This view uses a field you cannot see, so you cannot change it'));
   needRevision(changes.ifRevision, () => viewRevision(context, builder, open, view));
   const config = changes.config ? newConfig(context, builder, open, view, changes.config, locked) : null;
   // From now on others fill it in as well.

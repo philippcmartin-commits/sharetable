@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import {
   checkTarget, fieldRuleBody, grantTarget, recordRuleBody, roleGrantBody, separateGrantBody,
 } from '../../src/access/bodies.ts';

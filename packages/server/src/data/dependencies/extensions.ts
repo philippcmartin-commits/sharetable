@@ -1,4 +1,4 @@
-import type { ExtensionUse, Id } from '@sharetable/shared';
+import type { ExtensionUse, Id } from '@toastable/shared';
 import { storedPlaces, useIn } from '../extensions/places.ts';
 import { usedVersion } from '../extensions/stored.ts';
 import { cutExtension } from '../pages/cut.ts';

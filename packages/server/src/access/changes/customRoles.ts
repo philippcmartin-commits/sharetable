@@ -1,5 +1,5 @@
-import { AppError, isId, newId } from '@sharetable/shared';
-import type { Actor, customRoleSchema, Id } from '@sharetable/shared';
+import { AppError, isId, newId } from '@toastable/shared';
+import type { Actor, customRoleSchema, Id } from '@toastable/shared';
 import type { CustomRole } from '../../data/access/rows.ts';
 import { usersBehind } from '../change.ts';
 import { outcomeOf } from '../outcome.ts';

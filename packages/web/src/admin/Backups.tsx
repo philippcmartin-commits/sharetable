@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BackupsAnswer, BackupsInput } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BackupsAnswer, BackupsInput } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { warningPlace, warningText } from '../inbox/warnings.ts';
 import { Button } from '../parts/Button.tsx';
@@ -36,7 +36,7 @@ function Page({ first }: { first: BackupsAnswer }) {
   return (
     <section className={styles['section']} aria-label={t('Backups')}>
       <h2>{t('Backups')}</h2>
-      <p className={styles['small']}>{t('Every day ShareTable copies everything into the folders below and checks that each copy can be read: bases, files, people and settings.')}</p>
+      <p className={styles['small']}>{t('Every day Toastable copies everything into the folders below and checks that each copy can be read: bases, files, people and settings.')}</p>
       {restored && <BackupPause restored={restored} onEnd={() => show(call('endRestorePause'))} />}
       {warnings.length > 0 && (
         <ul className={styles['warnings']} aria-label={t('Warnings')}>
@@ -50,7 +50,7 @@ function Page({ first }: { first: BackupsAnswer }) {
       <section className={styles['group']} aria-label={t('Bringing one back')}>
         <h3>{t('Bringing one back')}</h3>
         <p>
-          <Say text='This is done at the computer that ShareTable runs on, with the command {command} and the folder. The guide "Installing" shows how. Try it once on another computer, so that you know it works.'
+          <Say text='This is done at the computer that Toastable runs on, with the command {command} and the folder. The guide "Installing" shows how. Try it once on another computer, so that you know it works.'
             command={<code>restore --from</code>} />
         </p>
       </section>

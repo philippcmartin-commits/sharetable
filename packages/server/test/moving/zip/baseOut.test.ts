@@ -1,8 +1,8 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { AppError } from '@sharetable/shared';
-import type { Id, MoveState } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { openParcel, unzipParcel } from '../../../src/moving/zip/parcel.ts';
 import { wizard } from '../files/importing.ts';
 import { fullBase } from '../full.ts';
@@ -34,7 +34,7 @@ describe('a base as a ZIP file', () => {
   it('is the same after it went out, came in and went out again', async () => {
     const there = await out(s.base);
     const { path, files } = await steps.begin({ 'base.zip': there.zip });
-    expect(files).toEqual([expect.objectContaining({ kind: 'parcel', filename: 'base.zip', size: there.zip.length, from: { program: 'ShareTable', readAt: expect.any(String) }, leftCount: 1 })]);
+    expect(files).toEqual([expect.objectContaining({ kind: 'parcel', filename: 'base.zip', size: there.zip.length, from: { program: 'Toastable', readAt: expect.any(String) }, leftCount: 1 })]);
     expect(files[0]).toMatchObject({ counts: { tables: 3, files: filesIn(join(there.folder, 'files')).length } });
     const made = await steps.start(path, { name: 'Second' });
     expect(made).toMatchObject({ status: 'ready', name: 'Second', kind: 'import' });

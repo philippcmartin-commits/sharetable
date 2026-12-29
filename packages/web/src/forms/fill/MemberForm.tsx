@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { FormView, Id } from '@sharetable/shared';
+import type { FormView, Id } from '@toastable/shared';
+import { styleOf } from '../../look/style.ts';
 import { Failed, Loading } from '../../parts/Loading.tsx';
 import { useLoad } from '../../parts/useLoad.ts';
 import { peopleOf } from '../../state/people.ts';
@@ -18,7 +19,7 @@ export function MemberForm({ baseId, formId, isDraft = false, isTrial = isDraft 
   const loaded = useLoad(`${baseId}/${formId}${isDraft ? '?draft' : ''}`, way.read);
   if (loaded.state === 'failed') return <Failed error={loaded.error} onRetry={loaded.reload} />;
   if (loaded.state === 'loading') return <Loading />;
-  return <div className={styles['place']}><Ready key={JSON.stringify(loaded.data)} form={loaded.data} way={way} at={`${baseId}/${formId}`} isTrial={isTrial} /></div>;
+  return <div className={styles['place']} style={styleOf(loaded.data.look, { isBehindCard: true })}><Ready key={JSON.stringify(loaded.data)} form={loaded.data} way={way} at={`${baseId}/${formId}`} isTrial={isTrial} /></div>;
 }
 function Ready({ form, way, at, isTrial }: { form: FormView; way: FormWay; at: string; isTrial: boolean }) {
   const [filling] = useState(() => (isTrial ? new Filling(form, way, { isTrial }) : fillingFor(at, form, way, location.search)));

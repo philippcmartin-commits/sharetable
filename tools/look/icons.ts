@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { root } from '../files.ts';
 
-/** Draws the icons for home screens and for the programs on Windows from `mark.svg`. Only needed when the mark changes: `node tools/look/icons.ts`. */
-const mark = readFileSync(join(root, 'packages/web/src/look/mark.svg'), 'utf8');
+/** Draws the icons for home screens and for the programs on Windows from `mark.svg` and `mark-small.svg`. Only needed when one of them changes: `node tools/look/icons.ts`. */
+const [mark, small] = ['mark', 'mark-small'].map((name) => readFileSync(join(root, `packages/web/src/look/${name}.svg`), 'utf8')) as [string, string];
 const ICONS = [
   { file: 'icon-192.png', size: 192, whole: false }, { file: 'icon-512.png', size: 512, whole: false },
   // Systems cut these into their own shape, so the colour goes to the edge.
@@ -47,6 +47,6 @@ try {
     writeFileSync(join(root, 'packages/web/public', file), await draw(drawn, size, !whole));
   }
   const pictures: { size: number; png: Buffer }[] = [];
-  for (const size of WINDOWS) pictures.push({ size, png: await draw(mark, size, true) });
-  writeFileSync(join(root, 'packages/setup/windows/ShareTable.ico'), windowsIcon(pictures));
+  for (const size of WINDOWS) pictures.push({ size, png: await draw(size < 32 ? small : mark, size, true) });
+  writeFileSync(join(root, 'packages/setup/windows/Toastable.ico'), windowsIcon(pictures));
 } finally { await browser.close(); }

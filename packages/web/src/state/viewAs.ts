@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { basePlace, pathOf } from './place.ts';
 import type { Place } from './place.ts';

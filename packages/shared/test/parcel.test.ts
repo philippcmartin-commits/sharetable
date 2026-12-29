@@ -4,7 +4,7 @@ import { parcelFileSchema, parcelRecordSchema, parcelSchema } from '../src/movin
 const at = '2027-03-01T10:00:00.000Z';
 const id = (prefix: string, name: string): string => `${prefix}${name.padEnd(14, 'x')}`;
 const table = { id: id('tbl', 'Projects'), name: 'Projects', primaryFieldId: id('fld', 'Title'), fields: [{ id: id('fld', 'Title'), name: 'Title', type: 'text', options: {} }], views: [], records: 1 };
-const parcel = { format: 'sharetable-parcel', version: 1, from: { program: 'Invented', id: null, readAt: at }, base: { name: 'Print shop', timeZone: 'Europe/Berlin' },
+const parcel = { format: 'toastable-parcel', version: 1, from: { program: 'Invented', id: null, readAt: at }, base: { name: 'Print shop', timeZone: 'Europe/Berlin' },
   people: [], tables: [table], automations: [], interfaces: [], left: [] };
 
 it('takes a small base, and refuses another version, unknown keys and fields of an unknown type', () => {

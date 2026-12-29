@@ -34,7 +34,7 @@ it('the switch for the start shows how it is, and what runs goes on', async () =
   const before = place.state?.at;
   await app.send('/autostart', { on: 'no' });
   expect([isOn(app, 'autostart'), system.off.has('Test'), place.isRunning, place.state?.at]).toEqual(['false', true, true, before]);
-  for (const one of ['nobody can work with ShareTable', 'Automations and backups wait']) expect(app.text).toContain(one);
+  for (const one of ['nobody can work with Toastable', 'Automations and backups wait']) expect(app.text).toContain(one);
   await app.send('/autostart', { on: 'yes' });
   expect([isOn(app, 'autostart'), system.off.size, system.registered, place.state?.at]).toEqual(['true', 0, ['Test'], before]);
   // Somebody has switched it off in the settings of the system.
@@ -52,9 +52,9 @@ it('goes back and says why, if the computer refuses or only seems to do it', asy
   expect([isOn(app, 'autostart'), app.text.includes('nothing has changed')]).toEqual(['true', true]);
   system.switchOff = switchOff;
   await app.send('/autostart', { on: 'no' });
-  system.registeredAt = () => 'C:\\another\\ShareTable?.cmd';
+  system.registeredAt = () => 'C:\\another\\Toastable?.cmd';
   await app.send('/autostart', { on: 'yes' });
-  expect([isOn(app, 'autostart'), system.off.has('Test'), app.text.includes('Another ShareTable is started under the same name')]).toEqual(['false', true, true]);
+  expect([isOn(app, 'autostart'), system.off.has('Test'), app.text.includes('Another Toastable is started under the same name')]).toEqual(['false', true, true]);
 });
 it('has no switch for what somebody else starts under its name: it says so, here and where something isn’t right, and changes nothing', async () => {
   const { app, system } = await withApp();
@@ -85,7 +85,7 @@ it('puts the icon on the desktop and takes it away; a repair puts back only one 
   // The app says how it is, not what was wished.
   expect(isOn(await app.go('/home'), 'desktop')).toBe('false');
   const setup = await new Visitor(setting).send('/repair');
-  expect([setup.path, setup.text.includes('ShareTable is on the desktop'), await computer.hasDesktopIcon(place)]).toEqual(['/repaired', true, true]);
+  expect([setup.path, setup.text.includes('Toastable is on the desktop'), await computer.hasDesktopIcon(place)]).toEqual(['/repaired', true, true]);
   await app.send('/desktop', { on: 'no' });
   await setup.send('/repair');
   expect([known.desktop, setup.text.includes('desktop'), await computer.hasDesktopIcon(place)]).toEqual([false, false, false]);

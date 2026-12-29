@@ -1,5 +1,5 @@
 import { EventEmitter } from 'node:events';
-import type { Id, LiveMessage } from '@sharetable/shared';
+import type { Id, LiveMessage } from '@toastable/shared';
 import type { LiveSocket } from '../../src/live/connection.ts';
 import type { ContentSite, Member } from '../handlers/contentSite.ts';
 import { baseId } from '../records/fixture.ts';

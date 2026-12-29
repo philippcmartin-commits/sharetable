@@ -1,5 +1,5 @@
-import { AppError, phrase, MOST_SECRETS, newId } from '@sharetable/shared';
-import type { BodyOf, Id, PeopleAnswer, SecretSharing } from '@sharetable/shared';
+import { AppError, phrase, MOST_SECRETS, newId } from '@toastable/shared';
+import type { BodyOf, Id, PeopleAnswer, SecretSharing } from '@toastable/shared';
 import { decrypt, encrypt } from '../accounts/encryption.ts';
 import { allowedAddresses } from '../data/automations/allowedAddresses.ts';
 import { needSameRevision } from '../data/automations/definitions.ts';

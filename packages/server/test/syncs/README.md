@@ -14,6 +14,7 @@ Two bases on one whole server, used from outside. `house.ts` makes them and has 
 | `namesRights.test.ts` | What the keeper needs in that table, when it is made and in every round |
 | `contents.test.ts` | Files, also ones that can't be written, and 5,000 records at once |
 | `structure.test.ts` | Types, options and fields that change; tables and bases in the trash; copies of copies |
+| `zones.test.ts` | In which zone a copy shows times, over changes of the clocks, through a chain, after a zone changed, and in an installation from before |
 | `rights.test.ts` | Who can make, keep and take over a sync, and what the people of the copy learn |
 | `comingRights.test.ts` | A field that needs another right of the keeper from now on: nothing of it is written, not even its type |
 | `keeper.test.ts` | Each single right the keeper needs, with roles that lack just that one |

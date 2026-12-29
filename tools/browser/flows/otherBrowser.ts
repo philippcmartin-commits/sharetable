@@ -11,13 +11,13 @@ import { visit } from './cookiesBlocked.ts';
 import { guide } from './guidedSetup.ts';
 
 const NODE = process.platform === 'win32' ? 'node.exe' : 'node';
-/** `SHARETABLE_PICTURES=<folder>` keeps pictures of the pages, light and dark, small and large. */
-const PICTURES = process.env['SHARETABLE_PICTURES'];
+/** `TOASTABLE_PICTURES=<folder>` keeps pictures of the pages, light and dark, small and large. */
+const PICTURES = process.env['TOASTABLE_PICTURES'];
 
 export const otherBrowser: Flow = {
-  name: 'when ShareTable does not start in the usual browser, the setup says so after 20 seconds and opens it in another one', records: 0,
+  name: 'when Toastable does not start in the usual browser, the setup says so after 20 seconds and opens it in another one', records: 0,
   async run(stage) {
-    const here = mkdtempSync(join(tmpdir(), 'sharetable-other-'));
+    const here = mkdtempSync(join(tmpdir(), 'toastable-other-'));
     const [program, folder] = [join(here, 'program'), join(here, 'try')];
     let setup: ReturnType<typeof guide> | undefined;
     try {
@@ -38,12 +38,12 @@ export const otherBrowser: Flow = {
         }
       };
       await setup.open(page);
-      await page.getByRole('link', { name: 'Create a new ShareTable' }).click();
+      await page.getByRole('link', { name: 'Create a new Toastable' }).click();
       await page.getByRole('radio', { name: 'My own, only for me' }).check();
       await page.getByRole('button', { name: 'Go on' }).click();
       await page.getByLabel('Folder').fill(join(folder, 'My tables'));
       await page.getByRole('button', { name: 'Install' }).click();
-      await title('Opening ShareTable', 90_000);
+      await title('Opening Toastable', 90_000);
       await picture('opening');
 
       const url = `http://localhost:${port}`;
@@ -52,32 +52,32 @@ export const otherBrowser: Flow = {
         const blocked = await context.newPage();
         await blocked.goto(given);
         await blocked.getByRole('heading', { name: 'Your browser blocks cookies' }).waitFor();
-        await title('Don’t you see ShareTable?', 40_000);
+        await title('Don’t you see Toastable?', 40_000);
       });
-      await page.getByRole('alert').getByText('Chrome went to ShareTable, but it hasn’t started there.').waitFor();
+      await page.getByRole('alert').getByText('Chrome went to Toastable, but it hasn’t started there.').waitFor();
       await page.getByText(`allow this address: ${url}`).waitFor();
       await picture('late');
       await page.getByRole('button', { name: 'Open in Edge' }).click();
       const other = await stage.page();
       await other.goto(await setup.tab());
-      await other.getByRole('heading', { name: 'Set up ShareTable' }).waitFor();
-      await title('ShareTable is running');
+      await other.getByRole('heading', { name: 'Set up Toastable' }).waitFor();
+      await title('Toastable is running');
       assert.match(readFileSync(join(folder, 'asked.txt'), 'utf8'), /openTab usual\nopenTab edge\n/);
       await picture('running');
       await page.getByText('You don’t see it?').click();
       await picture('running-help');
-      await page.getByRole('button', { name: 'Always open ShareTable with Edge' }).click();
+      await page.getByRole('button', { name: 'Always open Toastable with Edge' }).click();
       await until(() => page.getByRole('button', { name: 'Always open' }).count(), (count) => count === 0, 'It is kept');
       assert.equal((JSON.parse(readFileSync(join(folder, 'app', 'app.json'), 'utf8')) as { browser: string }).browser, 'edge');
 
       // As in the app, where the first page leads there.
       await page.goto(new URL('browser', page.url()).href);
-      await title('Open ShareTable with');
+      await title('Open Toastable with');
       assert(await page.getByRole('radio', { name: 'Edge' }).isChecked());
       await picture('choice');
       await page.getByRole('radio', { name: 'Firefox' }).check();
       await page.getByRole('button', { name: 'Save' }).click();
-      await page.getByRole('link', { name: 'Open ShareTable with Firefox' }).waitFor();
+      await page.getByRole('link', { name: 'Open Toastable with Firefox' }).waitFor();
       await picture('home');
       await page.goto(new URL('done', page.url()).href);
       await title('You can close this window');

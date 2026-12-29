@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { PeopleAnswer } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { PeopleAnswer } from '@toastable/shared';
 import { losesText } from '../../admin/signOutText.ts';
 import { Button } from '../../parts/Button.tsx';
 import { Empty } from '../../parts/Loading.tsx';

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { copyFile, mkdir, open, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Id, Parcel, ParcelFile } from '@sharetable/shared';
+import type { Id, Parcel, ParcelFile } from '@toastable/shared';
 import { afterAll } from 'vitest';
 import { packBase } from '../../src/data/moving/pack/pack.ts';
 import type { Packed } from '../../src/data/moving/pack/pack.ts';
@@ -13,7 +13,7 @@ import type { Database } from '../../src/db/open.ts';
 const folders: string[] = [];
 afterAll(() => { for (const folder of folders) rmSync(folder, { recursive: true, force: true }); });
 export function parcelFolder(): string {
-  const folder = mkdtempSync(join(tmpdir(), 'sharetable-parcel-'));
+  const folder = mkdtempSync(join(tmpdir(), 'toastable-parcel-'));
   folders.push(folder);
   return folder;
 }

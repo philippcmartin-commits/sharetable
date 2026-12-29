@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { IconButton } from '../parts/Button.tsx';
 import { Loading } from '../parts/Loading.tsx';
 import { Popover } from '../parts/Popover.tsx';

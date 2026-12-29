@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { idSchema } from './ids.ts';
+import type { FilterGroup } from './filters.ts';
 import type { Id } from './ids.ts';
 import { revisionSchema } from './revision.ts';
 import { nameSchema } from './names.ts';
 import { MAX_CONDITIONS, areFewConditions } from './filterGroups.ts';
 import { SUMMARIES } from './summaries.ts';
-import { fieldsInFilter, filterGroupSchema } from './filters.ts';
+import { areFewShowing, fieldsInFilter, filterGroupSchema, strictFilterSchema } from './filters.ts';
 import { fieldsInForm, formShape } from './forms.ts';
 import { refusal } from '../language/refusal.ts';
 import { phrase } from '../language/speech.ts';
@@ -18,11 +19,14 @@ export const colorRuleSchema = z.discriminatedUnion('by', [
     .refine((rules) => areFewConditions(rules.map(({ filter }) => filter)), refusal(phrase('At most {count} conditions for all colours together', { count: MAX_CONDITIONS }))) }),
 ]);
 
+export const TOO_MANY_SHOWING = refusal(phrase('At most {count} conditions for showing fields together', { count: MAX_CONDITIONS }));
 const common = {
   filter: filterGroupSchema.nullable(),
   sort: sortSchema,
   /** Order and visibility of columns. A field that is missing here is new and shown at the end. */
-  fields: z.array(z.strictObject({ fieldId, hidden: z.boolean(), width: z.int().min(40).max(2000).optional(), summary: z.enum(SUMMARIES).optional() })).max(1000),
+  fields: z.array(z.strictObject({ fieldId, hidden: z.boolean(), width: z.int().min(40).max(2000).optional(), summary: z.enum(SUMMARIES).optional(),
+    /** In the window of a record the field is only there while this is true. A matter of looks and no protection (decision 036). */ showIf: strictFilterSchema.optional(),
+  })).max(1000).refine(areFewShowing, TOO_MANY_SHOWING),
   color: colorRuleSchema.nullable(),
   /** Lets people use the view although it reads a field they can't see. Only someone who can read all of them may switch it on. */
   mayReveal: z.boolean().default(false),
@@ -52,6 +56,8 @@ export function fieldsInColor(color: z.infer<typeof colorRuleSchema> | null): Id
   if (color === null) return [];
   return color.by === 'option' ? [color.fieldId] : color.rules.flatMap((rule) => [...fieldsInFilter(rule.filter)]);
 }
+/** Fields that decide whether others are shown in the window of a record. The records of the view are the same without them. */
+export const fieldsInShowing = (fields: readonly { showIf?: FilterGroup | undefined }[]): Id<'field'>[] => fields.flatMap(({ showIf }) => (showIf ? [...fieldsInFilter(showIf)] : []));
 /** Every field of this table whose value influences what the view shows. Grid columns are not included; they are cut per person. */
 export function fieldsInView(config: ViewConfig): Set<Id<'field'>> {
   const used = new Set<Id<'field'>>();

@@ -1,4 +1,4 @@
-import { DEFAULT_SCRIPT_LIMITS, locale, SCRIPT_MOST, t } from '@sharetable/shared';
+import { DEFAULT_SCRIPT_LIMITS, locale, SCRIPT_MOST, t } from '@toastable/shared';
 
 interface Chapter { title: string; lines: readonly string[] }
 const { seconds, memoryMb, fetches, fetchSeconds, recordsPerBatch } = DEFAULT_SCRIPT_LIMITS;

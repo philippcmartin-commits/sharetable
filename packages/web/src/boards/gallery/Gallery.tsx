@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { Id, ViewConfig } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { Id, ViewConfig } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { Empty } from '../../parts/Loading.tsx';
 import { Select } from '../../parts/Select.tsx';

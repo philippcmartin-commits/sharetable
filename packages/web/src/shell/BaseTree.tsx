@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, ViewConfig, ViewDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, ViewConfig, ViewDescription } from '@toastable/shared';
 import { PlacesList } from '../extensions/inBase/PlacesList.tsx';
 import { names } from '../look/names.ts';
 import { Icon } from '../parts/Icon.tsx';

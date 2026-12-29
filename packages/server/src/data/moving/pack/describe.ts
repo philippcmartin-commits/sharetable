@@ -1,8 +1,9 @@
-import { PARCEL_VERSION, phrase } from '@sharetable/shared';
-import type { Id, Parcel } from '@sharetable/shared';
+import { baseLookSchema, PARCEL_VERSION, phrase } from '@toastable/shared';
+import type { Id, Parcel } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import { storedAutomations } from '../../automations/stored.ts';
 import { storedPlaces } from '../../extensions/places.ts';
+import { picturesOf, readLook } from '../../looks/rows.ts';
 import { prepared } from '../../memory/statements.ts';
 import { storedInterfaces, storedPages } from '../../pages/stored.ts';
 import type { Leftovers } from '../parcel/left.ts';
@@ -24,16 +25,21 @@ export function describeBase({ db, schema }: StillBase, { readAt, comparable, re
     };
   });
   const automations = storedAutomations(db, schema.id).map(({ id, name, description, section, draft, live, parallelRuns }) => ({ id, name, description, section, draft, published: live?.definition ?? null, parallelRuns }));
-  const interfaces = storedInterfaces(db, schema.id).map(({ picture, ...one }) => ({
-    // Left out when there is none, so that an older version still reads a parcel without pictures.
-    ...one, ...(picture ? { picture } : {}),
+  const interfaces = storedInterfaces(db, schema.id).map(({ picture, look, navigation, ...one }) => ({
+    // Left out when there is none, so that an older version still reads a parcel without pictures and looks.
+    ...one, ...(picture ? { picture } : {}), ...(look ? { look } : {}), ...(navigation ? { navigation } : {}),
     pages: storedPages(db, one.id).map(({ id, name, draft, published }) => ({ id, name, draft: JSON.parse(draft) as unknown, published: published === null ? null : JSON.parse(published) as unknown })),
   }));
   const extensionPlaces = storedPlaces(db, schema.id).map(({ id, name, config }) => ({ id, name, use: JSON.parse(config) as unknown }));
-  const base = { name: String(prepared(db, 'SELECT name FROM bases WHERE id = ?').get(schema.id)?.['name']), timeZone: schema.timeZone };
+  const row = prepared(db, 'SELECT name, look FROM bases WHERE id = ?').get(schema.id);
+  const look = readLook(baseLookSchema, row?.['look']);
+  const base = { name: String(row?.['name']), timeZone: schema.timeZone, ...(look ? { look } : {}) };
   const inSettings = JSON.stringify([tables, automations, interfaces, extensionPlaces]).match(PERSON) ?? [];
+  const settings = JSON.stringify([base, tables, interfaces]);
+  const pictures = picturesOf(db, schema.id).filter(({ id }) => settings.includes(id))
+    .map(({ id, storageName, mediaType, size, sha256 }) => ({ id, file: { path: storageName, filename: `picture.${mediaType.slice('image/'.length)}`, size, sha256 } }));
   return {
-    format: 'sharetable-parcel', version: PARCEL_VERSION, from: { program: 'ShareTable', id: schema.id, readAt }, base,
+    format: 'toastable-parcel', version: PARCEL_VERSION, from: { program: 'Toastable', id: schema.id, readAt }, base, ...(pictures.length > 0 ? { pictures } : {}),
     people: peopleOf(db, new Set([...people, ...inSettings])), tables, automations, interfaces, ...(extensionPlaces.length > 0 ? { extensionPlaces } : {}), left: left.entries.map(({ said: _, ...one }) => one),
   };
 }

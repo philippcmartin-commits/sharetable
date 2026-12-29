@@ -7,7 +7,7 @@
 `node packages/server/src/app/main.ts`
 
 ```
-ShareTable
+Toastable
 
   start                          Start the server
   reset-password <email>         Make a code for a new password, valid for one hour
@@ -20,41 +20,47 @@ ShareTable
   close-door                     Let only this computer in
   restore --from <folder>        Bring a backup back, into an empty data folder. Asks which one, and for its password
 
-  --data <folder>                The data folder (or SHARETABLE_DATA)
-  --port <number>                Default 4300 (or SHARETABLE_PORT)
+  --data <folder>                The data folder (or TOASTABLE_DATA)
+  --port <number>                Default 4300 (or TOASTABLE_PORT)
   --version                      Which version this is
 
-SHARETABLE_KEY_FILE can name a file outside of the data folder that holds the key for secrets.
+TOASTABLE_KEY_FILE can name a file outside of the data folder that holds the key for secrets.
 
 Stop the server before you use one of the commands with an email address.
 ```
 
-## An installed ShareTable
+## An installed Toastable
 
-`ShareTable.cmd` on Windows, `sharetable` on Linux and Mac. The first part belongs to the downloaded folder: `install.cmd` or `install.sh`.
+`Toastable.cmd` on Windows, `toastable` on Linux and Mac. The first part belongs to the downloaded folder: `install.cmd` or `install.sh`.
 
 ```
-ShareTable
+Toastable
 
 Out of the folder you downloaded:
-  guide                          The same in a window, with questions. Also connects to a ShareTable of somebody else
+  guide                          The same in a window, with questions. Also connects to a Toastable of somebody else
     --rehearse <folder>          Only try it out: everything goes into this folder, no window opens, and the computer is asked for nothing. --port as below
   install                        Install it, or update the version that is there
     --to <folder>                Where the program goes
     --data <folder>              Where the data goes. Never deleted by this program
     --port <number>              Default 4300
-    --name <name>                Of the task or service, default ShareTable. For a second one on the same computer
+    --name <name>                Of the task or service, default Toastable. For a second one on the same computer
     --no-autostart               Don't start it with the computer
   repair                         Put back what is missing or damaged, for the version that is installed. The tables are copied first and stay as they are
     --to <folder>                Where the program is
-    --data <folder>              Where the tables are. Only if ShareTable doesn't know it any more, or doesn't find them there
+    --data <folder>              Where the tables are. Only if Toastable doesn't know it any more, or doesn't find them there
     --empty                      Begin with empty tables in this folder. Those from before stay wherever they are
     --autostart                  Start it with the computer from now on. Without this, that stays as it is
+
+  server <address>               For a rented server with Linux: installs or updates Toastable for an account of its own, and Caddy in front of it, which has the
+                                 certificate, for example server tables.example.com. Says first what it will do. Needs the administrator of the server
+    --yes                        Don't ask
+    --door-port <number>         Where Caddy hands it over, default 4343
+    --own-certificate            Only to try it: Caddy signs the certificate itself, and browsers warn
 
 Once it is installed:
   open                           Open the app
   start | stop | status          What it says
-    start --data <folder>        Where the tables are now, if ShareTable doesn't find them any more. With --empty: begin with empty ones there
+    start --data <folder>        Where the tables are now, if Toastable doesn't find them any more. With --empty: begin with empty ones there
   remove                         Take the program away. The data stays
   restore --from <folder>        Put a backup in place of the data. Asks which one, and for its password. The data from before is kept beside it
   reset-password <email>         Make a code for a new password, valid for one hour
@@ -63,6 +69,7 @@ Once it is installed:
   open-for-proxy <address>       Let others in through a program in front that has the certificate, for example https://tables.example.com
     --door-port <number>         Where that program connects, default 4343
     --from <network>             Where it runs, if not on this computer, for example 172.18.0.0/16
+    --before <networks>          Other programs that visitors come through before it, such as those of Cloudflare
   close-door                     Let only this computer in
   run                            Used by the system: keeps the server running
 ```

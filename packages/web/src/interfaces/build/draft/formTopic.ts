@@ -1,9 +1,10 @@
-import type { FormConfig } from '@sharetable/shared';
+import type { FormConfig } from '@toastable/shared';
 
 /** Which text is being written, so that its letters are taken back together. null: something else than one text was changed, and that is one change of its own. */
 export function formTopic(before: FormConfig, changes: Partial<FormConfig>): string | null {
   const [key, more] = Object.keys(changes);
   if (key === undefined || more !== undefined) return null;
+  if (key === 'look') return 'form look'; // no text
   if (key !== 'fields') return typeof changes[key as keyof FormConfig] === 'string' ? `form ${key}` : null; // no text
   const next = changes.fields ?? [];
   if (next.length !== before.fields.length) return null;

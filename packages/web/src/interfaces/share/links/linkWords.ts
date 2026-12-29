@@ -1,5 +1,5 @@
-import { VIEW_LINK, list, locale, t, tCount } from '@sharetable/shared';
-import type { SharedField, SharedTable, ViewLinkSummary } from '@sharetable/shared';
+import { VIEW_LINK, list, locale, t, tCount } from '@toastable/shared';
+import type { SharedField, SharedTable, ViewLinkSummary } from '@toastable/shared';
 import { quotedList } from '../../../parts/quoted.ts';
 
 const pad = (value: number, size = 2): string => String(value).padStart(size, '0');
@@ -17,6 +17,13 @@ export const stateOf = ({ isOn, problem }: Pick<ViewLinkSummary, 'isOn' | 'probl
   (!isOn ? { text: t('Switched off'), isOpen: false } : problem !== null ? { text: t('Closed. {problem}.', { problem }), isOpen: false } : { text: t('Open|state'), isOpen: true });
 export const addressOf = (origin: string, secret: string): string => `${origin}/v#${secret}`;
 
+/** In a list of links: what people can do with it besides looking. null: nothing. */
+export const rightsText = ({ mayChange, mayDelete }: Pick<ViewLinkSummary, 'mayChange' | 'mayDelete'>): string | null =>
+  (mayDelete ? t('People can change something and move records to the trash.') : mayChange ? t('People can change something.') : null);
+/** One sentence for each thing. Empty: they can only look. */
+export function changesText({ fields, create, delete: canDelete }: SharedTable['changes']): string[] {
+  return [...(fields.length > 0 ? [t('They fill in {fields}.', { fields: list(fields) })] : []), ...(create ? [t('They create records.')] : []), ...(canDelete ? [t('They move records to the trash.')] : [])];
+}
 /** A field, and what flows into it without being on the page. */
 export const fieldText = ({ name, drawsOn }: SharedField): string => (drawsOn.length === 0 ? name : t('{field} (made from {sources})', { field: name, sources: list(drawsOn) }));
 export const pagesText = ({ pages }: Pick<SharedTable, 'pages'>): string => t('On {pages}', { pages: quotedList(pages) });

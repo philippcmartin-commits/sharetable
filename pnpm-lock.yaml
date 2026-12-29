@@ -36,7 +36,7 @@ importers:
 
   packages/extension-kit:
     dependencies:
-      '@sharetable/shared':
+      '@toastable/shared':
         specifier: workspace:*
         version: link:../shared
       react:
@@ -69,13 +69,13 @@ importers:
       '@fastify/websocket':
         specifier: 11.3.8
         version: 11.3.8
-      '@sharetable/extension-kit':
+      '@toastable/extension-kit':
         specifier: workspace:*
         version: link:../extension-kit
-      '@sharetable/shared':
+      '@toastable/shared':
         specifier: workspace:*
         version: link:../shared
-      '@sharetable/words':
+      '@toastable/words':
         specifier: workspace:*
         version: link:../words
       fastify:
@@ -119,16 +119,16 @@ importers:
       '@codemirror/view':
         specifier: 6.44.5
         version: 6.44.5
-      '@sharetable/extension-kit':
+      '@toastable/extension-kit':
         specifier: workspace:*
         version: link:../extension-kit
-      '@sharetable/script-runner':
+      '@toastable/script-runner':
         specifier: workspace:*
         version: link:../script-runner
-      '@sharetable/shared':
+      '@toastable/shared':
         specifier: workspace:*
         version: link:../shared
-      '@sharetable/words':
+      '@toastable/words':
         specifier: workspace:*
         version: link:../words
       pdfjs-dist:
@@ -159,7 +159,7 @@ importers:
 
   packages/words:
     dependencies:
-      '@sharetable/shared':
+      '@toastable/shared':
         specifier: workspace:*
         version: link:../shared
 

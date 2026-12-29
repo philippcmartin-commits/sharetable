@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BodyInput, ChosenTable, ChosenTableView, Id, TokenRight, TokenView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BodyInput, ChosenTable, ChosenTableView, Id, TokenRight, TokenView } from '@toastable/shared';
 import type { TokenRights } from './tokenRights.ts';
 
 export type Expiry = 'asIs' | '30' | '90' | '365' | 'never';

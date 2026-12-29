@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 
 /** `told`: the person knows how it ended. */
 export interface Remembered { id: Id<'move'>; workspaceId: Id<'workspace'>; told: boolean }

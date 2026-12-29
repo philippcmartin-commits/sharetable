@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import type { PageView } from '@sharetable/shared';
+import type { PageView } from '@toastable/shared';
 import { Loading } from '../parts/Loading.tsx';
 import notices from '../view/Notices.module.css';
 import { RecordPage } from './detail/RecordPage.tsx';

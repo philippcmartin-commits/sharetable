@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription } from '@toastable/shared';
 import { PeoplePicker, RecordPicker } from '../../filter/Pickers.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { firstAnswer, readAnswer } from '../fill/answers.ts';

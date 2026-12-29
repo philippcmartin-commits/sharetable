@@ -1,4 +1,4 @@
-import type { BaseDescription, OpenApiDocument, ScopedPermission, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, OpenApiDocument, ScopedPermission, TableDescription } from '@toastable/shared';
 import { createBody, deleteBody, errorSchema, filterSchema, queryBody, recordSchema, updateBody } from './schema.ts';
 import type { Schema } from './schema.ts';
 

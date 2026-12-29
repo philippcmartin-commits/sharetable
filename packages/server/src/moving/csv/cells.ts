@@ -1,5 +1,5 @@
-import { AppError, ColumnChanges, phrase, precisionOf, readable } from '@sharetable/shared';
-import type { Field, Id, ImportTable, Said, SelectOption, StoredCell } from '@sharetable/shared';
+import { AppError, ColumnChanges, phrase, precisionOf, readable } from '@toastable/shared';
+import type { Field, Id, ImportTable, Said, SelectOption, StoredCell } from '@toastable/shared';
 import { convertToCell } from '../../data/cells/convert.ts';
 import type { TextLookups } from '../../data/cells/convert.ts';
 import type { CellContext } from '../../data/cells/context.ts';

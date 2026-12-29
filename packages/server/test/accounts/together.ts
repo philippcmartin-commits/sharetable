@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { accountData, passwordHasher, resolveSession, signIn } from '../../src/accounts/index.ts';
 import type { Accounts, NewSession } from '../../src/accounts/index.ts';
 import { createAccessChanges } from '../../src/access/changes/index.ts';

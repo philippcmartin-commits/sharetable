@@ -8,6 +8,7 @@ import { openHere, toMenu } from './local.ts';
 import { lostWords } from './lost.ts';
 import { button, buttons, choice, form, note, say, soft } from './parts.ts';
 import { REMOVE } from './removal.ts';
+import { rentedChoice } from './rented.ts';
 import { planFor } from './repair.ts';
 import type { Html } from '../window/html.ts';
 
@@ -17,7 +18,7 @@ function startPage(context: Context): Page {
   const { place, release } = context;
   const [mine, here] = [versionOf(release), place.current];
   if (place.isInstalled && place.isUntried) {
-    return { title: t('ShareTable is on this computer already'), body: [
+    return { title: t('Toastable is on this computer already'), body: [
       say(t('It has never started so far.')), form('open-here', buttons(button(t('Try again'), { isMain: true }))), chooseAgain(), connect(),
     ] };
   }
@@ -25,9 +26,10 @@ function startPage(context: Context): Page {
   if (known) return installedPage(known, mine);
   const isOldApp = place.hasAppOnly && here !== null && compareVersions(mine, here) > 0;
   return { title: t('What do you want to do?'), body: [
-    ...(isOldApp ? [form('update-app', say(t('The ShareTable app on this computer is version {here}. This file brings version {mine}.', { here, mine })), buttons(button(t('Update the app'), { isMain: true })))] : []),
-    choice('computer', t('Create a new ShareTable'), t('It will run on this computer, and your tables stay here. You decide whether others can join.')),
+    ...(isOldApp ? [form('update-app', say(t('The Toastable app on this computer is version {here}. This file brings version {mine}.', { here, mine })), buttons(button(t('Update the app'), { isMain: true })))] : []),
+    choice('computer', t('Create a new Toastable'), t('It will run on this computer, and your tables stay here. You decide whether others can join.')),
     connect(),
+    rentedChoice(),
   ] };
 }
 
@@ -35,7 +37,7 @@ function startPage(context: Context): Page {
 function installedPage({ found, plan }: NonNullable<ReturnType<typeof planFor>>, mine: string): Page {
   const { version: here, isBroken, asksForTables, lack } = found;
   const repair = (): Html => choice('repair', t('Repair'), t('If it doesn’t start or something is missing. Your tables stay as they are.'));
-  return { title: t('ShareTable is on this computer already'), body: [
+  return { title: t('Toastable is on this computer already'), body: [
     here === null ? null : say(plan === 'update' ? t('Version {here} is installed. This file brings version {mine}.', { here, mine }) : t('Version {here} is installed. This file has nothing newer.', { here })),
     !isBroken ? null : note('warning', say(plan === 'none' && here !== null
       ? t('A part of it is missing, so it can’t run. This file is too old to repair it: open the setup file of version {here}.', { here })
@@ -60,7 +62,7 @@ export const startRoutes: Routes = {
   '/update': { post: (context) => {
     // Only the person can say where they are.
     if (planFor(context)?.found.asksForTables) return { to: '/repair' };
-    context.work.start(phrase('Updating ShareTable'), phrase('The tables are copied, then the new version starts. This can take a few minutes.'), async () => {
+    context.work.start(phrase('Updating Toastable'), phrase('The tables are copied, then the new version starts. This can take a few minutes.'), async () => {
       await update(jobOf(context));
       await toMenu(context);
       return openHere(context);
@@ -72,7 +74,7 @@ export const startRoutes: Routes = {
     return { to: '/working' };
   } },
   '/open-here': { post: (context) => {
-    context.work.start(phrase('Opening ShareTable'), phrase('This takes a moment.'), async () => { await toMenu(context); return openHere(context); });
+    context.work.start(phrase('Opening Toastable'), phrase('This takes a moment.'), async () => { await toMenu(context); return openHere(context); });
     return { to: '/working' };
   } },
 };

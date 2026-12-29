@@ -1,5 +1,5 @@
 {
-  "name": "@sharetable/words",
+  "name": "@toastable/words",
   "version": "0.4.0",
   "private": true,
   "type": "module",
@@ -12,6 +12,6 @@
     "./server": "./src/server.ts"
   },
   "dependencies": {
-    "@sharetable/shared": "workspace:*"
+    "@toastable/shared": "workspace:*"
   }
 }

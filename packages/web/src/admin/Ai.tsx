@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { AiGroup, AiSettingsAnswer } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { AiGroup, AiSettingsAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { FormError } from '../parts/FormError.tsx';

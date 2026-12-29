@@ -6,6 +6,8 @@ import { idSchema } from '../model/ids.ts';
 import type { Id } from '../model/ids.ts';
 import { interfacePictureSchema } from '../model/interfacePictures.ts';
 import type { InterfacePicture } from '../model/interfacePictures.ts';
+import { interfaceLookSchema, interfaceNavigationSchema } from '../model/looks.ts';
+import type { InterfaceLook, InterfaceNavigation } from '../model/looks.ts';
 import { nameSchema } from '../model/names.ts';
 import { pageConfigSchema } from '../model/pages.ts';
 import type { PageConfig } from '../model/pages.ts';
@@ -28,6 +30,7 @@ export const doorSchema = z.strictObject({
 
 export const createInterfaceSchema = z.strictObject({ name: nameSchema(255), description: z.string().max(5000).default(''), picture: interfacePictureSchema.default(null) });
 export const updateInterfaceSchema = z.strictObject({ name: nameSchema(255).optional(), description: z.string().max(5000).optional(), picture: interfacePictureSchema.optional(),
+  /** null: as the app looks. */ look: interfaceLookSchema.nullable().optional(), navigation: interfaceNavigationSchema.nullable().optional(),
   /** null: to the end. */ before: idSchema('interface').nullable().optional() });
 export const createPageSchema = z.strictObject({ name: nameSchema(255), draft: pageConfigSchema });
 /** `ifRevision`: with another one the answer is `conflict` and nothing changes. The editor always sends it with a draft. */
@@ -46,7 +49,9 @@ export interface PageSummary {
 }
 /** For whoever has any role on it. Someone who only has the interface finds it here and in the list of workspaces, and nothing about the base. */
 export interface InterfaceSummary {
-  id: Id<'interface'>; name: string; description: string; picture: InterfacePicture; /** Whether they may give roles on it. */ canShare: boolean; baseId: Id<'base'>; permissions: ScopedPermission[];
+  id: Id<'interface'>; name: string; description: string; picture: InterfacePicture;
+  /** Missing: as the app looks. */ look?: InterfaceLook; /** Missing: at the side in the app, on top by link. */ navigation?: InterfaceNavigation;
+  /** Whether they may give roles on it. */ canShare: boolean; baseId: Id<'base'>; permissions: ScopedPermission[];
   /** In their order. Readers get only published ones. */ pages: PageSummary[];
 }
 /** What is behind a page as this person may see it: the table through this door, with only the fields of the page. Its views are always empty.

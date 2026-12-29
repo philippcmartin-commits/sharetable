@@ -1,4 +1,4 @@
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import { tokenize, Untranslatable } from './tokens.ts';
 
 /** Where a part stands in the text, so that a translation changes only what has to change. */

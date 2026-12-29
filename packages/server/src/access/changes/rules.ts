@@ -1,5 +1,5 @@
-import { AppError, fieldsInFilter, leavesOf, newId, operandProblemForField, phrase, ruleFilterSchema } from '@sharetable/shared';
-import type { Actor, fieldRuleSchema, FieldShape, FilterGroup, Id, recordRuleSchema, Said } from '@sharetable/shared';
+import { AppError, fieldsInFilter, leavesOf, newId, operandProblemForField, phrase, ruleFilterSchema } from '@toastable/shared';
+import type { Actor, fieldRuleSchema, FieldShape, FilterGroup, Id, recordRuleSchema, Said } from '@toastable/shared';
 import type { AccessField, RulePrincipal } from '../../data/access/rows.ts';
 import { usersBehind } from '../change.ts';
 import { rightsAt } from '../decide.ts';

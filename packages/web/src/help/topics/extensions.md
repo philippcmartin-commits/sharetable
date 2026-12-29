@@ -24,4 +24,4 @@ In a base, the app in your browser holds an extension to what was chosen; on a p
 
 ## When one gets stuck
 
-An extension that stops answering is ended, and you can start it again after a few seconds. Several extensions can share one program of the browser, so one that hangs can stop the others too. Some browsers run extensions together with the app; there the whole tab freezes. Close it and open the page again: ShareTable then asks before it shows that extension.
+An extension that stops answering is ended, and you can start it again after a few seconds. Several extensions can share one program of the browser, so one that hangs can stop the others too. Some browsers run extensions together with the app; there the whole tab freezes. Close it and open the page again: Toastable then asks before it shows that extension.

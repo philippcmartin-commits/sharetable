@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ExportProblem, ExportState, ExportWishes, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ExportProblem, ExportState, ExportWishes, Id } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 

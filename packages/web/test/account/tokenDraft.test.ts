@@ -1,5 +1,5 @@
-import type { Id, TokenView } from '@sharetable/shared';
-import { createTokenSchema, updateTokenSchema } from '@sharetable/shared';
+import type { Id, TokenView } from '@toastable/shared';
+import { createTokenSchema, updateTokenSchema } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { NEW_TOKEN, bodyOf, draftOf, hasSwitches, lostTables, problemOf, withBase, withTable } from '../../src/account/tokenDraft.ts';
 import type { TokenDraft } from '../../src/account/tokenDraft.ts';

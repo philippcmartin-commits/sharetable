@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { formula, ids, link, number, rollup, Base } from './base.ts';
 
 /** Run with `node packages/server/test/calculation/measure.ts`. A table of 50,000 records with 10 formulas, linked to 500 others. */

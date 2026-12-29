@@ -1,5 +1,5 @@
-import { IMPORT_LIMITS, locale, t, tCount } from '@sharetable/shared';
-import type { BodyInput, CsvFile, OfferedLink, Writing } from '@sharetable/shared';
+import { IMPORT_LIMITS, locale, t, tCount } from '@toastable/shared';
+import type { BodyInput, CsvFile, OfferedLink, Writing } from '@toastable/shared';
 import { fixNamingType, newTableProblem } from '../../importing/columns.ts';
 import type { NewColumn } from '../../importing/columns.ts';
 import { freeName } from '../../structure/freeName.ts';

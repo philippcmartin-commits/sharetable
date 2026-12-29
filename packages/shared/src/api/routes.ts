@@ -9,6 +9,7 @@ import { automationRoutes } from './routes/automations.ts';
 import { pageRoutes } from './routes/pages.ts';
 import { sharingRoutes } from './routes/sharing.ts';
 import { formRoutes } from './routes/forms.ts';
+import { tableLinkRoutes } from './routes/tableLinks.ts';
 import { viewLinkRoutes } from './routes/viewLinks.ts';
 import { networkRoutes } from './routes/network.ts';
 import { ssoRoutes } from './routes/sso.ts';
@@ -31,7 +32,7 @@ export const ROUTES = {
   ...accountRoutes, ...ssoRoutes, ...accessRoutes,
   ...structureRoutes, ...recordRoutes, ...notificationRoutes, ...automationRoutes, ...pageRoutes, ...formRoutes, ...networkRoutes, ...aiRoutes, ...backupRoutes, ...movingRoutes, ...movingInRoutes,
   ...baserowRoutes, ...airtableRoutes, ...overviewRoutes, ...extensionRoutes, ...syncRoutes,
-  ...updateRoutes, ...sharingRoutes, ...viewLinkRoutes,
+  ...updateRoutes, ...sharingRoutes, ...viewLinkRoutes, ...tableLinkRoutes,
 };
 export type RouteName = keyof typeof ROUTES;
 export type AccessRouteName = keyof typeof accessRoutes;
@@ -55,6 +56,7 @@ export type OverviewRouteName = keyof typeof overviewRoutes;
 export type SyncRouteName = keyof typeof syncRoutes;
 export type ExtensionRouteName = keyof typeof extensionRoutes;
 export type ViewLinkRouteName = keyof typeof viewLinkRoutes;
+export type TableLinkRouteName = keyof typeof tableLinkRoutes;
 export type UpdateRouteName = keyof typeof updateRoutes;
 /** What a handler gets after validation. undefined: the route takes none. */
 export type BodyOf<N extends RouteName> = (typeof ROUTES)[N] extends { body: infer S extends z.ZodType } ? z.output<S> : undefined;

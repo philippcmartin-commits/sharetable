@@ -4,5 +4,6 @@
   "Something went wrong.": "Etwas ist schiefgegangen.",
   "You are not signed in any more.": "Du bist nicht mehr angemeldet.",
   "The server cannot be reached.": "Der Server ist nicht erreichbar.",
-  "This isn't possible with a link.": "Das geht mit einem Link nicht."
+  "This isn't possible with a link.": "Das geht mit einem Link nicht.",
+  "This record was changed since you opened it.": "Dieser Datensatz wurde geändert, seit du ihn geöffnet hast."
 }

@@ -1,11 +1,11 @@
-import { AppError, phrase, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { Field, Id, Said, StoredCell } from '@sharetable/shared';
+import { AppError, isTime, phrase, READ_ONLY_TYPES, workedAs, zoneOf } from '@toastable/shared';
+import type { Field, Id, Said, StoredCell } from '@toastable/shared';
 import { dayOf, startOfDay } from '../../time/zones.ts';
 import { behaviourOf, isCellError, isEmptyCell, itemsOf, shownField } from './context.ts';
 import type { CellContext } from './context.ts';
 import { NOBODY, convertToCell, splitList } from './convert.ts';
 import type { TextLookups } from './convert.ts';
-import { fullText, inCell, isTime, zoneOf } from './fullText.ts';
+import { fullText, inCell } from './fullText.ts';
 import { cellText } from './text.ts';
 
 /** `problem`: something of the old value is lost. `newOptions`: names the select field doesn't have yet; add them and convert again. */
@@ -17,7 +17,8 @@ const ONE_LINE = phrase('This field takes one line, so the line breaks are remov
 const NO_TIME = phrase('This field takes a day, so the time is removed');
 
 /** For changing the type of a field: the old cell as a value of the new type. Never throws for a value that doesn't fit. */
-export function recast(from: Field, to: Field, cell: StoredCell, context: CellContext, find: TextLookups): Recast {
+export function recast(old: Field, to: Field, cell: StoredCell, context: CellContext, find: TextLookups): Recast {
+  const from = workedAs(old);
   if (isEmptyCell(cell)) return { cell: null };
   if (READ_ONLY_TYPES.has(to.type)) return READ_ONLY_TYPES.has(from.type) ? { cell: null } : { cell: null, problem: phrase('The server fills this field, so the old value is removed') };
   if (isCellError(cell)) return { cell: null, problem: phrase('The formula had an error here') };
@@ -66,7 +67,7 @@ function valueFor(from: Field, to: Field, item: Item, context: CellContext): Ite
   const [before, after] = [behaviourOf(from, context), behaviourOf(to, context)];
   if ((before === after && (SAME.has(before) || before === 'user')) || (before === 'number' && after === 'checkbox')) return item;
   if (before === 'checkbox' && after === 'number') return item ? 1 : 0;
-  if (before === 'date' && to.type === 'dateTime') return new Date(startOfDay(String(item), to.options.timeZone ?? context.timeZone)).toISOString();
+  if (before === 'date' && to.type === 'dateTime') return new Date(startOfDay(String(item), zoneOf(to, context))).toISOString();
   if (before === 'dateTime' && after === 'date') return dayOf(Date.parse(String(item)), zoneOf(shownField(from, context) ?? from, context));
   // An option that keeps its ID also keeps its cells when it got another name in the same step.
   if (before === 'option' && (to.type === 'singleSelect' || to.type === 'multiSelect') && to.options.options.some((option) => option.id === item)) return item;

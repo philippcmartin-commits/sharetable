@@ -1,4 +1,4 @@
-import type { Actor, Field, Id, RunSettings, Step, StepOutputs } from '@sharetable/shared';
+import type { Actor, Field, Id, RunSettings, Step, StepOutputs } from '@toastable/shared';
 import type { Gate } from '../../data/gate.ts';
 import type { StartedRun } from '../../data/automations/progress.ts';
 import type { RecordStore } from '../../data/records/store.ts';

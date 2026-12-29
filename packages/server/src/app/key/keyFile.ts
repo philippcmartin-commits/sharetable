@@ -38,7 +38,7 @@ export const keyForRestore = ({ protection = usualProtection, keyFile }: KeyOpti
   choose(fromCopy) {
     if (keyFile === undefined) return fromCopy ?? randomBytes(BYTES);
     const own = keyOutside(keyFile);
-    if (fromCopy && !fromCopy.equals(own)) throw new Error(`The key in ${keyFile} is not the one of this backup. Name the file with the right key in SHARETABLE_KEY_FILE, or start without it: then the key comes from the backup.`);
+    if (fromCopy && !fromCopy.equals(own)) throw new Error(`The key in ${keyFile} is not the one of this backup. Name the file with the right key in TOASTABLE_KEY_FILE, or start without it: then the key comes from the backup.`);
     return own;
   },
   store(folder, key) { if (keyFile === undefined) write(join(folder, 'encryption.key'), stored(key, protection)); },
@@ -69,9 +69,9 @@ function keyIn(file: string, protection: KeyProtection | null): Buffer {
 }
 function keyOutside(file: string): Buffer {
   let text: string;
-  try { text = readFileSync(file, 'utf8').trim(); } catch { throw new KeyProblem('SHARETABLE_KEY_FILE names it, but there is no such file or it can’t be read.'); }
+  try { text = readFileSync(file, 'utf8').trim(); } catch { throw new KeyProblem('TOASTABLE_KEY_FILE names it, but there is no such file or it can’t be read.'); }
   const key = plainKey(text);
-  if (!key) throw new KeyProblem(`SHARETABLE_KEY_FILE names it, but it does not have ${BYTES} random bytes as Base64 in it. For a new installation “openssl rand -base64 ${BYTES}” makes them.`);
+  if (!key) throw new KeyProblem(`TOASTABLE_KEY_FILE names it, but it does not have ${BYTES} random bytes as Base64 in it. For a new installation “openssl rand -base64 ${BYTES}” makes them.`);
   return key;
 }
 /** Windows has other rights than these, and there the key is protected in another way. */

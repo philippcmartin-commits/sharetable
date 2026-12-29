@@ -1,4 +1,4 @@
-import type { BaseDescription, SyncView } from '@sharetable/shared';
+import type { BaseDescription, SyncView } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { tiedTo } from '../../src/syncs/tied.ts';
 

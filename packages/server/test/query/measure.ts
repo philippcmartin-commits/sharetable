@@ -2,8 +2,8 @@
  * Not a test. Times reading in a large table: node packages/server/test/query/measure.ts
  * 50,000 records with 30 fields: 14 texts, 12 numbers, 2 selects, a link to 1,000 clients and a lookup of their name.
  */
-import { listRecordsSchema, newId } from '@sharetable/shared';
-import type { FilterGroup, Id, TableAccess } from '@sharetable/shared';
+import { listRecordsSchema, newId } from '@toastable/shared';
+import type { FilterGroup, Id, TableAccess } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import { ReadBudget } from '../../src/data/query/budget.ts';
 import { Cursors } from '../../src/data/query/cursors.ts';

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { ReadAttachment } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ReadAttachment } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { IconButton } from '../parts/Button.tsx';
 import { Icon } from '../parts/Icon.tsx';

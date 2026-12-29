@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { SharingAnswer } from '@sharetable/shared';
+import type { SharingAnswer } from '@toastable/shared';
 import { refused } from '../automationApi/office.ts';
 import { storeMailServer } from '../../src/data/mail/server.ts';
 import { agency } from './agency.ts';

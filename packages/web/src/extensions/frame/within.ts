@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ApiRecord, FilterGroup, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ApiRecord, FilterGroup, Id } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { requestList } from '../../table/listRequest.ts';
 import { askedFilter } from '../../table/viewConfig.ts';

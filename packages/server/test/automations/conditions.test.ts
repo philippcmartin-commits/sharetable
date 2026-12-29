@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Expression, FindGroup, Operator, StepCondition, StepConditionGroup } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Expression, FindGroup, Operator, StepCondition, StepConditionGroup } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { check, filledFilter } from '../../src/automation/running/conditions.ts';
 import type { Scope } from '../../src/automation/running/values.ts';

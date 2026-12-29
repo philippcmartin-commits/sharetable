@@ -1,5 +1,5 @@
-import { ENGLISH, phrase, spoken } from '@sharetable/shared';
-import type { Parcel, Said } from '@sharetable/shared';
+import { ENGLISH, phrase, spoken } from '@toastable/shared';
+import type { Parcel, Said } from '@toastable/shared';
 import type { Leftovers } from '../../../data/moving/parcel/left.ts';
 import { sentences } from '../../../language/said.ts';
 import { idFor } from '../ids.ts';

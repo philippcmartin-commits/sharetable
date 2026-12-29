@@ -2,7 +2,7 @@ import { mkdir, open } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { PARCEL_LIMITS, phrase } from '@sharetable/shared';
+import { PARCEL_LIMITS, phrase } from '@toastable/shared';
 import { readDirectory } from './directory.ts';
 import type { ZipEntry } from './directory.ts';
 import { BrokenZip } from './format.ts';

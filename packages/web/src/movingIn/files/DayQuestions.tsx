@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Kinds } from '../Kinds.tsx';
 import { meaningsOf } from './sheets.ts';
 import type { DayQuestion } from './sheets.ts';

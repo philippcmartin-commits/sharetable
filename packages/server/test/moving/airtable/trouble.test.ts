@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import type { ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { basename, join } from 'node:path';
-import type { MoveState } from '@sharetable/shared';
+import type { MoveState } from '@toastable/shared';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { dataFolder, startIn } from '../../app/client.ts';
 import { sendJson } from '../web/client.ts';

@@ -1,5 +1,5 @@
-import { sourcesIn } from '@sharetable/shared';
-import type { Door, Id, StoredRecord } from '@sharetable/shared';
+import { sourcesIn } from '@toastable/shared';
+import type { Door, Id, StoredRecord } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import type { Reading } from '../memory/stage.ts';

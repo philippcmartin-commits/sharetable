@@ -1,4 +1,8 @@
-import { createViewLinkSchema, openViewSchema, previewViewLinkSchema, updateViewLinkSchema, viewFileSchema, viewItemSchema, viewPageSchema, viewRecordSchema, viewRecordsSchema } from '../viewLinks.ts';
+import {
+  createViewLinkSchema, openViewSchema, previewViewLinkSchema, updateViewLinkSchema, viewChangeSchema, viewChoicesSchema, viewCreateSchema, viewDeleteSchema, viewFileSchema, viewItemSchema, viewPageSchema, viewRecordSchema,
+  viewRecordsSchema,
+} from '../viewLinks.ts';
+import { signedPictureSchema } from '../pictures.ts';
 import type { Route } from '../routeTypes.ts';
 
 const links = '/api/v1/bases/:baseId/interfaces/:interfaceId/view-links';
@@ -9,7 +13,7 @@ const publishing = 'every right that the pages give on their tables';
 /** One look at a page takes several of them, and an open page asks again every minute. Guessing a password is slowed down on its own. */
 const looking = { kind: 'public', often: true } as const;
 
-/** Looking at an interface by link, without an account (decision 031). */
+/** Looking at an interface by link, without an account (decision 031), and changing what its pages allow (decision 034). */
 export const viewLinkRoutes = {
   listViewLinks: { method: 'GET', path: links, summary: 'Links to look at an interface without a login', guard: closing },
   previewViewLink: {
@@ -28,6 +32,13 @@ export const viewLinkRoutes = {
   viewRecord: { method: 'POST', path: '/api/v1/view/record', summary: 'One record on a page by link', guard: looking, body: viewRecordSchema },
   viewItem: { method: 'POST', path: '/api/v1/view/item', summary: 'A number or a chart of a dashboard by link', guard: looking, body: viewItemSchema },
   viewCode: { method: 'POST', path: '/api/v1/view/code', summary: 'The code of the extension on a page by link', guard: looking, body: viewPageSchema },
+  viewPicture: {
+    method: 'GET', path: '/api/v1/view/pictures/:viewLinkId/:pictureId', summary: 'A picture of the look of an interface by link, with an address that the server signed for a few minutes', guard: looking, query: signedPictureSchema,
+  },
+  viewChange: { method: 'POST', path: '/api/v1/view/change', takes: 'usual', summary: 'Change one record on a page by link', guard: looking, body: viewChangeSchema },
+  viewCreate: { method: 'POST', path: '/api/v1/view/create', takes: 'usual', summary: 'Create one record on a page by link', guard: looking, body: viewCreateSchema },
+  viewDelete: { method: 'POST', path: '/api/v1/view/delete', summary: 'Move one record on a page into the trash by link', guard: looking, body: viewDeleteSchema },
+  viewChoices: { method: 'POST', path: '/api/v1/view/choices', summary: 'Records to choose from in a link field on a page by link', guard: looking, body: viewChoicesSchema },
   viewFile: {
     method: 'GET', path: '/api/v1/view/files/:viewLinkId/:recordId/:fieldId/:attachmentId', summary: 'A file on a page by link, with an address that the server signed for a few minutes', guard: looking, query: viewFileSchema,
   },

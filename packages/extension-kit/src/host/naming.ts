@@ -1,5 +1,5 @@
-import { isGroup, settingsFor } from '@sharetable/shared';
-import type { CellLook, Change, ExtensionManifest, FrameCondition, FrameField, FrameQuery, FrameRecord, FrameSurroundings, Group, ReadCell } from '@sharetable/shared';
+import { isGroup, settingsFor } from '@toastable/shared';
+import type { CellLook, Change, ExtensionManifest, FrameCondition, FrameField, FrameQuery, FrameRecord, FrameSurroundings, Group, ReadCell } from '@toastable/shared';
 import type { ChosenField, HostCondition, HostGroup, HostQuery, Surroundings } from './given.ts';
 
 /** What the frame asked for isn't there or not allowed. Its text goes back to the extension. */

@@ -1,4 +1,4 @@
-import { SCRIPT_REFERENCE } from '@sharetable/script-runner/reference';
+import { SCRIPT_REFERENCE } from '@toastable/script-runner/reference';
 import type { Node } from './nodes.ts';
 import type { Table } from './world.ts';
 

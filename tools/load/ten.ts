@@ -24,7 +24,7 @@ const say = (what: string): void => { console.log(`${(performance.now() / 1000).
 const program = join(root, 'dist/program');
 say('Building the program');
 await buildProgram(program, [thisSystem()]);
-const copies = mkdtempSync(join(tmpdir(), 'sharetable-load-'));
+const copies = mkdtempSync(join(tmpdir(), 'toastable-load-'));
 mkdirSync(join(copies, 'backups'));
 say('Starting it and filling a base');
 const demo = await startDemo({ records: Number(options.records), launch: fromFolder(program) });

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationSummary, AutomationView, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationSummary, AutomationView, Id } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { say, tell } from '../../parts/Toasts.tsx';
 import { copySteps } from '../draft/newStep.ts';

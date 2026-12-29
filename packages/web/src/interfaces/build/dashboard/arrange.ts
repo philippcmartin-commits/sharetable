@@ -1,4 +1,4 @@
-import type { DashboardItem } from '@sharetable/shared';
+import type { DashboardItem } from '@toastable/shared';
 
 export const COLUMNS = 12;
 export const ITEMS_MOST = 40;

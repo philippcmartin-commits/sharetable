@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, Condition, Id, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, Condition, Id, TableDescription } from '@toastable/shared';
 import { asGroup, hasLost, ownFilterText, readOwnFilter, withCondition } from '../../src/interfaces/ownFilter.ts';
 
 const table = { id: 'tblA', fields: [['fldName', 'text', {}], ['fldState', 'singleSelect', { options: [{ id: 'selA', name: 'Open', color: 'red' }] }], ['fldStart', 'date', { format: 'local' }]]

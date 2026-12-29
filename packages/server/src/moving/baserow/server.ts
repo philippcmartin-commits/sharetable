@@ -1,4 +1,4 @@
-import { phrase, t } from '@sharetable/shared';
+import { phrase, t } from '@toastable/shared';
 import type { AllowedHost } from '../../outgoing/destination.ts';
 import { addressIn } from '../../outgoing/destination.ts';
 import { WebClient } from '../web/client.ts';

@@ -1,6 +1,6 @@
 import { cpSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import type { Id, MovePhase } from '@sharetable/shared';
+import type { Id, MovePhase } from '@toastable/shared';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { CopiedFiles } from '../../../src/data/moving/duplicate/files.ts';
 import { Pace } from '../../../src/data/moving/pace.ts';

@@ -1,5 +1,5 @@
-import { fieldsInFilter } from '@sharetable/shared';
-import type { DependencyItem, Field, FieldRole, Id } from '@sharetable/shared';
+import { fieldsInFilter, workedAs } from '@toastable/shared';
+import type { DependencyItem, Field, FieldRole, Id } from '@toastable/shared';
 import type { BaseSchema } from '../memory/schema.ts';
 import type { NamesRule } from '../syncs/names/rows.ts';
 import { namedIn } from '../structure/reach.ts';
@@ -23,7 +23,8 @@ export function webOf(schema: BaseSchema, followed: readonly Pick<NamesRule, 'fi
   for (const { fieldId, namesId } of followed) both(fieldId, namesId, 'followedNames');
   return web;
 }
-function madeOf(field: Field, primaryOf: (id: Id<'table'>) => FieldId | null): [FieldRole, FieldId][] {
+function madeOf(one: Field, primaryOf: (id: Id<'table'>) => FieldId | null): [FieldRole, FieldId][] {
+  const field = workedAs(one);
   switch (field.type) {
     case 'formula': return formulaFields(field).map((id) => ['formula', id]);
     case 'lookup': case 'rollup': case 'count': {

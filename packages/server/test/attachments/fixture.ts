@@ -2,7 +2,7 @@ import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll } from 'vitest';
-import type { Id, Permission } from '@sharetable/shared';
+import type { Id, Permission } from '@toastable/shared';
 import { readAttachment } from '../../src/data/attachments/read.ts';
 import { UploadSlots } from '../../src/data/attachments/slots.ts';
 import { uploadAttachment, uploadWaiting } from '../../src/data/attachments/upload.ts';
@@ -31,7 +31,7 @@ export interface FileWorld extends World {
 }
 export function fileWorld(): FileWorld {
   const w = world();
-  const root = mkdtempSync(join(tmpdir(), 'sharetable-attachments-'));
+  const root = mkdtempSync(join(tmpdir(), 'toastable-attachments-'));
   roots.push(root);
   const limits = { fileBytes: 1000, storageBytes: 100_000 };
   const context: FileContext = { store: w.store, files: new FileFolder(root), slots: new UploadSlots(new StorageUse()), limits: () => limits };

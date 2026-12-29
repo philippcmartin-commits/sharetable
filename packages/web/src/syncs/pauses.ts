@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { SyncReason, SyncView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SyncReason, SyncView } from '@toastable/shared';
 
 interface Pause { why: string; todo: string }
 /** Why a sync rests and what helps, for the people who manage access in one of the two bases. */

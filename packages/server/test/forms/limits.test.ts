@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { countOne, currentSettings, needRoom, placeOf } from '../../src/accounts/index.ts';
 import { hourly } from '../../src/app/jobs.ts';
 import { LinkUploads } from '../../src/data/forms/index.ts';

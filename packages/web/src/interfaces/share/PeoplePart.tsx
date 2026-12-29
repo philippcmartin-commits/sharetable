@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, InterfaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, InterfaceSummary } from '@toastable/shared';
 import { Invites } from '../../admin/Invites.tsx';
 import { LinkDialog } from '../../admin/LinkDialog.tsx';
 import type { MadeLink } from '../../admin/LinkDialog.tsx';

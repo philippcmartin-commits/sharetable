@@ -1,4 +1,4 @@
-import type { Actor, Id, ScriptLimits } from '@sharetable/shared';
+import type { Actor, Id, ScriptLimits } from '@toastable/shared';
 import { scriptBase } from '../../data/automations/scriptBase.ts';
 import type { RunningStep } from '../../data/automations/secretUses.ts';
 import type { FileFolder } from '../../data/files/folder.ts';

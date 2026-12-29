@@ -1,6 +1,6 @@
 import { request } from 'node:http';
 import { expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { baseId, p, tables } from '../records/fixture.ts';
 import { PNG } from '../attachments/fixture.ts';
 import { contentSite, formWith } from './contentSite.ts';

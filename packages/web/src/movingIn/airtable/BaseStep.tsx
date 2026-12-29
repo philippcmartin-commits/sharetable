@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AirtableBases, AirtableLook } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AirtableBases, AirtableLook } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
 import { ChoiceList } from '../../parts/ChoiceList.tsx';
@@ -32,7 +32,7 @@ export function BaseStep({ workspaceId, isShown, token, bases, baseId, timeZone,
         ? <p className={styles['text']}>{t('This token shows no base. Add the bases you want to move under “Access” of the token in Airtable, then go back and try again.')}</p>
         : (
           <>
-            <p className={styles['text']}>{t('These are the bases that your token shows. ShareTable first looks at the tables only, which changes nothing here or there. Move one base after the other.')}</p>
+            <p className={styles['text']}>{t('These are the bases that your token shows. Toastable first looks at the tables only, which changes nothing here or there. Move one base after the other.')}</p>
             <Setting label={t('Base')} plain>
               <ChoiceList label={t('Base')} many={false} chosen={baseId === null ? [] : [baseId]} choices={bases.map(({ id, name }) => ({ id, name: name || t('Without a name') }))}
                 onChange={([id]) => { if (id !== undefined) onBase(id); }} />

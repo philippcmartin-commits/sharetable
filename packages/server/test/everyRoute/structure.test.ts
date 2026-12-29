@@ -1,5 +1,6 @@
-import type { StructureRouteName } from '@sharetable/shared';
+import type { StructureRouteName } from '@toastable/shared';
 import { gridView, MARK } from './cast.ts';
+import { sentPicture } from '../looks/picture.ts';
 import { everyRoute, inBase, inTable, inWorkspace, installation, own } from './matrix.ts';
 import type { Case } from './matrix.ts';
 
@@ -15,6 +16,9 @@ const cases: Record<StructureRouteName, Case> = {
   readBase: { expected: inBase('viewer', { tokens: 'read', reads: true, but: { tableOnly: 'yes', tableToken: 'yes', besideToken: 'yes' } }), request: (t) => [`/bases/${t.base}`] },
   readOpenApi: { expected: inBase('viewer', { tokens: 'read', reads: true, but: { tableOnly: 'yes', tableToken: 'yes', besideToken: 'yes' } }), request: (t) => [`/bases/${t.base}/openapi.json`] },
   updateBase: { alone: true, expected: inBase('creator'), request: (t) => [`/bases/${t.base}`, { name: 'New' }] },
+  uploadPicture: { alone: true, expected: inBase('creator'), request: (t) => [`/bases/${t.base}/pictures?place=${t.base}`, sentPicture()] },
+  // It is the banner of the interface too.
+  readPicture: { expected: inBase('viewer', { reads: true, but: { tableOnly: 'yes', pageOnly: 'yes' } }), request: (t) => [`/bases/${t.base}/pictures/${t.picture}`] },
   removeBase: { expected: inBase('owner'), request: (t) => [`/bases/${t.base}`] },
 
   createTable: { expected: inBase('creator', { tokens: 'write' }), request: (t) => [`/bases/${t.base}/tables`, { name: 'New', fields: [field('Name')] }] },

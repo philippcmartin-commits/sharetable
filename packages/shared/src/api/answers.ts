@@ -19,15 +19,17 @@ import type { BaserowLook } from './baserow.ts';
 import type { CsvFile, ImportView, ParcelFileView } from './movingIn.ts';
 import type { NetworkAnswer } from './network.ts';
 import type { OverviewAnswer } from './overview.ts';
+import type { SavedPicture } from './pictures.ts';
 import type { SsoFinished, SsoLeaving, SsoOffer, SsoSettingsAnswer, TiesAnswer } from './sso.ts';
 import type { StatusAnswer } from './status.ts';
 import type { NewsAnswer, UpdatesAnswer } from './updates.ts';
-import type { NewViewLink, OpenedView, SharedCode, SharedItem, SharedPage, SharedRecord, SharedRecords, ViewLinkPreview, ViewLinksAnswer } from './viewLinks.ts';
+import type { NewTableLink, TableLinkPreview, TableLinksAnswer } from './tableLinks.ts';
+import type { NewViewLink, OpenedView, SharedChange, SharedChoices, SharedCode, SharedItem, SharedPage, SharedRecord, SharedRecords, ViewLinkPreview, ViewLinksAnswer } from './viewLinks.ts';
 import type { CreatedSync, LinkedSyncNames, SyncLogPage, SyncOffer, SyncView } from './syncs.ts';
 import type { BaseNotifications, InboxPage, NotificationSettings, RecordNotifications, UnreadCount } from './notifications.ts';
 import type { PlanAnswer, PublishPlan, Shared, SharingAnswer } from './sharing.ts';
 import type { InterfaceSummary, ItemAnswer, PageChoices, PageDraft, PageView } from './pages.ts';
-import type { DeleteAnswer, DuplicateAnswer, HistoryAnswer, QueryAnswer, RecordAnswer, WriteAnswer } from './records.ts';
+import type { DeleteAnswer, DuplicateAnswer, HiddenFieldsAnswer, HistoryAnswer, QueryAnswer, RecordAnswer, WriteAnswer } from './records.ts';
 import type { RouteName } from './routes.ts';
 import type { AllowedAddresses, SecretSummary } from './scripts.ts';
 import type { Settings } from './settings.ts';
@@ -72,14 +74,14 @@ interface Answers {
 
   listWorkspaces: { workspaces: WorkspaceSummary[] }; createWorkspace: Made<'workspace'>; updateWorkspace: Done; removeWorkspace: Done;
   listTrashedPlaces: { places: TrashedPlace[] }; restorePlace: Done;
-  createBase: Made<'base'>; readBase: BaseDescription; readOpenApi: OpenApiDocument; updateBase: Done; removeBase: Done;
+  createBase: Made<'base'>; readBase: BaseDescription; readOpenApi: OpenApiDocument; updateBase: Done; removeBase: Done; uploadPicture: SavedPicture; readPicture: FileDownload;
   createTable: CreatedTable; updateTable: Warnings; duplicateTable: MoveState & Warnings; removeTable: Done;
   createField: SavedField; updateField: FieldUpdate; duplicateField: SavedField; removeField: Done; checkFormula: FormulaCheck;
   createView: Made<'view'>; updateView: Done; removeView: Done;
   movePlace: Done; readUses: Warnings; readDependencies: FieldDependencies; listTrash: { items: TrashItem[] }; restore: RestoreAnswer;
 
   queryRecords: QueryAnswer; listRecords: ListAnswer; readRecord: RecordAnswer; createRecords: WriteAnswer; updateRecords: WriteAnswer; upsertRecords: WriteAnswer;
-  duplicateRecords: DuplicateAnswer; linkNewRecords: WriteAnswer; deleteRecords: DeleteAnswer; recordHistory: HistoryAnswer; restoreValue: WriteAnswer;
+  duplicateRecords: DuplicateAnswer; linkNewRecords: WriteAnswer; deleteRecords: DeleteAnswer; readHiddenFields: HiddenFieldsAnswer; recordHistory: HistoryAnswer; restoreValue: WriteAnswer;
   uploadAttachment: ReadAttachment; readAttachment: FileDownload;
   listComments: CommentPage; createComment: SavedComment; removeComment: Done; toggleReaction: ReadComment;
   removeCommentOfOther: Done; editComment: SavedComment; commentVersions: CommentVersions; resolveComment: ReadComment;
@@ -106,9 +108,11 @@ interface Answers {
   createExtensionPlace: ExtensionPlaceView; readExtensionPlace: ExtensionPlaceView; readPlaceCode: ExtensionCode; updateExtensionPlace: ExtensionPlaceView; removeExtensionPlace: Done;
   readForm: FormView; submitForm: FormSent; uploadForForm: FormFile; searchFormChoices: FormChoices;
   listBaseFormLinks: { links: FormLinkView[] }; listFormLinks: { links: FormLinkView[] }; createFormLink: NewFormLink; updateFormLink: Done; removeFormLink: Done;
-  lookForm: OpenForm; sendForm: FormSent; formChoices: FormChoices; uploadToForm: FormFile;
+  lookForm: OpenForm; sendForm: FormSent; formChoices: FormChoices; uploadToForm: FormFile; formPicture: FileDownload;
   listViewLinks: ViewLinksAnswer; previewViewLink: ViewLinkPreview; createViewLink: NewViewLink; updateViewLink: Done; removeViewLink: Done;
-  openView: OpenedView; viewPage: SharedPage; viewRecords: SharedRecords; viewRecord: SharedRecord; viewItem: SharedItem; viewCode: SharedCode; viewFile: FileDownload;
+  listTableLinks: TableLinksAnswer; previewTableLink: TableLinkPreview; createTableLink: NewTableLink;
+  openView: OpenedView; viewPage: SharedPage; viewRecords: SharedRecords; viewRecord: SharedRecord; viewItem: SharedItem; viewCode: SharedCode;
+  viewChange: SharedChange; viewCreate: SharedChange; viewDelete: Done; viewChoices: SharedChoices; viewPicture: FileDownload; viewFile: FileDownload;
 
   readOverview: OverviewAnswer;
   readNews: NewsAnswer; readUpdates: UpdatesAnswer; lookForUpdates: UpdatesAnswer;

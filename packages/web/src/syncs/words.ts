@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { SyncHow, SyncLack, SyncView } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { SyncHow, SyncLack, SyncView } from '@toastable/shared';
 
 /** What a person has to be allowed. Each one is a line of a list. */
 export const RIGHTS: Record<SyncLack, string> = {

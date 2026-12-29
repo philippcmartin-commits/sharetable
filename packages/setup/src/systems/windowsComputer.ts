@@ -14,14 +14,14 @@ import { openTab, showWindow } from '../window/browser.ts';
 import { usualBrowser } from './usualBrowser.ts';
 import { browsersHere } from '../window/installed.ts';
 
-const SCHEME = 'HKCU\\Software\\Classes\\sharetable';
+const SCHEME = 'HKCU\\Software\\Classes\\toastable';
 /** "Installed apps" in the settings of Windows, for this account. */
-const LISTED = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ShareTable';
+const LISTED = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Toastable';
 const OPEN = '\\shell\\open\\command';
 const opens = (launcher: string): string => `"${launcher}" "%1"`;
-const menuLink = (): string => join(process.env['APPDATA'] ?? join(homedir(), 'AppData', 'Roaming'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'ShareTable.lnk');
+const menuLink = (): string => join(process.env['APPDATA'] ?? join(homedir(), 'AppData', 'Roaming'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Toastable.lnk');
 /** The same in `../../windows/Launcher.cs`, which makes it. */
-const ruleName = (port: number): string => `ShareTable-${needPort(port)}`;
+const ruleName = (port: number): string => `Toastable-${needPort(port)}`;
 const thumbprint = (pem: string): string => new X509Certificate(pem).fingerprint.replaceAll(':', '');
 
 /** We may know a folder by a short name (`RUNNER~1`), and Windows writes its real one into the link. */
@@ -32,13 +32,13 @@ const leadsTo = (link: string, folder: string): boolean => {
   try { const file = readFileSync(link); return [folder, realName(folder)].some((name) => file.includes(written(name))); } catch { return false; }
 };
 
-/** `ShareTable.exe` asks for the administrator: it starts Windows' own `netsh.exe` with fixed words and the number, so nothing from a folder of the person ever runs with these rights. */
+/** `Toastable.exe` asks for the administrator: it starts Windows' own `netsh.exe` with fixed words and the number, so nothing from a folder of the person ever runs with these rights. */
 export const windowsComputer = (run: Run = runProgram): Computer => {
   const hasRule = async (port: number): Promise<boolean> => (await run(inSystem('netsh.exe'), ['advfirewall', 'firewall', 'show', 'rule', `name=${ruleName(port)}`])).code === 0;
   let asked: Promise<string | null> | null = null;
   /** Where the desktop is: somebody may have moved it, for example into OneDrive. null: it can't be asked for. */
   const desktopLink = ({ launcher }: Place): Promise<string | null> => (!existsSync(launcher) ? Promise.resolve(null)
-    : asked ??= run(launcher, ['desktop']).then(({ code, said }) => (code === 0 && isAbsolute(said) ? join(said, 'ShareTable.lnk') : null)));
+    : asked ??= run(launcher, ['desktop']).then(({ code, said }) => (code === 0 && isAbsolute(said) ? join(said, 'Toastable.lnk') : null)));
   const hasDesktopIcon = async (place: Place): Promise<boolean> => { const link = await desktopLink(place); return link !== null && leadsTo(link, place.folder); };
   return {
     desktop: 'icon', hasDesktopIcon,
@@ -71,9 +71,9 @@ export const windowsComputer = (run: Run = runProgram): Computer => {
       await must(run, launcher, 'link', menuLink());
       const reg = (key: string, ...value: string[]): Promise<void> => must(run, inSystem('reg.exe'), 'add', key, ...value, '/f');
       // It only opens the app, which asks first. Without a version, because an update with a command doesn't come by here.
-      for (const [name, value] of [['DisplayName', 'ShareTable'], ['DisplayIcon', launcher], ['InstallLocation', folder], ['UninstallString', `"${launcher}" remove`]] as const) await reg(LISTED, '/v', name, '/d', value);
+      for (const [name, value] of [['DisplayName', 'Toastable'], ['DisplayIcon', launcher], ['InstallLocation', folder], ['UninstallString', `"${launcher}" remove`]] as const) await reg(LISTED, '/v', name, '/d', value);
       for (const name of ['NoModify', 'NoRepair']) await reg(LISTED, '/v', name, '/t', 'REG_DWORD', '/d', '1');
-      await reg(SCHEME, '/ve', '/d', 'URL:ShareTable');
+      await reg(SCHEME, '/ve', '/d', 'URL:Toastable');
       await reg(SCHEME, '/v', 'URL Protocol', '/d', '');
       await reg(`${SCHEME}${OPEN}`, '/ve', '/d', opens(launcher));
     },

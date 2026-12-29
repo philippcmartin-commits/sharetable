@@ -1,5 +1,5 @@
-import { DEFAULT_RUN_SETTINGS } from '@sharetable/shared';
-import type { AutomationDefinition, Id, Schedule, TriggerData } from '@sharetable/shared';
+import { DEFAULT_RUN_SETTINGS } from '@toastable/shared';
+import type { AutomationDefinition, Id, Schedule, TriggerData } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { planAgain, prepareSchedule, scheduleRound, untilNext } from '../../src/automation/schedule/rounds.ts';
 import { forget } from '../../src/data/automations/schedules.ts';

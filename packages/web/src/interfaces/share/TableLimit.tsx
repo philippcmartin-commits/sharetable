@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, CoveredTable } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, CoveredTable } from '@toastable/shared';
 import { FilterEditor } from '../../filter/FilterEditor.tsx';
 import { Select } from '../../parts/Select.tsx';
 import { Totals, tableName } from './Covers.tsx';

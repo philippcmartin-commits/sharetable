@@ -3,7 +3,7 @@ import { TRANSLATED } from './lists.ts';
 
 const nameOf = (list: string): string => list.replace(/[/-](\w)/g, (_, letter: string) => letter.toUpperCase());
 const imports = (language: string, lists: readonly string[], prefix = ''): string => lists.map((list) => `import ${prefix}${nameOf(list)} from '../${language}/${list}.json' with { type: 'json' };\n`).join('');
-const FIRST = '// Written by `node tools/build/words.ts`.\nimport type { Words } from \'@sharetable/shared\';\n';
+const FIRST = '// Written by `node tools/build/words.ts`.\nimport type { Words } from \'@toastable/shared\';\n';
 
 /** What `packages/words/src` has to look like for these lists. The setup has a list of its own, because it runs without a server. The app loads one language, and none of the texts that only the server says. The page of a form loads even less. */
 export function indexes(lists: readonly string[]): [path: string, text: string][] {

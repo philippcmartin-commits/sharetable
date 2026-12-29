@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { AppError } from '@sharetable/shared';
-import type { ApiErrorCode } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { ApiErrorCode } from '@toastable/shared';
 import type { Said } from './tool.ts';
 
 /** Longest answer in characters, about 10,000 tokens. Several programs cut off or refuse more. */

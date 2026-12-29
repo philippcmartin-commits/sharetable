@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { BaseDescription } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { ADMIN, browser, dataFolder, startIn } from '../app/client.ts';
 import type { Browser } from '../app/client.ts';

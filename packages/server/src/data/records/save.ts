@@ -1,11 +1,11 @@
-import { COMPUTED_TYPES } from '@sharetable/shared';
-import type { Field, StoredCell } from '@sharetable/shared';
+import { isWorkedOut } from '@toastable/shared';
+import type { Field, StoredCell } from '@toastable/shared';
 import type { RecordChange, Stage } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';
 
 /** Column of `records` that keeps the cells of a field. null: it is kept elsewhere, in `links` or in a column of its own. */
 function columnOf(field: Field): 'cells' | 'computed' | null {
-  if (COMPUTED_TYPES.has(field.type)) return 'computed';
+  if (isWorkedOut(field)) return 'computed';
   switch (field.type) {
     case 'modifiedTime': case 'modifiedBy': return field.options.watchedFieldIds ? 'computed' : null;
     case 'link': case 'autonumber': case 'button': case 'createdTime': case 'createdBy': return null;

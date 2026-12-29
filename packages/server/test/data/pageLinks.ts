@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../src/db/open.ts';
 
 /** Writes a link to look at pages directly, so that a test doesn't depend on the code that makes one. */

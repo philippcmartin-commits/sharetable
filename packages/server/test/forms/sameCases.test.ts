@@ -1,6 +1,6 @@
 import { beforeAll, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { FormField } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FormField } from '@toastable/shared';
 import { formCases } from '../../../shared/test/formCases.ts';
 import type { Key, Things } from '../../../shared/test/formCases.ts';
 import { ask, house, when } from './house.ts';

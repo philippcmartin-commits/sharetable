@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { filesWith, TASKS, workshop } from '../extensions/workshop.ts';
 import type { Workshop } from '../extensions/workshop.ts';

@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Parts } from '../../src/app/wire.ts';
 import { scriptAccess } from '../../src/automation/secrets.ts';
 

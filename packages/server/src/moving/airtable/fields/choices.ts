@@ -1,5 +1,5 @@
-import { FIELD_OPTIONS } from '@sharetable/shared';
-import type { Id, SelectOption } from '@sharetable/shared';
+import { FIELD_OPTIONS } from '@toastable/shared';
+import type { Id, SelectOption } from '@toastable/shared';
 import { idFor } from '../ids.ts';
 import { listAt, textAt } from '../loose.ts';
 

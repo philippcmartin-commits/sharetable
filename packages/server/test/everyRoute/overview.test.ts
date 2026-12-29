@@ -1,4 +1,4 @@
-import type { OverviewRouteName } from '@sharetable/shared';
+import type { OverviewRouteName } from '@toastable/shared';
 import { everyRoute, own } from './matrix.ts';
 import type { Case } from './matrix.ts';
 

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DraftStep } from '@toastable/shared';
 import { may } from '../../../structure/rights.ts';
 import { useEditing, useScope, useStepChange } from '../../editing.ts';
 import { isPill, piecesOf } from '../../values/pieces.ts';

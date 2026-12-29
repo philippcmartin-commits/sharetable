@@ -1,6 +1,6 @@
 import { setImmediate } from 'node:timers/promises';
-import { AppError, newId, speech } from '@sharetable/shared';
-import type { Id, MoveKind, MoveProblem, MoveState } from '@sharetable/shared';
+import { AppError, newId, speech } from '@toastable/shared';
+import type { Id, MoveKind, MoveProblem, MoveState } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import { savedAlone } from '../../db/together.ts';
 import { inLanguage } from '../../language/inLanguage.ts';

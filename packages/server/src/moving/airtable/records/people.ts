@@ -1,5 +1,5 @@
-import { PARCEL_LIMITS } from '@sharetable/shared';
-import type { Id, Parcel } from '@sharetable/shared';
+import { PARCEL_LIMITS } from '@toastable/shared';
+import type { Id, Parcel } from '@toastable/shared';
 import { idFor } from '../ids.ts';
 import { textAt } from '../loose.ts';
 

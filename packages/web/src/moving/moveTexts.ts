@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { MoveKind, MovePhase, MoveProblem, MoveState } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { MoveKind, MovePhase, MoveProblem, MoveState } from '@toastable/shared';
 
 export const isOver = ({ status }: Pick<MoveState, 'status'>): boolean => status !== 'waiting' && status !== 'running';
 /** What it is, before anybody knows how it ends. */

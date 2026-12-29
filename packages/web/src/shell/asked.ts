@@ -1,4 +1,4 @@
-import type { BaseDescription } from '@sharetable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import type { AskingPlace } from '../extensions/inBase/placeActions.ts';
 import { askPage } from '../interfaces/askPage.ts';
 import { createStore } from '../state/store.ts';

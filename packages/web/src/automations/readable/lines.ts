@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, ReadCell } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, ReadCell } from '@toastable/shared';
 import { fieldIn, itemsOf, lookOf } from '../../fields/look.ts';
 import type { Look } from '../../fields/look.ts';
 import { NO_NAMES, cellOf, cellText, isObject, nameOfCells, tableOfCells } from './cells.ts';

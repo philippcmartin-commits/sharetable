@@ -1,5 +1,5 @@
-import { AppError, newId, phrase } from '@sharetable/shared';
-import type { BodyOf, CodeProblem, ExtensionDraft, ExtensionFiles, ExtensionList, ExtensionPreview, ExtensionSummary, ExtensionVersionFiles, ExtensionVersionSummary, Id, Said, SavedExtension } from '@sharetable/shared';
+import { AppError, newId, phrase } from '@toastable/shared';
+import type { BodyOf, CodeProblem, ExtensionDraft, ExtensionFiles, ExtensionList, ExtensionPreview, ExtensionSummary, ExtensionVersionFiles, ExtensionVersionSummary, Id, Said, SavedExtension } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { personOf } from '../automations/stored.ts';
@@ -96,7 +96,7 @@ export function draftFromVersion(writing: Writing, id: ExtensionId, version: num
 }
 export function extensionFile({ db, workspaceId }: Writing, id: ExtensionId): SavedExtension {
   const { name, description } = storedExtension(db, workspaceId, id);
-  return { format: 'sharetable-extension', version: 1, name, description, files: filesIn(draftOf(db, id)) };
+  return { format: 'toastable-extension', version: 1, name, description, files: filesIn(draftOf(db, id)) };
 }
 
 /** Pages and places keep its ID, so they work again when it comes back. */

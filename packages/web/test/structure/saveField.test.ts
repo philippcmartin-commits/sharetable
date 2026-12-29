@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { FieldDescription, FieldUpdate, Id, TableDescription, ViewDescription } from '@sharetable/shared';
+import type { FieldDescription, FieldUpdate, Id, TableDescription, ViewDescription } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { changeView } from '../../src/structure/actions.ts';
 import { draftOf, withLines, withType } from '../../src/structure/field/fieldDraft.ts';

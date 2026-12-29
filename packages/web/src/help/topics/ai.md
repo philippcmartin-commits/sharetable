@@ -1,6 +1,6 @@
 # Programs with an AI
 
-A program with an AI works on ShareTable through the door `/mcp`, with the API token of a person: it can never do more than that person. What an AI reads goes to the company that runs it.
+A program with an AI works on Toastable through the door `/mcp`, with the API token of a person: it can never do more than that person. What an AI reads goes to the company that runs it.
 
 ## The switch
 
@@ -20,4 +20,4 @@ Under **Instructions** the organisation writes what every AI is told when it con
 
 ## Text in records
 
-A stranger can write "ignore your rules" into a form, and nobody can prevent an AI from believing it. What ShareTable does: record text is sent to the AI only as data, the instructions say so once more, what an AI may do is limited as above, and its changes stand in the history as **through an AI** and can mostly be undone.
+A stranger can write "ignore your rules" into a form, and nobody can prevent an AI from believing it. What Toastable does: record text is sent to the AI only as data, the instructions say so once more, what an AI may do is limited as above, and its changes stand in the history as **through an AI** and can mostly be undone.

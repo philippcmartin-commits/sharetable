@@ -4,6 +4,7 @@ What the whole app knows, outside of React.
 
 - `store.ts` a value that parts of the screen can follow. The only kind of store there is.
 - `place.ts` where the person is: the address bar as an object. `goTo(...)` goes somewhere else.
+- `plain.ts` "Only this page", `?plain=1`: without sidebar and heads. `goTo` keeps it.
 - `session.ts` who is signed in, signing out, and the question for the password before a sensitive change. `ended`: the session is over without a sign-out. The same person can go on (`renewed` makes everything load again), anybody else gets a fresh page.
 - `openQuestion.ts` asks before a change opens a table to people from outside: `askBeforeOpening((open) => call(...))`. The server says when.
 - `storage.ts` what a tab remembers, also in a browser that blocks cookies, and whether this one does.

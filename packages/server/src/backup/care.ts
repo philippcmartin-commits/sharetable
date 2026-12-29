@@ -1,4 +1,4 @@
-import type { BackupListFile } from '@sharetable/shared';
+import type { BackupListFile } from '@toastable/shared';
 import { lstatSync, renameSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { box, unbox } from './box.ts';

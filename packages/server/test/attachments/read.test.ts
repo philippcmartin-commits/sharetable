@@ -1,7 +1,7 @@
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { readAttachment } from '../../src/data/attachments/read.ts';
 import { deleteRecords, restoreRecords } from '../../src/data/records/write.ts';
 import { gate, p, refusal, t, tables, where } from '../records/fixture.ts';

@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { EmailChoice, GeneralLevel, Id, NotificationLevel, NotificationSettings } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { EmailChoice, GeneralLevel, Id, NotificationLevel, NotificationSettings } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { Failed, Loading } from '../parts/Loading.tsx';

@@ -1,5 +1,5 @@
 import { setImmediate } from 'node:timers/promises';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { RecordStore } from '../records/store.ts';
 import { prepared } from '../memory/statements.ts';
 import { Breaks } from '../moving/pace.ts';

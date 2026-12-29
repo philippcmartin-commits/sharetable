@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ROUTES, BUILT_IN_ROLES, BUILT_IN_ROLE_PERMISSIONS, BUILT_IN_ROLE_RANK, SEPARATE_PERMISSIONS, customRoleSchema, newId, pathParams, recordRuleSchema, routeList, separateGrantSchema,
-} from '@sharetable/shared';
+} from '@toastable/shared';
 
 describe('built-in roles', () => {
   it('contain everything the lower role has', () => {
@@ -53,7 +53,9 @@ describe('routes', () => {
     if (route.path.includes('/users') || route.path.includes('/access') || route.path.includes('/groups')) expect(route.tokens).toBeUndefined();
     if (route.guard.kind === 'public') expect(['/api/v1/setup', '/api/v1/session', '/api/v1/invites/look', '/api/v1/invites/accept', '/api/v1/password/reset', '/api/v1/password/forgotten', '/api/v1/forms/open', '/api/v1/forms/send', '/api/v1/forms/choices', '/api/v1/forms/files/:fieldId',
       '/api/v1/sso', '/api/v1/sso/sign-in', '/api/v1/invites/accept-with-provider', '/api/v1/sso/return', '/api/v1/sso/finish',
-      '/api/v1/view/open', '/api/v1/view/page', '/api/v1/view/records', '/api/v1/view/record', '/api/v1/view/item', '/api/v1/view/code', '/api/v1/view/files/:viewLinkId/:recordId/:fieldId/:attachmentId']).toContain(route.path);
+      '/api/v1/view/open', '/api/v1/view/page', '/api/v1/view/records', '/api/v1/view/record', '/api/v1/view/item', '/api/v1/view/code', '/api/v1/view/change', '/api/v1/view/create', '/api/v1/view/delete', '/api/v1/view/choices',
+      '/api/v1/view/files/:viewLinkId/:recordId/:fieldId/:attachmentId',
+      '/api/v1/view/pictures/:viewLinkId/:pictureId', '/api/v1/forms/pictures/:formLinkId/:pictureId']).toContain(route.path);
   });
   it('have a way back for everything that can be granted', () => {
     const paths = (method: string) => new Set(routeList.filter((route) => route.method === method).map((route) => route.path as string));

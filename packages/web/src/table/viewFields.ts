@@ -1,8 +1,9 @@
-import { isGroup } from '@sharetable/shared';
-import type { FilterGroup, Id, ViewConfig } from '@sharetable/shared';
+import { isGroup } from '@toastable/shared';
+import type { FilterGroup, Id, ViewConfig } from '@toastable/shared';
 import { conditionsIn } from './viewConfig.ts';
 
 type FieldId = Id<'field'>;
+type Records = Exclude<ViewConfig, { type: 'form' }>;
 /** Every field that decides what a view shows. Its columns don't count: without one of them the view still works. */
 export function fieldsUsedIn(config: ViewConfig): Set<FieldId> {
   if (config.type === 'form') return new Set(config.fields.flatMap(({ fieldId, showIf }) => [fieldId, ...conditionsIn(showIf as FilterGroup | null).map((one) => one.fieldId)]));
@@ -16,6 +17,8 @@ export function fieldsUsedIn(config: ViewConfig): Set<FieldId> {
   return new Set(used.filter((id) => id !== null));
 }
 
+/** One of its conditions would be about nothing. */
+const withoutShowIf = ({ showIf: _showIf, ...column }: Records['fields'][number]): Records['fields'][number] => column;
 function filterWithout(filter: FilterGroup | null, isThere: (id: FieldId) => boolean): FilterGroup | null {
   const items = (filter?.items ?? []).flatMap((item): FilterGroup['items'] => {
     if (!isGroup(item)) return isThere(item.fieldId) ? [item] : [];
@@ -37,7 +40,7 @@ export function withoutGone<C extends ViewConfig>(config: C, fields: readonly { 
     : color ? { ...color, rules: color.rules.filter(({ filter }) => conditionsIn(filter).every(({ fieldId }) => isThere(fieldId))) } : null;
   const isWhole = [...fieldsUsedIn(config)].every(isThere);
   return {
-    ...config, fields: config.fields.filter(({ fieldId }) => isThere(fieldId)),
+    ...config, fields: config.fields.filter(({ fieldId }) => isThere(fieldId)).map((column) => (conditionsIn(column.showIf ?? null).every(({ fieldId }) => isThere(fieldId)) ? column : withoutShowIf(column))),
     ...(isWhole ? {} : { filter: filterWithout(config.filter, isThere), sort: config.sort.filter(({ fieldId }) => isThere(fieldId)), color: colors }),
     ...('group' in config ? { group: config.group.filter(({ fieldId }) => isThere(fieldId)) } : {}),
     ...('coverFieldId' in config && config.coverFieldId && !isThere(config.coverFieldId) ? { coverFieldId: null } : {}),

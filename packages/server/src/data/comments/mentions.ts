@@ -1,5 +1,5 @@
-import { mentionsIn } from '@sharetable/shared';
-import type { Id, NamedUser } from '@sharetable/shared';
+import { mentionsIn } from '@toastable/shared';
+import type { Id, NamedUser } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import { prepared } from '../memory/statements.ts';

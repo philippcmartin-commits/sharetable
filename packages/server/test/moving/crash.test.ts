@@ -1,6 +1,6 @@
 import { cpSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import type { Id, MovePhase } from '@sharetable/shared';
+import type { Id, MovePhase } from '@toastable/shared';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ArrivingFiles } from '../../src/data/moving/unpack/files.ts';
 import { Progress } from '../../src/data/moving/progress.ts';

@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { ApiRecord, HistoryEntry, QueryAnswer, ReadComment, TableDescription } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { ApiRecord, HistoryEntry, QueryAnswer, ReadComment, TableDescription } from '@toastable/shared';
 import type { Ask } from '../ask.ts';
 import { ANSWER_MOST, lengthOf, shortTexts, withoutEmpty } from '../saying.ts';
 import { tool } from '../tool.ts';

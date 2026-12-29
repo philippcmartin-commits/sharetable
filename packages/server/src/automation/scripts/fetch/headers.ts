@@ -1,4 +1,4 @@
-import type { ScriptCalls } from '@sharetable/shared';
+import type { ScriptCalls } from '@toastable/shared';
 import { FetchFailure } from './failure.ts';
 
 type HeaderList = ScriptCalls['fetch']['ask']['headers'];
@@ -12,7 +12,7 @@ const LEFT_OUT = new Set(['content-length', 'connection', 'keep-alive', 'accept-
 const MOST = 64_000;
 
 export function headersFrom(list: HeaderList): SentHeaders {
-  const headers: SentHeaders = new Map([['accept', '*/*'], ['user-agent', 'ShareTable']]);
+  const headers: SentHeaders = new Map([['accept', '*/*'], ['user-agent', 'Toastable']]);
   const own = new Set<string>();
   let size = 0;
   for (const [given, text] of list) {

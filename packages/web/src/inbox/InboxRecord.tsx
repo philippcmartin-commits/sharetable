@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { InboxRecord as Item } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { InboxRecord as Item } from '@toastable/shared';
 import { names } from '../look/names.ts';
 import { IconButton } from '../parts/Button.tsx';
 import { When } from '../parts/When.tsx';

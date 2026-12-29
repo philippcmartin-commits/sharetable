@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { names } from '../../../look/names.ts';
 import { briefText, shortText, valueText } from './data/measure.ts';
 import { paintProps } from './data/paints.ts';

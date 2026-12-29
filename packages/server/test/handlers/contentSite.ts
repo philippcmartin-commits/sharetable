@@ -2,8 +2,8 @@ import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll } from 'vitest';
-import { newId, routeList } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId, routeList } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { createAccessChanges } from '../../src/access/changes/index.ts';
 import { createAccessService } from '../../src/access/service.ts';
 import { createAccessStore } from '../../src/data/access/store.ts';
@@ -53,7 +53,7 @@ export interface ContentSite {
 export async function contentSite(more: { arrival?: ArrivalLimits; live?: Partial<LiveOptions>; recalculate?: Recalculate } = {}): Promise<ContentSite> {
   const w = world();
   fillDatabase(w.db);
-  const root = mkdtempSync(join(tmpdir(), 'sharetable-handlers-'));
+  const root = mkdtempSync(join(tmpdir(), 'toastable-handlers-'));
   const accessStore = createAccessStore(w.db);
   const access = createAccessService({ store: accessStore, recordMatches: (...asked) => recordMatches(store, ...asked) });
   const now = () => w.accounts.clock().getTime();
@@ -62,7 +62,7 @@ export async function contentSite(more: { arrival?: ArrivalLimits; live?: Partia
   const readLimits = () => ({ tokenRecordsPerHour: 1000, sessionRecordsPerHour: limits.records, pageWithoutExport: 100 });
   const budget = new ReadBudget({ limits: readLimits, clock: now, onFirstRefusal: () => {} });
   const reads = { store, cursors: new Cursors(now), budget };
-  const exportRoot = mkdtempSync(join(tmpdir(), 'sharetable-handlers-exports-'));
+  const exportRoot = mkdtempSync(join(tmpdir(), 'toastable-handlers-exports-'));
   const [exportFiles, exportHours] = [new FileFolder(exportRoot), { hours: 1 }];
   const use = new StorageUse();
   const exports = new Exports({ store, use, files: exportFiles, limits: () => ({ ...limits, ...exportHours }), onError: (error) => { throw error; } });

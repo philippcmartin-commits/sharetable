@@ -1,10 +1,11 @@
-import { AppError, newId, parcelSchema, phrase, snapshotSchema } from '@sharetable/shared';
-import type { ArrivalReport, Counted, Id, Parcel } from '@sharetable/shared';
+import { AppError, newId, parcelSchema, phrase, snapshotSchema } from '@toastable/shared';
+import type { ArrivalReport, Counted, Id, Parcel } from '@toastable/shared';
 import { inTransaction } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import { calculateAll } from '../../calculation/slices.ts';
 import type { FileFolder } from '../../files/folder.ts';
 import type { StorageUse } from '../../files/storage.ts';
+import { storedLook } from '../../looks/rows.ts';
 import { prepared } from '../../memory/statements.ts';
 import { RecordStore } from '../../records/store.ts';
 import { nextPosition } from '../../structure/request.ts';
@@ -24,6 +25,7 @@ import { fittingName } from './names.ts';
 import { arrivePages, publishPages } from './pages.ts';
 import { ArrivingPeople } from './people.ts';
 import type { PeopleChoice } from './people.ts';
+import { arrivePictures } from './pictures.ts';
 import { arrivePlaces } from './places.ts';
 import { arriveRecords } from './records.ts';
 import type { Unpacking } from './records.ts';
@@ -72,15 +74,17 @@ function readParcel(text: string, schema: typeof parcelSchema): Parcel {
   return parsed.data;
 }
 
-async function build({ db, clock }: UnpackParts, request: UnpackRequest, progress: Progress, { parcel, baseId, arriving }: { parcel: Parcel; baseId: Id<'base'>; arriving: ArrivingFiles }): Promise<Arrived> {
+async function build({ db, files, clock }: UnpackParts, request: UnpackRequest, progress: Progress, { parcel: sent, baseId, arriving }: { parcel: Parcel; baseId: Id<'base'>; arriving: ArrivingFiles }): Promise<Arrived> {
   const [renewal, left, now] = [new Renewal(), new Leftovers(), new Date(clock()).toISOString()];
-  for (const one of parcel.left) left.add(one);
-  const name = request.name ?? fittingName(parcel.base.name, 'Base'); // no text
+  for (const one of sent.left) left.add(one);
+  const name = request.name ?? fittingName(sent.base.name, 'Base'); // no text
   progress.begin('tables');
   inTransaction(db, () => {
     if (!prepared(db, 'SELECT 1 FROM workspaces WHERE id = ? AND deleted_at IS NULL').get(request.workspaceId)) throw new MoveEnded('changed');
-    prepared(db, 'INSERT INTO bases (id, workspace_id, name, time_zone, position, created_at, deleted_at, arriving) VALUES (?, ?, ?, ?, ?, ?, ?, 1)').run(baseId, request.workspaceId, name, parcel.base.timeZone, 0, now, now);
+    prepared(db, 'INSERT INTO bases (id, workspace_id, name, time_zone, position, created_at, deleted_at, arriving) VALUES (?, ?, ?, ?, ?, ?, ?, 1)').run(baseId, request.workspaceId, name, sent.base.timeZone, 0, now, now);
   });
+  const parcel = await arrivePictures({ db, baseId, files, arriving, renewal, left, progress, userId: request.userId, now }, sent);
+  prepared(db, 'UPDATE bases SET look = ? WHERE id = ?').run(storedLook(renewal.inside(parcel.base.look)), baseId);
   const people = new ArrivingPeople({ db, baseId, renewal, left, now }, request.people, parcel.people);
   knowSettings(db, parcel, renewal, people, baseId);
   const structure = await arriveStructure(db, { id: baseId, timeZone: parcel.base.timeZone }, parcel, renewal, left, now);

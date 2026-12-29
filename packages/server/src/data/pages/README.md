@@ -18,6 +18,7 @@ Interfaces and their pages (decision 017): building, publishing, and what reader
 | `measured.ts` | How values of a chart look whose field is not shown |
 | `item.ts` | `readItem`: one number or chart |
 | `groups.ts`, `tally.ts` | The groups of a chart, their order and names; counting and adding |
+| `addresses.ts` | Buttons that open an address: names and IDs in their formulas, and what is wrong with one |
 | `choices.ts` | Records that a link field of a page offers |
 | `buttons.ts` | What a button of a page starts. The click itself is in `../automations/clicks.ts` |
 
@@ -47,6 +48,6 @@ Interfaces and their pages (decision 017): building, publishing, and what reader
 - Settings come from the page. The request only names the place and the reader's own filter, which can use shown fields only.
 - **A record with several values counts in each of its groups**, once each. So the bars can add up to more than `count`, which has the number of records.
 - Empty is a group of its own behind the others. Too many groups: the smallest go into the rest at the very end, of dates the earliest, because a hole in time would be a lie.
-- Options keep the order and colours of the field. Days, weeks (from Monday), months, quarters and years go by the time zone of the base, and the key of such a group is its first day.
+- Options keep the order and colours of the field. Days, weeks (from Monday), months, quarters and years go by the time zone that the field shows (decision 035), and the key of such a group is its first day.
 - Nothing to add up is `null`, nothing to count is 0.
 - Every record of the table is looked at, with breaks for other requests. Speed: `packages/server/test/pages/measure.ts`.

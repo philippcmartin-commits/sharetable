@@ -71,6 +71,11 @@ it('results of formulas look like fields: by their format, if it fits', () => {
   expect(formula({ result: 'date', format: { type: 'date', options: { format: 'us' } } })).toEqual({ type: 'date', options: { dateFormat: { name: 'us', format: 'M/D/YYYY' } } });
   expect(formula({ result: 'dateTime' })).toEqual({ type: 'dateTime', options: { ...TIME, timeZone: 'Europe/Berlin' } });
 });
+it('a moment names the zone its field has chosen, and otherwise that of the base', () => {
+  const zone = (type: 'createdTime' | 'modifiedTime', options: object) => (publicType(field('It', type, options), others).options?.['result'] as { options: { timeZone?: string } }).options.timeZone;
+  expect([zone('createdTime', { withTime: true, timeZone: 'Asia/Kolkata' }), zone('modifiedTime', { withTime: true, watchedFieldIds: null, timeZone: 'UTC' })]).toEqual(['Asia/Kolkata', 'UTC']);
+  expect(zone('createdTime', { withTime: true, timeZone: null })).toBe('Asia/Tokyo');
+});
 it('a lookup shows the type at the end of the chain, and says when something is missing', () => {
   const lookup = (target: string, link = LINK) => publicType(field('It', 'lookup', { linkFieldId: link, targetFieldId: target, filter: null }), others).options;
   expect(lookup(id('fld', 'Through'))).toMatchObject({ isValid: true, result: { type: 'number' } });

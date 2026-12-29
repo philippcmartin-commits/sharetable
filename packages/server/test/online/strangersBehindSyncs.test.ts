@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { AutomationView, Cause, CreatedSync, Id, Step } from '@sharetable/shared';
-import { newId } from '@sharetable/shared';
+import type { AutomationView, Cause, CreatedSync, Id, Step } from '@toastable/shared';
+import { newId } from '@toastable/shared';
 import { beforeAll, expect, it } from 'vitest';
 import { isByStranger } from '../../src/data/automations/sent.ts';
 import { askAgain } from '../../src/data/syncs/making.ts';

@@ -1,6 +1,6 @@
 # tools
 
-What checks, builds and tries ShareTable. Start each with `node tools/<file>`; nothing in here is part of the program people install.
+What checks, builds and tries Toastable. Start each with `node tools/<file>`; nothing in here is part of the program people install.
 
 | File | What for |
 |---|---|
@@ -25,6 +25,7 @@ What checks, builds and tries ShareTable. Start each with `node tools/<file>`; n
 | `trySetup.ts`, `updateTrial.ts` | Tries a setup file, and an update from an older version |
 | `tryRepair.ts` | Installs, damages and repairs for real, only on a Linux or Mac of GitHub |
 | `tryDesktop.ts` | Switches the start with the computer off and on, and makes the icon on the desktop, only on a computer of GitHub |
+| `tryServer.ts` | Prepares the computer as a rented server, with Caddy in front (decision 038), only on a Linux of GitHub |
 | `reference.ts` | `docs/developers/reference` |
 | `words.ts` | The lists of texts and their translations |
 | `notes.ts` | The text for a release |

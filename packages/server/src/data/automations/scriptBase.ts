@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id, ScriptStart, ScriptTable } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, ScriptStart, ScriptTable } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { TableSchema } from '../memory/schema.ts';
 import { prepared } from '../memory/statements.ts';

@@ -17,7 +17,7 @@ const beforeOf = (version: string): string => `${version}.before`;
 /** Whether a program runs on this computer at all. null: it does, or else what Windows or another system says. */
 export function whyNotRunning(node: string, folder: string, version: string): string | null {
   const { status, stdout, error } = spawnSync(node, [join(folder, 'server.js'), '--version'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 });
-  return status === 0 && stdout.trim() === `ShareTable ${version}` ? null : error?.message ?? '';
+  return status === 0 && stdout.trim() === `Toastable ${version}` ? null : error?.message ?? '';
 }
 export const doesNotRun = (reason: string): Refusal => new Refusal('doesNotRun', `This version doesn't run on this computer. ${reason} Nothing was changed.`.replace('  ', ' '));
 

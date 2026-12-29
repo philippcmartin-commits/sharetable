@@ -34,19 +34,19 @@ it('starts the usual browser with an address that says nothing and works once, n
   expect(zoe.page).not.toContain(CODE);
   expect([await zoe.browse(given), await zoe.browse(given)]).toEqual([`${url}/setup?for=me#${CODE}`, null]);
 });
-it('stays there and says where it has opened, once ShareTable runs in the browser', async () => {
+it('stays there and says where it has opened, once Toastable runs in the browser', async () => {
   const { zoe, arrives, later, url, computer } = await setUp();
   arrives(null);
-  expect([zoe.title, zoe.text.includes('It opens in Chrome')]).toEqual(['Opening ShareTable', true]);
+  expect([zoe.title, zoe.text.includes('It opens in Chrome')]).toEqual(['Opening Toastable', true]);
   // The browser went there, but it could still be a white page.
   await zoe.browse();
-  expect((await zoe.go('/opened')).title).toBe('Opening ShareTable');
+  expect((await zoe.go('/opened')).title).toBe('Opening Toastable');
   // Somebody was there before.
   arrives(new Date(Date.now() - 60_000));
-  expect((await later(1)).title).toBe('Opening ShareTable');
+  expect((await later(1)).title).toBe('Opening Toastable');
   arrives(new Date());
   await later(1);
-  expect([zoe.title, zoe.text.includes('It has opened in Chrome.'), zoe.page.includes(`>${url}</textarea>`)]).toEqual(['ShareTable is running', true, true]);
+  expect([zoe.title, zoe.text.includes('It has opened in Chrome.'), zoe.page.includes(`>${url}</textarea>`)]).toEqual(['Toastable is running', true, true]);
   expect([zoe.page.includes(CODE), zoe.page.includes('tried in Chrome and Edge')]).toEqual([false, false]);
   await zoe.send('/open-again');
   expect(computer.asked).toEqual(['menu', 'tab usual', 'tab usual']);
@@ -55,9 +55,9 @@ it('stays there and says where it has opened, once ShareTable runs in the browse
 it('says after 20 seconds that no browser came, and offers the others and an address to copy', async () => {
   const { zoe, later, arrives, computer, url } = await setUp();
   arrives(null);
-  expect((await later(19)).title).toBe('Opening ShareTable');
+  expect((await later(19)).title).toBe('Opening Toastable');
   await later(2);
-  expect([zoe.title, zoe.text.includes('Chrome hasn’t opened so far.'), zoe.page.includes('cookies')]).toEqual(['Don’t you see ShareTable?', true, false]);
+  expect([zoe.title, zoe.text.includes('Chrome hasn’t opened so far.'), zoe.page.includes('cookies')]).toEqual(['Don’t you see Toastable?', true, false]);
   expect([...zoe.page.matchAll(/name="browser" value="(\w+)"/g)].map(([, name]) => name)).toEqual(['edge', 'firefox']);
   const [copied = ''] = /http:\/\/127\.0\.0\.1:\d+\/[\w-]{32}/.exec(zoe.page) ?? [];
   expect([zoe.page.includes(CODE), await zoe.browse(copied), await zoe.browse(copied)]).toEqual([false, `${url}/setup?for=me#${CODE}`, null]);
@@ -65,30 +65,30 @@ it('says after 20 seconds that no browser came, and offers the others and an add
   expect((await zoe.go('/opened')).page).not.toContain(copied);
 
   await zoe.send('/open-again', { browser: 'edge' });
-  expect([computer.asked.at(-1), zoe.title, zoe.text.includes('It opens in Edge')]).toEqual(['tab edge', 'Opening ShareTable', true]);
+  expect([computer.asked.at(-1), zoe.title, zoe.text.includes('It opens in Edge')]).toEqual(['tab edge', 'Opening Toastable', true]);
   await zoe.send('/open-again', { browser: 'C:\\x.exe' });
   expect(computer.asked.at(-1)).toBe('tab edge');
 });
-it('says that the page may be white if the browser came and ShareTable did not start in it', async () => {
+it('says that the page may be white if the browser came and Toastable did not start in it', async () => {
   const { zoe, later, arrives, url } = await setUp();
   arrives(null);
   await later(19);
-  // A slow first start of the browser takes nothing from the time of ShareTable.
+  // A slow first start of the browser takes nothing from the time of Toastable.
   await zoe.browse();
-  expect((await later(19)).title).toBe('Opening ShareTable');
+  expect((await later(19)).title).toBe('Opening Toastable');
   await later(2);
-  expect([zoe.title, zoe.text.includes('Chrome went to ShareTable, but'), zoe.text.includes(`allow this address: ${url}`)]).toEqual(['Don’t you see ShareTable?', true, true]);
+  expect([zoe.title, zoe.text.includes('Chrome went to Toastable, but'), zoe.text.includes(`allow this address: ${url}`)]).toEqual(['Don’t you see Toastable?', true, true]);
   // Better late than never.
   arrives(new Date());
-  expect((await later(30)).title).toBe('ShareTable is running');
+  expect((await later(30)).title).toBe('Toastable is running');
 });
 it('says so at once if no browser could be started', async () => {
   const { zoe } = await setUp({ opens: false });
-  expect(zoe.title).toBe('Don’t you see ShareTable?');
+  expect(zoe.title).toBe('Don’t you see Toastable?');
 });
 it('goes by the browser alone with a version that does not say whether it runs in one', async () => {
   const { zoe } = await setUp({}, { hasBrowser: true });
-  expect([zoe.title, zoe.guide.context.place.state?.arrivedAt]).toEqual(['ShareTable is running', undefined]);
+  expect([zoe.title, zoe.guide.context.place.state?.arrivedAt]).toEqual(['Toastable is running', undefined]);
 });
 it('tells a page that shows something else by now, and only that one', async () => {
   const { zoe, later } = await setUp();
@@ -102,14 +102,14 @@ it.each([[null, 'It has opened in your browser.', false], ['firefox', 'It has op
   const { zoe } = await setUp({ usual }, { hasBrowser: true });
   expect([zoe.text.includes(says), zoe.text.includes('If something looks wrong in Firefox')]).toEqual([true, isWarned]);
 });
-it('opens ShareTable with the browser that somebody chose, until that one is gone', async () => {
+it('opens Toastable with the browser that somebody chose, until that one is gone', async () => {
   const { setting, zoe, known, data } = await setUp({ usual: 'brave' }, { hasBrowser: true });
   writeFileSync(join(data, 'admin'), '');
   const app = await new Visitor({ ...setting, mode: 'app' }).go('/browser');
   expect(app.page).toMatch(/value="usual" required checked/);
   expect([app.text.includes('At the moment Brave'), app.text.includes('looks wrong in Brave')]).toEqual([true, true]);
   await app.send('/browser', { browser: 'edge' });
-  expect([app.path, known.browser, app.text.includes('Open ShareTable with Edge')]).toEqual(['/home', 'edge', true]);
+  expect([app.path, known.browser, app.text.includes('Open Toastable with Edge')]).toEqual(['/home', 'edge', true]);
   await app.send('/go-on');
   expect((setting.computer as ReturnType<typeof madeUpComputer>).asked.at(-1)).toBe('tab edge');
   await app.send('/browser', { browser: 'opera' });
@@ -125,7 +125,7 @@ it('offers to keep a browser that was only taken this once', async () => {
   const { zoe, known } = await setUp({}, { hasBrowser: true });
   expect(zoe.text).not.toContain('Always open');
   await zoe.send('/open-again', { browser: 'edge' });
-  expect([zoe.text.includes('Always open ShareTable with Edge'), known.browser]).toEqual([true, null]);
+  expect([zoe.text.includes('Always open Toastable with Edge'), known.browser]).toEqual([true, null]);
   await zoe.send('/browser', { browser: 'edge', from: 'opened' });
   expect([zoe.path, known.browser, zoe.text.includes('Always open')]).toEqual(['/opened', 'edge', false]);
 });
@@ -138,7 +138,7 @@ it('does not show the invite of somebody else either, and knows that they can no
   await zoe.go('/');
   await zoe.guide.context.opening.open({ isHere: false, address: () => `${origin}/invite#secret-of-the-invite` });
   await zoe.go('/opened');
-  expect([zoe.title, zoe.page.includes('secret-of'), computer.tabs[0]?.includes('secret-of')]).toEqual(['Opening ShareTable', false, false]);
+  expect([zoe.title, zoe.page.includes('secret-of'), computer.tabs[0]?.includes('secret-of')]).toEqual(['Opening Toastable', false, false]);
   expect(await zoe.browse()).toBe(`${origin}/invite#secret-of-the-invite`);
   expect([(await zoe.go('/opened')).title, zoe.page.includes('secret-of')]).toEqual(['You are connected', false]);
 });

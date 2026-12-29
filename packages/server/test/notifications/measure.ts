@@ -5,10 +5,10 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { start } from '../../src/app/start.ts';
 
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-measure-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-measure-'));
 const running = await start({ data: folder, port: 0 });
 const { db } = running.parts.store;
 let [cookie, csrf] = ['', ''];

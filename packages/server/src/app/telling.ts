@@ -1,5 +1,5 @@
-import { ROUTES } from '@sharetable/shared';
-import type { RouteName } from '@sharetable/shared';
+import { ROUTES } from '@toastable/shared';
+import type { RouteName } from '@toastable/shared';
 import type { Handlers } from '../http/server.ts';
 import type { Live } from '../live/live.ts';
 

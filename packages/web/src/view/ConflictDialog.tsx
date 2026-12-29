@@ -1,5 +1,5 @@
-import { list, t, tCount } from '@sharetable/shared';
-import type { ReadCell } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { ReadCell } from '@toastable/shared';
 import { CellView } from '../fields/CellView.tsx';
 import { guess } from '../fields/guess.ts';
 import { lookOf } from '../fields/look.ts';

@@ -228,7 +228,7 @@ describe('QR code', () => {
     ['hi', 21],
     ['x'.repeat(14), 21],
     ['x'.repeat(15), 25],
-    ['otpauth://totp/ShareTable:alice@example.com?secret=JBSWY3DPEHPK3PXP&issuer=ShareTable', 41],
+    ['otpauth://totp/SugarTable:alice@example.com?secret=JBSWY3DPEHPK3PXP&issuer=SugarTable', 41],
     ['x'.repeat(122), 45],
     ['x'.repeat(123), 49],
     ['x'.repeat(180), 53],

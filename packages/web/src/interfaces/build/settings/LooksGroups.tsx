@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { TableDescription } from '@toastable/shared';
 import { FormError } from '../../../parts/FormError.tsx';
 import { Select } from '../../../parts/Select.tsx';
 import { Setting } from '../../../structure/settings/Setting.tsx';

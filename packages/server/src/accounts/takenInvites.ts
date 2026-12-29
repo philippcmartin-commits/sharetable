@@ -1,5 +1,5 @@
-import { AppError, newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError, newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { LinkRow } from '../data/accounts/links.ts';
 import { recorded } from './audit.ts';
 import { missing, timeAt } from './context.ts';

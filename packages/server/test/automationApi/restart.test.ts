@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Step } from '@toastable/shared';
 import { create, from, say } from '../automations/running.ts';
 import { office } from './office.ts';
 

@@ -156,7 +156,7 @@ export const shareInterface: Flow = {
     await share.getByText('Who is in it, and what they see').click();
     await share.getByRole('button', { name: `Take ${CLIENT.name} out of Acme` }).click();
     await page.getByRole('dialog', { name: `Take ${CLIENT.name} out of Acme?` }).getByRole('button', { name: 'Take out' }).click();
-    await phone.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+    await phone.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
     await phone.getByLabel('Email').fill(CLIENT.email);
     await phone.getByLabel('Password').fill(CLIENT.password);
     await phone.getByRole('button', { name: 'Sign in' }).click();

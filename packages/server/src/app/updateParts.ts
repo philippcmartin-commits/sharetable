@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { Accounts } from '../accounts/index.ts';
-import { reportsToIn } from '@sharetable/shared';
+import { reportsToIn } from '@toastable/shared';
 import { restorePause } from '../data/backups/installation.ts';
 import { textAt } from '../moving/airtable/loose.ts';
 import { News } from '../updates/news.ts';

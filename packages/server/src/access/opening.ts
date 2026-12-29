@@ -1,5 +1,5 @@
-import { AppError, phrase } from '@sharetable/shared';
-import type { Actor, CoveredTable, Id, PublishClient, Said } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { Actor, CoveredTable, Id, PublishClient, Said } from '@toastable/shared';
 import type { AccessStore } from '../data/access/store.ts';
 import type { Bound, Named, Opening, OpeningPlan } from '../data/opening.ts';
 import { asValue, quoted } from '../language/said.ts';

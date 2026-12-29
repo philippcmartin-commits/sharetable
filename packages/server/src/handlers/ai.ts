@@ -1,4 +1,4 @@
-import type { AiRouteName, AiSettings, AiSettingsAnswer } from '@sharetable/shared';
+import type { AiRouteName, AiSettings, AiSettingsAnswer } from '@toastable/shared';
 import * as accounts from '../accounts/index.ts';
 import type { Accounts } from '../accounts/index.ts';
 import type { Handlers } from '../http/server.ts';

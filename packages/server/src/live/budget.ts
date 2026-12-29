@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Gate } from '../data/gate.ts';
 import { ReadBudget } from '../data/query/budget.ts';
 import type { ReadLimits } from '../data/query/budget.ts';

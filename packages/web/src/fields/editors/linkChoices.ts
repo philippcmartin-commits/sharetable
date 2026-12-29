@@ -1,14 +1,17 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, TableDescription } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { doorIn } from '../../api/door.ts';
+import { isByLink } from '../../api/linkDoor.ts';
 import type { Choice } from '../../parts/ChoiceList.tsx';
 import type { Home } from '../../state/homes.ts';
 import { textOf } from '../format.ts';
 import { itemsOf, lookOf } from '../look.ts';
-import { mayAddLinked } from '../newItems.ts';
+import { mayAddLinked } from '../mayAdd.ts';
 
 const UNNAMED = t('Unnamed record');
+/** As in a form by link: nobody gets a whole list of names. */
+export const isTooShort = ({ base }: Home, search: string): boolean => isByLink(base.id) && search.trim().length < 2;
 const linkedTable = ({ base }: Home, field: FieldDescription): TableDescription | undefined =>
   (field.type === 'link' ? base.tables.find(({ id }) => id === field.options.tableId) : undefined);
 
@@ -16,6 +19,8 @@ const linkedTable = ({ base }: Home, field: FieldDescription): TableDescription 
 export async function linkChoices(home: Home, field: FieldDescription, search: string): Promise<{ choices: Choice[]; more: boolean; mayAdd: boolean }> {
   const door = doorIn(home.base.id);
   if (door) {
+    // The server doesn't search for less from somebody who only has a link.
+    if (isTooShort(home, search)) return { choices: [], more: false, mayAdd: false };
     const { baseId, interfaceId, pageId, item, isDraft } = door;
     const answer = await call('searchPageChoices', { params: { baseId, interfaceId, pageId }, body: { fieldId: field.id, search, ...(item === null ? {} : { item }) }, query: isDraft ? { draft: '1' } : {} });
     return { ...answer, choices: answer.choices.map(({ id, name }) => ({ id, name: name || UNNAMED })) };

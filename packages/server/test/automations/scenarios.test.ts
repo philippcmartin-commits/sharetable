@@ -1,4 +1,4 @@
-import type { Id, OutputRecord, RecordEvent, Step } from '@sharetable/shared';
+import type { Id, OutputRecord, RecordEvent, Step } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { eventsAfter, lastSeq, p, t, tables } from '../records/fixture.ts';
 import { create, definition, from, runWorld, say, text, update } from './running.ts';

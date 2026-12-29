@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
+import { Banner, Logo } from '../../looks/LookPictures.tsx';
 import { RichText } from '../../parts/RichText.tsx';
 import { useStore } from '../../state/store.ts';
 import { askedNow } from './asking.ts';
@@ -28,10 +29,13 @@ export function FormFill({ filling, way, isTrial = false, children }: { filling:
   // What had the focus is gone or can't be used, so whoever listens hears what happened.
   useEffect(() => { if (isSent || wrong) page.current?.querySelector<HTMLElement>('[data-news]')?.focus(); }, [isSent, wrong]);
 
+  const card = { ref: page, className: styles['form'], 'data-width': form.look?.width };
+  const pictures = <>{form.look?.banner && <div className={styles['top']}><Banner look={form.look} /></div>}<Logo look={form.look} /></>;
   const head = <h1>{form.title || t('Form')}</h1>;
   if (isSent) {
     return (
-      <div ref={page} className={styles['form']}>
+      <div {...card}>
+        {pictures}
         <div data-news="" tabIndex={-1} role="status" className={styles['thanks']}>{head}{form.thanks ? <RichText text={form.thanks} /> : <p>{t('Thank you. Your answers have arrived.')}</p>}</div>
         {isTrial && <p className={styles['note']}>{t('This was only a look at the form. Nothing was sent.')}</p>}
         {(form.again || isTrial) && <Button onClick={() => { filling.again(); }}>{t('Fill in another one')}</Button>}
@@ -39,7 +43,8 @@ export function FormFill({ filling, way, isTrial = false, children }: { filling:
     );
   }
   return (
-    <div ref={page} className={styles['form']}>
+    <div {...card}>
+      {pictures}
       <header>{head}{form.intro && <RichText text={form.intro} />}</header>
       <form noValidate onSubmit={(event) => { event.preventDefault(); void filling.send(); }}>
         <fieldset disabled={isBusy}>

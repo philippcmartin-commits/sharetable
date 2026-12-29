@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { BaseDescription, Id, ReadCell, TableDescription } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaseDescription, Id, ReadCell, TableDescription } from '@toastable/shared';
 import { CellEditor } from '../fields/CellEditor.tsx';
 import { addressOf } from '../fields/addresses.ts';
 import { isWritable } from '../fields/fieldTypes.ts';
@@ -18,6 +18,7 @@ import { showPart } from '../record/shownPart.ts';
 import { useStore } from '../state/store.ts';
 import { pendingKey } from '../table/Changes.ts';
 import type { Changes } from '../table/Changes.ts';
+import { zoneSign } from '../fields/zones.ts';
 import { fieldSign, whyFixed, whyNoDelete, whyNoNew } from '../syncs/signs.ts';
 import { useAdder } from '../table/adder.ts';
 import { mayDuplicate } from '../table/duplicating.ts';
@@ -97,7 +98,7 @@ export function Grid({ base, table, data, changes, config, isSearched = false, h
   const pressed = ({ place, column }: Spot): boolean => {
     const [record, field] = [data.at(place), columns[column]?.field];
     if (!record || field?.type !== 'button') return false;
-    press(field, record.id);
+    press(field, record);
     return true;
   };
   const { ahead, add, duplicate } = useNewRecords({ table, data, changes, config, columns, block, isEditing: editing !== null, active, letGo, select, stayWith, show, begin });
@@ -204,7 +205,8 @@ export function Grid({ base, table, data, changes, config, isSearched = false, h
           if (active) openMenu(cell, active.place, active.column);
           else if (group) setMenu({ at: cell, label: t('Group'), items: groupMenu({ isClosed: group.line.isClosed, onToggle: () => { toggleGroup(group.key); }, onAdd: addInto(group.line) }) });
         }}>
-        <GridHeader signOf={(id) => fieldSign(table, id)} columns={columns} first={first} last={last} right={right} sorted={new Map(config.sort.map(({ fieldId, direction }) => [fieldId, direction]))}
+        <GridHeader signOf={(id) => fieldSign(table, id)} zoneOf={(field) => zoneSign(field, base)}
+          columns={columns} first={first} last={last} right={right} sorted={new Map(config.sort.map(({ fieldId, direction }) => [fieldId, direction]))}
           allChecked={checked.isAll} onCheckAll={checked.toggleAll}
           actions={{ ...header, onSelect: (column, extend) => { const bottom = lines.step(0, lines.shown); if (bottom >= 0) select({ active: { place: lines.step(-1, 1),
             column }, anchor: { place: bottom, column: extend && selection ? selection.anchor.column : column } }); } }} />

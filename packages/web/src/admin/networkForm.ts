@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Network, NetworkAnswer, NetworkInput } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Network, NetworkAnswer, NetworkInput } from '@toastable/shared';
 
 export interface NetworkForm { kind: Network['kind']; port: string; address: string; /** Empty: on this computer. */ from: string; /** Other programs before that one. */ before: string }
 /** Not the port of this computer, which is always 4300 unless somebody chose another one. */
@@ -32,7 +32,7 @@ export function isSettled({ network, addresses, problem }: NetworkAnswer): boole
 
 export const PROBLEMS: Record<NonNullable<NetworkAnswer['problem']>, string> = {
   portUsed: t('Another program on this computer uses this port. Choose another one.'),
-  notOpened: t('It could not be opened. The file logs/server.log in the data folder says why. ShareTable tries again every minute.'),
+  notOpened: t('It could not be opened. The file logs/server.log in the data folder says why. Toastable tries again every minute.'),
   notValid: t('The certificate isn’t valid today, so no device accepts it. Look at the clock of this computer first. If it is right, make a new certificate.'),
   changed: t('This computer has a new name, which the certificate doesn’t cover. The addresses below still work. For the new name, make a new certificate.'),
 };

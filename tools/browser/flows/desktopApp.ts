@@ -12,14 +12,14 @@ import type { Flow } from '../stage.ts';
 import { guide } from './guidedSetup.ts';
 
 const NODE = process.platform === 'win32' ? 'node.exe' : 'node';
-/** `SHARETABLE_PICTURES=<folder>` keeps pictures of the pages, light and dark, small and large. */
-const PICTURES = process.env['SHARETABLE_PICTURES'];
+/** `TOASTABLE_PICTURES=<folder>` keeps pictures of the pages, light and dark, small and large. */
+const PICTURES = process.env['TOASTABLE_PICTURES'];
 const [EMAIL, OLD, NEW] = ['cleo@example.com', 'nine slow trains at dusk', 'eleven quiet boats at dawn'];
 
 export const desktopApp: Flow = {
-  name: 'the small app shows how ShareTable is and which copies there are, switches the start and the icon, restarts it, and makes a new password', records: 0,
+  name: 'the small app shows how Toastable is and which copies there are, switches the start and the icon, restarts it, and makes a new password', records: 0,
   async run(stage) {
-    const here = mkdtempSync(join(tmpdir(), 'sharetable-app-'));
+    const here = mkdtempSync(join(tmpdir(), 'toastable-app-'));
     const [program, folder, copies] = [join(here, 'program'), join(here, 'try'), join(here, 'Copies')];
     mkdirSync(copies);
     let app: ReturnType<typeof guide> | undefined;
@@ -52,14 +52,14 @@ export const desktopApp: Flow = {
       const state = (): { at: string; phase: string } => JSON.parse(readFileSync(join(folder, 'program', 'state.json'), 'utf8')) as { at: string; phase: string };
 
       await app.open(page);
-      await page.getByRole('link', { name: 'Create a new ShareTable' }).click();
+      await page.getByRole('link', { name: 'Create a new Toastable' }).click();
       await page.getByRole('radio', { name: 'My own, only for me' }).check();
       await page.getByRole('button', { name: 'Go on' }).click();
-      for (const name of ['Start ShareTable when I sign in to this computer', 'Put ShareTable on the desktop']) if (await page.getByRole('checkbox', { name }).count() > 0) assert(await page.getByRole('checkbox', { name }).isChecked());
+      for (const name of ['Start Toastable when I sign in to this computer', 'Put Toastable on the desktop']) if (await page.getByRole('checkbox', { name }).count() > 0) assert(await page.getByRole('checkbox', { name }).isChecked());
       await picture('setup');
       await page.getByLabel('Folder').fill(join(folder, 'My tables'));
       await page.getByRole('button', { name: 'Install' }).click();
-      await title('Opening ShareTable', 90_000);
+      await title('Opening Toastable', 90_000);
       const first = await stage.page();
       await first.goto(await app.tab());
       await first.getByLabel('Your name').fill('Cleo Marsh');
@@ -94,15 +94,15 @@ export const desktopApp: Flow = {
       assert.deepEqual([await start.getAttribute('aria-checked'), state().at], ['false', before], 'What runs goes on');
       await start.click();
       await page.getByText('If you switch this off').waitFor();
-      const icon = page.getByRole('switch', { name: 'ShareTable on the desktop' });
+      const icon = page.getByRole('switch', { name: 'Toastable on the desktop' });
       if (await icon.count() > 0) { await icon.click(); await until(() => icon.getAttribute('aria-checked'), (is) => is === 'false', 'The icon is gone'); }
 
       await page.getByRole('link', { name: 'Copies of your tables' }).click();
       await title('Copies of your tables');
       for (const text of [copies, 'Garden plans', 'taken by hand']) await page.getByText(text).first().waitFor();
       await picture('copies');
-      await page.getByRole('button', { name: 'Open in ShareTable' }).click();
-      await title('Opening ShareTable');
+      await page.getByRole('button', { name: 'Open in Toastable' }).click();
+      await title('Opening Toastable');
       const tab = await stage.page();
       await tab.goto(await app.tab());
       // Whoever wants to change something there has to sign in.
@@ -120,8 +120,8 @@ export const desktopApp: Flow = {
       await go('always-on');
       await picture('always-on');
       await go('troubles');
-      await page.getByRole('button', { name: 'Restart ShareTable' }).click();
-      await title('ShareTable', 90_000);
+      await page.getByRole('button', { name: 'Restart Toastable' }).click();
+      await title('Toastable', 90_000);
       assert.notEqual(state().at, before);
 
       await go('password');
@@ -131,13 +131,13 @@ export const desktopApp: Flow = {
       await picture('password');
       await page.getByLabel('Email address of the account').fill(EMAIL);
       await page.getByRole('button', { name: 'Set a new password' }).click();
-      await title('Opening ShareTable', 90_000);
+      await title('Opening Toastable', 90_000);
       const reset = await stage.page();
       await reset.goto(await app.tab());
       await reset.getByLabel('New password').fill(NEW);
       await reset.getByRole('button', { name: 'Save password' }).click();
       await reset.getByText('Your new password is saved').waitFor();
-      await title('ShareTable is running');
+      await title('Toastable is running');
       await assert.rejects(new Client(url).send('POST', '/session', { email: EMAIL, password: OLD }));
       await new Client(url).send('POST', '/session', { email: EMAIL, password: NEW });
       await reset.close();

@@ -1,13 +1,16 @@
-import type { Id, InterfaceSummary } from '@sharetable/shared';
+import type { Id, InterfaceSummary, PageConfig } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { ApiError } from '../api/ApiError.ts';
 import { live } from './live.ts';
 import { createStore, useStore } from './store.ts';
 
+type PageType = PageConfig['type'];
 interface Interfaces { baseId: Id<'base'> | null; /** null: not known yet. Stays while something newer is fetched. */ data: InterfaceSummary[] | null; error: unknown }
 const store = createStore<Interfaces>({ baseId: null, data: null, error: null });
 /** The interfaces of the open base that this person can open, each with its pages. */
 export const useInterfaces = (): Interfaces => useStore(store);
+/** What kind of page this is, as far as this person has it. */
+export const typeOfPage = (id: Id<'page'>): PageType | undefined => store.get().data?.flatMap(({ pages }) => pages).find((page) => page.id === id)?.type;
 let turn = 0;
 
 export async function loadInterfaces(): Promise<void> {

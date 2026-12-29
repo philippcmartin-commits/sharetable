@@ -1,4 +1,5 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import { placeOf } from '../../fields/moments.ts';
 import type { Answer } from './answers.ts';
 import type { InputProps } from './QuestionInput.tsx';
 import styles from './Question.module.css';
@@ -26,7 +27,7 @@ export function DayInput({ answer, hasTime, timeZone, ids: { id, ...ids }, onWri
         <input {...ids} {...events} id={id} type="date" max="9999-12-31" className={styles['input']} value={answer.day} {...(hasTime ? { 'aria-label': t('Date') } : {})} />
         {hasTime && <input {...ids} {...events} type="time" className={styles['input']} value={answer.time} aria-label={t('Time')} />}
       </div>
-      {isElsewhere && <p className={styles['soft']}>{t('The time in {place} is meant.', { place: timeZone.split('/').at(-1)?.replaceAll('_', ' ') ?? timeZone })}</p>}
+      {isElsewhere && <p className={styles['soft']}>{t('The time in {place} is meant.', { place: placeOf(timeZone) })}</p>}
     </>
   );
 }

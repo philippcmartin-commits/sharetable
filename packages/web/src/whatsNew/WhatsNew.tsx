@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { t } from '@sharetable/shared';
-import type { NewsAnswer, NewsKind, NewsVersion, SessionInfo, UpdatesAnswer } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { NewsAnswer, NewsKind, NewsVersion, SessionInfo, UpdatesAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';
 import { RichText } from '../parts/RichText.tsx';
@@ -24,7 +24,7 @@ export default function WhatsNew({ info }: { info: SessionInfo }) {
       {info.canManageSettings && !info.viewingAs && <NewerHint />}
       {loaded.state === 'loading' && <Loading what={t('Loading what is new')} />}
       {loaded.state === 'failed' && <Failed error={loaded.error} onRetry={loaded.reload} />}
-      {loaded.data?.versions.length === 0 && <Empty title={t('Nothing to read here')}><p>{t('This copy of ShareTable came without a list of its changes.')}</p></Empty>}
+      {loaded.data?.versions.length === 0 && <Empty title={t('Nothing to read here')}><p>{t('This copy of Toastable came without a list of its changes.')}</p></Empty>}
       {loaded.data?.versions.map((one) => <Version key={one.version ?? ''} one={one} installed={loaded.data.installed} withSteps={info.canManageSettings} />)}
     </div>
   );

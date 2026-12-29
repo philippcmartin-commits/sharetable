@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { AutomationSummary, Id } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { AutomationSummary, Id } from '@toastable/shared';
 import { whenText } from '../../parts/When.tsx';
 import { RUN_WORDS } from '../history/runWords.ts';
 

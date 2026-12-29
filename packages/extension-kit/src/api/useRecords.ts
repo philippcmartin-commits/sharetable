@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FRAME_LIMITS } from '@sharetable/shared';
-import type { FrameCondition, FrameQuery, FrameRecord, Group } from '@sharetable/shared';
+import { FRAME_LIMITS } from '@toastable/shared';
+import type { FrameCondition, FrameQuery, FrameRecord, Group } from '@toastable/shared';
 import { surroundings, watch } from '../frame/port.ts';
 import { fieldNamed, tableNamed } from './around.ts';
 

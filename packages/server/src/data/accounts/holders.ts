@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, InstallationPermission } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, InstallationPermission } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 
 /** The little that accounts write to grants themselves. Everything else about them is in `data/access`. */

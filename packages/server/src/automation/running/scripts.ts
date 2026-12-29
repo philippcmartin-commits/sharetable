@@ -1,4 +1,4 @@
-import type { Actor, Id, Step } from '@sharetable/shared';
+import type { Actor, Id, Step } from '@toastable/shared';
 import { StepFailure } from './failures.ts';
 import type { SharedTurns } from './turns.ts';
 

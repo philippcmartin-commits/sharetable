@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { commentAt } from '../../src/data/automations/eventDetails.ts';
 import { office } from '../automationApi/office.ts';
@@ -21,7 +21,7 @@ beforeAll(async () => {
 const NOW = '2026-12-01T10:00:00.000Z';
 const field = (name: string, type = 'text', options: unknown = {}, more: Loose = {}) => ({ id: newId('field'), name, type, options, ...more });
 const table = (name: string, fields: { id: string }[], more: Loose = {}) => ({ id: newId('table'), name, primaryFieldId: fields[0]!.id, fields, views: [], records: 0, ...more });
-const parcel = (tables: object[], more: Loose = {}) => ({ format: 'sharetable-parcel', version: 1, from: { program: 'By hand', id: null, readAt: NOW }, base: { name: 'Moved in', timeZone: 'UTC' }, people: [], tables, automations: [], interfaces: [], left: [], ...more });
+const parcel = (tables: object[], more: Loose = {}) => ({ format: 'toastable-parcel', version: 1, from: { program: 'By hand', id: null, readAt: NOW }, base: { name: 'Moved in', timeZone: 'UTC' }, people: [], tables, automations: [], interfaces: [], left: [], ...more });
 const zip = (one: object | string, lines: Record<string, object[]> = {}) => craft([{ name: 'parcel.json', text: typeof one === 'string' ? one : JSON.stringify(one) }, ...Object.entries(lines).map(([id, some]) => ({ name: `records/${id}.jsonl`, text: some.map((line) => JSON.stringify(line)).join('\n') }))]);
 /** The longest time in which the server did nothing else. */
 async function gapWhile<T>(work: () => Promise<T>): Promise<{ gap: number; value: T }> {

@@ -1,4 +1,4 @@
-import type { Actor, Door, Id, Route, RouteName } from '@sharetable/shared';
+import type { Actor, Door, Id, Route, RouteName } from '@toastable/shared';
 import type { Companion, Ports } from './ports.ts';
 import { aiNow } from './throughAi.ts';
 

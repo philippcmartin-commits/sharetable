@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';

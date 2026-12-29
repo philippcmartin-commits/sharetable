@@ -1,4 +1,5 @@
-export { needOpenLink, openByLink, searchByLink, sendByLink, uploadByLink } from './byLink.ts';
+export { canStandBeside } from './beside.ts';
+export { needOpenLink, openByLink, pictureByLink, searchByLink, sendByLink, uploadByLink } from './byLink.ts';
 export type { FormId } from './find.ts';
 export { closeLinks } from './linkRows.ts';
 export { createLink, listLinks, removeLink, updateLink } from './links.ts';

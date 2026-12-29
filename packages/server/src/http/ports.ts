@@ -1,4 +1,4 @@
-import type { AccessService, Actor, Id } from '@sharetable/shared';
+import type { AccessService, Actor, Id } from '@toastable/shared';
 
 /** What the HTTP layer needs from the parts below it. Given in when the server is built, so tests can replace each one. */
 export interface SignedIn {

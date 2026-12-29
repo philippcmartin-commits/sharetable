@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { AutomationDraft, AutomationView, Id, RunView, Step, Trigger } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AutomationDraft, AutomationView, Id, RunView, Step, Trigger } from '@toastable/shared';
 import { expect } from 'vitest';
 import type { Running, StartOptions } from '../../src/app/start.ts';
 import { waitingBase } from '../../src/data/automations/waiting.ts';

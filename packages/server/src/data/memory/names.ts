@@ -1,5 +1,5 @@
-import { NAMING_TYPES } from '@sharetable/shared';
-import type { Field, Id, StoredRecord } from '@sharetable/shared';
+import { NAMING_TYPES } from '@toastable/shared';
+import type { Field, Id, StoredRecord } from '@toastable/shared';
 import { cellOf } from '../cells/context.ts';
 import type { CellContext } from '../cells/context.ts';
 import { cellText } from '../cells/text.ts';

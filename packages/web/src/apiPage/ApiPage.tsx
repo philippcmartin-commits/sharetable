@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { ScopedPermission, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ScopedPermission, TableDescription } from '@toastable/shared';
 import { addressOf, call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';

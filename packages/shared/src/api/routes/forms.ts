@@ -1,3 +1,4 @@
+import { signedPictureSchema } from '../pictures.ts';
 import type { Permission } from '../../access/permissions.ts';
 import { createFormLinkSchema, formChoicesSchema, formDraftSchema, lookFormSchema, searchChoicesSchema, sendFormSchema, submitFormSchema, updateFormLinkSchema } from '../forms.ts';
 import type { Route } from '../routeTypes.ts';
@@ -31,5 +32,8 @@ export const formRoutes = {
   lookForm: { method: 'POST', path: '/api/v1/forms/open', summary: 'Open a form by link', guard: byLink, body: lookFormSchema },
   sendForm: { method: 'POST', path: '/api/v1/forms/send', takes: 'large', summary: 'Send a form by link', guard: byLink, body: sendFormSchema },
   formChoices: { method: 'POST', path: '/api/v1/forms/choices', summary: 'Records to choose from in a link field of a form by link', guard: byLink, body: formChoicesSchema },
+  formPicture: {
+    method: 'GET', path: '/api/v1/forms/pictures/:formLinkId/:pictureId', summary: 'A picture of the look of a form by link, with an address that the server signed for a few minutes', guard: byLink, query: signedPictureSchema,
+  },
   uploadToForm: { method: 'POST', path: '/api/v1/forms/files/:fieldId', takes: 'file', summary: 'One file for a form by link (multipart, the secret in the header x-form-secret)', guard: byLink },
 } satisfies Record<string, Route>;

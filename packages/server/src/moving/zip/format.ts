@@ -1,4 +1,4 @@
-import type { Said } from '@sharetable/shared';
+import type { Said } from '@toastable/shared';
 import { BrokenParcel } from '../../data/moving/parcel/source.ts';
 
 /** A ZIP file that is damaged, or made to do harm. The message is for whoever sent it. */

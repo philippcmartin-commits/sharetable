@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { LinkMailState } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { LinkMailState } from '@toastable/shared';
 import { mailProblemText } from './EmailProblems.ts';
 import styles from './Users.module.css';
 

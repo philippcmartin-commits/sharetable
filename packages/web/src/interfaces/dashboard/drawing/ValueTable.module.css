@@ -6,4 +6,4 @@
 .table .amount { font-variant-numeric: tabular-nums; text-align: end; }
 .table td.amount { white-space: nowrap; }
 .table .nothing { color: var(--ink-soft); }
-.table button { color: var(--accent); text-align: start; text-decoration: underline; text-underline-offset: 0.15em; }
+.table button { color: var(--accent-text); text-align: start; text-decoration: underline; text-underline-offset: 0.15em; }

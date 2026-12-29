@@ -1,4 +1,4 @@
-import type { FromRunner } from '@sharetable/shared';
+import type { FromRunner } from '@toastable/shared';
 import type { Hiding } from './secrets.ts';
 
 type Level = Extract<FromRunner, { type: 'log' }>['level'];

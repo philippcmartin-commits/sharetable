@@ -1,5 +1,5 @@
-import { READ_ONLY_TYPES, TOKEN_RIGHT_PERMISSIONS } from '@sharetable/shared';
-import type { FieldDescription, TableDescription, TokenRight, TokenView } from '@sharetable/shared';
+import { READ_ONLY_TYPES, TOKEN_RIGHT_PERMISSIONS } from '@toastable/shared';
+import type { FieldDescription, TableDescription, TokenRight, TokenView } from '@toastable/shared';
 
 /** What a token does in a base with all its tables, if it only reads. */
 const READS: ReadonlySet<string> = new Set(['record.read', 'export']);

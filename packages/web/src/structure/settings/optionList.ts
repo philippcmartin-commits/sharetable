@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, SelectOption } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, SelectOption } from '@toastable/shared';
 import { newId } from '../../api/newId.ts';
 import { HUES } from '../../look/hues.ts';
 

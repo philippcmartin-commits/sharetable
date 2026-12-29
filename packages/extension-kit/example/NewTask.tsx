@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Dialog, Input, useCreate } from '@sharetable/extension';
+import { Button, Dialog, Input, useCreate } from '@toastable/extension';
 
 export function NewTask({ onClose }: { onClose: () => void }) {
   const create = useCreate('tasks');

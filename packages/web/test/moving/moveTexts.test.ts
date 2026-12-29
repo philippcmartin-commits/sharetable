@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { MoveKind, MovePhase, MoveProblem } from '@sharetable/shared';
+import type { MoveKind, MovePhase, MoveProblem } from '@toastable/shared';
 import { countText, endText, phaseText, problemText, titleOf } from '../../src/moving/moveTexts.ts';
 
 const KINDS: MoveKind[] = ['snapshot', 'restore', 'import', 'table'];

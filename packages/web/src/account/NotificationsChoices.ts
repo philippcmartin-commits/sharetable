@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { EmailChoice, GeneralLevel, Id, NotificationLevel, NotificationSettings } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { EmailChoice, GeneralLevel, Id, NotificationLevel, NotificationSettings } from '@toastable/shared';
 
 /** The general levels, in the order they are shown. */
 export const GENERAL_LEVELS: readonly (readonly [GeneralLevel, string])[] = [

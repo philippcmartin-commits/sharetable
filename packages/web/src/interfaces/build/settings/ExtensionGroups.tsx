@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ExtensionUse, Id, PageConfig } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ExtensionUse, Id, PageConfig } from '@toastable/shared';
 import { manifestFor, withSetting, withSource } from '../../../extensions/choosing/chosen.ts';
 import type { Source } from '../../../extensions/choosing/chosen.ts';
 import { SettingsOf } from '../../../extensions/choosing/SettingsOf.tsx';

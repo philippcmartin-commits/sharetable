@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { FramePicture, ReadAttachment, ReadCell } from '@sharetable/shared';
+import type { FramePicture, ReadAttachment, ReadCell } from '@toastable/shared';
 import { askPicture, say } from '../frame/port.ts';
 import { fieldNamed } from './around.ts';
 import type { RecordItem } from './useRecords.ts';

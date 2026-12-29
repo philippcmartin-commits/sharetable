@@ -3,18 +3,18 @@ import { isSameCommand, isStillThere } from './system.ts';
 /**
  * Whether the system starts our program by itself. `off`: somebody has switched it off, and it stays so. `damaged`: the system still wants to start it, but what
  * it would start is lost, so putting that back switches nothing on. `missing`: nothing is there, and nobody can tell whether that is damage or a choice, so the person is asked.
- * `foreign`: under our name something else is started, another ShareTable or another program. It is never changed, started or taken away.
+ * `foreign`: under our name something else is started, another Toastable or another program. It is never changed, started or taken away.
  */
 export type Autostart = 'on' | 'off' | 'damaged' | 'missing' | 'foreign';
 
-interface Entry { /** The ShareTable that it starts. null: none, or that can't be read. */ command: string | null; /** It starts something that is no ShareTable. */ isOther: boolean; isEnabled: boolean }
+interface Entry { /** The Toastable that it starts. null: none, or that can't be read. */ command: string | null; /** It starts something that is no Toastable. */ isOther: boolean; isEnabled: boolean }
 /** Tests look at paths of other systems. */
 type IsThere = (command: string) => boolean;
 function judge({ command, isOther, isEnabled }: Entry, ours: string, isWindows: boolean, isThere: IsThere): Autostart {
   if (isOther) return 'foreign';
   if (command === null) return isEnabled ? 'damaged' : 'missing';
   if (isSameCommand(command, ours, isWindows)) return isEnabled ? 'on' : 'off';
-  // What a ShareTable left that is gone is in nobody's way.
+  // What a Toastable left that is gone is in nobody's way.
   return isThere(command) ? 'foreign' : 'missing';
 }
 

@@ -1,4 +1,4 @@
-import type { Network } from '@sharetable/shared';
+import type { Network } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

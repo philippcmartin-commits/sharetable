@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, SyncView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, SyncView } from '@toastable/shared';
 import { Failed, Loading } from '../parts/Loading.tsx';
 import { Button } from '../parts/Button.tsx';
 import { askAbout } from '../shell/asked.ts';

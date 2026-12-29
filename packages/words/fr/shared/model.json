@@ -3,6 +3,7 @@
   "Only an extension on a page can open a page": "Seule une extension sur une page peut ouvrir une page",
   "A table of the extension is chosen twice": "Une table de l’extension est choisie deux fois",
   "{fieldId} is shown, but the extension has no use for it": "{fieldId} est affiché, mais l’extension n’en a pas l’usage",
+  "A button either starts an automation or opens an address": "Un bouton lance une automatisation ou ouvre une adresse, pas les deux",
   "Side \"to\" needs the field that owns the links": "Le côté \"to\" a besoin du champ qui possède les liens",
   "Options need the type with them": "Les options doivent être accompagnées du type",
   "At least one condition is needed": "Il faut au moins une condition",
@@ -13,6 +14,7 @@
   "A field is in the form twice": "Un champ figure deux fois dans le formulaire",
   "A condition can only use fields that come earlier in the form": "Une condition ne peut utiliser que des champs placés avant dans le formulaire",
   "A base takes 20,000 fields, of them 5,000 that are worked out, such as formulas and lookups": "Une base accepte 20 000 champs, dont 5 000 calculés, comme les formules et les recherches",
+  "A colour is written like #1f7a5c": "Une couleur s’écrit comme #1f7a5c",
   "This name contains a character that cannot be shown": "Ce nom contient un caractère qui ne peut pas être affiché",
   "This condition takes no value": "Cette condition ne prend pas de valeur",
   "A value is missing": "Il manque une valeur",
@@ -23,10 +25,13 @@
   "This field has no such condition": "Ce champ n’a pas ce type de condition",
   "A date with a time zone is needed": "Il faut une date avec un fuseau horaire",
   "A field that is not shown cannot be editable": "Un champ qui n’est pas affiché ne peut pas être modifiable",
+  "Only where a page shows records can a condition decide whether a field is shown": "Une condition ne peut décider si un champ est affiché que là où une page affiche des enregistrements",
   "A field is in the list twice": "Un champ figure deux fois dans la liste",
   "{id} is used but not in the list of fields": "{id} est utilisé, mais ne figure pas dans la liste des champs",
   "{id} is seen on the page, so it has to be a field that is shown": "{id} est visible sur la page, ce doit donc être un champ affiché",
+  "A button starts an automation, opens an address or opens a page, and only one of these": "Un bouton lance une automatisation, ouvre une adresse ou ouvre une page, et une seule de ces choses",
   "Counting needs no field, everything else needs one": "Compter ne demande pas de champ, tout le reste en demande un",
   "A pie has one ring, so it cannot be split": "Un graphique circulaire n’a qu’un anneau, il ne peut donc pas être divisé",
-  "At most {count} conditions for all colours together": "{count} conditions au maximum pour toutes les couleurs ensemble"
+  "At most {count} conditions for all colours together": "{count} conditions au maximum pour toutes les couleurs ensemble",
+  "At most {count} conditions for showing fields together": "Au plus {count} conditions au total pour afficher des champs"
 }

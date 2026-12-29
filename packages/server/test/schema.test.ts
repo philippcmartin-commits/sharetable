@@ -5,7 +5,7 @@ describe('database', () => {
   it('creates every table, twice without harm, with working references', () => {
     const db = openDatabase(':memory:');
     migrate(db);
-    expect(db.prepare('PRAGMA user_version').get()).toEqual({ user_version: 22 });
+    expect(db.prepare('PRAGMA user_version').get()).toEqual({ user_version: 25 });
     expect(db.prepare('PRAGMA foreign_key_check').all()).toEqual([]);
     const tables = db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all();
     // A misspelled REFERENCES only shows when something is written, so prepare a delete on every table.

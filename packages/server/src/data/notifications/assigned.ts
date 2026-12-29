@@ -1,4 +1,4 @@
-import type { Cause, Field, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import type { Cause, Field, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import type { RecordChange, Stage } from '../memory/stage.ts';
 import { chosenBy, effective, hears } from './levels.ts';
 import { Audience, tell } from './tell.ts';

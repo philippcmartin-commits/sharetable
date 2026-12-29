@@ -13,7 +13,7 @@ const names = PRIVATE.map((one) => limit(7, Buffer.from(one, 'hex')));
 
 describe('an authority that may be installed', () => {
   it('is one that the server makes, whatever its computer is called', () => {
-    expect(judge(makeAuthority(['studio-pc', 'studio-pc.local', 'localhost'], new Date()).certificate)).toEqual({ names: ['studio-pc', 'studio-pc.local', 'localhost'], name: expect.stringMatching(/^ShareTable on studio-pc \([0-9a-f]{6}\)$/) as string });
+    expect(judge(makeAuthority(['studio-pc', 'studio-pc.local', 'localhost'], new Date()).certificate)).toEqual({ names: ['studio-pc', 'studio-pc.local', 'localhost'], name: expect.stringMatching(/^Toastable on studio-pc \([0-9a-f]{6}\)$/) as string });
     expect(judge(makeAuthority(['studio.local', 'localhost'], new Date()).certificate).names).toEqual(['studio.local', 'localhost']);
   });
   it('can be made by the tool of these tests, so what follows is refused for its own reason', () => { expect(judge(madeByHand().certificate).names).toEqual(['studio-pc.local']); });

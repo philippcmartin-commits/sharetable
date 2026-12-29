@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 
 type Schema = Record<string, any>;
 const FIELD = 'ID like fld…';

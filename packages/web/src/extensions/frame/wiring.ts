@@ -1,6 +1,6 @@
-import { t } from '@sharetable/shared';
-import type { Change, Id } from '@sharetable/shared';
-import type { AppSide } from '@sharetable/extension-kit/host';
+import { t } from '@toastable/shared';
+import type { Change, Id } from '@toastable/shared';
+import type { AppSide } from '@toastable/extension-kit/host';
 import { messageOf } from '../../api/ApiError.ts';
 import { changesOf } from '../../table/openChanges.ts';
 import { wireFiles } from './files/wireFiles.ts';

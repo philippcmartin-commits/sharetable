@@ -1,7 +1,7 @@
 import { useEffect, useId } from 'react';
 import { holdPage } from '../state/leaving.ts';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { names } from '../look/names.ts';
 import { IconButton } from './Button.tsx';
 import { Toasts } from './Toasts.tsx';

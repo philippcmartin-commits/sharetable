@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Field, FieldDefault, Id, StoredCell } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Field, FieldDefault, Id, StoredCell } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { dayOf } from '../../time/zones.ts';
 import { validateCell } from '../cells/validate.ts';

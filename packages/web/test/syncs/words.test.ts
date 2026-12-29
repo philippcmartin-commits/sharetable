@@ -1,10 +1,11 @@
-import type { SyncedTable, SyncReason, SyncView, TableDescription } from '@sharetable/shared';
+import type { SyncedTable, SyncReason, SyncView, TableDescription } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { newsText, withNewsRead } from '../../src/inbox/syncNews.ts';
-import type { SyncNews } from '@sharetable/shared';
+import type { SyncNews } from '@toastable/shared';
 import { isAboutRecord, lastCompared, logText } from '../../src/syncs/logTexts.ts';
 import { helpsToTakeOver, pauseOf } from '../../src/syncs/pauses.ts';
-import { fieldSign, tableSign, takesOptions, whatIsOpen, whyFixed, whyKept, whyNoDelete, whyNoNew } from '../../src/syncs/signs.ts';
+import { fieldSign, tableSign, takesOptions, whyFixed, whyKept, whyNoDelete, whyNoNew } from '../../src/syncs/signs.ts';
+import { whatIsOpen } from '../../src/syncs/whatIsOpen.ts';
 import { eachOnce, progressText, waysText, whoHelps } from '../../src/syncs/words.ts';
 
 const table = (sync?: Partial<SyncedTable>): Pick<TableDescription, 'sync'> => (sync

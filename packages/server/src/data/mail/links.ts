@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, LinkMailKind, LinkMailState } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, LinkMailKind, LinkMailState } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { restorePause } from '../backups/installation.ts';
 import { prepared } from '../memory/statements.ts';

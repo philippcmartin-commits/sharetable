@@ -5,16 +5,17 @@ import { pathToFileURL } from 'node:url';
 import type { Place } from './place.ts';
 import { Refusal } from './refusal.ts';
 
-export const DATABASE = 'sharetable.db';
+export const DATABASE = 'toastable.db';
+/** Until 0.6.0. The server gives them the new name when it starts. */ export const FORMER = 'sharetable.db';
 export const WAITING = `${DATABASE}-wal`;
-/** Where copies lie that ShareTable makes before it changes something. */
+/** Where copies lie that Toastable makes before it changes something. */
 export const COPIES = 'before-update';
 /** Written last, so a copy that was cut off is never taken for a whole one. */
 export const COMPLETE = 'complete';
 
 /** `empty`: a file without anything in it. `damaged`: no database, half of one, or that of another program. `closed`: it is there, but just now nobody can read it. */
 type Tables = 'missing' | 'empty' | 'damaged' | 'ours' | 'closed';
-/** What a ShareTable of any version has. */
+/** What a Toastable of any version has. */
 const OURS = ['settings', 'setup', 'users'];
 /** SQLite says so if the content is wrong. Everything else is about the disk, the rights or another program. */
 const [CORRUPT, NOT_A_DATABASE] = [11, 26];
@@ -22,7 +23,7 @@ const BUSY_MS = 2000;
 
 /** Only reads, also while a server works with it or after one was cut off. The database and what waits beside it stay as they are, byte for byte. */
 export function lookAtTables(folder: string): Tables {
-  const file = join(folder, DATABASE);
+  const file = join(folder, existsSync(join(folder, FORMER)) && !existsSync(join(folder, DATABASE)) ? FORMER : DATABASE);
   let db: DatabaseSync | undefined;
   try {
     const size = sizeOf(file);
@@ -32,7 +33,7 @@ export function lookAtTables(folder: string): Tables {
     const address = pathToFileURL(file);
     // The index beside it is only made or changed if there is no other way to see what waits: a server that runs has made it already.
     if (sizeOf(`${file}-shm`) !== null) address.search = 'readonly_shm=1';
-    else if (!sizeOf(join(folder, WAITING))) address.search = 'immutable=1';
+    else if (!sizeOf(`${file}-wal`)) address.search = 'immutable=1';
     db = new DatabaseSync(address, { readOnly: true, timeout: BUSY_MS });
     const names = new Set(db.prepare('SELECT name FROM sqlite_schema WHERE type = \'table\'').all().map(({ name }) => name));
     return names.size === 0 ? 'empty' : OURS.every((name) => names.has(name)) ? 'ours' : 'damaged';
@@ -45,13 +46,13 @@ export function lookAtTables(folder: string): Tables {
 function sizeOf(file: string): number | null {
   try { return statSync(file).size; } catch (error) { if (['ENOENT', 'ENOTDIR'].includes((error as { code?: string }).code ?? '')) return null; throw error; }
 }
-/** Tables of a ShareTable that was here before. Also if nobody can read them just now. */
+/** Tables of a Toastable that was here before. Also if nobody can read them just now. */
 export const hasTables = (folder: string): boolean => ['ours', 'closed'].includes(lookAtTables(folder));
 
 export const isWholeCopy = (data: string, name: string): boolean => existsSync(join(data, COPIES, name, COMPLETE)) && hasTables(join(data, COPIES, name));
 /** What a folder of backups has in it (`packages/server/src/backup/names.ts`). */
-const BACKUP = /^sharetable-[a-f0-9]{16}$/;
-/** `real`: the folder that it was probably made of. A copy that somebody has taken elsewhere is theirs. null: nothing that ShareTable made itself as a copy. */
+const BACKUP = /^(?:toastable|sharetable)-[a-f0-9]{16}$/;
+/** `real`: the folder that it was probably made of. A copy that somebody has taken elsewhere is theirs. null: nothing that Toastable made itself as a copy. */
 export function ownCopy(folder: string): { real: string | null } | null {
   if (existsSync(folder) && statSync(folder).isDirectory() && readdirSync(folder).some((name) => BACKUP.test(name))) return { real: null };
   for (let [inner, above] = [folder, dirname(folder)]; inner !== above; [inner, above] = [above, dirname(above)]) {
@@ -71,7 +72,7 @@ export type Lack = 'missing' | 'damaged';
 export function lostTables(data: string, lack: Lack): Refusal {
   const [why, what] = lack === 'missing' ? ['tablesMissing', `There are no tables in ${data} any more. If they are on a disk that isn't connected, connect it and start again.`] as const
     : ['tablesDamaged', `The file ${DATABASE} in ${data} is damaged or empty.`] as const;
-  return new Refusal(why, `${what} ShareTable wasn't started, because it would show empty tables. Nothing was changed.
+  return new Refusal(why, `${what} Toastable wasn't started, because it would show empty tables. Nothing was changed.
   They are in another folder:  start --data <folder>
   Bring back a backup:         restore --from <folder with the backups>
   Begin with empty tables:     start --data <new folder> --empty`);

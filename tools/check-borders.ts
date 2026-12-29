@@ -14,7 +14,7 @@ const HIDDEN_LOADING = new Set(['createRequire', 'getBuiltinModule', 'binding', 
 const ROOT_FILE = 'packages/server/src/app/dataFolder.ts';
 /** Only a lock on a file. The setup program needs the same one, so that it never touches the data of a running server. */
 const LOCK = `${DB}lock.ts`;
-/** Only looks, without writing, whether a file has the tables of a ShareTable. The setup has to know that before a server may start. Its tests make such files. */
+/** Only looks, without writing, whether a file has the tables of a Toastable. The setup has to know that before a server may start. Its tests make such files. */
 const LOOKS_AT_TABLES = ['packages/setup/src/tables.ts', 'packages/setup/test/'];
 
 export function bordersBroken(path: string, source: string): string[] {
@@ -64,13 +64,13 @@ export function bordersBroken(path: string, source: string): string[] {
       say(`uses the database directly (${target}). Go through src/data with an Actor.`);
     }
     const leavesPackage = resolved.startsWith('packages/') && !resolved.startsWith('packages/shared/');
-    if (path.startsWith('packages/shared/src/') && (target.startsWith('node:') || target.startsWith('@sharetable/') || leavesPackage)) {
+    if (path.startsWith('packages/shared/src/') && (target.startsWith('node:') || target.startsWith('@toastable/') || leavesPackage)) {
       say(`shared must not depend on Node or another package (${target})`);
     }
-    if (path.startsWith('packages/web/') && (resolved.startsWith('packages/server') || target.startsWith('@sharetable/server'))) say(`the browser app imports server code (${target})`);
+    if (path.startsWith('packages/web/') && (resolved.startsWith('packages/server') || target.startsWith('@toastable/server'))) say(`the browser app imports server code (${target})`);
     // The reference is plain data. Everything else of the runner belongs to the server.
-    if (path.startsWith('packages/web/') && /^(packages|@sharetable)\/script-runner(?!\/reference$)/.test(resolved)) say(`the browser app imports the script runner (${target})`);
-    if (path.startsWith('packages/script-runner/') && (resolved.startsWith('packages/server') || target.startsWith('@sharetable/server'))) say(`the script runner imports server code (${target})`);
+    if (path.startsWith('packages/web/') && /^(packages|@toastable)\/script-runner(?!\/reference$)/.test(resolved)) say(`the browser app imports the script runner (${target})`);
+    if (path.startsWith('packages/script-runner/') && (resolved.startsWith('packages/server') || target.startsWith('@toastable/server'))) say(`the script runner imports server code (${target})`);
     const to = serverFolder(resolved);
     if (from.rank >= 0 && to.rank >= 0 && to.rank < from.rank) say(`${from.name} must not import from ${to.name}`);
   }

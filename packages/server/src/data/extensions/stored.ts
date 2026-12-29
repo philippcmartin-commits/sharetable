@@ -1,5 +1,5 @@
-import { AppError, extensionManifestSchema } from '@sharetable/shared';
-import type { ExtensionFiles, ExtensionManifest, ExtensionUse, Id } from '@sharetable/shared';
+import { AppError, extensionManifestSchema } from '@toastable/shared';
+import type { ExtensionFiles, ExtensionManifest, ExtensionUse, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';

@@ -1,4 +1,4 @@
-import type { Actor, Cause, Door, Id, RunSettings } from '@sharetable/shared';
+import type { Actor, Cause, Door, Id, RunSettings } from '@toastable/shared';
 import { apart, dropQueued, endRun, nextRun, putBackRunning, startRun, waitingAutomations } from '../../data/automations/progress.ts';
 import type { Gate } from '../../data/gate.ts';
 import { sendsNothing } from './mailStep.ts';

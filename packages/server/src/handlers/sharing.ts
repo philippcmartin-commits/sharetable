@@ -1,4 +1,4 @@
-import type { BodyOf, Id, SharingRouteName, ViewingPlan } from '@sharetable/shared';
+import type { BodyOf, Id, SharingRouteName, ViewingPlan } from '@toastable/shared';
 import { readSharing, shareInterface, startPreview } from '../accounts/index.ts';
 import type { Accounts } from '../accounts/index.ts';
 import type { HandlerInput, Handlers } from '../http/server.ts';

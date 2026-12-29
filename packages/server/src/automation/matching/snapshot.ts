@@ -1,4 +1,4 @@
-import type { Id, ReadCell, TriggerData } from '@sharetable/shared';
+import type { Id, ReadCell, TriggerData } from '@toastable/shared';
 import { actingUser, commentAt } from '../../data/automations/eventDetails.ts';
 import type { WaitingEvent } from '../../data/automations/waiting.ts';
 import { readCell } from '../../data/cells/read.ts';

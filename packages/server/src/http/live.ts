@@ -1,7 +1,7 @@
 import websocket from '@fastify/websocket';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { AppError, LIVE_CLOSE, LIVE_LIMITS, LIVE_PATH } from '@sharetable/shared';
-import type { Route } from '@sharetable/shared';
+import { AppError, LIVE_CLOSE, LIVE_LIMITS, LIVE_PATH } from '@toastable/shared';
+import type { Route } from '@toastable/shared';
 import type { LiveSocket } from '../live/connection.ts';
 import type { Live } from '../live/live.ts';
 import { limitsFor } from './limits.ts';

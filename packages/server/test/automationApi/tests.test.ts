@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Step, Trigger } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Step, Trigger } from '@toastable/shared';
 import { create, from, item, say, step } from '../automations/running.ts';
 import { office, refused } from './office.ts';
 import type { Office } from './office.ts';

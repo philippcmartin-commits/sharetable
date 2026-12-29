@@ -3,6 +3,7 @@ import type { Field } from '../model/fields.ts';
 import { cellText, mayContain } from './cellText.ts';
 import { itemsOf, lookOf } from './cells.ts';
 import type { CellContext } from './cells.ts';
+import { zoneOf } from './zones.ts';
 import { clockIn, dayIn, moneyIn, numberIn, shareIn } from './written.ts';
 
 type DateFormat = Extract<Field, { type: 'date' }>['options']['format'];
@@ -22,8 +23,8 @@ export function writerOf(shown: Field, place: string, context: Pick<CellContext,
     case 'percent': return number((value) => shareIn(place, numberIn(place, Number((value * 100).toPrecision(15)), shown.options.precision)));
     case 'count': case 'autonumber': return number((value) => numberIn(place, value, 0));
     case 'date': return date(shown.options.format);
-    case 'dateTime': return date(shown.options.format, shown.options.timeZone ?? context.timeZone, shown.options);
-    case 'createdTime': case 'modifiedTime': return date('local', context.timeZone, shown.options.withTime ? { hour12: false } : undefined);
+    case 'dateTime': return date(shown.options.format, zoneOf(shown, context), shown.options);
+    case 'createdTime': case 'modifiedTime': return date('local', zoneOf(shown, context), shown.options.withTime ? { hour12: false } : undefined);
     case 'formula': case 'rollup':
       if (shown.options.result === 'number') return number((value) => numberIn(place, value, 0, 10));
       return shown.options.result === 'date' ? date('local') : shown.options.result === 'dateTime' ? date('local', shown.options.timeZone, { hour12: false }) : null;

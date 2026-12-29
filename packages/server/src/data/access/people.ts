@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { CHOSEN_TABLES, chosenTables } from '../accounts/chosenTables.ts';
 import type { Row, Statements } from './statements.ts';
 import type { AccessToken, RoleRef, UserStatus } from './rows.ts';

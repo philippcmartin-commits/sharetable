@@ -1,4 +1,4 @@
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 import { isObject } from '../messages.ts';
 
 type Config = Record<string, unknown>;

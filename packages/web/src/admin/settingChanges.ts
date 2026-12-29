@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { Settings } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { Settings } from '@toastable/shared';
 import { SETTING_GROUPS, SETTING_TEXTS } from './settingTexts.ts';
 
 /** What stands in the form, as text. Only settings that somebody touched are in it. */

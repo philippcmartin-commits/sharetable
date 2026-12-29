@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, InterfaceSummary, PageSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, InterfaceSummary, PageSummary } from '@toastable/shared';
 import type { MenuItem } from '../../../parts/Menu.tsx';
 import { tell } from '../../../parts/Toasts.tsx';
 import { askPage } from '../../askPage.ts';

@@ -1,14 +1,15 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { BACKUP_FILE_NAME, timeOfCopy } from '@sharetable/shared';
+import { BACKUP_FILE_NAME, timeOfCopy } from '@toastable/shared';
 
 /*
  * What lies in a folder that somebody has chosen:
- *   sharetable-<installation>/  copies/<time>-<random>/  list, database, key
+ *   toastable-<installation>/  copies/<time>-<random>/  list, database, key
  *                               files/<two signs>/       every file once, shared by all copies
  * Only what has one of these names is ever changed or removed. Nothing here says what a file is or was called.
  */
-export const placeOfInstallation = (name: string): string => `sharetable-${name}`;
-const INSTALLATION = /^sharetable-([a-f0-9]{16})$/;
+export const placeOfInstallation = (name: string): string => `toastable-${name}`;
+/** What it was called before 0.6.0. Whoever has one goes on in it. */ export const formerPlaceOf = (name: string): string => `sharetable-${name}`;
+const INSTALLATION = /^(?:toastable|sharetable)-([a-f0-9]{16})$/;
 export const installationOf = (folder: string): string | null => INSTALLATION.exec(folder)?.[1] ?? null;
 export const [COPIES, FILES, LOCK, NOTE] = ['copies', 'files', 'lock', 'READ ME.txt'] as const;
 export const [LIST, DATABASE, KEY] = ['list', 'database', 'key'] as const;

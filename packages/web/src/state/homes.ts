@@ -1,4 +1,4 @@
-import type { BaseDescription, FieldDescription, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, TableDescription } from '@toastable/shared';
 
 /** Where a field on the screen belongs: the base, or what a page of an interface shows of it (`../api/door.ts`). */
 export interface Home { base: BaseDescription; table: TableDescription }

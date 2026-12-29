@@ -1,9 +1,9 @@
-import types from '@sharetable/extension-kit/extension.d.ts?raw';
+import types from '@toastable/extension-kit/extension.d.ts?raw';
 import guide from '../../../../../../docs/extensions.md?raw';
-import type { ExtensionFiles } from '@sharetable/shared';
+import type { ExtensionFiles } from '@toastable/shared';
 
 // Everything in this file is for a program and stays in English: no text.
-const HOW = `You write an extension for ShareTable, a table database. Below are the guide, the types of everything that can be imported, and the files as they are now.
+const HOW = `You write an extension for Toastable, a table database. Below are the guide, the types of everything that can be imported, and the files as they are now.
 
 Answer like this, so that the answer can be put in as it is:
 - Every file that is new or changed, whole and not only the changed part. Nothing may be left out with words such as "the rest stays the same".

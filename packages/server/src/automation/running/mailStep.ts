@@ -1,4 +1,4 @@
-import type { Id, Step } from '@sharetable/shared';
+import type { Id, Step } from '@toastable/shared';
 import { isByStranger } from '../../data/automations/sent.ts';
 import { storedMailServer } from '../../data/mail/server.ts';
 import { queueStepMail, shownReceiver } from '../../data/mail/stepMails.ts';
@@ -59,7 +59,8 @@ export function sendEmail(step: Extract<Step, { type: 'sendEmail' }>, doing: Doi
     to, cc, replyTo, letter: { senderName: run.automationName, subject, body },
   }, () => { doing.save(output); });
   if (over) {
-    const most = over.per === 'hour' ? `This automation may send ${over.limit} emails in an hour` : over.byStranger ? `Answers to forms with a link may cause ${over.limit} emails in a day, which is half of what all automations may send`
+    const most = over.per === 'hour' ? `This automation may send ${over.limit} emails in an hour`
+      : over.byStranger ? `What people without an account send by link may cause ${over.limit} emails in a day, which is half of what all automations may send`
       : `All automations together may send ${over.limit} emails in a day`;
     throw new StepFailure(`${most}, and this one would be more. Somebody who manages the settings can change that.`);
   }

@@ -1,4 +1,4 @@
-import type { DependencyItem, DependencyKind, Id } from '@sharetable/shared';
+import type { DependencyItem, DependencyKind, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import type { RecordStore } from '../records/store.ts';

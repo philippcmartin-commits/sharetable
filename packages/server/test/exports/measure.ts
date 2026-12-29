@@ -5,8 +5,8 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { FilterGroup, Id, TableAccess } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FilterGroup, Id, TableAccess } from '@toastable/shared';
 import { Exports } from '../../src/data/exports/exports.ts';
 import { FileFolder } from '../../src/data/files/folder.ts';
 import { StorageUse } from '../../src/data/files/storage.ts';
@@ -20,7 +20,7 @@ const [ada, base, workspace, big, clients] = [newId('user'), newId('base'), newI
 const many = (length: number): Id<'field'>[] => Array.from({ length }, () => newId('field'));
 const [texts, numbers, selects, [client = 'fldX', city = 'fldX', clientName = 'fldX', clientCity = 'fldX']] = [many(14), many(12), many(2), many(4)];
 const choices = Array.from({ length: 8 }, (_, index) => ({ id: newId('option'), name: `Option ${index}`, color: 'blue' }));
-const root = mkdtempSync(join(tmpdir(), 'sharetable-measure-'));
+const root = mkdtempSync(join(tmpdir(), 'toastable-measure-'));
 const db = openDatabase(join(root, 'data.db'));
 let state = 7;
 const random = (max: number): number => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return Math.floor((state / 2 ** 32) * max); };

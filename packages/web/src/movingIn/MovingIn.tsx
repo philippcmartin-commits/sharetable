@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, MoveState, WorkspaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, MoveState, WorkspaceSummary } from '@toastable/shared';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';
 import { WorkspaceMoves } from '../moving/MoveProgress.tsx';
 import { findMoves, follow } from '../moving/moves.ts';

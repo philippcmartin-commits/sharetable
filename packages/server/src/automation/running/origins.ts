@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { AutomationDefinition, Expression, Id, Step } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { AutomationDefinition, Expression, Id, Step } from '@toastable/shared';
 import type { Origin } from '../../data/notifications/messageParts.ts';
 import { evaluate } from './values.ts';
 import type { Scope } from './values.ts';

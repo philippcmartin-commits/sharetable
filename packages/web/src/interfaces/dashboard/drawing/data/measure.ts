@@ -1,5 +1,5 @@
-import { locale, speech, t } from '@sharetable/shared';
-import type { DashboardItem, FieldDescription, Id, TableDescription } from '@sharetable/shared';
+import { locale, speech, t } from '@toastable/shared';
+import type { DashboardItem, FieldDescription, Id, TableDescription } from '@toastable/shared';
 import { textOf } from '../../../../fields/format.ts';
 import { withPercent, withSymbol } from '../../../../fields/numerals.ts';
 import { isNumeric, lookOf } from '../../../../fields/look.ts';

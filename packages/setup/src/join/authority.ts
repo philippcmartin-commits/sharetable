@@ -31,8 +31,8 @@ for (const [network, prefix] of [['fc00::', 7], ['fe80::', 10], ['::1', 128]] as
  * Throws with the reason, which is for a log and not for people.
  */
 export function judgeAuthority(certificate: X509Certificate, now: Date, ownNetworks: readonly string[]): Judged {
-  const name = /^CN=(ShareTable on [a-z0-9.-]{1,40} \([0-9a-f]{6}\))$/.exec(certificate.subject)?.[1];
-  if (!name || certificate.issuer !== certificate.subject || !certificate.verify(certificate.publicKey)) throw new Error('Not the certificate of an authority of ShareTable');
+  const name = /^CN=(Toastable on [a-z0-9.-]{1,40} \([0-9a-f]{6}\))$/.exec(certificate.subject)?.[1];
+  if (!name || certificate.issuer !== certificate.subject || !certificate.verify(certificate.publicKey)) throw new Error('Not the certificate of an authority of Toastable');
   if (certificate.publicKey.asymmetricKeyType !== 'ec' || certificate.publicKey.asymmetricKeyDetails?.namedCurve !== 'prime256v1') throw new Error('A key of another kind');
   if (now < certificate.validFromDate || now > certificate.validToDate) throw new Error('Not valid today');
   const extensions = extensionsOf(certificate.raw);

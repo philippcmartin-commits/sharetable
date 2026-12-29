@@ -16,6 +16,7 @@ A parcel becomes a new base. Start at `unpack.ts`, which has the order of the st
 | `comments.ts` | The comments of one record |
 | `files.ts` | Copies files, checks size and checksum, asks for room |
 | `links.ts` | Second pass: links |
+| `pictures.ts` | Pictures of looks, before everything that names one |
 | `gate.ts` | The `Gate` for a base on which nobody has a role yet |
 | `views.ts` | Views |
 | `automations.ts` | Automations and the buttons that start them |

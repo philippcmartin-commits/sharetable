@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { messageOf } from '../../api/ApiError.ts';
 import { Button } from '../../parts/Button.tsx';
 import { tell } from '../../parts/Toasts.tsx';

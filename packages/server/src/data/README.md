@@ -9,6 +9,7 @@ The one gate to all content. Only this folder and `db` touch the database. Every
 | `calculation` | Computed fields: order, values, recalculation |
 | `files` | Attachments and exports on the disk |
 | `attachments` | Files in cells: upload, download, cleaning up |
+| `looks` | Pictures for the look of bases, interfaces and forms |
 | `exports` | CSV exports: writing, handing out, cleaning up |
 | `comments` | Comments and reactions |
 | `notifications` | Who is told what, the inbox, levels and following |

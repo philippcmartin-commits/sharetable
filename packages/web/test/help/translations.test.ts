@@ -1,10 +1,10 @@
-import type { Words } from '@sharetable/shared';
-import de from '@sharetable/words/web/de';
-import fr from '@sharetable/words/web/fr';
+import type { Words } from '@toastable/shared';
+import de from '@toastable/words/web/de';
+import fr from '@toastable/words/web/fr';
 import { describe, expect, it } from 'vitest';
 import { bodyOf, loadTexts, searchTopics, TOPICS } from '../../src/help/topics.ts';
 import type { HelpTexts } from '../../src/help/topics.ts';
-import { blocksOf } from '@sharetable/shared';
+import { blocksOf } from '@toastable/shared';
 
 const ENGLISH = await loadTexts('en');
 const bare = (text: string): string => text.replace(/\|[a-z ]+$/, '');
@@ -23,7 +23,7 @@ const KEYS: Readonly<Record<string, readonly [german: string, french: string]>> 
 /** Bold because it matters, and nowhere on the screen. */
 const EMPHASIS: ReadonlySet<string> = new Set([
   'bases', 'workspaces', 'tables', 'record', 'field', 'views', 'filter', 'snapshot', 'backup', 'source', 'copy', 'every', 'dashboard', '@',
-  'comes along', 'links', 'stays with the original', 'airtable', 'baserow', 'zip file of sharetable',
+  'comes along', 'links', 'stays with the original', 'airtable', 'baserow', 'zip file of toastable',
 ]);
 const boldIn = (text: string): string[] => [...text.matchAll(/\*\*([^*\n]+)\*\*/g)].map(([, bold]) => (bold ?? '').replace(/\s?:$/, ''));
 const codeIn = (text: string): string[] => [...text.matchAll(/`([^`\n]+)`/g)].map(([, code]) => code ?? '').sort();

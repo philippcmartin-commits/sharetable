@@ -25,7 +25,7 @@
   "Connect a provider first. Without one nobody could sign in.": "Verbinde zuerst einen Anbieter. Ohne ihn könnte sich niemand anmelden.",
   "Somebody who manages the settings needs a password, for the day when the provider doesn’t work.": "Mindestens eine Person, die die Einstellungen verwaltet, braucht ein Passwort, für den Tag, an dem der Anbieter ausfällt.",
   "Somebody who manages people is not connected with a provider yet, and would have no way in any more.": "Jemand, der Personen verwaltet, ist noch mit keinem Anbieter verbunden und käme nicht mehr herein.",
-  "Signing in with a provider only works at {address}. Open ShareTable there.": "Die Anmeldung über einen Anbieter geht nur unter {address}. Öffne ShareTable dort.",
+  "Signing in with a provider only works at {address}. Open Toastable there.": "Die Anmeldung über einen Anbieter geht nur unter {address}. Öffne Toastable dort.",
   "{provider} can’t be reached now, or it is not set up rightly here. Try again later, or ask an admin.": "{provider} ist gerade nicht erreichbar oder hier nicht richtig eingerichtet. Versuch es später noch einmal, oder frag einen Admin.",
   "This is your only way in. Connect another account first, or set a password.": "Das ist dein einziger Weg herein. Verbinde zuerst ein anderes Konto, oder leg ein Passwort fest."
 }

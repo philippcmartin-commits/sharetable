@@ -1,6 +1,7 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { dayText } from '../../fields/format.ts';
+import { nowText } from '../../fields/zones.ts';
 import { Select } from '../../parts/Select.tsx';
 import type { OptionsOf } from '../field/fieldDraft.ts';
 import { Setting } from './Setting.tsx';
@@ -18,11 +19,14 @@ export const Clock = ({ hour12, onChange }: { hour12: boolean; onChange: (hour12
   <Setting label={t('Time is shown')}><Select label={t('Time is shown')} value={hour12 ? '12' : '24'} options={[['24', t('24 hours: 14:30')], ['12', t('12 hours: 2:30pm')]]}
     onChange={(hours) => { onChange(hours === '12'); }} /></Setting>
 );
+/** Which zone counts, in words, and what clocks show there now. */
+export const ZoneSetting = ({ base, value, onChange }: { base: BaseDescription; value: string | null; onChange: (zone: string | null) => void }) => (
+  <Setting label={t('Time zone')} plain hint={`${t('Everyone sees the time in this zone, wherever they are.')} ${nowText(value ?? base.timeZone)}`}><TimeZonePicker value={value} ofBase={base.timeZone} onChange={onChange} /></Setting>
+);
 export const DateTimeSettings = ({ base, options, onChange }: { base: BaseDescription; options: OptionsOf<'dateTime'>; onChange: (options: OptionsOf<'dateTime'>) => void }) => (
   <>
     <DateFormat value={options.format} onChange={(format) => { onChange({ ...options, format }); }} />
     <Clock hour12={options.hour12} onChange={(hour12) => { onChange({ ...options, hour12 }); }} />
-    <Setting label={t('Time zone')} plain hint={t('Everyone sees the time in this zone, wherever they are.')}><TimeZonePicker value={options.timeZone} ofBase={base.timeZone}
-      onChange={(timeZone) => { onChange({ ...options, timeZone }); }} /></Setting>
+    <ZoneSetting base={base} value={options.timeZone} onChange={(timeZone) => { onChange({ ...options, timeZone }); }} />
   </>
 );

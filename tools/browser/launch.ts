@@ -22,7 +22,7 @@ export const fromFolder = (program: string): Launch => async (data, wanted = 0) 
   const port = wanted || await freePort();
   const keyFile = `${data}.key`;
   writeFileSync(keyFile, randomBytes(32).toString('base64'));
-  const child = spawn(process.execPath, [join(program, 'server.js'), 'start', '--data', data, '--port', String(port)], { env: { ...process.env, SHARETABLE_KEY_FILE: keyFile }, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+  const child = spawn(process.execPath, [join(program, 'server.js'), 'start', '--data', data, '--port', String(port)], { env: { ...process.env, TOASTABLE_KEY_FILE: keyFile }, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
   const ended = once(child, 'exit');
   // Also if whoever started it ends in the middle.
   process.once('exit', () => { child.kill(); });

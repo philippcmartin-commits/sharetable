@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { expect, it } from 'vitest';
-import type { FormRouteName } from '@sharetable/shared';
+import type { FormRouteName } from '@toastable/shared';
 import { MARK, newSite, upload } from './cast.ts';
 import type { Site, Things } from './cast.ts';
 import { everyRoute, inBase, inTable, open } from './matrix.ts';
@@ -30,6 +30,7 @@ const cases: Record<FormRouteName, Case> = {
   sendForm: byLink(async (t, _actor, _send, site) => ['/forms/send', { ...answer(t), secret: t.formSecret, startedAt: await opened(t, site) }]),
   formChoices: byLink(async (t, _actor, _send, site) => ['/forms/choices', { secret: t.formSecret, fieldId: t.linkField, search: 'open', startedAt: await opened(t, site) }]),
   // Its secret stands in a header, which is tried in test/forms.
+  formPicture: byLink(async (t, _actor, send) => [String((await send('stranger', 'POST', '/forms/open', { secret: t.formSecret })).body.look.logo).replace('/api/v1', '')]),
   uploadToForm: byLink((t) => [`/forms/files/${t.filesField}`, upload()], 'notFound'),
 };
 everyRoute(cases);

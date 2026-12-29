@@ -20,6 +20,9 @@ import { accessNews } from './0019-access-news.ts';
 import { syncNames } from './0020-sync-names.ts';
 import { viewLinks } from './0021-view-links.ts';
 import { sharing } from './0022-sharing.ts';
+import { looks } from './0023-looks.ts';
+import { changingByLink } from './0024-changing-by-link.ts';
+import { timeZones } from './0025-time-zones.ts';
 
 export interface Migration { version: number; name: string; sql: string }
 
@@ -47,4 +50,7 @@ export const migrations: readonly Migration[] = [
   { version: 20, name: 'syncNames', sql: syncNames },
   { version: 21, name: 'viewLinks', sql: viewLinks },
   { version: 22, name: 'sharing', sql: sharing },
+  { version: 23, name: 'looks', sql: looks },
+  { version: 24, name: 'changingByLink', sql: changingByLink },
+  { version: 25, name: 'timeZones', sql: timeZones },
 ];

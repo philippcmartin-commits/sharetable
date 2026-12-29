@@ -4,6 +4,7 @@ One record with everything about it, beside its view. The address of the page ha
 
 - `RecordPanel.tsx` the frame: name, previous and next, tabs or two columns, keys. Loaded when the first record is opened.
 - `RecordFields.tsx` all fields in the order of the view, the hidden ones below.
+- `showing.ts` which fields a condition hides for a record, by the values on the screen (decision 036). `useHidden.ts` the same for the open record, with what is being typed; in a base it asks the server about conditions with a field that the person can't see.
 - `FieldValue.tsx` one field: its editor, or the value if it can't be changed. A text that couldn't be saved stays in it, with "try again".
 - `useKeptRecord.ts` leaves a record on the screen that goes away while somebody writes in it.
 - `HistoryList.tsx` what changed, when and by whom, and bringing back a value; `historyTexts.ts` the words for it.

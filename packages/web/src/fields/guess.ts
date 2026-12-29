@@ -1,5 +1,5 @@
 
-import type { FieldDescription, ReadCell } from '@sharetable/shared';
+import type { FieldDescription, ReadCell } from '@toastable/shared';
 import { guessedOption, idOfNew, isNew } from './newItems.ts';
 
 const withName = (value: unknown): value is { id: string; name: string } => typeof value === 'object' && value !== null && 'id' in value && 'name' in value;

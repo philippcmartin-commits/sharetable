@@ -8,14 +8,14 @@ import { join, resolve } from 'node:path';
 import { freePort } from '../browser/launch.ts';
 
 /**
- * Tries the file that people double-click: `node tools/build/trySetup.ts dist/ShareTable-Setup.exe`. Answers the questions of its pages without a browser, asks the
- * ShareTable that it made, damages it, lets the file repair it, and looks whether it cleans up. All of it happens in one folder for temporary files, as a rehearsal: no window opens, and nothing of the
+ * Tries the file that people double-click: `node tools/build/trySetup.ts dist/Toastable-Setup.exe`. Answers the questions of its pages without a browser, asks the
+ * Toastable that it made, damages it, lets the file repair it, and looks whether it cleans up. All of it happens in one folder for temporary files, as a rehearsal: no window opens, and nothing of the
  * computer is changed.
  */
 const [given] = process.argv.slice(2);
 if (given === undefined) throw new Error('Say which file: node tools/build/trySetup.ts <file>');
 const file = resolve(given);
-const here = mkdtempSync(join(tmpdir(), 'sharetable-try-'));
+const here = mkdtempSync(join(tmpdir(), 'toastable-try-'));
 const [temp, folder, image] = ['temp', 'try', 'image'].map((name) => join(here, name)) as [string, string, string];
 const program = join(folder, 'program');
 const wait = (ms: number): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
@@ -28,7 +28,7 @@ mkdirSync(temp);
 if (isMac) execFileSync('/usr/bin/hdiutil', ['attach', file, '-nobrowse', '-readonly', '-mountpoint', image], { stdio: 'inherit' });
 const began = Date.now();
 const say = (what: string): void => { console.log(`${((Date.now() - began) / 1000).toFixed(1)} s  ${what}`); };
-const [command, ...before] = isMac ? [join(image, 'ShareTable.app/Contents/MacOS/ShareTable')] : file.endsWith('.run') ? ['/bin/sh', file] : [file];
+const [command, ...before] = isMac ? [join(image, 'Toastable.app/Contents/MacOS/Toastable')] : file.endsWith('.run') ? ['/bin/sh', file] : [file];
 const port = await freePort();
 const nodeName = process.platform === 'win32' ? 'node.exe' : 'node';
 const versionNow = (): string => join(program, 'versions', readFileSync(join(program, 'current'), 'utf8').trim());
@@ -81,16 +81,16 @@ try {
     assert(!handed.includes('#') && !handed.includes('setup'), 'What it gives to a browser');
     assert.match((await fetch(handed, { redirect: 'manual' })).headers.get('location') ?? '', new RegExp(`^http://localhost:${port}/setup\\?for=me#.`));
     assert.deepEqual(await answers(), { needed: true });
-    say('made a ShareTable that answers');
+    say('made a Toastable that answers');
   });
   manage('stop');
-  const was = hashOf(join(tables, 'sharetable.db'));
-  for (const file of [join(versionNow(), 'server.js'), join(program, process.platform === 'win32' ? 'ShareTable.cmd' : 'sharetable'), join(program, 'current')]) rmSync(file);
+  const was = hashOf(join(tables, 'toastable.db'));
+  for (const file of [join(versionNow(), 'server.js'), join(program, process.platform === 'win32' ? 'Toastable.cmd' : 'toastable'), join(program, 'current')]) rmSync(file);
   await session([['repair', {}]], '/repaired"', async (page) => {
-    for (const one of ['The program files were missing or damaged', 'What starts ShareTable was missing', 'which version runs', String(port)]) assert((await page('repaired')).includes(one), `The last page says "${one}"`);
+    for (const one of ['The program files were missing or damaged', 'What starts Toastable was missing', 'which version runs', String(port)]) assert((await page('repaired')).includes(one), `The last page says "${one}"`);
     assert.deepEqual(await answers(), { needed: true });
     const [copy = ''] = readdirSync(join(tables, 'before-update')).filter((name) => name.startsWith('repair-'));
-    assert.equal(hashOf(join(tables, 'before-update', copy, 'sharetable.db')), was, 'The copy is the tables as they were');
+    assert.equal(hashOf(join(tables, 'before-update', copy, 'toastable.db')), was, 'The copy is the tables as they were');
     say('repaired it');
   });
 } finally {

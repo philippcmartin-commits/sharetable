@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Icon } from '../parts/Icon.tsx';
 import { RichText } from '../parts/RichText.tsx';
 import { addressIn, tabOf } from './addresses.ts';

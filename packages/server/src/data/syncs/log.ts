@@ -1,5 +1,5 @@
-import { SYNC_LIMITS } from '@sharetable/shared';
-import type { Id, SyncLogKind, SyncReason } from '@sharetable/shared';
+import { SYNC_LIMITS } from '@toastable/shared';
+import type { Id, SyncLogKind, SyncReason } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

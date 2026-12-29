@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, MoveState } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import { giveFocusBack } from '../parts/focusBack.ts';
 import { Icon } from '../parts/Icon.tsx';

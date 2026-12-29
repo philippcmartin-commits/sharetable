@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, Id } from '@toastable/shared';
 import { Select } from '../parts/Select.tsx';
 import { DayOrder } from './DayOrder.tsx';
 import { DecimalSign } from './DecimalSign.tsx';

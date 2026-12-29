@@ -7,7 +7,7 @@ import type { Lack } from './tables.ts';
 
 const isWindows = process.platform === 'win32';
 const WORK = 'work';
-/** What only a ShareTable leaves that has its tables here. The app alone never makes them. */
+/** What only a Toastable leaves that has its tables here. The app alone never makes them. */
 const TRACES = ['program.log', 'program.log.old', 'outcome.json', 'trial.json', 'swap.json', 'state.json', 'copies.json'] as const;
 
 export interface Settings { /** The data folder. */ data: string; port: number; /** Of the task or service. */ name: string; keyFile?: string; /** The firewall lets others in here since we asked for it. */ openPort?: number }
@@ -16,8 +16,8 @@ export interface State {
   phase: 'starting' | 'running' | 'waiting' | 'stopped'; version: string; at: string; url?: string; /** Only as long as there is no admin. */ setupCode?: string; problem?: string;
   /** How others get in, as the server says it. null: not at all. */ door?: DoorMessage['door'];
   /** The server isn't started, because of this. The tables would seem to be gone. */ lack?: Lack;
-  /** The tunnel to the internet, if there is one. `shut`: ShareTable doesn't answer behind it, so it isn't running. */ tunnel?: 'connected' | 'trying' | 'shut';
-  /** When ShareTable last started in a browser on this computer. null: not yet. Missing: this version doesn't say. */ arrivedAt?: string | null;
+  /** The tunnel to the internet, if there is one. `shut`: Toastable doesn't answer behind it, so it isn't running. */ tunnel?: 'connected' | 'trying' | 'shut';
+  /** When Toastable last started in a browser on this computer. null: not yet. Missing: this version doesn't say. */ arrivedAt?: string | null;
 }
 /** How people on the internet get in, through a tunnel of Cloudflare. `host`: what they type. `name`: of the tunnel, as Cloudflare lists it. */
 interface Way { host: string; id: string; name: string; program: string; port: number }
@@ -37,7 +37,7 @@ export class Place {
   version(version: string): string { return join(this.versions, version); }
   node(version: string): string { return join(this.version(version), isWindows ? 'node.exe' : 'node'); }
   /** What a person or the system starts. It never changes with a version. */
-  get command(): string { return join(this.folder, isWindows ? 'ShareTable.cmd' : 'sharetable'); }
+  get command(): string { return join(this.folder, isWindows ? 'Toastable.cmd' : 'toastable'); }
   /** The same as `command run`, without the file in between. */
   get direct(): [string, ...string[]] { const version = this.current ?? ''; return [this.node(version), join(this.version(version), 'manage.js'), 'run']; }
   get log(): string { return join(this.folder, 'program.log'); }
@@ -49,9 +49,9 @@ export class Place {
   ] as const;
 
   /** Windows only: starts the app without a black window. It never changes with a version either. */
-  get launcher(): string { return join(this.folder, 'ShareTable.exe'); }
+  get launcher(): string { return join(this.folder, 'Toastable.exe'); }
 
-  /** Only the app is here, on a computer that uses the ShareTable of another one. */
+  /** Only the app is here, on a computer that uses the Toastable of another one. */
   get hasAppOnly(): boolean { const { current } = this; return !this.#hasTraces && current !== null && existsSync(join(this.version(current), 'manage.js')); }
   get isInstalled(): boolean { return this.settingsFound !== null && this.current !== null; }
   /** It was installed, but what says where the tables are, or which version runs, is missing or can't be read. Never to be taken for a new computer. */
@@ -97,7 +97,7 @@ export class Place {
   /** The file for the program of Cloudflare first: once the other one is there, it is started. */
   openWay(way: Way, settings: string): void { writeWhole(this.tunnelSettings, settings); this.#write('way.json', way); }
   closeWay(): void { for (const file of [join(this.folder, 'way.json'), this.tunnelKey, this.tunnelSettings]) rmSync(file, { force: true }); }
-  /** Whoever has this file can answer in the place of this ShareTable. */ get tunnelKey(): string { return join(this.folder, 'tunnel.json'); }
+  /** Whoever has this file can answer in the place of this Toastable. */ get tunnelKey(): string { return join(this.folder, 'tunnel.json'); }
   /** The number of the program that is the tunnel now. */
   get tunnelRuns(): number | null { const found = Number(read(join(this.folder, 'tunnel.pid')) ?? ''); return Number.isInteger(found) && found > 1 ? found : null; }
   set tunnelRuns(pid: number | null) { if (pid === null) rmSync(join(this.folder, 'tunnel.pid'), { force: true }); else writeWhole(join(this.folder, 'tunnel.pid'), String(pid)); }

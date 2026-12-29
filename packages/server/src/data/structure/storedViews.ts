@@ -1,5 +1,5 @@
-import { viewConfigSchema } from '@sharetable/shared';
-import type { Id, ViewConfig } from '@sharetable/shared';
+import { viewConfigSchema } from '@toastable/shared';
+import type { Id, ViewConfig } from '@toastable/shared';
 import type { Row } from '../memory/statements.ts';
 import type { Builder } from './request.ts';
 

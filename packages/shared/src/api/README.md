@@ -7,7 +7,9 @@ The HTTP contract. Start at `routes.ts`; the entries are in `routes/`, one file 
 - `automations.ts` automations, their runs, clicks on buttons and what the inbox says about failed runs.
 - `sharing.ts` sharing an interface: who it is for, the limits of a client, and what a plan would open (decision 032).
 - `pages.ts` interfaces, their pages, and `doorSchema`, the way through a page. `forms.ts` filling in forms, and links to them (decision 017).
-- `viewLinks.ts` looking at an interface by link (decision 031), and `viewLinkLimits.ts` its numbers, without schemas for the browser.
+- `pictures.ts` addresses of the pictures of a look (decision 037).
+- `tableLinks.ts` sharing tables by link in one step (decision 034).
+- `viewLinks.ts` looking at an interface by link (decision 031) and changing something there (decision 034), and `viewLinkLimits.ts` its numbers, without schemas for the browser.
 - `extensions.ts` extensions of a workspace, and where they stand in a base (decision 021).
 - `movingIn.ts` imports from files, and a base as a ZIP file. `baserow.ts` imports from a Baserow server, `airtable.ts` from Airtable (decisions 010 and 018).
 - `moving.ts` snapshots, moves and what the report says (decisions 012 and 018).

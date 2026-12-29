@@ -20,7 +20,7 @@ describe('over HTTP', () => {
     expect((await browser.send('GET', '/setup')).body).toEqual({ needed: true });
     const answer = await browser.send('POST', '/setup', { code: s.setupCode, name: 'Ada', ...ada });
     expect(Object.keys(answer.body)).toEqual(['csrfToken']);
-    expect(answer.setCookies[0]).toMatch(/^session=sharetable_session_[\w-]+; Max-Age=\d+; Path=\/; HttpOnly; SameSite=Strict$/);
+    expect(answer.setCookies[0]).toMatch(/^session=toastable_session_[\w-]+; Max-Age=\d+; Path=\/; HttpOnly; SameSite=Strict$/);
     expect((await s.browser().send('POST', '/setup', { code: s.setupCode, name: 'Eve', ...ada })).code).toBe('notFound');
     expect(auditOf(s.w, 'setup').map(({ details }) => details['result'])).toEqual(['failed', 'done']);
   });
@@ -37,7 +37,7 @@ describe('over HTTP', () => {
     expect(admin.cookies.has('session')).toBe(false);
     const { setCookies, body } = await admin.send('POST', '/session', ada);
     expect(setCookies.find((one) => one.startsWith('device='))).toMatch(/HttpOnly; SameSite=Strict/);
-    expect(JSON.stringify(body)).not.toContain('sharetable_');
+    expect(JSON.stringify(body)).not.toContain('toastable_');
     const device = admin.cookies.get('device');
     await admin.send('DELETE', '/session');
     expect(admin.cookies.get('device')).toBe(device);
@@ -129,6 +129,6 @@ describe('over HTTP', () => {
     expect([works(ending), works(endless)]).toEqual([true, true]);
     w.wait(MINUTE);
     expect([works(ending), works(endless)]).toEqual([false, true]);
-    expect(JSON.stringify((await admin.send('GET', '/me/tokens')).body)).not.toContain('sharetable_token');
+    expect(JSON.stringify((await admin.send('GET', '/me/tokens')).body)).not.toContain('toastable_token');
   });
 });

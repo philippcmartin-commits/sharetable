@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS } from '@sharetable/shared';
+import { INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS } from '@toastable/shared';
 import { PERMISSION_TEXTS } from '../../src/admin/permissionTexts.ts';
 
 describe('permission texts', () => {

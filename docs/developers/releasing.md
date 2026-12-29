@@ -1,6 +1,6 @@
 # Releasing
 
-For whoever publishes ShareTable, or builds an own version for others.
+For whoever publishes Toastable, or builds an own version for others.
 
 ## Before
 
@@ -18,7 +18,7 @@ In [CHANGELOG.md](../../CHANGELOG.md) "Not released yet" becomes the number with
 
 If the version brings steps of the database, `packages/server/test/db/releasedSteps.test.ts` gets a line for it. From then on nobody can change them by mistake.
 
-`repository` in the same `package.json` says where the project lies on GitHub, for example `github:owner/name`. Only with it can admins switch on that ShareTable looks for newer versions there. **Set it once the project is public**, and before the first release that people should hear about.
+`repository` in the same `package.json` says where the project lies on GitHub, for example `github:owner/name`. Only with it can admins switch on that Toastable looks for newer versions there. **Set it once the project is public**, and before the first release that people should hear about.
 
 `bugs.email` beside it is the address that error reports are written to. It gets into the built program and can be read by everybody who has it. If it is missing, nobody is offered to send a report. Try the link once with a real mail program before you publish a new address.
 
@@ -34,19 +34,19 @@ Beside the folder lies the one file to double-click, with the same program in it
 
 | System | File | Made with |
 |---|---|---|
-| Windows | `ShareTable-Setup.exe` | `packages/setup/windows`, by the compiler that every Windows has |
-| Mac | `ShareTable.dmg` | `tools/build/unixSetup.ts`. **Never tried** |
-| Linux | `ShareTable-Setup.run` | the same. **Never tried** on a Linux |
+| Windows | `Toastable-Setup.exe` | `packages/setup/windows`, by the compiler that every Windows has |
+| Mac | `Toastable.dmg` | `tools/build/unixSetup.ts`. **Never tried** |
+| Linux | `Toastable-Setup.run`, and `Toastable-Setup-arm64.run` for ARM processors | the same. **Never tried** on a Linux |
 
 ```bash
-node tools/build/trySetup.ts dist/ShareTable-Setup.exe
+node tools/build/trySetup.ts dist/Toastable-Setup.exe
 ```
 
-starts that file, answers its questions, asks the ShareTable that it made, damages it, lets the file repair it, and deletes everything again. No window opens, and nothing of the computer is changed. What it leaves out needs a person at a computer that may be changed: the question of the firewall, the certificate, the start menu, and the window itself. Do these by hand once for each release, on Windows, a Mac and a Linux.
+starts that file, answers its questions, asks the Toastable that it made, damages it, lets the file repair it, and deletes everything again. No window opens, and nothing of the computer is changed. What it leaves out needs a person at a computer that may be changed: the question of the firewall, the certificate, the start menu, and the window itself. Do these by hand once for each release, on Windows, a Mac and a Linux.
 
 `tools/build/tryRepair.ts` installs, damages and repairs for real, with systemd or launchd. It only runs on a computer of GitHub (`check.yml`), because it changes the one it runs on. `tools/build/tryDesktop.ts` does the same for the start with the computer, switched off and on while the server runs, and for the icon on the desktop, on Windows as well.
 
-None of the files is signed. Windows and Mac warn about that. A signature costs money each year, and whoever publishes decides. `packages/setup/windows/ShareTable.ico` is drawn by `node tools/look/icons.ts`.
+None of the files is signed. Windows and Mac warn about that. A signature costs money each year, and whoever publishes decides. `packages/setup/windows/Toastable.ico` is drawn by `node tools/look/icons.ts`.
 
 `node tools/build/program.ts` makes only the program, and `node tools/check-flows.ts --built begin scriptRuns` tries it.
 
@@ -58,7 +58,7 @@ Once, when the project becomes public: in the settings of the repository on GitH
 2. The setup file for each system, the folder as a ZIP file, and the text for the release with their SHA-256 sums:
 
    ```bash
-   node tools/build/notes.ts 0.3.0 ShareTable-0.3.0-win32-x64.zip ShareTable-0.3.0-linux-x64.zip ShareTable-Setup.exe > notes.md
+   node tools/build/notes.ts 0.3.0 Toastable-0.3.0-win32-x64.zip Toastable-0.3.0-linux-x64.zip Toastable-Setup.exe > notes.md
    ```
 3. A release on GitHub for the tag, with this text and the files. Leave the heading "Security" as it is: the app marks a version with it as a security repair. A draft or a pre-release is never announced.
 4. For repairs of an older line: a branch `0.3` from its last tag. The repair is made on `main` first and taken over with `git cherry-pick -x`.

@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Field, FieldDefault, Id, Parcel, ParcelField, ParcelTable } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Field, FieldDefault, Id, Parcel, ParcelField, ParcelTable } from '@toastable/shared';
 import { inTransaction } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import type { BaseSchema } from '../../memory/schema.ts';

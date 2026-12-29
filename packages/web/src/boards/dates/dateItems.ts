@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { MenuItem } from '../../parts/Menu.tsx';
 import type { Can } from './useDates.ts';
 

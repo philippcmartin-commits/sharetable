@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import type { Choice } from '../../parts/ChoiceList.tsx';
 import { Icon } from '../../parts/Icon.tsx';
@@ -37,7 +37,7 @@ export function ListEditor({ field, start, place, onSave, onClose, many, chosen:
     ? { id: idOfNew(text.trim()), name: text.trim(), ...onNew(chosen.filter((one) => nameOfNew(one) !== null).length) } : null;
   const shown = added ? [...found, added] : found;
   const valueOf = (ids: readonly string[]): unknown => {
-    const all = ids.map((one) => { const name = nameOfNew(one); return name !== null ? { name } : asObjects ? { id: one, name: known.current.get(one)?.name ?? '' } : one; });
+    const all = ids.map((one) => { const name = nameOfNew(one); return name !== null ? { name } : asObjects ? { id: one, name: known.current.get(one)?.name ?? '', ...besideOf(known.current.get(one)) } : one; });
     return many ? (all.length > 0 ? all : null) : all[0] ?? null;
   };
   const finish = (ids: readonly string[], after: After): void => {
@@ -71,7 +71,7 @@ export function ListEditor({ field, start, place, onSave, onClose, many, chosen:
     if (event.key === 'Escape') { event.preventDefault(); finish(old, 'stay'); }
     event.stopPropagation();
   };
-  const tags = chosen.map((one) => <span key={one} className={styles['tag']} data-hue={known.current.get(one)?.hue ?? ''}>{known.current.get(one)?.name ?? '…'}</span>);
+  const tags = chosen.map((one) => <span key={one} className={styles['tag']} data-hue={known.current.get(one)?.hue ?? ''}>{known.current.get(one)?.name ?? '…'}<Beside one={known.current.get(one)} /></span>);
   return (
     <>
       {place === 'cell' ? <div ref={setAnchor} className={styles['cell']}>{tags}</div>
@@ -89,6 +89,7 @@ export function ListEditor({ field, start, place, onSave, onClose, many, chosen:
                   <span className={styles['check']}>{one === added ? <Icon name="plus" size={14} /> : chosen.includes(one.id) && <Icon name="check" size={14} />}</span>
                   {one === added ? <span className={styles['new']}><Say text="Create <b>{name}</b>" name={one.name} b={(words) => <span className={styles['tag']} data-hue={one.hue ?? ''}>{words}</span>} /></span>
                     : <span className={styles['tag']} data-hue={one.hue ?? ''}>{one.name}</span>}
+                  {one.beside && <small>{one.beside}</small>}
                 </li>
               ))}
             </ul>
@@ -99,3 +100,5 @@ export function ListEditor({ field, start, place, onSave, onClose, many, chosen:
     </>
   );
 }
+const besideOf = (one: Choice | undefined): { beside?: string } => (one?.beside ? { beside: one.beside } : {});
+const Beside = ({ one }: { one: Choice | undefined }) => (one?.beside ? <small> · {one.beside}</small> : null);

@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { AutomationDefinition, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AutomationDefinition, Id } from '@toastable/shared';
 import type { Row } from '../../src/data/memory/statements.ts';
 import { baseId, tables, world } from '../records/fixture.ts';
 import type { World } from '../records/fixture.ts';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { NetworkInput } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { NetworkInput } from '@toastable/shared';
 import { InviteDialog } from '../admin/Invites.tsx';
 import { LinkDialog } from '../admin/LinkDialog.tsx';
 import type { MadeLink } from '../admin/LinkDialog.tsx';
@@ -26,8 +26,8 @@ export function OthersStep({ now, settled, set, mayInvite }: ReturnType<typeof u
   if (network.kind === 'off') {
     return (
       <>
-        <p>{t('Until now only this computer reaches ShareTable. With one click, computers and phones in the same network can come in too, for example in your office or at home. Everybody still needs an account.')}</p>
-        <p>{t('The connection is encrypted with a certificate that ShareTable makes for itself. It isn’t opened to the internet.')}</p>
+        <p>{t('Until now only this computer reaches Toastable. With one click, computers and phones in the same network can come in too, for example in your office or at home. Everybody still needs an account.')}</p>
+        <p>{t('The connection is encrypted with a certificate that Toastable makes for itself. It isn’t opened to the internet.')}</p>
         <div className={styles['actions']}><Button look="main" busy={busy} onClick={submit}>{t('Let others in')}</Button></div>
         <FormError>{error}</FormError>
         <p className={styles['small']}>{toNetwork()}</p>
@@ -45,7 +45,7 @@ export function OthersStep({ now, settled, set, mayInvite }: ReturnType<typeof u
       {joinLink !== null && (
         <>
           <p role="status">
-            {t('ShareTable is open for others on this computer.')} {t('Whether another one gets through was not tried from here: the firewall of this computer has to allow port {port}.', { port: String(network.port) })}
+            {t('Toastable is open for others on this computer.')} {t('Whether another one gets through was not tried from here: the firewall of this computer has to allow port {port}.', { port: String(network.port) })}
             {' '}{t('The best test is to open the link on another computer.')}
           </p>
           {mayInvite && <InviteHere />}

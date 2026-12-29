@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
-import { AppError, SSO_RETURN, phrase } from '@sharetable/shared';
-import type { Id, SsoLeaving, SsoOffer } from '@sharetable/shared';
+import { AppError, SSO_RETURN, phrase } from '@toastable/shared';
+import type { Id, SsoLeaving, SsoOffer } from '@toastable/shared';
 import { MINUTE, missing, timeAt } from '../accounts/context.ts';
 import type { Accounts, Own } from '../accounts/context.ts';
 import { inviteOf } from '../accounts/invites.ts';
@@ -48,7 +48,7 @@ async function begin({ accounts, client, onProblem }: Sso, { providerId, origin 
   const provider = providers.byId(providerId);
   if (!provider || !isUsable(provider) || address === null) throw missing();
   // The provider sends the browser to the entered address, and the cookie only comes along there.
-  if (origin !== address) throw new AppError('conflict', phrase('Signing in with a provider only works at {address}. Open ShareTable there.', { address }));
+  if (origin !== address) throw new AppError('conflict', phrase('Signing in with a provider only works at {address}. Open Toastable there.', { address }));
   const browserSecret = newSecret('browser');
   const [state, nonce, verifier] = [madeOf(browserSecret, 'state'), madeOf(browserSecret, 'nonce'), madeOf(browserSecret, 'verifier')];
   let leaving: string;

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationRole, AutomationState, DependencyKind, ExtensionRole, FieldAccess, FieldRole, InVersions, PageRole, SyncRole } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationRole, AutomationState, DependencyKind, ExtensionRole, FieldAccess, FieldRole, InVersions, PageRole, SyncRole } from '@toastable/shared';
 
 /*
  * What stands on a line under the name. "It" is the field that was asked about. Each text is whole and never put together from parts, because
@@ -21,12 +21,13 @@ export const USES_FIELD: Readonly<Record<FieldRole, string>> = {
 };
 /** Views, forms and pages. */
 export const LOOKS: Readonly<Record<PageRole, string>> = {
+  showing: t('Decides by it whether another field is shown'),
   condition: t('Filters by it'), sort: t('Sorts by it'), group: t('Groups by it'), color: t('Takes its colours from it'), stack: t('Makes its stacks from it'), cover: t('Shows it as the cover'),
   start: t('Takes the first day from it'), end: t('Takes the last day from it'),
   question: t('Asks for it'), filledIn: t('Fills it in without asking'), questionCondition: t('Decides by it what is asked'), choices: t('Decides by it which records can be chosen'),
     openLink: t('Is open to others by a link, and uses it there'),
   shown: t('Shows it'), unseen: t('Has it in its list without showing it'), userFilter: t('Lets people filter by it'), measure: t('Calculates with it'),
-  chartGroup: t('Groups its chart by it'), chartSplit: t('Splits its chart by it'), extension: t('Gives it to its extension'),
+  chartGroup: t('Groups its chart by it'), chartSplit: t('Splits its chart by it'), button: t('Has it in the address of a button'), extension: t('Gives it to its extension'),
 };
 export const AUTOMATION_USES: Readonly<Record<AutomationRole, string>> = {
   trigger: t('Waits for it'), triggerCondition: t('Has it in its conditions'), condition: t('Decides by it what happens next'), search: t('Searches by it'), write: t('Writes into it'),

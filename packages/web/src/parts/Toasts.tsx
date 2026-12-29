@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { createStore, useStore } from '../state/store.ts';
 import { names } from '../look/names.ts';

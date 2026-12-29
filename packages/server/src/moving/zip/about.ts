@@ -1,8 +1,8 @@
 /** Lies in every ZIP file that we write, for somebody who finds it in ten years. With line breaks that every program shows. */
 // no text
-export const ABOUT_PARCELS = `This ZIP file is one whole base of ShareTable: tables, fields, records, views,
+export const ABOUT_PARCELS = `This ZIP file is one whole base of Toastable: tables, fields, records, views,
 automations, interfaces and, if they were asked for, files. It is called a parcel.
-Any program can read it. ShareTable makes a new base of it with "Import".
+Any program can read it. Toastable makes a new base of it with "Import".
 
 parcel.json            Everything but the records. Text in the format JSON.
 records/<table>.jsonl  The records of one table, one line for each, also JSON.
@@ -20,7 +20,7 @@ How it hangs together
   in "people", and links name records of the other table.
 - A file in a cell has "path" (its name in "files"), "filename" (its real name),
   "size" and "sha256".
-- Fields that ShareTable works out, such as formulas, have no cell. What they
+- Fields that Toastable works out, such as formulas, have no cell. What they
   showed is in "shown".
 - "left" says what is not in here, and why.
 

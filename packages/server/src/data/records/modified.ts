@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { planOf } from '../calculation/plan.ts';
 import type { Stage } from '../memory/stage.ts';
 

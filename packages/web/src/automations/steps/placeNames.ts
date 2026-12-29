@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationDraft, DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationDraft, DraftStep } from '@toastable/shared';
 import { findStep, stepsAt } from '../draft/tree.ts';
 import type { Level, Place, StepId } from '../draft/tree.ts';
 import { branchName } from '../settings/problemWords.ts';

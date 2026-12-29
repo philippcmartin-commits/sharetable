@@ -1,5 +1,5 @@
-import { SYNC_LIMITS, fieldsInFilter } from '@sharetable/shared';
-import type { Id, NamedUser, SyncLogEntry, SyncLogKind, SyncLogPage, SyncReason, SyncView } from '@sharetable/shared';
+import { SYNC_LIMITS, fieldsInFilter } from '@toastable/shared';
+import type { Id, NamedUser, SyncLogEntry, SyncLogKind, SyncLogPage, SyncReason, SyncView } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import { nameOf } from '../memory/names.ts';
@@ -12,6 +12,7 @@ import { lacksOf, wishOf } from './rights.ts';
 import type { Holder } from './rights.ts';
 import { syncsOfBase } from './rows.ts';
 import type { End, Sync } from './rows.ts';
+import { zonesAsked } from './zones.ts';
 
 const named = (db: Database, gate: Gate, baseId: Id<'base'>, id: Id<'user'> | null): NamedUser | null => {
   const name = id && gate.mayName(id, baseId) ? prepared(db, 'SELECT name FROM users WHERE id = ?').get(id)?.['name'] : undefined;
@@ -31,7 +32,7 @@ export function viewOf(store: RecordStore, holder: Holder, sync: Sync, baseId: I
   const { gate } = holder;
   const { id, source, copy, reason, conditions, keeperId, mayCreate, mayDelete, mayAddOptions } = sync;
   const sees = ({ baseId: where }: End, field: Id<'field'>): boolean => { const schema = store.memory.schema(where); return schema !== null && isReadable(gate, schema, field); };
-  const fields = sync.fields.map(({ sourceId, copyId, how, goesBack }) => ({ sourceFieldId: sees(source, sourceId) ? sourceId : null, fieldId: sees(copy, copyId) ? copyId : null, how, goesBack }));
+  const fields = sync.fields.map(({ sourceId, copyId, how, goesBack, zone }) => ({ sourceFieldId: sees(source, sourceId) ? sourceId : null, fieldId: sees(copy, copyId) ? copyId : null, how, goesBack, ...(zone ? { zone } : {}) }));
   const seen = fields.filter(({ sourceFieldId, fieldId }) => sourceFieldId !== null || fieldId !== null);
   const seesConditions = conditions === null || [...fieldsInFilter(conditions)].every((field) => sees(source, field));
   return {
@@ -39,6 +40,7 @@ export function viewOf(store: RecordStore, holder: Holder, sync: Sync, baseId: I
     keeper: named(db, gate, baseId, keeperId), isMine: gate.userId === keeperId,
     fields: seen, ...(seen.length < fields.length ? { hasHiddenFields: true as const } : {}),
     conditions: seesConditions ? conditions : null, ...(seesConditions ? {} : { hasHiddenConditions: true as const }), mayCreate, mayDelete, mayAddOptions, names: namesSeen(sync, (field) => sees(copy, field)),
+    zones: zonesAsked(store, holder, sync),
     progress: progressFor(gate, sync, progress(id)), missing: lacksOf(store, holder, wishOf(store, sync), true),
   };
 }

@@ -6,7 +6,7 @@ Les types :
 
 - Texte et nombres : **Texte**, **Texte long**, **Nombre**, **Devise**, **Pourcentage**, **Durée**, **Note**, **Case à cocher**.
 - Choix : **Choix unique**, **Choix multiple**.
-- Moments : **Date**, **Date et heure**.
+- Moments : **Date**, **Date et heure**. Voir *Fuseaux horaires*.
 - Personnes : **Personne**, **Personnes**.
 - Fichiers et adresses : **Fichiers**, **Adresse web**, **E-mail**, **Téléphone**.
 - Vers d’autres tables : **Lien vers des enregistrements**, **Recherche**, **Cumul**, **Nombre d’éléments**. Voir *Enregistrements liés*.
@@ -32,4 +32,4 @@ La valeur est écrite aussi pour les personnes qui ne peuvent pas voir le champ.
 
 Le menu d’une colonne propose aussi **Modifier la description**, **Dupliquer avec les valeurs** ou sans (voir *Copier des tables et des champs*), **Masquer** et **Supprimer le champ**. Le premier champ d’une table donne leur nom aux enregistrements ; il est toujours en tête et ne peut être ni supprimé ni masqué.
 
-<!-- from 7da1e00a5022 -->
+<!-- from ebaf4056fb73 -->

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { COPY_BY_HAND, copyText } from '../../parts/copyText.ts';
 import { say } from '../../parts/Toasts.tsx';

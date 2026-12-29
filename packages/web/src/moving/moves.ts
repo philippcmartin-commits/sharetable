@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, MoveState } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { addressOf, call } from '../api/call.ts';
 import { download } from '../parts/saveFile.ts';
 import { say } from '../parts/Toasts.tsx';

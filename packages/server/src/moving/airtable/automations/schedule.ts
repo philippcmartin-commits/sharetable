@@ -1,5 +1,5 @@
-import { phrase, scheduleSchema } from '@sharetable/shared';
-import type { Schedule } from '@sharetable/shared';
+import { phrase, scheduleSchema } from '@toastable/shared';
+import type { Schedule } from '@toastable/shared';
 import { at, listAt, numberAt, textAt } from '../loose.ts';
 import { NoCounterpart } from './names.ts';
 import { fixedIn } from './values.ts';

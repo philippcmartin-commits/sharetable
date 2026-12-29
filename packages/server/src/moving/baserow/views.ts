@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Id, ParcelTable, Said, ViewConfig } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Id, ParcelTable, Said, ViewConfig } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import type { BaserowView, ViewFields } from './assumptions.ts';
 import type { PlannedTable } from './computed.ts';

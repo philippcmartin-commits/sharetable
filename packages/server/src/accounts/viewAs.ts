@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id, ViewingPlan } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, ViewingPlan } from '@toastable/shared';
 import { recorded } from './audit.ts';
 import { callerId, missing } from './context.ts';
 import type { Accounts, Caller, Own } from './context.ts';

@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Empty } from '../parts/Loading.tsx';
 import { maySave } from '../table/ViewDraft.ts';
 import { DatesPanel, StackPanel } from '../view/settings/BoardPanels.tsx';

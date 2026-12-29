@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Expression, FieldType, FieldWrite, Id, TriggerData } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Expression, FieldType, FieldWrite, Id, TriggerData } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { baseId, c, options, p, t, tables, users } from '../records/fixture.ts';
 import { call, from, runWorld, say, text, update } from './running.ts';

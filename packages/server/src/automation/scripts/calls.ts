@@ -1,5 +1,5 @@
-import { AppError, SCRIPT_ASKS, SCRIPT_MOST } from '@sharetable/shared';
-import type { ScriptCallName, ScriptCalls, ScriptLimits, ToRunner } from '@sharetable/shared';
+import { AppError, SCRIPT_ASKS, SCRIPT_MOST } from '@toastable/shared';
+import type { ScriptCallName, ScriptCalls, ScriptLimits, ToRunner } from '@toastable/shared';
 import { scriptRecords } from '../../data/automations/scriptRecords.ts';
 import type { Gate } from '../../data/gate.ts';
 import type { Breaks } from '../../data/query/turns.ts';

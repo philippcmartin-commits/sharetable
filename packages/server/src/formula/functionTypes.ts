@@ -1,4 +1,4 @@
-import type { ResultType } from '@sharetable/shared';
+import type { ResultType } from '@toastable/shared';
 import type { FormulaEnv, FormulaValue } from './values.ts';
 
 /** Type known before anything is calculated. "blank" fits every other type: IF(x, 1, "") is a number. */

@@ -13,5 +13,5 @@ export function licenceTexts(): string {
     const texts = paths.flatMap((path) => readdirSync(path).filter((file) => /^(licen[sc]e|copying|notice)/i.test(file)).map((file) => readFileSync(join(path, file), 'utf8').trim()));
     return `${name} ${versions.join(', ')} (${license})\n\n${[...new Set(texts)].join('\n\n') || 'The package names this licence and brings no text of its own.'}`;
   });
-  return `ShareTable contains the following packages.\n\n${parts.join(`\n\n${'-'.repeat(80)}\n\n`)}\n`;
+  return `Toastable contains the following packages.\n\n${parts.join(`\n\n${'-'.repeat(80)}\n\n`)}\n`;
 }

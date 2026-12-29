@@ -1,4 +1,4 @@
-import type { Id, ViewingAs } from '@sharetable/shared';
+import type { Id, ViewingAs } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 
 export interface SessionRow {

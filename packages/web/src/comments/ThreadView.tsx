@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { names } from '../look/names.ts';
 import { Button } from '../parts/Button.tsx';

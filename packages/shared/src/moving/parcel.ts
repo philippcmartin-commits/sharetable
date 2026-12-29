@@ -1,21 +1,22 @@
 import { z } from 'zod';
 import { FIELD_TYPES } from '../model/fields.ts';
 import type { FieldType } from '../model/fields.ts';
-import { COMPUTED_TYPES } from '../model/fieldKinds.ts';
+import { isWorkedOut } from '../model/buttons.ts';
 import { BASE_LIMITS, TOO_MANY_FIELDS } from '../model/limits.ts';
 import { idSchema } from '../model/ids.ts';
 import { interfacePictureSchema } from '../model/interfacePictures.ts';
+import { baseLookSchema, interfaceLookSchema, interfaceNavigationSchema } from '../model/looks.ts';
 import { nameSchema } from '../model/names.ts';
 import { timeZoneSchema } from '../model/dates.ts';
 import { leftOutSchema } from './leftOut.ts';
 
 /**
- * One base outside of ShareTable: a folder with `parcel.json` (this file), `records/<table ID>.jsonl` with one `parcelRecordSchema` per line,
+ * One base outside of Toastable: a folder with `parcel.json` (this file), `records/<table ID>.jsonl` with one `parcelRecordSchema` per line,
  * and `files/<name>`. Readers of other programs write it, snapshots are one, and an AI can write one for a program we don't know.
  * Its IDs only have to fit together. Unpacking gives everything new ones.
  */
 export const PARCEL_VERSION = 1;
-export const PARCEL_LIMITS = { tables: 1000, fields: 1000, views: 1000, people: 100_000, left: 10_000, lineBytes: 8_000_000, describeBytes: 32_000_000 } as const;
+export const PARCEL_LIMITS = { tables: 1000, fields: 1000, views: 1000, people: 100_000, pictures: 10_000, left: 10_000, lineBytes: 8_000_000, describeBytes: 32_000_000 } as const;
 
 const fieldId = idSchema('field');
 /** Names in other programs can be longer, or there twice. Unpacking makes them fit and says so. */
@@ -49,10 +50,18 @@ const countedSchema = z.strictObject({
   tables: amount, fields: amount, views: amount, records: amount, comments: amount, links: amount, files: amount, automations: amount, interfaces: amount, pages: amount,
 } satisfies Record<Counted, typeof amount>);
 
+/** One file in a cell. `path`: its name in `files`, made by the reader and never by the other program. Long, so it can't be a name like "con" that Windows keeps for itself. */
+export const parcelFileSchema = z.strictObject({
+  path: z.string().regex(/^[a-z0-9]{16,64}$/), filename: z.string().min(1).max(1000), size: z.int().min(0), sha256: z.string().regex(/^[0-9a-f]{64}$/),
+});
+export type ParcelFile = z.infer<typeof parcelFileSchema>;
+
 const wholeSchema = z.strictObject({
-  format: z.literal('sharetable-parcel'), version: z.literal(PARCEL_VERSION),
+  format: z.enum(['toastable-parcel', /** Until 0.6.0. */ 'sharetable-parcel']), version: z.literal(PARCEL_VERSION),
   from: z.strictObject({ program: z.string().min(1).max(100), id: z.string().max(200).nullable(), readAt: z.iso.datetime() }),
-  base: z.strictObject({ name: nameSchema(255), timeZone: timeZoneSchema }),
+  base: z.strictObject({ name: nameSchema(255), timeZone: timeZoneSchema, look: baseLookSchema.optional() }),
+  /** Of the looks in here. Left out without any, so that older versions can read the rest. */
+  pictures: z.array(z.strictObject({ id: idSchema('picture'), file: parcelFileSchema })).max(PARCEL_LIMITS.pictures).optional(),
   /** Matched with the people here by address, if whoever imports it wants that. Without a match a person stays as a name. */
   people: z.array(z.strictObject({ id: idSchema('user'), name: z.string().max(500), email: z.string().max(500).nullable() })).max(PARCEL_LIMITS.people),
   tables: z.array(parcelTableSchema).max(PARCEL_LIMITS.tables),
@@ -62,6 +71,7 @@ const wholeSchema = z.strictObject({
     draft: unchecked, published: unchecked.default(null), parallelRuns: z.int().min(1).max(10).default(1),
   })).max(5000),
   interfaces: z.array(z.strictObject({ id: idSchema('interface'), name: anyName, description: z.string().max(20_000).default(''), picture: interfacePictureSchema.optional(),
+    look: interfaceLookSchema.optional(), navigation: interfaceNavigationSchema.optional(),
     pages: z.array(z.strictObject({ id: idSchema('page'), name: anyName, draft: unchecked, /** What readers see. null: they don't see the page. */ published: unchecked.default(null) })).max(500) })).max(500),
   /** Extensions beside the tables. `use`: `extensionUseSchema`. The extension itself belongs to the workspace and stays there. */
   extensionPlaces: z.array(z.strictObject({ id: idSchema('extensionPlace'), name: anyName, use: unchecked })).max(500).optional(),
@@ -76,7 +86,7 @@ function hasTooMany(given: unknown, times: number): boolean {
     const own = typeof table === 'object' && table !== null && 'fields' in table && Array.isArray(table.fields) ? table.fields as unknown[] : [];
     fields += own.length;
     if (fields > BASE_LIMITS.fields * times) return true;
-    for (const field of own) if (typeof field === 'object' && field !== null && 'type' in field && COMPUTED_TYPES.has(field.type as FieldType)) computed += 1;
+    for (const field of own) if (typeof field === 'object' && field !== null && 'type' in field && isWorkedOut(field as { type: string })) computed += 1;
   }
   return computed > BASE_LIMITS.computed * times;
 }
@@ -109,9 +119,3 @@ export const parcelRecordSchema = z.strictObject({
   /** Oldest first. */ comments: z.array(parcelCommentSchema).max(10_000).optional(),
 });
 export type ParcelRecord = z.infer<typeof parcelRecordSchema>;
-
-/** One file in a cell. `path`: its name in `files`, made by the reader and never by the other program. Long, so it can't be a name like "con" that Windows keeps for itself. */
-export const parcelFileSchema = z.strictObject({
-  path: z.string().regex(/^[a-z0-9]{16,64}$/), filename: z.string().min(1).max(1000), size: z.int().min(0), sha256: z.string().regex(/^[0-9a-f]{64}$/),
-});
-export type ParcelFile = z.infer<typeof parcelFileSchema>;

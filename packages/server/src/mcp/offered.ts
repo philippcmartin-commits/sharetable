@@ -1,5 +1,5 @@
-import { ROUTES, TOKEN_RIGHT_PERMISSIONS } from '@sharetable/shared';
-import type { AiSettings, Permission, Route, RouteName, TokenReach } from '@sharetable/shared';
+import { ROUTES, TOKEN_RIGHT_PERMISSIONS } from '@toastable/shared';
+import type { AiSettings, Permission, Route, RouteName, TokenReach } from '@toastable/shared';
 import type { Tool } from './tool.ts';
 import { routesOf } from './tool.ts';
 

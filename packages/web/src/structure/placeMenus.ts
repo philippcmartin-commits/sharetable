@@ -1,12 +1,12 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, TableDescription, ViewDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, TableDescription, ViewDescription } from '@toastable/shared';
 import type { MenuItem } from '../parts/Menu.tsx';
 import { say, tell } from '../parts/Toasts.tsx';
 import { basePlace, goTo } from '../state/place.ts';
 import { changeView, duplicateView, movePlace, readUses, removeView } from './actions.ts';
 import type { Asking } from './asking.ts';
 import { ImportDialog } from './importing.ts';
-import { may, mayChangeView, mayPackBase, mayUseSnapshots } from './rights.ts';
+import { may, mayChangeView, mayPackBase, mayShareByLink, mayUseSnapshots } from './rights.ts';
 
 type Ask = (asking: Asking) => void;
 
@@ -36,6 +36,9 @@ const importItem = (table: TableDescription, ask: Ask): MenuItem[] => (ImportDia
 const syncsItem = (base: BaseDescription, table: TableDescription): MenuItem[] => (may(base, 'access.manage') ? [
   { label: t('Syncs of this table'), icon: 'repeat', onSelect: () => { goTo(basePlace(base.id, { part: 'syncs', tableId: table.id })); } },
 ] : []);
+const shareItem = (base: BaseDescription, table: TableDescription | null, ask: Ask): MenuItem[] => (mayShareByLink(base) && (!table || may(table, 'record.read')) ? [
+  { label: t('Share by link…'), icon: 'link', onSelect: () => { ask({ kind: 'shareByLink', table }); } },
+] : []);
 export const tableMenu = (base: BaseDescription, table: TableDescription, ask: Ask): MenuItem[] => (may(table, 'schema.manage') ? [
   { label: t('Change table'), icon: 'pencil', onSelect: () => { ask({ kind: 'table', table }); } },
   { label: t('New field'), icon: 'plus', onSelect: () => { ask({ kind: 'field', table, field: null }); } },
@@ -43,9 +46,10 @@ export const tableMenu = (base: BaseDescription, table: TableDescription, ask: A
   ...(may(base, 'schema.manage') ? moveItems(base.tables, table.id, (id, before) => movePlace(base.id, id, before)) : []),
   ...importItem(table, ask),
   ...exportItem(table, null, ask),
+  ...shareItem(base, table, ask),
   ...syncsItem(base, table),
   { label: t('Delete table'), icon: 'trash', danger: true, line: true, onSelect: () => { ask({ kind: 'deleteTable', table }); } },
-] : [...importItem(table, ask), ...exportItem(table, null, ask), ...syncsItem(base, table)]);
+] : [...importItem(table, ask), ...exportItem(table, null, ask), ...shareItem(base, table, ask), ...syncsItem(base, table)]);
 
 /** The server refuses to save a view of which this person doesn't see everything, whatever they want to change. */
 const WHY_NOT: Record<ViewDescription['state'], string | undefined> = {
@@ -79,7 +83,9 @@ export function viewMenu(base: BaseDescription, table: TableDescription, view: V
   ];
 }
 export const baseMenu = (base: BaseDescription, ask: Ask, mayMakeBase: boolean): MenuItem[] => [
-  ...(may(base, 'base.manage') ? [{ label: t('Name and time zone'), icon: 'pencil', onSelect: () => { ask({ kind: 'base' }); } } as const] : []),
+  ...(may(base, 'base.manage') ? [{ label: t('Name and time zone'), icon: 'pencil', onSelect: () => { ask({ kind: 'base' }); } } as const,
+    { label: t('Colour and logo'), icon: 'palette', onSelect: () => { ask({ kind: 'baseLook' }); } } as const] : []),
+  ...shareItem(base, null, ask),
   ...(base.arrived && mayUseSnapshots(base) ? [{ label: t('What came along'), icon: 'checkbox', onSelect: () => { goTo(basePlace(base.id, { part: 'arrival' })); } } as const] : []),
   ...(mayMakeBase && mayUseSnapshots(base) ? [{ label: t('Duplicate base'), icon: 'copy', onSelect: () => { ask({ kind: 'duplicateBase' }); } } as const] : []),
   ...(mayPackBase(base) ? [{ label: t('Download as a ZIP file'), icon: 'download', onSelect: () => { ask({ kind: 'baseAsFile' }); } } as const] : []),

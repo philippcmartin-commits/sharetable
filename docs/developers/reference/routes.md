@@ -2,7 +2,7 @@
 
 # Routes
 
-292 routes. Every address begins with `/api/v1`. What a request and an answer look like stands in `packages/shared/src/api`; for the tables of one base, ask `readOpenApi`.
+304 routes. Every address begins with `/api/v1`. What a request and an answer look like stands in `packages/shared/src/api`; for the tables of one base, ask `readOpenApi`.
 
 "token": an API token may use it, for reading or writing. Without that word only a signed-in person can. "password again": the password was entered within the last ten minutes. "pages": also works through a page of an interface (decision 017).
 
@@ -93,7 +93,9 @@
 | `createBase` | POST `/workspaces/:workspaceId/bases` | Create a base | base.manage | audit log |
 | `readBase` | GET `/bases/:baseId` | Visible tables, fields and views, without conditions on hidden fields; also for people with a role on one table only | signed in: filtered by access; notFound when nothing in the base is visible | token: read |
 | `readOpenApi` | GET `/bases/:baseId/openapi.json` | An OpenAPI 3.1 file of this base, with only the tables and fields the user can see | signed in: filtered by access; notFound when nothing in the base is visible | token: read |
-| `updateBase` | PATCH `/bases/:baseId` | Rename or change the time zone | base.manage |  |
+| `updateBase` | PATCH `/bases/:baseId` | Change name, time zone or look | base.manage |  |
+| `uploadPicture` | POST `/bases/:baseId/pictures` | A picture for the look of a base, an interface or a form (multipart); PNG, JPEG, WebP or GIF, at most 2 MB | signed in: whoever may change the look in `place`: base.manage for a base, interface.edit for an interface, view.personal for the forms of a table |  |
+| `readPicture` | GET `/bases/:baseId/pictures/:pictureId` | A picture of a look | signed in: whoever opens the base; with interfaces only, the pictures of those interfaces and of the forms on them |  |
 | `removeBase` | DELETE `/bases/:baseId` | Move to trash | access.manage | password again, audit log |
 | `createTable` | POST `/bases/:baseId/tables` | Create a table | schema.manage; also: computed fields may only draw on what the user can read in full; a field used by a record rule needs access.manage | token: write |
 | `updateTable` | PATCH `/bases/:baseId/tables/:tableId` | Rename or describe | schema.manage | token: write |
@@ -121,6 +123,7 @@
 | `duplicateRecords` | POST `/bases/:baseId/tables/:tableId/records/duplicate` | Copy 1 to 50 records with what the person can read and write in them | record.create | pages |
 | `linkNewRecords` | POST `/bases/:baseId/tables/:tableId/records/:recordId/fields/:fieldId/new` | Make records in the linked table and link them, all or none | record.update; also: record.create in the linked table, by a role of their own and not through a page | pages |
 | `deleteRecords` | POST `/bases/:baseId/tables/:tableId/records/delete` | Move 1 to 50 records to trash | record.delete | token: write, pages, audit log |
+| `readHiddenFields` | GET `/bases/:baseId/tables/:tableId/views/:viewId/hidden/:recordId` | Which fields the conditions of a view hide for a record | record.read |  |
 | `recordHistory` | GET `/bases/:baseId/tables/:tableId/records/:recordId/history` | Changes to fields the user can see | record.read | token: read, pages |
 | `restoreValue` | POST `/bases/:baseId/tables/:tableId/records/:recordId/history/restore` | Bring back one value from the history | record.update | pages |
 | `uploadAttachment` | POST `/bases/:baseId/tables/:tableId/records/:recordId/fields/:fieldId/attachments` | Upload one file (multipart) | record.update | token: write, pages |
@@ -182,7 +185,7 @@
 | `readClick` | GET `/bases/:baseId/tables/:tableId/records/:recordId/clicks/:runId` | Whether an own click is done | record.update; also: only runs that the same person started with a click | token: read, pages |
 | `listInterfaces` | GET `/bases/:baseId/interfaces` | Interfaces of a base that the person has a role on, with their pages | signed in: record.read is checked for each interface | token: read |
 | `createInterface` | POST `/bases/:baseId/interfaces` | Create an interface | interface.edit | token: write, audit log |
-| `updateInterface` | PATCH `/bases/:baseId/interfaces/:interfaceId` | Change name, description or place | interface.edit |  |
+| `updateInterface` | PATCH `/bases/:baseId/interfaces/:interfaceId` | Change name, description, look or place | interface.edit |  |
 | `removeInterface` | DELETE `/bases/:baseId/interfaces/:interfaceId` | Move to trash with its pages | interface.edit | audit log |
 | `readPage` | GET `/bases/:baseId/interfaces/:interfaceId/pages/:pageId` | A published page as the person may see it | record.read |  |
 | `readPageDraft` | GET `/bases/:baseId/interfaces/:interfaceId/pages/:pageId/draft` | The page as it is being built | interface.edit | token: read |
@@ -210,6 +213,7 @@
 | `lookForm` | POST `/forms/open` | Open a form by link | anybody |  |
 | `sendForm` | POST `/forms/send` | Send a form by link | anybody |  |
 | `formChoices` | POST `/forms/choices` | Records to choose from in a link field of a form by link | anybody |  |
+| `formPicture` | GET `/forms/pictures/:formLinkId/:pictureId` | A picture of the look of a form by link, with an address that the server signed for a few minutes | anybody |  |
 | `uploadToForm` | POST `/forms/files/:fieldId` | One file for a form by link (multipart, the secret in the header x-form-secret) | anybody |  |
 | `readStatus` | GET `/status` | How this server is doing: version, space on the disk, who is connected | settings.manage |  |
 | `readNetwork` | GET `/network` | Who can reach this server, at which addresses, and the certificate for other devices | settings.manage |  |
@@ -299,4 +303,12 @@
 | `viewRecord` | POST `/view/record` | One record on a page by link | anybody |  |
 | `viewItem` | POST `/view/item` | A number or a chart of a dashboard by link | anybody |  |
 | `viewCode` | POST `/view/code` | The code of the extension on a page by link | anybody |  |
+| `viewPicture` | GET `/view/pictures/:viewLinkId/:pictureId` | A picture of the look of an interface by link, with an address that the server signed for a few minutes | anybody |  |
+| `viewChange` | POST `/view/change` | Change one record on a page by link | anybody |  |
+| `viewCreate` | POST `/view/create` | Create one record on a page by link | anybody |  |
+| `viewDelete` | POST `/view/delete` | Move one record on a page into the trash by link | anybody |  |
+| `viewChoices` | POST `/view/choices` | Records to choose from in a link field on a page by link | anybody |  |
 | `viewFile` | GET `/view/files/:viewLinkId/:recordId/:fieldId/:attachmentId` | A file on a page by link, with an address that the server signed for a few minutes | anybody |  |
+| `listTableLinks` | GET `/bases/:baseId/table-links` | Interfaces with links that show tables of this base | interface.edit, interface.share |  |
+| `previewTableLink` | POST `/bases/:baseId/table-links/preview` | What everybody with such a link could read and change; nothing is made | interface.edit, interface.share; also: every right on the tables that the link gives out | password again |
+| `createTableLink` | POST `/bases/:baseId/table-links` | Make an interface of tables, publish it and make a link to it, all or nothing | interface.edit, interface.share; also: every right on the tables that the link gives out | password again, audit log |

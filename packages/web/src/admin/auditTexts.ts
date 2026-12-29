@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AuditRow } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AuditRow } from '@toastable/shared';
 import { AUDIT_FAILURES } from './auditFailures.ts';
 
 /** What someone did, to be read after the name, for each action that the audit log may hold. An unknown action is shown as it is. */
@@ -117,6 +117,7 @@ export const AUDIT_TEXTS: Record<string, string> = {
   createViewLink: t('made a link to look at an interface'),
   updateViewLink: t('changed a link to look at an interface, or switched it on or off'),
   removeViewLink: t('deleted a link to look at an interface'),
+  createTableLink: t('shared tables by link'),
   createFormLink: t('published a form by link'),
   updateFormLink: t('changed a link to a form, or switched it on or off'),
   removeFormLink: t('deleted a link to a form'),

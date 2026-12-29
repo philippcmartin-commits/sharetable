@@ -1,4 +1,4 @@
-import type { FieldDescription, ReadCell } from '@sharetable/shared';
+import type { FieldDescription, ReadCell } from '@toastable/shared';
 import type { Look } from './look.ts';
 
 /** `line`: one line of a grid row, cut at the edge. `full`: everything, in a card or the detail of a record. */

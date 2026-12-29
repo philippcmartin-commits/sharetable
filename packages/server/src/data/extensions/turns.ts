@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 
 /** A preview is only worth something as long as no newer one is asked for. */
 interface Wish { userId: Id<'user'>; kind: 'preview' | 'publish' }

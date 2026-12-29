@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FormConfig, Id, InterfaceSummary, PageSummary, RoleSummary } from '@sharetable/shared';
+import type { FormConfig, Id, InterfaceSummary, PageSummary, RoleSummary } from '@toastable/shared';
 import { formTopic } from '../../../src/interfaces/build/draft/formTopic.ts';
 import { firstWish, nameFor, pageFor } from '../../../src/interfaces/build/new/wish.ts';
 import { closedPages } from '../../../src/interfaces/build/publish/given.ts';

@@ -30,11 +30,11 @@ describe('first admin', () => {
     await setup(w.accounts, input(code));
     expect(setupState(w.accounts)).toEqual({ needed: false });
     expect(prepareSetup(w.accounts)).toBeNull();
-    for (const again of [code, 'sharetable_setup_wrong']) expect(await codeOf(() => setup(w.accounts, input(again, 'eve@example.com')))).toBe('notFound');
+    for (const again of [code, 'toastable_setup_wrong']) expect(await codeOf(() => setup(w.accounts, input(again, 'eve@example.com')))).toBe('notFound');
   });
   it('needs the code of the last start, which is stored as a hash', async () => {
     const w = world();
-    expect(await codeOf(() => setup(w.accounts, input('sharetable_setup_before_any_start')))).toBe('notFound');
+    expect(await codeOf(() => setup(w.accounts, input('toastable_setup_before_any_start')))).toBe('notFound');
     const old = prepareSetup(w.accounts) ?? '';
     const code = prepareSetup(w.accounts) ?? '';
     expect(await codeOf(() => setup(w.accounts, input(old)))).toBe('invalidValue');

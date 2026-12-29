@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Expression, Id, Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Expression, Id, Step } from '@toastable/shared';
 import { office as wholeOffice } from '../automationApi/office.ts';
 import type { StartOptions } from '../../src/app/start.ts';
 import { fakeServer } from '../mail/fakeServer.ts';

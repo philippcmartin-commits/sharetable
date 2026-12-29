@@ -1,6 +1,6 @@
 import { createReadStream } from 'node:fs';
-import { AppError, CsvParser, DECODERS, EncodingFinder, findSeparator, IMPORT_LIMITS, phrase } from '@sharetable/shared';
-import type { Encoding, ImportFileChange, QuoteTrouble, Separator } from '@sharetable/shared';
+import { AppError, CsvParser, DECODERS, EncodingFinder, findSeparator, IMPORT_LIMITS, phrase } from '@toastable/shared';
+import type { Encoding, ImportFileChange, QuoteTrouble, Separator } from '@toastable/shared';
 import { Breaks } from '../../data/moving/pace.ts';
 
 /** Characters of one value, far more than a cell takes, and values of one row. */

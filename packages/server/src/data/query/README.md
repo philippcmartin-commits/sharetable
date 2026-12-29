@@ -21,6 +21,8 @@ Reading records with a person's rights. Start at `read.ts` (what others call) an
 | `budget.ts` | `ReadBudget`: records per person and hour |
 | `moment.ts` | `moment`: the time of reading, to put answers and live messages in order |
 | `answer.ts` | A record in the shape of the API |
+| `hiddenBy.ts` | Which fields the conditions "show only if" hide for a record, with full values (decision 036) |
+| `showing.ts` | The same as an answer for one record of a view, where the person can't see a field in a condition |
 | `matches.ts` | `recordMatches` with full values, for the access service |
 
 ## Rules

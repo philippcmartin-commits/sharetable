@@ -1,4 +1,4 @@
-import type { ChartGroup } from '@sharetable/shared';
+import type { ChartGroup } from '@toastable/shared';
 import { names } from '../../../look/names.ts';
 import type { Groups } from './data/groups.ts';
 import { valueText } from './data/measure.ts';

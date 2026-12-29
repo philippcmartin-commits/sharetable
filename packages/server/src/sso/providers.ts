@@ -1,5 +1,5 @@
-import { AppError, SSO_MOST_PROVIDERS, newId, phrase } from '@sharetable/shared';
-import type { Id, Said, SsoProviderInput, SsoRules, SsoSettingsAnswer } from '@sharetable/shared';
+import { AppError, SSO_MOST_PROVIDERS, newId, phrase } from '@toastable/shared';
+import type { Id, Said, SsoProviderInput, SsoRules, SsoSettingsAnswer } from '@toastable/shared';
 import { recorded, writeAudit } from '../accounts/audit.ts';
 import { callerId, missing } from '../accounts/context.ts';
 import type { Accounts, Caller, UserActor } from '../accounts/context.ts';

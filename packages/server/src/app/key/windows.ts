@@ -6,11 +6,12 @@ import type { KeyProtection } from './protection.ts';
 /** A cold start of PowerShell on a slow disk takes some seconds. */
 const LONGEST_MS = 60_000;
 /** Says what the bytes are for. It is not secret; Windows only gives them back to someone who says the same. */
+/** The name of the program before 0.6.0. With another one, Windows wouldn't give back any older key. */
 const PURPOSE = 'ShareTable encryption key';
 /** The exit code for "Windows refuses", so that everything else is told apart from it. */
 const REFUSED = 3;
-const NOT_WORKING = 'Windows protects it with PowerShell, and that did not work or took too long. Try again. Where PowerShell is not allowed, the key can be in a file of your own that SHARETABLE_KEY_FILE names.';
-const OTHER_ACCOUNT = 'Windows opens it only for the account and on the computer it was made with. Start ShareTable with that account. '
+const NOT_WORKING = 'Windows protects it with PowerShell, and that did not work or took too long. Try again. Where PowerShell is not allowed, the key can be in a file of your own that TOASTABLE_KEY_FILE names.';
+const OTHER_ACCOUNT = 'Windows opens it only for the account and on the computer it was made with. Start Toastable with that account. '
   + 'On another computer, or if an admin has reset the password of the Windows account, the key has to come from a backup.';
 
 /* The key comes and goes as Base64 through pipes. Nothing of it is on the command line, where every program of the account could read it. */

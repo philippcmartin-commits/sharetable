@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { OverviewAnswer, OverviewBase } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { OverviewAnswer, OverviewBase } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import { busiest, changesText } from './figures.ts';
 import styles from './Overview.module.css';

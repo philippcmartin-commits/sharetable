@@ -1,5 +1,7 @@
-import { NAMING_TYPES, t } from '@sharetable/shared';
-import type { ChangeSync, CreateSync, FilterGroup, Id, SyncHow, SyncOffer, SyncOfferLink, SyncView, TableDescription } from '@sharetable/shared';
+import { asksForZone, NAMING_TYPES, t } from '@toastable/shared';
+import type { ChangeSync, CreateSync, FilterGroup, Id, SyncHow, SyncOffer, SyncOfferLink, SyncView, TableDescription } from '@toastable/shared';
+import { choicesFor, FIRST_PICKS, picksOf } from './zonePicks.ts';
+import type { ZonePicks } from './zonePicks.ts';
 
 type FieldId = Id<'field'>;
 /** What somebody has chosen so far. Which fields go back is kept while "one way" is chosen, so that trying it out loses nothing. */
@@ -7,20 +9,25 @@ export interface SyncDraft {
   chosen: ReadonlySet<FieldId>; goingBack: ReadonlySet<FieldId>;
   /** null: nobody has said it yet, and it can't be guessed. */ which: 'all' | 'some' | null; conditions: FilterGroup | null;
   isBothWays: boolean; mayCreate: boolean; mayDelete: boolean; mayAddOptions: boolean;
+  picks: ZonePicks;
 }
 /** A field of the source, with what this person may do with it. */
 export interface Offered { id: FieldId; name: string; how: SyncHow | null; type: SyncOffer['fields'][number]['type']; mayTake: boolean; /** By its kind. */ canGoBack: boolean; mayGoBack: boolean; isSelect: boolean;
-  /** A rule in the source hides it, or something it shows, from somebody. */ isLimited: boolean; /** Where a link leads. */ link: SyncOfferLink | null }
+  /** A rule in the source hides it, or something it shows, from somebody. */ isLimited: boolean; /** Where a link leads. */ link: SyncOfferLink | null;
+  /** It shows times and names no zone, while the clocks of the two bases differ. */ zone: { /** This person may write one into the source. */ mayWrite: boolean } | null }
 
 /** In the order of the table. `known`: the way that fields have already which are synced. */
 export function offeredFields(table: TableDescription, offer: SyncOffer, known: SyncView['fields'] = []): Offered[] {
   const offered = new Map(offer.fields.map((field) => [field.fieldId, field]));
-  return table.fields.flatMap(({ id, name, type }) => {
+  const mayWrite = offer.missingFor.mayAddOptions.length === 0;
+  return table.fields.flatMap((own) => {
+    const { id, name, type } = own;
     const field = offered.get(id);
     if (!field) return [];
     const now = known.find(({ sourceFieldId }) => sourceFieldId === id);
     return [{ id, name, how: now?.how ?? field.how, type: field.type, mayTake: field.how !== null && !field.missing.includes('sourceFields'), canGoBack: field.mayGoBack, mayGoBack: field.mayGoBack && !field.missing.includes('sourceEdit'),
-      isSelect: type === 'singleSelect' || type === 'multiSelect', isLimited: field.isLimited, link: field.link ?? null }];
+      isSelect: type === 'singleSelect' || type === 'multiSelect', isLimited: field.isLimited, link: field.link ?? null,
+      zone: offer.zones && asksForZone(own, offer.zones.source, offer.zones.copy) ? { mayWrite } : null }];
   });
 }
 /** The field that names the records of the copy: the one that does it in the source, or else the first one that has a text of its own. null: none is chosen. */
@@ -31,15 +38,18 @@ export function namingField(fields: readonly Offered[], chosen: ReadonlySet<Fiel
 /** Only what names the records is chosen for the person. Everything else could be confidential, so it takes a click. */
 export function newDraft(fields: readonly Offered[], primaryFieldId: FieldId | null): SyncDraft {
   const first = fields.find(({ id, mayTake }) => id === primaryFieldId && mayTake);
-  return { chosen: new Set(first ? [first.id] : []), goingBack: new Set(), which: 'all', conditions: null, isBothWays: false, mayCreate: false, mayDelete: false, mayAddOptions: false };
+  return { chosen: new Set(first ? [first.id] : []), goingBack: new Set(), which: 'all', conditions: null, isBothWays: false, mayCreate: false, mayDelete: false, mayAddOptions: false, picks: FIRST_PICKS };
 }
 /** Fields that are gone for everybody are not in it: the sync lets go of them when it is changed. */
 export function draftOf(sync: SyncView): SyncDraft {
   const own = sync.fields.flatMap(({ sourceFieldId, goesBack }) => (sourceFieldId ? [{ id: sourceFieldId, goesBack }] : []));
   const { mayCreate, mayDelete, mayAddOptions, conditions, hasHiddenConditions } = sync;
   const goingBack = new Set(own.filter(({ goesBack }) => goesBack).map(({ id }) => id));
-  return { chosen: new Set(own.map(({ id }) => id)), goingBack, which: hasHiddenConditions ? null : conditions ? 'some' : 'all', conditions, isBothWays: goingBack.size > 0 || mayCreate || mayDelete, mayCreate, mayDelete, mayAddOptions };
+  return { chosen: new Set(own.map(({ id }) => id)), goingBack, which: hasHiddenConditions ? null : conditions ? 'some' : 'all', conditions, isBothWays: goingBack.size > 0 || mayCreate || mayDelete,
+    mayCreate, mayDelete, mayAddOptions, picks: picksOf(sync.fields) };
 }
+/** Chosen fields whose times need somebody to say in which zone they are shown. */
+export const zoned = (fields: readonly Offered[], draft: SyncDraft): Offered[] => fields.filter(({ id, zone }) => zone !== null && draft.chosen.has(id));
 export function withChosen(draft: SyncDraft, field: Offered, isChosen: boolean): SyncDraft {
   const [chosen, goingBack] = [new Set(draft.chosen), new Set(draft.goingBack)];
   if (isChosen) chosen.add(field.id); else { chosen.delete(field.id); goingBack.delete(field.id); }
@@ -82,12 +92,16 @@ export function wishFrom(draft: SyncDraft, fields: readonly Offered[]): Omit<Cre
   return {
     fields: fields.filter(({ id }) => chosen.has(id)).map(({ id, canGoBack }) => ({ fieldId: id, goesBack: isBothWays && canGoBack && goingBack.has(id) })), conditions: which === 'some' ? conditions : null,
     mayCreate: isBothWays && mayCreate, mayDelete: isBothWays && mayDelete, mayAddOptions: mayAddOptions && canAddOptions(draft, fields),
+    zones: zoned(fields, draft).flatMap(({ id, zone }) => choicesFor([id], draft.picks, zone?.mayWrite === true)),
   };
 }
 /** Only what differs, so that nobody undoes what somebody else has changed meanwhile. null: nothing does. */
 export function changesFrom(before: SyncDraft, after: SyncDraft, fields: readonly Offered[]): ChangeSync | null {
   const [old, now] = [wishFrom(before, fields), wishFrom(after, fields)];
   const isOther = (key: keyof typeof now): boolean => JSON.stringify(old[key]) !== JSON.stringify(now[key]) || (key === 'conditions' && before.which === null);
-  const changes = Object.fromEntries((Object.keys(now) as (keyof typeof now)[]).filter(isOther).map((key) => [key, now[key]])) as ChangeSync;
+  // Once saved, what the window has shown is an answer, also if nobody touched it.
+  const zones = now.zones.filter(({ fieldId, timeZone, inSource }) => inSource || !before.picks.zones.has(fieldId) || (before.picks.zones.get(fieldId) ?? 'source') !== timeZone);
+  const changes = Object.fromEntries((Object.keys(now) as (keyof typeof now)[]).filter((key) => key !== 'zones' && isOther(key)).map((key) => [key, now[key]])) as ChangeSync;
+  if (zones.length > 0) changes.zones = zones;
   return Object.keys(changes).length > 0 ? changes : null;
 }

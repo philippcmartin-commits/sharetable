@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { SessionInfo } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SessionInfo } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { isPassing } from '../api/patiently.ts';
 import { allowRequests, call, setAround, setCsrfToken } from '../api/call.ts';

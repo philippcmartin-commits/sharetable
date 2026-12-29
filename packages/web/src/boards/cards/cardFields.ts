@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, ReadAttachment, ReadCell, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, ReadAttachment, ReadCell, TableDescription } from '@toastable/shared';
 import { textOf } from '../../fields/format.ts';
 import { itemsOf, lookOf } from '../../fields/look.ts';
 import type { Look } from '../../fields/look.ts';

@@ -1,5 +1,5 @@
-import { AppError, NAMED_BY_TEXT, sourcesIn } from '@sharetable/shared';
-import type { Id, PageChoices } from '@sharetable/shared';
+import { AppError, NAMED_BY_TEXT, sourcesIn } from '@toastable/shared';
+import type { Id, PageChoices } from '@toastable/shared';
 import { MOST_CHOICES, searchOffer } from '../forms/choices.ts';
 import type { ReadBudget } from '../query/budget.ts';
 import { questionTurns } from '../query/turns.ts';

@@ -1,4 +1,4 @@
-import type { AccessRouteName } from '@sharetable/shared';
+import type { AccessRouteName } from '@toastable/shared';
 import type { Things } from './cast.ts';
 import { everyRoute, inBase, inWorkspace, installation, own } from './matrix.ts';
 import type { Case } from './matrix.ts';

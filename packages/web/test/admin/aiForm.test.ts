@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AI_GROUPS, DEFAULT_AI_SETTINGS } from '@sharetable/shared';
-import type { AiSettings } from '@sharetable/shared';
+import { AI_GROUPS, DEFAULT_AI_SETTINGS } from '@toastable/shared';
+import type { AiSettings } from '@toastable/shared';
 import { groupNote, othersChanged, shownSwitches, switchChanges } from '../../src/admin/aiForm.ts';
 
 const saved = (groups: Partial<AiSettings['groups']> = {}, isOn = false): AiSettings => ({ ...DEFAULT_AI_SETTINGS, isOn, groups: { ...DEFAULT_AI_SETTINGS.groups, ...groups } });

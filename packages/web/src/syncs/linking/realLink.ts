@@ -1,4 +1,4 @@
-import type { BaseDescription, ChangeSync, Id, SyncView } from '@sharetable/shared';
+import type { BaseDescription, ChangeSync, Id, SyncView } from '@toastable/shared';
 import { fieldIn } from '../../fields/look.ts';
 
 /** All fields of the sync as they are, and whether this link goes back. Always said, so that nothing goes back that nobody was asked about. */

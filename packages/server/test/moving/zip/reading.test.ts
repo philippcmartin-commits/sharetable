@@ -8,7 +8,7 @@ import { craft } from './craft.ts';
 import type { Around, Crafted } from './craft.ts';
 import { PROGRAMS } from './programs.ts';
 
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-zip-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-zip-'));
 afterAll(() => { rmSync(folder, { recursive: true, force: true }); });
 let number = 0;
 /** Reads it to the last byte. What is on the disk afterwards comes back. */
@@ -72,9 +72,9 @@ const HOSTILE: Record<string, [Crafted[], Around, RegExp]> = {
   'something between the directory and its end': [good, { gap: Buffer.from('xx') }, /not where it should be/],
   'more entries than there are': [good, { count: 4 }, /damaged/],
   'fewer entries than there are': [good, { count: 2 }, /does not fit its number/],
-  'a million entries': [good, { count: 1_000_000 }, /larger than ShareTable reads/],
-  'a directory beyond 4 GB': [good, { start: 0xffff_ffff }, /larger than ShareTable reads/],
-  'an entry beyond 4 GB': [[...good, { name: 'x', size: 0xffff_ffff }], {}, /larger than ShareTable reads/],
+  'a million entries': [good, { count: 1_000_000 }, /larger than Toastable reads/],
+  'a directory beyond 4 GB': [good, { start: 0xffff_ffff }, /larger than Toastable reads/],
+  'an entry beyond 4 GB': [[...good, { name: 'x', size: 0xffff_ffff }], {}, /larger than Toastable reads/],
   'the first of several parts': [good, { disk: 1 }, /one part of several/],
   'another directory in its comment': [good, { comment: craft([{ name: 'parcel.json', text: '{"b":2}' }]) }, /second directory/],
   'no parcel': [[{ name: 'letter.txt', text: 'x' }], {}, /no parcel\.json/],

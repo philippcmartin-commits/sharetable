@@ -1,4 +1,4 @@
-import type { CellError } from '@sharetable/shared';
+import type { CellError } from '@toastable/shared';
 import { startOfDay } from '../time/zones.ts';
 
 /** A date inside a formula, its own class so that a function can tell it from a number. */

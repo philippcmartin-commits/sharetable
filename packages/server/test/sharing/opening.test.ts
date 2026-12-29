@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Id, PageDraft, PublishPlan } from '@sharetable/shared';
+import type { Id, PageDraft, PublishPlan } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import type { Reply } from '../app/client.ts';
 import { refused } from '../automationApi/office.ts';

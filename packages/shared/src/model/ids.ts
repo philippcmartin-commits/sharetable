@@ -6,7 +6,7 @@ export const ID_PREFIXES = {
   interface: 'itf', page: 'pag', automation: 'wfl', step: 'stp', run: 'run', user: 'usr', group: 'grp',
   role: 'rol', rule: 'rul', grant: 'gra', token: 'tok', attachment: 'att', comment: 'com', session: 'ses',
   invite: 'inv', export: 'exp', formLink: 'fln', secret: 'sec', notification: 'ntf', mail: 'mai', move: 'mov', import: 'imp', snapshot: 'snp', sync: 'syn',
-  extension: 'ext', extensionPlace: 'exl', provider: 'prv', tie: 'tie', viewLink: 'vln',
+  extension: 'ext', extensionPlace: 'exl', provider: 'prv', tie: 'tie', viewLink: 'vln', picture: 'pic',
 } as const;
 
 export type IdKind = keyof typeof ID_PREFIXES;

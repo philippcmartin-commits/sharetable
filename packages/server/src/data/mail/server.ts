@@ -1,4 +1,4 @@
-import type { MailEncryption } from '@sharetable/shared';
+import type { MailEncryption } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

@@ -1,6 +1,6 @@
 import { BlockList, isIP } from 'node:net';
-import { AppError, phrase } from '@sharetable/shared';
-import type { Network, NetworkInput } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { Network, NetworkInput } from '@toastable/shared';
 import { recorded } from '../accounts/audit.ts';
 import { callerId } from '../accounts/context.ts';
 import type { Accounts, Caller } from '../accounts/context.ts';

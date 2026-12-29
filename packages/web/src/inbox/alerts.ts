@@ -1,5 +1,5 @@
-import { tCount } from '@sharetable/shared';
-import type { AutomationAlert } from '@sharetable/shared';
+import { tCount } from '@toastable/shared';
+import type { AutomationAlert } from '@toastable/shared';
 
 export const alertText = ({ name, count }: Pick<AutomationAlert, 'name' | 'count'>): string => 
   tCount(count, 'Automation "{name}" failed', 'Automation "{name}" failed {count} times', { name });

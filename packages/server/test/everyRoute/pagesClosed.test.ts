@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { newId, ROUTES } from '@sharetable/shared';
-import type { Id, PageRouteName } from '@sharetable/shared';
+import { newId, ROUTES } from '@toastable/shared';
+import type { Id, PageRouteName } from '@toastable/shared';
 import { newSite } from './cast.ts';
 import type { Reply, Site } from './cast.ts';
 import { addDoors, NEVER, roleOnPortal } from './doors.ts';

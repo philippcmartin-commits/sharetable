@@ -1,5 +1,5 @@
-import { isLanguage } from '@sharetable/shared';
-import type { Id, Language } from '@sharetable/shared';
+import { isLanguage } from '@toastable/shared';
+import type { Id, Language } from '@toastable/shared';
 import type { Accounts, Own } from './context.ts';
 
 /** null: from now on that of the browser. The app loads itself again, and mails follow at once. */

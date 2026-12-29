@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, PageConfig, PageSummary, UsableExtension } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, PageConfig, PageSummary, UsableExtension } from '@toastable/shared';
 import { NOTHING_CHOSEN, suggestUse } from '../../../extensions/choosing/chosen.ts';
 import { freeName } from '../../../structure/freeName.ts';
 import { suggestPage, viewsFor } from './suggest.ts';

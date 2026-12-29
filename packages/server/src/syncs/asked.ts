@@ -1,5 +1,5 @@
-import { AppError, phrase, t } from '@sharetable/shared';
-import type { ChangeSync, CreatedSync, CreateSync, Id, LinkedSyncNames, LinkSyncNames, Said, SyncedAlong, SyncLack } from '@sharetable/shared';
+import { AppError, phrase, t } from '@toastable/shared';
+import type { ChangeSync, CreatedSync, CreateSync, Id, LinkedSyncNames, LinkSyncNames, Said, SyncedAlong, SyncLack, SyncZoneChoice } from '@toastable/shared';
 import type { Gate } from '../data/gate.ts';
 import { refuseReadOnly } from '../data/records/request.ts';
 import type { RecordStore } from '../data/records/store.ts';
@@ -12,6 +12,7 @@ import { stopFollowing } from '../data/syncs/names/again.ts';
 import { howFor, lacksOf, mayLinkNames, wishOf } from '../data/syncs/rights.ts';
 import type { Holder, Wish } from '../data/syncs/rights.ts';
 import { readSync, syncsBeside } from '../data/syncs/rows.ts';
+import { needZoned, writeZones } from '../data/syncs/zones.ts';
 import type { End, Sync } from '../data/syncs/rows.ts';
 import { asValue } from '../language/said.ts';
 import { restUnfit } from './beside.ts';
@@ -80,8 +81,16 @@ function needAlong(store: RecordStore, holder: Holder, { keeperId, source, intoB
     const wish = { ...input, source: from, intoBase, fields: wished(store, { keeperId, source: from, intoBase, coming }, input.fields) };
     needNothing(lacksOf(store, holder, wish));
     needUsable(store, wish);
+    needZones(store, holder, from, input);
     return wish;
   }));
+}
+
+/** Whether the zones can be chosen like that. Those for the source are tried without saving, so that afterwards nothing is made by halves. */
+function needZones(store: RecordStore, holder: Holder, source: End, { zones = [], fields }: { zones?: readonly SyncZoneChoice[] | undefined; fields: readonly { fieldId: Id<'field'> }[] }): void {
+  needZoned(store, source, zones, new Set(fields.map(({ fieldId }) => fieldId)));
+  if (zones.some(({ inSource }) => inSource) && !holder.gate.table(source.tableId).permissions.has('schema.manage')) needNothing(['sourceStructure']);
+  writeZones(store, holder, source, zones, true);
 }
 
 export function create(judging: Judging, holder: Holder, baseId: Id<'base'>, { along, ...input }: CreateSync): CreatedSync {
@@ -100,8 +109,10 @@ export function create(judging: Judging, holder: Holder, baseId: Id<'base'>, { a
   const wish = { ...input, source, intoBase: baseId, fields: wished(store, { ...going, coming: along.map(({ sourceTableId }) => sourceTableId) }, input.fields) };
   needNothing(lacksOf(store, holder, wish));
   needUsable(store, wish);
+  needZones(store, holder, source, input);
   const beside = needAlong(store, holder, { ...going, chosen: input.fields, along });
   const [first, ...others] = makeSyncs(store, { source, baseId, keeperId, wanted: [input, ...along] });
+  for (const one of [input, ...along]) writeZones(store, holder, { baseId: sourceBase, tableId: one.sourceTableId }, one.zones, false);
   return { ...first!, along: others, warnings: [...new Set([wish, ...beside].flatMap((one) => warningsFor(store, one)))] };
 }
 /** Whether anything that goes along is closed to somebody in the source. */
@@ -135,7 +146,10 @@ export function change(judging: Judging, holder: Holder, sync: Sync, { along = [
   // Two syncs only make a link together if one person keeps both.
   if (along.length > 0 && keeperId !== holder.gate.userId) throw new AppError('conflict', phrase('Somebody else keeps this sync. Take it over first, then its links can lead to tables that you sync'), { path: ['along'] });
   needAlong(store, holder, { ...going, chosen: wish.fields.map(({ sourceId, goesBack }) => ({ fieldId: sourceId, goesBack })), along });
-  return changeSync(store, sync, { ...input, along }, holder.gate.userId!).map(({ id }) => id);
+  needZones(store, holder, source, { zones: input.zones, fields: wish.fields.map(({ sourceId }) => ({ fieldId: sourceId })) });
+  const made = changeSync(store, sync, { ...input, along }, holder.gate.userId!).map(({ id }) => id);
+  for (const { sourceTableId, zones } of [{ sourceTableId: source.tableId, zones: input.zones ?? [] }, ...along]) writeZones(store, holder, { baseId: source.baseId, tableId: sourceTableId }, zones, false);
+  return made;
 }
 /** The link works with the rights of the keeper later, so whoever makes it needs as much themselves. */
 export function linkNames(store: RecordStore, holder: Holder, sync: Sync, input: LinkSyncNames): LinkedSyncNames {

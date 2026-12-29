@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, ExtensionUse } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, ExtensionUse } from '@toastable/shared';
 import { manifestFor, withSetting, withSource } from './chosen.ts';
 import styles from './Choosing.module.css';
 import { SettingsOf } from './SettingsOf.tsx';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { AccessNews, AutomationAlert, AutomationMessage, InboxPage, InboxRecord as Item, InboxWarning as Warning, MarkReadInput, RecordLevel, SyncNews } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AccessNews, AutomationAlert, AutomationMessage, InboxPage, InboxRecord as Item, InboxWarning as Warning, MarkReadInput, RecordLevel, SyncNews } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { behindPage } from '../api/door.ts';
 import { Button, IconButton } from '../parts/Button.tsx';

@@ -1,11 +1,11 @@
-import { list, t } from '@sharetable/shared';
-import type { BaseDescription, Id, PageConfig } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { BaseDescription, Id, PageConfig } from '@toastable/shared';
 import { sameContent } from '../../../drafts/sameContent.ts';
-import { givenBy, namerIn, partsIn, tableName } from './given.ts';
+import { besideName, givenBy, namerIn, partsIn, tableName } from './given.ts';
 import type { Given } from './given.ts';
 
 type Base = Pick<BaseDescription, 'tables'>;
-const NOTHING: Omit<Given, 'tableId'> = { seen: [], unseen: new Map(), editable: [], records: 'some', creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [] };
+const NOTHING: Omit<Given, 'tableId'> = { seen: [], unseen: new Map(), editable: [], records: 'some', creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [], addresses: [], beside: [] };
 const without = <T>(all: readonly T[], others: readonly T[]): T[] => all.filter((one) => !others.includes(one));
 
 /** What is different for readers once this is published. The first lines are about what they see and may do. */
@@ -18,14 +18,14 @@ export function changesFor(before: PageConfig, after: PageConfig, base: Base): s
   if (before.type === 'dashboard' && after.type === 'dashboard') lines.push(...onDashboard(before.items, after.items));
   const conditions = (config: PageConfig): unknown => partsIn(config).map(({ source }) => [source.tableId, source.filter]);
   if (partsIn(before).length === partsIn(after).length && !sameContent(conditions(before), conditions(after))) lines.push(t('Other conditions decide which records are there.'));
-  lines.push(...inFields(before, after, base));
+  lines.push(...inFields(before, after, base), ...inShowing(before, after, base));
   if (before.description !== after.description) lines.push(t('The description is another one.'));
   if ('layout' in before && 'layout' in after && !sameContent([before.layout, before.color], [after.layout, after.color])) lines.push(t('The records look different.'));
   if ('buttons' in before && 'buttons' in after && !sameContent(before.buttons, after.buttons)) {
     const [gone, added] = [without(before.buttons.map(({ label }) => label), after.buttons.map(({ label }) => label)), without(after.buttons.map(({ label }) => label),
       before.buttons.map(({ label }) => label))];
     lines.push(...added.map((label) => t('New button: “{label}”.', { label })), ...gone.map((label) => t('The button “{label}” is gone.', { label })), ...(gone.length + added.length === 0
-      ? [t('A button starts something else.')] : []));
+      ? [t('A button does something else.')] : []));
   }
   if (before.type === 'extension' && after.type === 'extension') {
     if (before.extensionId !== after.extensionId) lines.push(t('Another extension draws the page.'));
@@ -69,13 +69,25 @@ function inFields(before: PageConfig, after: PageConfig, base: Base): string[] {
     const other = old.get(key);
     if (!other) return [];
     const name = namerIn(base, field.tableId)(field.fieldId);
+    const beside = field.shows !== undefined && field.shows !== other.shows ? besideName(base, field.tableId, field.fieldId, field.shows) : null;
     return [
       ...(field.offers && other.offers && !sameContent(field.offers, other.offers) ? [t('Other records can be chosen in {name}.', { name })] : []),
+      ...(beside ? [t('In {name}, they now also read “{other}” beside the names.', { name, other: beside })] : []),
       ...(field.writes !== undefined && other.writes !== undefined && !sameContent(field.writes, other.writes) ? [t('The form fills in something else for {name}.', { name })] : []),
     ];
   });
 }
-interface SetField { tableId: Id<'table'>; fieldId: Id<'field'>; offers: unknown[] | null; writes: unknown }
+/** Fields that are there before and after, and are now shown for other records. */
+function inShowing(before: PageConfig, after: PageConfig, base: Base): string[] {
+  const conditions = (config: PageConfig) => partsIn(config).flatMap(({ source: { tableId, fields } }) => fields.filter(({ shown }) => shown).map(({ fieldId, showIf }) => ({ tableId, fieldId, showIf: showIf ?? null })));
+  const old = Map.groupBy(conditions(before), ({ fieldId }) => fieldId);
+  return [...Map.groupBy(conditions(after), ({ fieldId }) => fieldId)].flatMap(([id, now]) => {
+    const other = old.get(id);
+    const [first] = now;
+    return first && other && !sameContent(other.map(({ showIf }) => showIf), now.map(({ showIf }) => showIf)) ? [t('Other conditions decide when {name} is shown.', { name: namerIn(base, first.tableId)(id) })] : [];
+  });
+}
+interface SetField { tableId: Id<'table'>; fieldId: Id<'field'>; offers: unknown[] | null; writes: unknown; /** What stands beside the names of records. */ shows?: Id<'field'> | undefined }
 function fieldsOf(config: PageConfig): Map<string, SetField> {
   const all = new Map<string, SetField>();
   for (const { source: { tableId, fields } } of partsIn(config)) {
@@ -86,7 +98,9 @@ function fieldsOf(config: PageConfig): Map<string, SetField> {
   }
   if (config.type === 'form') {
     const { tableId } = config;
-    for (const { fieldId, asked, linkChoices, defaultValue } of config.fields) all.set(`${tableId} ${fieldId}`, { tableId, fieldId, offers: asked && linkChoices ? [linkChoices] : null, writes: asked ? undefined : defaultValue });
+    for (const { fieldId, asked, linkChoices, linkShows, defaultValue } of config.fields) {
+      all.set(`${tableId} ${fieldId}`, { tableId, fieldId, offers: asked && linkChoices ? [linkChoices] : null, writes: asked ? undefined : defaultValue, shows: asked && linkChoices ? linkShows : undefined });
+    }
   }
   return all;
 }

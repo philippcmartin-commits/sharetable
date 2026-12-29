@@ -1,5 +1,5 @@
-import { list, t, tCount } from '@sharetable/shared';
-import type { PeopleAnswer, SecretSharing, SecretSummary, SecretUse } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { PeopleAnswer, SecretSharing, SecretSummary, SecretUse } from '@toastable/shared';
 import { quoted } from '../../parts/quoted.ts';
 
 /** What is chosen in the form. The people stay when somebody looks at another answer. `ids`: "user:usr…" or "group:grp…". */

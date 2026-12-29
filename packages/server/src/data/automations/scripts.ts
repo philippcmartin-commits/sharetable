@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
-import { AppError, phrase } from '@sharetable/shared';
-import type { AutomationDraft, AutomationProblem, DraftStep, Said, Step } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { AutomationDraft, AutomationProblem, DraftStep, Said, Step } from '@toastable/shared';
 import type { Unsaid } from '../../language/said.ts';
 
 export type DraftScript = Extract<DraftStep, { type: 'runScript' }>;

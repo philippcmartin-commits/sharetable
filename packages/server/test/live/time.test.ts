@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { FilterGroup, Id } from '@sharetable/shared';
+import type { FilterGroup, Id } from '@toastable/shared';
 import { moment } from '../../src/data/query/moment.ts';
 import { updateRecords } from '../../src/data/records/write.ts';
 import { contentSite } from '../handlers/contentSite.ts';

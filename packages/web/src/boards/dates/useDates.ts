@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import { isWritable } from '../../fields/fieldTypes.ts';
 import { useStore } from '../../state/store.ts';
 import type { Stretch } from '../../table/stretches.ts';

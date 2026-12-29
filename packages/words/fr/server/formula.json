@@ -42,6 +42,7 @@
   "This date does not exist": "Cette date n’existe pas",
   "This date is out of range": "Cette date est hors limites",
   "This field needs itself": "Ce champ dépend de lui-même",
+  "This is no address that a button can open. It has to begin with https://, http://, mailto: or tel:": "Ce n’est pas une adresse qu’un bouton peut ouvrir. Elle doit commencer par https://, http://, mailto: ou tel:",
   "This formula is missing": "Cette formule manque",
   "This formula reports an error": "Cette formule signale une erreur",
   "This locale is not known": "Ce paramètre de langue n’est pas connu",

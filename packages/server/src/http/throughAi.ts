@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import type { ThroughAi } from '@sharetable/shared';
+import type { ThroughAi } from '@toastable/shared';
 
 const calls = new AsyncLocalStorage<ThroughAi>();
 

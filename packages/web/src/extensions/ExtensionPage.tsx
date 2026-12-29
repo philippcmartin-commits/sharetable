@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Id, PageConfig, PageView } from '@sharetable/shared';
+import type { Id, PageConfig, PageView } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { isByLink } from '../api/linkDoor.ts';
 import { useDetail } from '../interfaces/detail/useDetail.ts';

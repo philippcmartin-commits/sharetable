@@ -5,7 +5,7 @@ import { delimiter, dirname, isAbsolute, join } from 'node:path';
 import type { Place } from '../place.ts';
 import type { Run } from '../systems/run.ts';
 
-/** Cloudflare's own program for tunnels. The person installs it; ShareTable never downloads or changes it. */
+/** Cloudflare's own program for tunnels. The person installs it; Toastable never downloads or changes it. */
 export interface Cloudflare {
   /** Where it lies. null: it isn't on this computer. */ find: () => string | null;
   run: Run;
@@ -33,11 +33,11 @@ const SHOWN = 1500;
 const ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 interface Tunnel { program: string; id: string; name: string }
-interface Steps<T> { say(step: 'signIn' | 'making'): void; /** Opens ShareTable for it. If this fails, the tunnel is deleted again. */ use(made: Tunnel): Promise<T>;
+interface Steps<T> { say(step: 'signIn' | 'making'): void; /** Opens Toastable for it. If this fails, the tunnel is deleted again. */ use(made: Tunnel): Promise<T>;
   /** It was, but the entry for the name is left at Cloudflare. */ onUndone(): void }
 
 /** A sign-in of the person from before is put aside, because it may be for another domain, or over. An empty file: there was none. */
-const asideOf = (certificate: string): string => `${certificate}.before-sharetable`;
+const asideOf = (certificate: string): string => `${certificate}.before-toastable`;
 function putAside(certificate: string): void {
   putBack(certificate);
   mkdirSync(dirname(certificate), { recursive: true });
@@ -51,7 +51,7 @@ function putBack(certificate: string): void {
   if (statSync(aside).size > 0) renameSync(aside, certificate); else rmSync(aside);
 }
 
-/** Makes a tunnel at Cloudflare, lets the name lead to it, and opens ShareTable for it. All or nothing, except for the name: Cloudflare's program can't take that back. `signIn`: the person has to do something now. */
+/** Makes a tunnel at Cloudflare, lets the name lead to it, and opens Toastable for it. All or nothing, except for the name: Cloudflare's program can't take that back. `signIn`: the person has to do something now. */
 export async function makeTunnel<T>({ find, run, certificate }: Cloudflare, place: Place, host: string, steps: Steps<T>): Promise<T> {
   const program = find();
   if (program === null) throw new NoTunnel('missing');
@@ -66,7 +66,7 @@ export async function makeTunnel<T>({ find, run, certificate }: Cloudflare, plac
 async function makeWith<T>({ program, run, certificate }: { program: string; run: Run; certificate: string }, place: Place, host: string, { say, use, onUndone }: Steps<T>): Promise<T> {
   say('making');
   const ask = (...words: string[]): ReturnType<Run> => run(program, ['tunnel', '--origincert', certificate, ...words]);
-  const name = `sharetable-${randomBytes(4).toString('hex')}`;
+  const name = `toastable-${randomBytes(4).toString('hex')}`;
   const key = place.tunnelKey;
   let id = '';
   let isNamed = false;
@@ -95,7 +95,7 @@ function idIn(key: string): string {
   return id;
 }
 
-/** What the program is told each time it starts. Only this one name leads in, and only to the door of ShareTable. */
+/** What the program is told each time it starts. Only this one name leads in, and only to the door of Toastable. */
 export const tunnelSettings = ({ id, host, port, key }: { id: string; host: string; port: number; key: string }): string => [
   `tunnel: ${id}`, `credentials-file: ${JSON.stringify(key)}`, 'ingress:', `  - hostname: ${host}`, `    service: http://127.0.0.1:${port}`, '  - service: http_status:404', '',
 ].join('\n');

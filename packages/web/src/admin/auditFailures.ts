@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 
 /** What someone tried without success, for each action of `auditTexts.ts`. To be read after the name, so that a failure never reads as if it had been done. */
 export const AUDIT_FAILURES: Record<string, string> = {
@@ -116,6 +116,7 @@ export const AUDIT_FAILURES: Record<string, string> = {
   createViewLink: t('could not make a link to look at an interface'),
   updateViewLink: t('could not change a link to look at an interface, or switch it on or off'),
   removeViewLink: t('could not delete a link to look at an interface'),
+  createTableLink: t('could not share tables by link'),
   createFormLink: t('could not publish a form by link'),
   updateFormLink: t('could not change a link to a form, or switch it on or off'),
   removeFormLink: t('could not delete a link to a form'),

@@ -1,5 +1,5 @@
-import { MANIFEST_FILE } from '@sharetable/shared';
-import type { ExtensionFile } from '@sharetable/shared';
+import { MANIFEST_FILE } from '@toastable/shared';
+import type { ExtensionFile } from '@toastable/shared';
 import { BUILT_IN } from '../builtIn.ts';
 import type { Linked } from '../builtIn.ts';
 import { importsIn, resolveImport } from './imports.ts';
@@ -21,7 +21,7 @@ function bodyOf(file: ExtensionFile): string {
   return `module.exports = JSON.parse(${JSON.stringify(file.text)});`;
 }
 
-/** One script that calls `sharetableStart` with all files that the start reaches. Every file is checked, also those that nothing imports. */
+/** One script that calls `toastableStart` with all files that the start reaches. Every file is checked, also those that nothing imports. */
 export function link(files: readonly ExtensionFile[]): { code: string } | { problems: Problem[] } {
   const problems: Problem[] = [];
   const paths = new Set(files.map((file) => file.path));
@@ -55,5 +55,5 @@ export function link(files: readonly ExtensionFile[]): { code: string } | { prob
     parts.push(part);
     line += part.split('\n').length - 1;
   }
-  return { code: `sharetableStart(${JSON.stringify(head)}, [\n${parts.join('')}]);\n` };
+  return { code: `toastableStart(${JSON.stringify(head)}, [\n${parts.join('')}]);\n` };
 }

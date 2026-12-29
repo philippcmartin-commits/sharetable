@@ -1,4 +1,4 @@
-import type { Id, InVersions, PageConfig, PageRole, TableAccess } from '@sharetable/shared';
+import type { Id, InVersions, PageConfig, PageRole, TableAccess } from '@toastable/shared';
 import type { FormId } from '../forms/find.ts';
 import { cutForReader } from '../pages/cut.ts';
 import { readConfig, storedInterfaces, storedPages } from '../pages/stored.ts';

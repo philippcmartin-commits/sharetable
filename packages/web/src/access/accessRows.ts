@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { AccessAnswer, BaseDescription, FieldAccess, PeopleAnswer, RoleGrantEntry, RoleSummary, Scope } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { AccessAnswer, BaseDescription, FieldAccess, PeopleAnswer, RoleGrantEntry, RoleSummary, Scope } from '@toastable/shared';
 import { PERMISSION_TEXTS } from '../admin/permissionTexts.ts';
 import { principalName, roleName, scopeLabel } from './principals.ts';
 

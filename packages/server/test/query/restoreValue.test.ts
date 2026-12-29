@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import { recordHistory } from '../../src/data/query/history.ts';
 import { restoreValue } from '../../src/data/query/restoreValue.ts';

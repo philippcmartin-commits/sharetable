@@ -1,5 +1,5 @@
-import { speech, t } from '@sharetable/shared';
-import type { AnswerOf, BodyInput, QueryInput, ROUTES, RouteName } from '@sharetable/shared';
+import { speech, t } from '@toastable/shared';
+import type { AnswerOf, BodyInput, QueryInput, ROUTES, RouteName } from '@toastable/shared';
 import { ADDRESSES } from './addresses.ts';
 import { ApiError, errorFrom } from './ApiError.ts';
 import { doorFor, doorIn } from './door.ts';

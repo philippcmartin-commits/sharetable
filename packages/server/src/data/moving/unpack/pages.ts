@@ -1,5 +1,5 @@
-import { AppError, pageConfigSchema, phrase } from '@sharetable/shared';
-import type { DashboardItem, Id, PageConfig, PageSource, Parcel, Said } from '@sharetable/shared';
+import { AppError, pageConfigSchema, phrase } from '@toastable/shared';
+import type { DashboardItem, Id, PageConfig, PageSource, Parcel, Said } from '@toastable/shared';
 import { asValue } from '../../../language/said.ts';
 import type { PageRequest } from '../../pages/building.ts';
 import { createInterface, createPage, updatePage } from '../../pages/pages.ts';
@@ -30,7 +30,8 @@ export async function arrivePages(making: Making, interfaces: readonly There[], 
     const name = fittingName(there.name, 'Interface'); // no text
     if (seen.has(there.id)) { left.add({ where: name, what: 'interface', how: 'missing', why: phrase('Another interface has the same ID') }); continue; }
     seen.add(there.id);
-    const interfaceId = createInterface(request, { name, description: fittingText(left, 'interface', name, there.description), picture: there.picture }, () => undefined, renewal.id('interface', there.id));
+    const interfaceId = createInterface(request, { name, description: fittingText(left, 'interface', name, there.description), picture: there.picture,
+      look: renewal.inside(there.look), navigation: there.navigation }, () => undefined, renewal.id('interface', there.id));
     named(left, 'interface', name, there.name, name);
     count += 1;
     const own: ArrivedPage[] = [];
@@ -96,7 +97,7 @@ function onlyKnown(making: Making, page: PageConfig, known: ReadonlySet<string>)
   const source = (one: PageSource): PageSource => ({ ...one, detailPageId: one.detailPageId && known.has(one.detailPageId) ? one.detailPageId : null });
   const item = (one: DashboardItem): DashboardItem => (one.kind === 'text' ? one : { ...one, source: source(one.source) });
   switch (page.type) {
-    case 'list': case 'record': return { ...page, source: source(page.source), buttons: buttonsOf(page).filter((button) => known.has(button.automationId)) };
+    case 'list': case 'record': return { ...page, source: source(page.source), buttons: buttonsOf(page).filter(({ automationId, pageId, address }) => address !== undefined || known.has(automationId ?? pageId ?? '')) };
     case 'dashboard': return { ...page, items: page.items.map(item) };
     case 'overview': return { ...page, pageIds: page.pageIds.filter((id) => known.has(id)) };
     case 'form': return page;

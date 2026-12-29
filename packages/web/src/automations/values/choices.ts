@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Expression } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Expression } from '@toastable/shared';
 import { FIELD_ICONS } from '../../fields/fieldTypes.ts';
 import type { IconName } from '../../parts/Icon.tsx';
 import { STEP_WORDS, TRIGGER_WORDS } from '../steps/stepWords.ts';

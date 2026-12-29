@@ -1,5 +1,5 @@
-import { FIELD_ACCESS, ruleFilterSchema } from '@sharetable/shared';
-import type { FieldAccess, FilterGroup, Id } from '@sharetable/shared';
+import { FIELD_ACCESS, ruleFilterSchema } from '@toastable/shared';
+import type { FieldAccess, FilterGroup, Id } from '@toastable/shared';
 import type { FieldRule, RecordRule, RoleRef, RulePrincipal } from '../data/access/rows.ts';
 
 /** What rules compare themselves with. `roles` are those of the door: on the table, or on the interface of the page. */

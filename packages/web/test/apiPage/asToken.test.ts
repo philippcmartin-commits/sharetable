@@ -1,4 +1,4 @@
-import type { FieldDescription, TableDescription, TokenView } from '@sharetable/shared';
+import type { FieldDescription, TableDescription, TokenView } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { asToken, tokensIn } from '../../src/apiPage/asToken.ts';
 

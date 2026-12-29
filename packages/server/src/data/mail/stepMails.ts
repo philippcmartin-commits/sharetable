@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Block, Id, MailReceiver, StepMail } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Block, Id, MailReceiver, StepMail } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { countSending } from '../automations/sent.ts';

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { spoken, t } from '@sharetable/shared';
+import { spoken, t } from '@toastable/shared';
 import { apart } from '../../src/data/automations/progress.ts';
 import { reason, toldReason } from '../../src/data/automations/reasons.ts';
 import { inLanguage } from '../../src/language/inLanguage.ts';

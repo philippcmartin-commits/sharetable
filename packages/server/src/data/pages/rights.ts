@@ -1,8 +1,9 @@
-import { AppError, fieldsInFilter, phrase } from '@sharetable/shared';
-import type { Id, PageConfig, Permission, Said } from '@sharetable/shared';
+import { AppError, fieldsInFilter, phrase } from '@toastable/shared';
+import type { Id, PageConfig, Permission, Said } from '@toastable/shared';
 import { inARow } from '../../language/said.ts';
 import { usedVersion } from '../extensions/stored.ts';
 import { lackingForForm, needFixedValues } from '../forms/index.ts';
+import { needOwnPictures } from '../looks/rows.ts';
 import { prepared } from '../memory/statements.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import type { Reading } from '../memory/stage.ts';
@@ -21,10 +22,11 @@ type ExtensionPage = Extract<PageConfig, { type: 'extension' }>;
 
 /** Every field a page names, with its table. */
 function named(schema: BaseSchema, page: PageConfig): { id: Id<'field'>; tableId: Id<'table'> | null; path: Path }[] {
-  return partsOf(page).flatMap((part) => part.fields.flatMap(({ fieldId, linkChoices, path }) => {
+  return partsOf(page).flatMap((part) => part.fields.flatMap(({ fieldId, linkChoices, linkShows, path }) => {
     const link = schema.fields.get(fieldId);
     const target = link?.type === 'link' ? link.options.tableId : null;
-    return [{ id: fieldId, tableId: part.tableId, path }, ...(linkChoices ? [...fieldsInFilter(linkChoices)].map((id) => ({ id, tableId: target, path: [...path, 'linkChoices'] })) : [])];
+    return [{ id: fieldId, tableId: part.tableId, path }, ...(linkChoices ? [...fieldsInFilter(linkChoices)].map((id) => ({ id, tableId: target, path: [...path, 'linkChoices'] })) : []),
+      ...(linkShows ? [{ id: linkShows, tableId: target, path: [...path, 'linkShows'] }] : [])];
   }));
 }
 
@@ -61,7 +63,7 @@ export function needOwnReach(request: Rights, { before, draft, interfaceId }: { 
   const schema = schemaOf(request);
   const known = new Set<string>(before ? [
     ...partsOf(before).map((part) => part.tableId), ...named(schema, before).map((one) => one.id),
-    ...pagesNamed(before).map((one) => one.pageId), ...buttonsOf(before).map((one) => one.automationId),
+    ...pagesNamed(before).map((one) => one.pageId), ...buttonsOf(before).flatMap((one) => one.automationId ?? []),
   ] : []);
   const refuse = (path: Path, what: keyof typeof UNKNOWN): never => { throw new AppError('invalidValue', UNKNOWN[what], { path: ['draft', ...path] }); };
   for (const { tableId, path } of partsOf(draft)) {
@@ -71,12 +73,12 @@ export function needOwnReach(request: Rights, { before, draft, interfaceId }: { 
     const field = schema.fields.get(id);
     if (field ? field.tableId !== tableId || !isReadable(gate, schema, id) : !known.has(id)) refuse(path, 'field');
   }
-  if (draft.type === 'form') needFillIn(request, schema, draft);
+  if (draft.type === 'form') { needFillIn(request, schema, draft); needOwnPictures(db, baseId, draft.look, ['draft', 'look']); }
   if (draft.type === 'extension') needExtension(request, before, draft);
   const isThere = (sql: string, id: string, inside: string | null): boolean => known.has(id) || prepared(db, sql).get(id, inside) !== undefined;
   for (const { path, pageId } of pagesNamed(draft)) if (!isThere('SELECT 1 FROM pages WHERE id = ? AND interface_id = ? AND deleted_at IS NULL', pageId, interfaceId)) refuse(path, 'page');
   for (const [index, { automationId }] of buttonsOf(draft).entries()) {
-    if (!isThere('SELECT 1 FROM automations WHERE id = ? AND base_id = ? AND deleted_at IS NULL', automationId, baseId)) refuse(['buttons', index, 'automationId'], 'automation');
+    if (automationId && !isThere('SELECT 1 FROM automations WHERE id = ? AND base_id = ? AND deleted_at IS NULL', automationId, baseId)) refuse(['buttons', index, 'automationId'], 'automation');
   }
 }
 
@@ -132,7 +134,9 @@ function lackingFor({ gate }: Rights, schema: BaseSchema, part: Part): Said[] {
   const lacks: Said[] = [];
   if (access.recordFilters !== null) lacks.push(phrase('see all records', {}));
   if (live.some(({ fieldId }) => !isReadable(gate, schema, fieldId))) lacks.push(phrase('see all fields of the page', {}));
-  else if (!live.every(({ fieldId, linkChoices }) => readsBehind(gate, schema, [fieldId, ...(linkChoices ? fieldsInFilter(linkChoices) : [])]))) lacks.push(phrase('see everything that its links and lookups show', {}));
+  else if (!live.every(({ fieldId, linkChoices, linkShows }) => readsBehind(gate, schema, [fieldId, ...(linkChoices ? fieldsInFilter(linkChoices) : []), ...(linkShows ? [linkShows] : [])]))) {
+    lacks.push(phrase('see everything that its links and lookups show', {}));
+  }
   if (live.some(({ fieldId, written }) => written && access.fields.get(fieldId) !== 'editable')) lacks.push(phrase('change all fields that can be changed on the page', {}));
   const needed: [boolean, Permission][] = [[part.create, 'record.create'], [part.update, 'record.update'], [part.delete, 'record.delete'], [part.comment, 'comment.create']];
   return [...lacks, ...needed.flatMap(([isGiven, permission]) => (isGiven && !access.permissions.has(permission) ? [SAID[permission] ?? permission] : []))];

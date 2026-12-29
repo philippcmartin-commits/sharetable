@@ -58,7 +58,7 @@ describe('the report', () => {
       const visitor = await (await afterFailing(world, error)).go('/report');
       const report = reportIn(visitor);
       expect([givenAway(report), givenAway(mailIn(visitor))]).toEqual([[], []]);
-      for (const part of ['ShareTable 1.0.0', 'Where: app, Removing {name}', 'Last errors in the log of the program:', '10:01', 'Last errors in the log of the server:\n2026-12-28 10:02 RangeError', 'at server.js:12:34', 'at server.js:56:78']) expect(report).toContain(part);
+      for (const part of ['Toastable 1.0.0', 'Where: app, Removing {name}', 'Last errors in the log of the program:', '10:01', 'Last errors in the log of the server:\n2026-12-28 10:02 RangeError', 'at server.js:12:34', 'at server.js:56:78']) expect(report).toContain(part);
     }
     const home = await new Visitor({ ...world.setting, mode: 'app' }).go('/report-home');
     expect([givenAway(reportIn(home)), givenAway(mailIn(home))]).toEqual([[], []]);
@@ -85,20 +85,20 @@ describe('the report', () => {
   });
   it('is in the mail itself, or copied if it is too long for that', async () => {
     const visitor = await (await afterFailing(stopped(), 'Error')).go('/report');
-    expect(mailIn(visitor).replaceAll('\r\n', '\n')).toBe(`mailto:${TO}?subject=ShareTable: error report&body=${reportIn(visitor)}`);
+    expect(mailIn(visitor).replaceAll('\r\n', '\n')).toBe(`mailto:${TO}?subject=Toastable: error report&body=${reportIn(visitor)}`);
     expect(/<a[^>]*mailto:[^>]*>/.exec(visitor.page)?.[0]).not.toContain('data-copy');
     await visitor.send('/report', { doing: 'ö'.repeat(1500) });
-    expect(mailIn(visitor)).toBe(`mailto:${TO}?subject=ShareTable: error report&body=Paste the report here. It is copied already.`);
+    expect(mailIn(visitor)).toBe(`mailto:${TO}?subject=Toastable: error report&body=Paste the report here. It is copied already.`);
     expect(/<a[^>]*mailto:[^>]*>/.exec(visitor.page)?.[0]).toContain('data-copy="report"');
   });
   it('says before anything else who gets it, by which way, and what it isn’t for', async () => {
     const { text } = await (await afterFailing(stopped(), new Error('x'))).go('/report');
-    for (const one of ['the people who make ShareTable', 'they see your email address', 'ShareTable itself sends nothing', 'Not for security holes', 'SECURITY.md', TO]) expect(text).toContain(one);
+    for (const one of ['the people who make Toastable', 'they see your email address', 'Toastable itself sends nothing', 'Not for security holes', 'SECURITY.md', TO]) expect(text).toContain(one);
   });
 });
 
 describe('the button', () => {
-  it('stands beside a problem and beside a ShareTable that doesn’t run', async () => {
+  it('stands beside a problem and beside a Toastable that doesn’t run', async () => {
     const world = stopped();
     expect((await afterFailing(world, new Error('x'))).page).toContain('href="report"');
     const app = new Visitor({ ...world.setting, mode: 'app' });
@@ -130,7 +130,7 @@ describe('the last errors', () => {
   it('are the newest five, each once, and nothing that went well', () => {
     const world = stopped();
     writeFileSync(world.serverLog, [line(10, 'Error at server.js:1:1'), ...Array.from({ length: 7 }, (_, index) => line(20 + index, `Error\n    at server.js:${index + 2}:1`)), line(30), 'half a li', '\n', line(31, 'Error\n    at server.js:5:1')].join(''));
-    writeFileSync(world.place.log, '2026-12-28T10:00:00.000Z ShareTable runs at http://localhost:1\n2026-12-28T10:05:00.000Z TypeError: x\n    at server.js:1:2\n2026-12-28T10:06:00.000Z Goodbye\n');
+    writeFileSync(world.place.log, '2026-12-28T10:00:00.000Z Toastable runs at http://localhost:1\n2026-12-28T10:05:00.000Z TypeError: x\n    at server.js:1:2\n2026-12-28T10:06:00.000Z Goodbye\n');
     expect(names(world)).toEqual([['10:05 TypeError'], ['10:22 Error', '10:24 Error', '10:25 Error', '10:26 Error', '10:31 Error']]);
     expect(lastErrors(world.place)[0]?.faults[0]?.places).toEqual(['server.js:1:2']);
   });

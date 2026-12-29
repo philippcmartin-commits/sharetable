@@ -1,5 +1,5 @@
-import { pageConfigSchema } from '@sharetable/shared';
-import type { FormConfig, Id } from '@sharetable/shared';
+import { pageConfigSchema } from '@toastable/shared';
+import type { FormConfig, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import { VIEW, viewFrom } from '../structure/storedViews.ts';
@@ -36,4 +36,4 @@ function pageForm(db: Database, id: Id<'page'>, draft: boolean): FormPlace | nul
   return { id, baseId, tableId: config.data.tableId, form: formOf(config.data), interfaceId: row['interface_id'] as Id<'interface'>, ownerId: null };
 }
 /** Only what makes the form, so that a copy doesn't differ because of something else on the page. */
-const formOf = ({ title, intro, thanks, sendLabel, again, mayPrefill, fields }: FormConfig): FormConfig => ({ title, intro, thanks, sendLabel, again, mayPrefill, fields });
+const formOf = ({ title, intro, thanks, sendLabel, again, mayPrefill, look, fields }: FormConfig): FormConfig => ({ title, intro, thanks, sendLabel, again, mayPrefill, ...(look ? { look } : {}), fields });

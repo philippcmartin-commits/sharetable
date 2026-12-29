@@ -1,11 +1,11 @@
-import { COMPUTED_TYPES } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { isWorkedOut, workedAs } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 import type { BaseSchema } from '../memory/schema.ts';
 import { planOf } from './plan.ts';
 
 /** Computed fields to work out again for all records after tables or fields changed. Whatever needs them follows by itself. */
 export function affectedFields(before: BaseSchema | null, after: BaseSchema): Set<Id<'field'>> {
-  const all = [...after.fields.values()].filter((field) => COMPUTED_TYPES.has(field.type)).map((field) => field.id);
+  const all = [...after.fields.values()].filter((field) => isWorkedOut(field)).map((field) => field.id);
   if (before?.timeZone !== after.timeZone) return new Set(all);
   const found = new Set<Id<'field'>>();
   const changed = new Set<Id<'field'>>();
@@ -30,5 +30,8 @@ const throughLinks = (schema: BaseSchema, id: Id<'field'>): Id<'field'>[] =>
 const askingForEdits = (schema: BaseSchema, id: Id<'field'>): Id<'field'>[] => [...planOf(schema).formulas].flatMap(([user, formula]) =>
   (typeof formula !== 'string' && formula.modifiedOf instanceof Set && formula.modifiedOf.has(id) ? [user] : []));
 
-/** Name and description don't matter: formulas know fields by their ID. */
-const meaningOf = (field: Field | undefined): string => (field ? JSON.stringify([field.type, field.options]) : '');
+/** Name and description don't matter: formulas know fields by their ID. Neither does what stands on a button. */
+function meaningOf(field: Field | undefined): string {
+  if (!field) return '';
+  return field.type === 'button' && !field.options.address ? field.type : JSON.stringify([field.type, workedAs(field).options]);
+}

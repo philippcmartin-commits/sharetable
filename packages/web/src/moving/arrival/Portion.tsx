@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 
 const FIRST = 50;

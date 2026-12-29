@@ -66,9 +66,9 @@ describe('runners', () => {
     expect(getPriority()).toBe(before);
   });
   it('get nothing of the environment but what the command says', async () => {
-    process.env['SHARETABLE_TEST_ONLY'] = 'secret';
-    const run = await scriptWorld().script('output("names", Object.keys(process.env));').finally(() => { delete process.env['SHARETABLE_TEST_ONLY']; });
-    expect((run.output as { names: string[] }).names).not.toContain('SHARETABLE_TEST_ONLY');
+    process.env['TOASTABLE_TEST_ONLY'] = 'secret';
+    const run = await scriptWorld().script('output("names", Object.keys(process.env));').finally(() => { delete process.env['TOASTABLE_TEST_ONLY']; });
+    expect((run.output as { names: string[] }).names).not.toContain('TOASTABLE_TEST_ONLY');
   });
   it('are all gone after the server has stopped, also the one that waits', async () => {
     const w = scriptWorld();

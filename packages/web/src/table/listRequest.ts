@@ -1,5 +1,5 @@
-import { locale } from '@sharetable/shared';
-import type { ApiRecord, BodyInput, Id, ListAnswer } from '@sharetable/shared';
+import { locale } from '@toastable/shared';
+import type { ApiRecord, BodyInput, Id, ListAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { bothOf } from './viewConfig.ts';
 import type { AskedFilter } from './viewConfig.ts';

@@ -1,5 +1,5 @@
-import { AppError, newId, spoken } from '@sharetable/shared';
-import type { FormulaCheck, Id } from '@sharetable/shared';
+import { AppError, newId, spoken } from '@toastable/shared';
+import type { FormulaCheck, Id } from '@toastable/shared';
 import { compileField } from '../calculation/plan.ts';
 import { settlingFor } from './fields.ts';
 import { needSources, sourcesOf } from './reach.ts';

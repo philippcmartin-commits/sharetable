@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, LinkMailKind, MailLogEntry, MailLogPage, MailProblem } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, LinkMailKind, MailLogEntry, MailLogPage, MailProblem } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { nextAtHour } from '../../time/zones.ts';

@@ -1,5 +1,5 @@
-import { LANGUAGES, locale, speech, t } from '@sharetable/shared';
-import type { Language } from '@sharetable/shared';
+import { LANGUAGES, locale, speech, t } from '@toastable/shared';
+import type { Language } from '@toastable/shared';
 import { inLanguage } from '../language/inLanguage.ts';
 import { nameInMail } from './wording.ts';
 
@@ -17,25 +17,25 @@ export function inviteMail({ by, page, place, link, isOnlyHere, until, zone }: {
   const who = nameInMail(by);
   const others = (Object.keys(LANGUAGES) as Language[]).filter((language) => language !== speech().language);
   return {
-    subject: page === null ? t('{who} invites you to ShareTable', { who }) : t('{who} invites you to “{place}”', { who, place: nameInMail(page) }),
+    subject: page === null ? t('{who} invites you to Toastable', { who }) : t('{who} invites you to “{place}”', { who, place: nameInMail(page) }),
     text: paragraphs(
       page !== null
         ? t('{who} invites you to “{place}”. Create your account here:', { who, place: nameInMail(page) })
         : place === ''
-          ? t('{who} invites you to ShareTable, where a team keeps its tables. Create your account here:', { who })
-          : t('{who} invites you to “{place}”. It runs with ShareTable, where a team keeps its tables. Create your account here:', { who, place: nameInMail(place) }),
+          ? t('{who} invites you to Toastable, where a team keeps its tables. Create your account here:', { who })
+          : t('{who} invites you to “{place}”. It runs with Toastable, where a team keeps its tables. Create your account here:', { who, place: nameInMail(place) }),
       `  ${link}`,
-      ...(isOnlyHere ? [t('It opens only on the computer that ShareTable runs on.')] : []),
+      ...(isOnlyHere ? [t('It opens only on the computer that Toastable runs on.')] : []),
       t('The link works once, until {when}. If you don’t know who invites you, you don’t have to do anything.', { when: moment(until, zone) }),
-      `--\n${others.map((language) => inLanguage(language, () => t('This email invites you to ShareTable. Create your account with the link above, until {when}.', { when: moment(until, zone) }))).join('\n')}`,
+      `--\n${others.map((language) => inLanguage(language, () => t('This email invites you to Toastable. Create your account with the link above, until {when}.', { when: moment(until, zone) }))).join('\n')}`,
     ),
   };
 }
-const newPassword = (): string => t('Set a new password for ShareTable');
+const newPassword = (): string => t('Set a new password for Toastable');
 export const newPasswordMail = ({ by, link, until, zone }: { by: string | null; link: string; until: string; zone: string }): Said => ({
   subject: newPassword(),
   text: paragraphs(
-    by === null ? t('This is a link to set a new password for your account in ShareTable:') : t('{who} has made a link for you to set a new password for your account in ShareTable:', { who: nameInMail(by) }),
+    by === null ? t('This is a link to set a new password for your account in Toastable:') : t('{who} has made a link for you to set a new password for your account in Toastable:', { who: nameInMail(by) }),
     `  ${link}`,
     t('The link works once, until {when}. Until you use it, your password stays as it is.', { when: moment(until, zone) }),
   ),
@@ -43,32 +43,32 @@ export const newPasswordMail = ({ by, link, until, zone }: { by: string | null; 
 export const forgottenMail = (link: string): Said => ({
   subject: newPassword(),
   text: paragraphs(
-    t('Somebody asked for a new password for your account in ShareTable. If that was you, set it here:'),
+    t('Somebody asked for a new password for your account in Toastable. If that was you, set it here:'),
     `  ${link}`,
     t('The link works once and for one hour. If it wasn’t you, you don’t have to do anything: your password stays as it is.'),
   ),
 });
 /** `providers`: names that an admin has given them. */
 export const noPasswordMail = (providers: readonly string[], app: string): Said => ({
-  subject: t('How you sign in to ShareTable'),
+  subject: t('How you sign in to Toastable'),
   text: paragraphs(
-    t('Somebody asked for a new password for your account in ShareTable. Your account has no password.'),
+    t('Somebody asked for a new password for your account in Toastable. Your account has no password.'),
     ...(providers.length === 0 ? [t('Ask an admin for a link to set one.')] : [t('You sign in with a provider. Choose this on the page to sign in:'), `${providers.map((name) => `- ${nameInMail(name)}`).join('\n')}\n\n  ${app}/`]),
     t('If it wasn’t you who asked, you don’t have to do anything.'),
   ),
 });
 export const askAdminMail = (): Said => ({
-  subject: t('A new password for ShareTable'),
+  subject: t('A new password for Toastable'),
   text: paragraphs(
-    t('Somebody asked for a new password for your account in ShareTable. For your account there is no link by email, because it manages people, settings or access, and whoever can read your emails could take over all of it.'),
+    t('Somebody asked for a new password for your account in Toastable. For your account there is no link by email, because it manages people, settings or access, and whoever can read your emails could take over all of it.'),
     t('Ask another admin for a link. If there is none, whoever looks after the server can make a code there.'),
     t('If it wasn’t you who asked, you don’t have to do anything: your password stays as it is.'),
   ),
 });
 export const passwordChangedMail = (): Said => ({
-  subject: t('Your password for ShareTable was changed'),
+  subject: t('Your password for Toastable was changed'),
   text: paragraphs(
-    t('The password of your account in ShareTable was changed. If that was you, everything is fine.'),
+    t('The password of your account in Toastable was changed. If that was you, everything is fine.'),
     t('If it wasn’t you, tell an admin at once. They can suspend the account until you have a new password.'),
   ),
 });

@@ -1,4 +1,4 @@
-import type { PageConfig } from '@sharetable/shared';
+import type { PageConfig } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import { readConfig } from '../pages/stored.ts';

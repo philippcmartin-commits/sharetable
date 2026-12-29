@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LIVE_CLOSE, LIVE_LIMITS, newId } from '@sharetable/shared';
-import type { LiveRequest } from '@sharetable/shared';
+import { LIVE_CLOSE, LIVE_LIMITS, newId } from '@toastable/shared';
+import type { LiveRequest } from '@toastable/shared';
 import { behindPage } from '../../src/api/door.ts';
 
 class FakeSocket {

@@ -6,7 +6,7 @@ import type { BrowserName } from '../window/installed.ts';
 import type { News } from '../window/server.ts';
 import type { Context } from './context.ts';
 
-/** What the page "Network" of ShareTable suggests for other devices. If it is taken, the next one is suggested there. */
+/** What the page "Network" of Toastable suggests for other devices. If it is taken, the next one is suggested there. */
 const DOOR_PORT = 4343;
 const MORE_PORTS = 20;
 const ANSWER_MS = 4000;
@@ -25,7 +25,7 @@ async function needsAdmin(url: string): Promise<boolean | null> {
 }
 export const isUnfinished = async ({ place }: Context): Promise<boolean> => { const { url, setupCode } = place.state ?? {}; return url !== undefined && setupCode !== undefined && (await needsAdmin(url)) === true; };
 
-/** Where the person goes on in ShareTable: the account of the first admin, or the first steps after it. The code stands behind "#". */
+/** Where the person goes on in Toastable: the account of the first admin, or the first steps after it. The code stands behind "#". */
 async function addressToGoOn(context: Context, isNew = false): Promise<string> {
   const { place, use } = context;
   const { url = '', setupCode } = place.state ?? {};
@@ -41,7 +41,7 @@ export const openHere = (context: Context, isNew = false, path = '', browser?: B
 }, browser);
 
 /** Nobody but the person knows whether that is still needed, so nothing here changes it. */
-export const foreignText = (): string => t('ShareTable doesn’t start by itself when you sign in: under its name, this computer starts something else. That stays as it is.');
+export const foreignText = (): string => t('Toastable doesn’t start by itself when you sign in: under its name, this computer starts something else. That stays as it is.');
 export const startsByItself = ({ place, system }: Context): boolean => system.startsItself(place.settings.name, place.command) === 'on';
 export const isForeign = ({ place, system }: Context): boolean => system.startsItself(place.settings.name, place.command) === 'foreign';
 /** The entry in the menu, and the icon on the desktop if somebody wants one. Only the first one is worth an error: it is the way to everything else. */

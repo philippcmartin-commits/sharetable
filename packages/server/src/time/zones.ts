@@ -1,7 +1,7 @@
-import { addToDay, dayOf, startOfDay } from '@sharetable/shared';
+import { addToDay, dayOf, startOfDay } from '@toastable/shared';
 
 /** Days and time zones, as the browser reads them too. Here is only what the server needs besides. */
-export { dayOf, startOfDay, zoned } from '@sharetable/shared';
+export { dayOf, startOfDay, zoned } from '@toastable/shared';
 /** The next midnight in the zone, for checks that run once a day. */
 export const nextMidnight = (ms: number, timeZone: string): number => startOfDay(addToDay(dayOf(ms, timeZone), { days: 1 }), timeZone);
 /** The next time the clocks in the zone show this full hour. Not simply 24 hours later: a day in which the clocks change has 23 or 25. */

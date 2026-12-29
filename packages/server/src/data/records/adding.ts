@@ -1,5 +1,5 @@
-import { AppError, phrase } from '@sharetable/shared';
-import type { Field, Id, Permission, StoredCell, StoredRecord } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { Field, Id, Permission, StoredCell, StoredRecord } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';
 import { addRecord } from './create.ts';

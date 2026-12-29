@@ -44,4 +44,4 @@ If an AI wrote the change, read all of it and try it yourself before you send it
 
 ## Licence of what you send
 
-ShareTable is under the [MIT licence](LICENSE). What you contribute comes under the same one, so send only what you may give away like that.
+Toastable is under the [MIT licence](LICENSE). What you contribute comes under the same one, so send only what you may give away like that.

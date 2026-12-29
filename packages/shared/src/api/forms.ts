@@ -4,6 +4,7 @@ import type { Id } from '../model/ids.ts';
 import { idSchema } from '../model/ids.ts';
 import { nameSchema } from '../model/names.ts';
 import type { FormConfig } from '../model/forms.ts';
+import type { ShownLook } from '../model/lookPictures.ts';
 import type { Field } from '../model/fields.ts';
 import type { NamedUser } from './comments.ts';
 import { phrase } from '../language/speech.ts';
@@ -39,16 +40,16 @@ export type QuestionField = { [T in Field['type']]: { id: Id<'field'>; name: str
  * A question as whoever fills in the form gets it. `showIf` only has conditions on questions in this answer: what depends on anything else is worked out already.
  * `defaultValue` is only a suggestion: what is not sent counts as empty. A link or a person in it comes as `{ id, name }`.
  */
-export type FormQuestion = Omit<FormConfig['fields'][number], 'asked' | 'linkChoices'> & { field: QuestionField; /** Link fields: there are records to choose from. */ hasChoices: boolean };
+export type FormQuestion = Omit<FormConfig['fields'][number], 'asked' | 'linkChoices' | 'linkShows'> & { field: QuestionField; /** Link fields: there are records to choose from. */ hasChoices: boolean };
 /** For people of the base, on a page and by link. It says nothing about fields that are not asked or not in the form. */
 export interface FormView extends Pick<FormConfig, 'title' | 'intro' | 'thanks' | 'sendLabel' | 'again' | 'mayPrefill'> {
-  questions: FormQuestion[]; timeZone: string; /** Largest file, and how many for one answer. 0: no files. */ files: { mostBytes: number; most: number };
+  look?: ShownLook; questions: FormQuestion[]; timeZone: string; /** Largest file, and how many for one answer. 0: no files. */ files: { mostBytes: number; most: number };
 }
 /** `waitSeconds`: what is sent sooner counts as a robot's. A person who is quick has to wait that long, or the answer would be lost without a word. */
 export interface OpenForm extends FormView { startedAt: string; waitSeconds: number }
 /** What the person may know about the new record. By link nothing; else its ID if they can see it. */
 export interface FormSent { recordId: Id<'record'> | null }
-export interface FormChoices { choices: { id: Id<'record'>; name: string }[]; /** There are more than were sent. */ more: boolean }
+export interface FormChoices { choices: { id: Id<'record'>; name: string; /** Of the field that the builder chose for telling them apart. */ beside?: string }[]; /** There are more than were sent. */ more: boolean }
 /** A file that waits for its form. `id` is the value to send; it is only good for this link and field, and only for a day. */
 export type FormFile = Pick<ReadAttachment, 'id' | 'filename' | 'size'>;
 

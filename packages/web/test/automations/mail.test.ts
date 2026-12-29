@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AutomationMessage, DraftStep, Expression, StepMail } from '@sharetable/shared';
+import type { AutomationMessage, DraftStep, Expression, StepMail } from '@toastable/shared';
 import { mailIn, mailStateText, receiverText } from '../../src/automations/mail/mailOutput.ts';
 import { newStep } from '../../src/automations/draft/newStep.ts';
 import { stepSummary } from '../../src/automations/steps/stepSummary.ts';

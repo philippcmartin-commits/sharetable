@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { storeNetwork, storedNetwork } from '../../src/data/accounts/network.ts';
 import { networkNow, setNetworkOnServer } from '../../src/network/settings.ts';
@@ -36,7 +36,7 @@ it('without the key nothing stays that only the key could open, in no table ther
   await o.take();
   const { data, error } = await restoreFrom(o.target, ['1']);
   expect(error).toBeNull();
-  const db = new DatabaseSync(join(data, 'sharetable.db'), { readOnly: true });
+  const db = new DatabaseSync(join(data, 'toastable.db'), { readOnly: true });
   const sealed = db.prepare("SELECT t.name AS place, c.name AS name FROM sqlite_schema t JOIN pragma_table_info(t.name) c WHERE t.type = 'table' AND (c.name LIKE '%encrypted' OR c.name LIKE '%sealed%')").all();
   const left = sealed.filter(({ place, name }) => db.prepare(`SELECT 1 FROM "${String(place)}" WHERE "${String(name)}" IS NOT NULL AND typeof("${String(name)}") <> 'integer'`).get() !== undefined);
   db.close();

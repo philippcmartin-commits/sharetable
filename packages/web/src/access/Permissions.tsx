@@ -1,5 +1,5 @@
-import { SCOPED_PERMISSIONS, t } from '@sharetable/shared';
-import type { Explanation, Reason } from '@sharetable/shared';
+import { SCOPED_PERMISSIONS, t } from '@toastable/shared';
+import type { Explanation, Reason } from '@toastable/shared';
 import { PERMISSION_TEXTS } from '../admin/permissionTexts.ts';
 import styles from './Check.module.css';
 

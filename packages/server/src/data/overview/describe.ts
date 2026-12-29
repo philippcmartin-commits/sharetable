@@ -1,5 +1,5 @@
-import type { Id, NamedUser, OverviewActivity, OverviewActor, OverviewBase, OverviewContent } from '@sharetable/shared';
-import { addToDay } from '@sharetable/shared';
+import type { Id, NamedUser, OverviewActivity, OverviewActor, OverviewBase, OverviewContent } from '@toastable/shared';
+import { addToDay } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { dayOf } from '../../time/zones.ts';
 import { prepared } from '../memory/statements.ts';

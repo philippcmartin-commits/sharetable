@@ -1,4 +1,4 @@
-import type { FieldType, Id, Scope } from '@sharetable/shared';
+import type { FieldType, Id, Scope } from '@toastable/shared';
 import type { Row, Statements } from './statements.ts';
 import type { AccessField, AccessPage, Place } from './rows.ts';
 

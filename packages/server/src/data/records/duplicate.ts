@@ -1,5 +1,5 @@
-import { AppError, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { Field, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import { AppError, READ_ONLY_TYPES } from '@toastable/shared';
+import type { Field, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import { uploaderOf } from '../attachments/waiting.ts';
 import { MAX_ITEMS } from '../cells/validate.ts';
 import { copyFile } from '../files/copies.ts';

@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest';
-import type { MoveState } from '@sharetable/shared';
+import type { MoveState } from '@toastable/shared';
 import { refused } from './office.ts';
 import { list, maker, studio } from './secretStudio.ts';
 

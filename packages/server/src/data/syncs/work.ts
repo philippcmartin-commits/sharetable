@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { Id, SyncReason } from '@sharetable/shared';
+import type { Id, SyncReason } from '@toastable/shared';
 import { dayOf } from '../../time/zones.ts';
 import type { Database } from '../../db/open.ts';
 import { inTransaction } from '../../db/open.ts';

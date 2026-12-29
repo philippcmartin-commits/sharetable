@@ -49,6 +49,6 @@ export function rehearsal(folder: string, { release, port, system, computer }: P
       ...system, register: () => { starts = 'on'; }, switchOff: () => { starts = 'off'; }, unregister: () => { starts = 'missing'; }, registeredAt: () => null, startsItself: () => starts,
       removeLater: () => Promise.resolve(), start: (_, command, direct) => { startAlone(direct, dirname(command)); },
     },
-    wanted: { data: join(folder, 'ShareTable data'), downloads: join(folder, 'downloads'), port, name: 'ShareTableRehearsal', autostart: true },
+    wanted: { data: join(folder, 'Toastable data'), downloads: join(folder, 'downloads'), port, name: 'ToastableRehearsal', autostart: true },
   };
 }

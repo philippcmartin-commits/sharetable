@@ -1,5 +1,5 @@
-import { AppError, isId } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { AppError, isId } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 import { lastNameOf } from '../../data/automations/outputs.ts';
 import type { RecordStore } from '../../data/records/store.ts';
 

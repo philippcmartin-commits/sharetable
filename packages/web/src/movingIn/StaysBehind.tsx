@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { LeftOut } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { LeftOut } from '@toastable/shared';
 import { LeftOutList } from '../moving/arrival/LeftOutList.tsx';
 import styles from './MovingIn.module.css';
 

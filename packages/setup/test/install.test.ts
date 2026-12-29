@@ -31,7 +31,7 @@ test('installs, starts, stops, starts again, and removes everything but the data
   await remove(place, system);
   expect(system.registered).toEqual([]);
   // The rest is deleted by the command, because it is still running from there.
-  expect(readdirSync(place.folder).filter((name) => !name.startsWith('ShareTable') && name !== 'sharetable').sort()).toEqual(['current', 'versions', 'work']);
+  expect(readdirSync(place.folder).filter((name) => !name.startsWith('Toastable') && name !== 'toastable').sort()).toEqual(['current', 'versions', 'work']);
   // Cut off before that, it can be done again.
   await remove(place, system);
   expect(database()).toBe('1.0.0;1.0.0;');
@@ -164,7 +164,7 @@ test('a list of copies that can not be written ends nothing, and is written as s
   while (place.copies === null) await new Promise((done) => { setTimeout(done, 20); });
   await stop(place);
 });
-test('writes down when ShareTable was there in a browser, but not each of many times', async () => {
+test('writes down when Toastable was there in a browser, but not each of many times', async () => {
   const { place, state } = await installed('visited');
   expect(state.arrivedAt).toBeNull();
   const seen = new Set<unknown>();

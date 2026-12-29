@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useId, useState } from 'react';
 import type { ClipboardEvent, DragEvent } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { FieldDescription, ReadCell } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { FieldDescription, ReadCell } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { names } from '../look/names.ts';

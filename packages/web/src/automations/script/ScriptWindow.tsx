@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { messageOf } from '../../api/ApiError.ts';
 import { useRemembered } from '../../boards/useRemembered.ts';
 import { names } from '../../look/names.ts';

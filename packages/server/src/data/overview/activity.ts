@@ -1,4 +1,4 @@
-import type { Cause, Id } from '@sharetable/shared';
+import type { Cause, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { dayOf } from '../../time/zones.ts';
 import { prepared } from '../memory/statements.ts';

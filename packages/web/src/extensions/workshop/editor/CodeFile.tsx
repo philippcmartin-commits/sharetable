@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
-import { t } from '@sharetable/shared';
-import type { CodeProblem, ExtensionManifest } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { CodeProblem, ExtensionManifest } from '@toastable/shared';
 import { openEditor } from '../../../automations/script/editor/openEditor.ts';
 import type { OpenEditor } from '../../../automations/script/editor/openEditor.ts';
 import { languageOf } from './language.ts';

@@ -1,4 +1,5 @@
-import type { ROUTES, RouteName } from '@sharetable/shared';
+import type { ROUTES, RouteName } from '@toastable/shared';
+import { LINK_ADDRESSES } from './linkAddresses.ts';
 
 /**
  * Where each route is. The compiler compares every line with `ROUTES` in `packages/shared`, and names one that is missing. `ROUTES` itself stays
@@ -74,6 +75,7 @@ export const ADDRESSES: { readonly [N in RouteName]: `${(typeof ROUTES)[N]['meth
   listTrashedPlaces: 'GET /api/v1/trash',
   restorePlace: 'POST /api/v1/trash/restore',
   createBase: 'POST /api/v1/workspaces/:workspaceId/bases',
+  uploadPicture: 'POST /api/v1/bases/:baseId/pictures', readPicture: 'GET /api/v1/bases/:baseId/pictures/:pictureId',
   readBase: 'GET /api/v1/bases/:baseId',
   readOpenApi: 'GET /api/v1/bases/:baseId/openapi.json',
   updateBase: 'PATCH /api/v1/bases/:baseId',
@@ -103,6 +105,7 @@ export const ADDRESSES: { readonly [N in RouteName]: `${(typeof ROUTES)[N]['meth
   duplicateRecords: 'POST /api/v1/bases/:baseId/tables/:tableId/records/duplicate',
   linkNewRecords: 'POST /api/v1/bases/:baseId/tables/:tableId/records/:recordId/fields/:fieldId/new',
   deleteRecords: 'POST /api/v1/bases/:baseId/tables/:tableId/records/delete',
+  readHiddenFields: 'GET /api/v1/bases/:baseId/tables/:tableId/views/:viewId/hidden/:recordId',
   recordHistory: 'GET /api/v1/bases/:baseId/tables/:tableId/records/:recordId/history',
   restoreValue: 'POST /api/v1/bases/:baseId/tables/:tableId/records/:recordId/history/restore',
   uploadAttachment: 'POST /api/v1/bases/:baseId/tables/:tableId/records/:recordId/fields/:fieldId/attachments',
@@ -188,7 +191,7 @@ export const ADDRESSES: { readonly [N in RouteName]: `${(typeof ROUTES)[N]['meth
   updateFormLink: 'PATCH /api/v1/bases/:baseId/forms/:formId/links/:formLinkId',
   removeFormLink: 'DELETE /api/v1/bases/:baseId/forms/:formId/links/:formLinkId',
   lookForm: 'POST /api/v1/forms/open',
-  sendForm: 'POST /api/v1/forms/send',
+  sendForm: 'POST /api/v1/forms/send', formPicture: 'GET /api/v1/forms/pictures/:formLinkId/:pictureId',
   formChoices: 'POST /api/v1/forms/choices',
   uploadToForm: 'POST /api/v1/forms/files/:fieldId',
   readOverview: 'GET /api/v1/overview',
@@ -284,16 +287,5 @@ export const ADDRESSES: { readonly [N in RouteName]: `${(typeof ROUTES)[N]['meth
   readPlaceCode: 'GET /api/v1/bases/:baseId/extension-places/:extensionPlaceId/code',
   updateExtensionPlace: 'PATCH /api/v1/bases/:baseId/extension-places/:extensionPlaceId',
   removeExtensionPlace: 'DELETE /api/v1/bases/:baseId/extension-places/:extensionPlaceId',
-  listViewLinks: 'GET /api/v1/bases/:baseId/interfaces/:interfaceId/view-links',
-  previewViewLink: 'POST /api/v1/bases/:baseId/interfaces/:interfaceId/view-links/preview',
-  createViewLink: 'POST /api/v1/bases/:baseId/interfaces/:interfaceId/view-links',
-  updateViewLink: 'PATCH /api/v1/bases/:baseId/interfaces/:interfaceId/view-links/:viewLinkId',
-  removeViewLink: 'DELETE /api/v1/bases/:baseId/interfaces/:interfaceId/view-links/:viewLinkId',
-  openView: 'POST /api/v1/view/open',
-  viewPage: 'POST /api/v1/view/page',
-  viewRecords: 'POST /api/v1/view/records',
-  viewRecord: 'POST /api/v1/view/record',
-  viewItem: 'POST /api/v1/view/item',
-  viewCode: 'POST /api/v1/view/code',
-  viewFile: 'GET /api/v1/view/files/:viewLinkId/:recordId/:fieldId/:attachmentId',
+  ...LINK_ADDRESSES,
 };

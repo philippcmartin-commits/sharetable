@@ -1,5 +1,6 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription } from '@toastable/shared';
+import { nowText } from '../../fields/zones.ts';
 import { Select } from '../../parts/Select.tsx';
 import type { Around, OptionsOf } from '../field/fieldDraft.ts';
 import { FormulaEditor } from './FormulaEditor.tsx';
@@ -9,8 +10,8 @@ import { ResultFormat } from './ResultFormat.tsx';
 import { Setting } from './Setting.tsx';
 import { TimeZonePicker } from './TimeZonePicker.tsx';
 
-const Zone = ({ value, onChange }: { value: string; onChange: (zone: string) => void }) => (
-  <Setting label={t('Time zone')} plain hint={t('Decides when a day begins and which day a moment belongs to.')}><TimeZonePicker value={value} onChange={(zone) => { if (zone) onChange(zone); }} /></Setting>
+export const FormulaZone = ({ value, onChange }: { value: string; onChange: (zone: string) => void }) => (
+  <Setting label={t('Time zone')} plain hint={`${t('Decides when a day begins and which day a moment belongs to.')} ${nowText(value)}`}><TimeZonePicker value={value} onChange={(zone) => { if (zone) onChange(zone); }} /></Setting>
 );
 export function FormulaSettings({ fields, options, wrong, onChange }: { /** Without the formula itself. */ fields: readonly FieldDescription[]; options: OptionsOf<'formula'>;
   wrong: WrongFormula | null; onChange: (options: OptionsOf<'formula'>) => void }) {
@@ -18,7 +19,7 @@ export function FormulaSettings({ fields, options, wrong, onChange }: { /** With
     <>
       <FormulaEditor formula={options.formula} fields={fields} wrong={wrong} onChange={(formula) => { onChange({ ...options, formula }); }} />
       <ResultFormat format={options.format} onChange={(format) => { onChange({ ...options, format }); }} />
-      <Zone value={options.timeZone} onChange={(timeZone) => { onChange({ ...options, timeZone }); }} />
+      <FormulaZone value={options.timeZone} onChange={(timeZone) => { onChange({ ...options, timeZone }); }} />
     </>
   );
 }
@@ -37,7 +38,7 @@ export function RollupSettings({ base, table, options, wrong, onChange }: Around
       </Setting>
       <FormulaEditor formula={options.formula} fields={null} wrong={wrong} onChange={(formula) => { onChange({ ...options, formula }); }} />
       <ResultFormat format={options.format} onChange={(format) => { onChange({ ...options, format }); }} />
-      <Zone value={options.timeZone} onChange={(timeZone) => { onChange({ ...options, timeZone }); }} />
+      <FormulaZone value={options.timeZone} onChange={(timeZone) => { onChange({ ...options, timeZone }); }} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { MoveState } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { MoveState } from '@toastable/shared';
 
 const kept = new Map<string, string>();
 const page = { hidden: false, seen: new Set<() => void>() };

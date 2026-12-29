@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { AppError, fieldsInFilter, isGroup, operandProblemForField } from '@sharetable/shared';
-import type { BodyOf, Field, FieldShape, FilterGroup, Id, TableAccess } from '@sharetable/shared';
+import { AppError, fieldsInFilter, isGroup, operandProblemForField } from '@toastable/shared';
+import type { BodyOf, Field, FieldShape, FilterGroup, Id, TableAccess } from '@toastable/shared';
 import { shownField } from '../cells/context.ts';
 import type { Gate } from '../gate.ts';
 import type { BaseSchema, TableSchema } from '../memory/schema.ts';

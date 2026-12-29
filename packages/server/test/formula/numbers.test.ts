@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CellError } from '@sharetable/shared';
+import type { CellError } from '@toastable/shared';
 import { FormulaDate, FormulaError } from '../../src/formula/values.ts';
 import type { FormulaEnv, FormulaValue } from '../../src/formula/values.ts';
 import { numberFunctions } from '../../src/formula/functions/numbers.ts';

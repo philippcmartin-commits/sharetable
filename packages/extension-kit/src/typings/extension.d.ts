@@ -2,7 +2,7 @@
  * What the code of an extension can import. An extension names tables and fields only by the keys of its `extension.json`; which table and field that is, is
  * chosen by whoever adds it to a page or a base. The guide with an example is `docs/extensions.md`.
  */
-declare module '@sharetable/extension' {
+declare module '@toastable/extension' {
   import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react';
 
   export type Scalar = string | number | boolean;

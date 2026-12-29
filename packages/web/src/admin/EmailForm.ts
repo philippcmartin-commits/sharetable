@@ -1,4 +1,4 @@
-import type { MailEncryption, MailServer, MailServerInput } from '@sharetable/shared';
+import type { MailEncryption, MailServer, MailServerInput } from '@toastable/shared';
 
 /** What the form holds while it is edited. `port` stays text so it can be typed freely. */
 export interface MailForm {

@@ -1,5 +1,5 @@
-import { mentionOf, withNames } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { mentionOf, withNames } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 
 export interface Person { id: string; name: string }
 /** `at`: where its "@" stands. Without: the name was chosen, but then changed or taken out. */

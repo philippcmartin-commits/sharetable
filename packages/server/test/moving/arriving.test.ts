@@ -1,6 +1,6 @@
 import { join } from 'node:path';
-import { newId, ROUTES } from '@sharetable/shared';
-import type { Id, Route, RouteName } from '@sharetable/shared';
+import { newId, ROUTES } from '@toastable/shared';
+import type { Id, Route, RouteName } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { clockRounds, hourly } from '../../src/app/jobs.ts';
 import { savedAlone } from '../../src/db/together.ts';

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { ROUTES } from '@sharetable/shared';
-import type { Route, RouteName } from '@sharetable/shared';
+import { ROUTES } from '@toastable/shared';
+import type { Route, RouteName } from '@toastable/shared';
 import { askFor } from '../../src/mcp/ask.ts';
 import { TOOL_ROUTES, WITHOUT_TOOL } from '../../src/mcp/toolRoutes.ts';
 import { TOOLS } from '../../src/mcp/tools/index.ts';

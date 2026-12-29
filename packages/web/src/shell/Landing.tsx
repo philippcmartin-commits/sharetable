@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Loading } from '../parts/Loading.tsx';
 import { useLoad } from '../parts/useLoad.ts';

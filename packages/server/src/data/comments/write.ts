@@ -1,5 +1,5 @@
-import { AppError, MAX_COMMENT_VERSIONS, MAX_MENTIONS, MAX_REACTIONS, mentionsIn, newId, phrase } from '@sharetable/shared';
-import type { Id, ReadComment, SavedComment } from '@sharetable/shared';
+import { AppError, MAX_COMMENT_VERSIONS, MAX_MENTIONS, MAX_REACTIONS, mentionsIn, newId, phrase } from '@toastable/shared';
+import type { Id, ReadComment, SavedComment } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';

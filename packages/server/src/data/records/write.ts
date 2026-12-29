@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Room } from '../files/copies.ts';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';

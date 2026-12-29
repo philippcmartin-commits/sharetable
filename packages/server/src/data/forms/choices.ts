@@ -1,15 +1,18 @@
-import type { FilterGroup, FormChoices, Id, StoredRecord } from '@sharetable/shared';
+import { cutShort } from '@toastable/shared';
+import type { FilterGroup, FormChoices, Id, StoredRecord } from '@toastable/shared';
 import { compileFilter } from '../filter/compile.ts';
 import type { Gate } from '../gate.ts';
 import { nameOf } from '../memory/names.ts';
 import type { LinkField } from '../memory/schema.ts';
 import type { Reading } from '../memory/stage.ts';
 import type { Breaks } from '../query/turns.ts';
-import { Sight } from '../records/sight.ts';
+import { Sight, freeIn } from '../records/sight.ts';
 
 export const MOST_CHOICES = 20;
+/** Letters. It is a hint, not a place to read. */
+const MOST_BESIDE = 100;
 /** Which records a link field of a form takes, at this moment. */
-export interface Offer { tableId: Id<'table'>; takes(record: StoredRecord): boolean }
+export interface Offer { tableId: Id<'table'>; takes(record: StoredRecord): boolean; /** Tells apart what has the same name. */ beside?: ((record: StoredRecord) => string) | null }
 
 /** `filter` null: every record that the person sees. `gate` null: a stranger, for whom only the filter counts. */
 export function offerOf(stage: Reading, field: LinkField, filter: FilterGroup | null, gate: Gate | null): Offer {
@@ -17,16 +20,10 @@ export function offerOf(stage: Reading, field: LinkField, filter: FilterGroup | 
   const fits = filter ? compileFilter(filter, { ...stage.context, userId: null, usersInMyGroups: new Set(), nowMs: stage.nowMs, guards: true }) : () => true;
   const sight = gate && new Sight(stage, gate);
   // Choosing a record that is linked elsewhere, where the other side takes one only, would take that link away from there.
-  const isFree = freeIn(stage, field);
+  const isFree = freeIn(stage.schema, field);
   // To choose among records without names would be guessing, and a search would find out the names.
   if (sight && !sight.linkNames(tableId)) return { tableId, takes: () => false };
   return { tableId, takes: (record) => record.tableId === tableId && isFree(record) && fits(record) && (!sight || sight.link(record)) };
-}
-/** Whether a new record can be linked to this one without taking it away from another. */
-export function freeIn(stage: Reading, field: LinkField): (record: StoredRecord) => boolean {
-  const reverse = field.options.reverseFieldId ? stage.schema.fields.get(field.options.reverseFieldId) : undefined;
-  if (reverse?.type !== 'link' || !reverse.options.single) return () => true;
-  return (record) => ((record.cells[reverse.id] ?? []) as unknown[]).length === 0;
 }
 
 export function hasChoices(stage: Reading, offer: Offer): boolean {
@@ -59,7 +56,8 @@ export async function searchOffer(stage: Reading, offer: Offer, search: string, 
     best.splice(place < 0 ? best.length : place, 0, one);
     if (best.length > MOST_CHOICES) best.pop();
   }
-  return { choices: best.map(({ id, name }) => ({ id, name })), more: count > MOST_CHOICES };
+  const besideOf = (id: Id<'record'>): string => { const record = stage.record(offer.tableId, id); return (record && offer.beside?.(record)) ?? ''; };
+  return { choices: best.map(({ id, name }) => { const beside = besideOf(id); return { id, name, ...(beside === '' ? {} : { beside: cutShort(beside, MOST_BESIDE) }) }; }), more: count > MOST_CHOICES };
 }
 interface Found { id: Id<'record'>; name: string; isStart: boolean }
 const { compare } = new Intl.Collator();

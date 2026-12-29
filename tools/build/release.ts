@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { readProject, root } from '../files.ts';
 import { buildProgram, thisSystem } from './program.ts';
-import { buildLinuxSetup, buildMacImage } from './unixSetup.ts';
+import { buildLinuxSetup, buildMacImage, linuxSetupName } from './unixSetup.ts';
 import { buildLauncher, buildWindowsSetup } from './windowsSetup.ts';
 
 const isWindows = process.platform === 'win32';
@@ -11,7 +11,7 @@ const INSTALL_WINDOWS = `@echo off
 "%~dp0program\\node.exe" "%~dp0program\\manage.js" install %*
 set "RESULT=%ERRORLEVEL%"
 echo.
-if "%SHARETABLE_NO_PAUSE%"=="" pause
+if "%TOASTABLE_NO_PAUSE%"=="" pause
 exit /b %RESULT%
 `.replaceAll('\n', '\r\n');
 const INSTALL_UNIX = `#!/bin/sh
@@ -39,7 +39,7 @@ export async function buildRelease(folder: string, version = projectVersion()): 
 /** One file to double-click, made of the same program (decision 030). Beside the folder. */
 function buildSetup(folder: string, version: string): string {
   const program = join(folder, 'program');
-  const out = join(dirname(resolve(folder)), { win32: 'ShareTable-Setup.exe', darwin: 'ShareTable.dmg' }[process.platform as string] ?? 'ShareTable-Setup.run');
+  const out = join(dirname(resolve(folder)), { win32: 'Toastable-Setup.exe', darwin: 'Toastable.dmg' }[process.platform as string] ?? linuxSetupName());
   if (isWindows) buildWindowsSetup(program, out, version);
   else if (process.platform === 'darwin') buildMacImage(program, out, version);
   else buildLinuxSetup(program, out);
@@ -48,7 +48,7 @@ function buildSetup(folder: string, version: string): string {
 
 if (import.meta.main) {
   const version = projectVersion();
-  const { values } = parseArgs({ options: { out: { type: 'string', default: join(root, `dist/ShareTable-${version}-${thisSystem()}`) } } });
+  const { values } = parseArgs({ options: { out: { type: 'string', default: join(root, `dist/Toastable-${version}-${thisSystem()}`) } } });
   await buildRelease(values.out);
   console.log(`Built in ${values.out}, with Node ${process.versions.node}\nIn one file: ${buildSetup(values.out, version)}`);
 }

@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Outcome } from '../outcome.ts';
 import type { Check } from './check.ts';
 

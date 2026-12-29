@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Door, FieldAccess, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Door, FieldAccess, Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { updateRecords } from '../../src/data/records/write.ts';
 import { code, office } from '../structure/office.ts';

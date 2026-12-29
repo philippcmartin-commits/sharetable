@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { BaseDescription, TableDescription, ViewDescription } from '@sharetable/shared';
+import type { BaseDescription, TableDescription, ViewDescription } from '@toastable/shared';
 import { columnsOf } from '../grid/columns.ts';
 import { useStore } from '../state/store.ts';
 import type { Changes } from '../table/Changes.ts';

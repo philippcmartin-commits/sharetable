@@ -1,4 +1,4 @@
-import type { BackupProblem } from '@sharetable/shared';
+import type { BackupProblem } from '@toastable/shared';
 import { existsSync } from 'node:fs';
 
 /** The work ends, and this is the reason an admin gets to see. */

@@ -1,7 +1,7 @@
 import { once } from 'node:events';
 import { createReadStream } from 'node:fs';
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { OpenFile } from '../../data/attachments/read.ts';
 import type { FileFolder } from '../../data/files/folder.ts';
 import type { Moving } from '../../data/moving/moving.ts';

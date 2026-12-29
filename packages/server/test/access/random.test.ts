@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SCOPED_PERMISSIONS, SEPARATE_PERMISSIONS } from '@sharetable/shared';
-import type { FieldAccess, Id, Scope, ScopedPermission, TableAccess } from '@sharetable/shared';
+import { SCOPED_PERMISSIONS, SEPARATE_PERMISSIONS } from '@toastable/shared';
+import type { FieldAccess, Id, Scope, ScopedPermission, TableAccess } from '@toastable/shared';
 import { naive, randomWorld } from './randomWorld.ts';
 import { principal, signedIn } from './world.ts';
 

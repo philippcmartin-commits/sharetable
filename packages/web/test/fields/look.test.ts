@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { FieldDescription, ReadCell } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FieldDescription, ReadCell } from '@toastable/shared';
 import { itemsOf, lookOf } from '../../src/fields/look.ts';
 
 const tableId = newId('table');

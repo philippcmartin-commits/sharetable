@@ -1,5 +1,5 @@
-import { extensionManifestSchema } from '@sharetable/shared';
-import type { ExtensionManifest } from '@sharetable/shared';
+import { extensionManifestSchema } from '@toastable/shared';
+import type { ExtensionManifest } from '@toastable/shared';
 
 /** What an extension asks for, with everything filled in as the server does it. */
 export const needs = (tables: object[], settings: object[] = []): ExtensionManifest => extensionManifestSchema.parse({ name: 'Board', needs: { tables, settings } });

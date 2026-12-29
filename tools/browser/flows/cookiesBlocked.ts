@@ -10,7 +10,7 @@ const BLOCK = 2;
 const ALLOW = 1;
 /** A real profile with the setting that people choose. Taking storage away inside the page would only be a guess at what the browser does. */
 export async function visit(url: string, isAllowed: boolean, look: (context: BrowserContext, errors: string[]) => Promise<void>): Promise<void> {
-  const profile = mkdtempSync(join(tmpdir(), 'sharetable-flows-cookies-'));
+  const profile = mkdtempSync(join(tmpdir(), 'toastable-flows-cookies-'));
   mkdirSync(join(profile, 'Default'));
   const cookies = isAllowed ? { [`${url},*`]: { setting: ALLOW } } : {};
   writeFileSync(join(profile, 'Default/Preferences'), JSON.stringify({ profile: { default_content_setting_values: { cookies: BLOCK }, content_settings: { exceptions: { cookies } } } }));
@@ -44,7 +44,7 @@ export const cookiesBlocked: Flow = {
     await visit(site.url, true, async (context) => {
       const page = await context.newPage();
       await page.goto(address);
-      await page.getByRole('heading', { name: 'Set up ShareTable' }).waitFor();
+      await page.getByRole('heading', { name: 'Set up Toastable' }).waitFor();
       await page.getByLabel('Your name').fill('Cleo Marsh');
       await page.getByLabel('Email').fill('cleo@example.com');
       for (const field of await page.locator('input[type=password]').all()) await field.fill('nine slow trains at dusk');

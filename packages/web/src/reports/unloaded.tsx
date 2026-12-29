@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { VIEW_BY_LINK, t } from '@sharetable/shared';
-import type { SessionInfo } from '@sharetable/shared';
+import { VIEW_BY_LINK, t } from '@toastable/shared';
+import type { SessionInfo } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import styles from '../parts/Loading.module.css';
 import { askWindows, mailFor, written } from './written.ts';
@@ -37,7 +37,7 @@ function Unloaded({ text, to }: { text: string; to: string }) {
       <details>
         <summary>{t('Send an error report')}</summary>
         <div className={styles['failed']} style={{ padding: '0.75rem 0' }}>
-          <p>{t('The report goes to the people who make ShareTable. You send it with your own mail, so they see your email address. ShareTable itself sends nothing.')}</p>
+          <p>{t('The report goes to the people who make Toastable. You send it with your own mail, so they see your email address. Toastable itself sends nothing.')}</p>
           <textarea ref={shown} aria-label={t('The whole report')} lang="en" readOnly rows={16} style={{ width: 'min(28rem, 100vw - 5rem)' }} value={text} />
           <p>{t('Names, contents of tables, addresses and passwords are left out. Read it all the same before you send it.')}</p>
           <Button onClick={copy}>{t('Copy the report')}</Button>

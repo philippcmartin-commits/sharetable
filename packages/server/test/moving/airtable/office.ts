@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { AirtableLook, ArrivalReport, MoveState } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AirtableLook, ArrivalReport, MoveState } from '@toastable/shared';
 import type { StartOptions } from '../../../src/app/start.ts';
 import { PASSWORD } from '../../accounts/world.ts';
 import { browser, dataFolder, firstAdmin, startIn } from '../../app/client.ts';

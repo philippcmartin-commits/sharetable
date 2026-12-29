@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { TokenRight } from '@sharetable/shared';
+import type { TokenRight } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { office } from '../automationApi/office.ts';
 

@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { chosen, code, group, list, studio } from './secretStudio.ts';
 import { script } from '../automations/running.ts';
 

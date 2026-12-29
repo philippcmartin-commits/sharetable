@@ -26,10 +26,10 @@ describe('an ID token', () => {
     ['its own issuer with a slash more', 'token: issuer', (c) => ({ ...c, iss: `${String(c['iss'])}/` })],
     ['no issuer', 'token: issuer', ({ iss: _, ...c }) => c],
     ['another audience', 'token: audience', (c) => ({ ...c, aud: 'someone-else' })],
-    ['a list of other audiences', 'token: audience', (c) => ({ ...c, aud: ['someone-else', 'sharetable-test-2'] })],
+    ['a list of other audiences', 'token: audience', (c) => ({ ...c, aud: ['someone-else', 'toastable-test-2'] })],
     ['no audience', 'token: audience', ({ aud: _, ...c }) => c],
-    ['two audiences and nobody named', 'token: party', (c) => ({ ...c, aud: ['sharetable-test', 'someone-else'] })],
-    ['two audiences and the other one named', 'token: party', (c) => ({ ...c, aud: ['sharetable-test', 'someone-else'], azp: 'someone-else' })],
+    ['two audiences and nobody named', 'token: party', (c) => ({ ...c, aud: ['toastable-test', 'someone-else'] })],
+    ['two audiences and the other one named', 'token: party', (c) => ({ ...c, aud: ['toastable-test', 'someone-else'], azp: 'someone-else' })],
     ['us as the audience, made for another', 'token: party', (c) => ({ ...c, azp: 'someone-else' })],
     ['an end that is this second', 'token: expired', (c, now) => ({ ...c, exp: second(now) })],
     ['no end', 'token: expired', ({ exp: _, ...c }) => c],
@@ -51,7 +51,7 @@ describe('an ID token', () => {
   });
   it('for several is accepted if it says that we asked', async () => {
     const { other, whoIs } = await talk();
-    other.lies.claims = (c) => ({ ...c, aud: ['someone-else', 'sharetable-test'], azp: 'sharetable-test' });
+    other.lies.claims = (c) => ({ ...c, aud: ['someone-else', 'toastable-test'], azp: 'toastable-test' });
     expect((await whoIs()).subject).toBe('eve-1');
   });
 

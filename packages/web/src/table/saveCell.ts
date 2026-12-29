@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import { guess } from '../fields/guess.ts';
 import { namesOfNew } from '../fields/newItems.ts';
 import { say, tell } from '../parts/Toasts.tsx';

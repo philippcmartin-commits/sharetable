@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Field, Id } from '@sharetable/shared';
+import type { Field, Id } from '@toastable/shared';
 import { compileFilter } from '../../src/data/filter/compile.ts';
 import { context, record } from '../data/sample.ts';
 import { byRole, createWorld, everyone, is, signedIn, smallOffice, viewAs } from './world.ts';

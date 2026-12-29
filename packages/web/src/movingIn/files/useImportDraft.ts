@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { signedInAs } from '../../state/session.ts';
 import { useStore } from '../../state/store.ts';
 import { draftMemory } from './draftMemory.ts';

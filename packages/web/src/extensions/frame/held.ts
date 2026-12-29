@@ -1,6 +1,6 @@
-import { settingsFor } from '@sharetable/shared';
-import type { BaseDescription, Change, ExtensionManifest, ExtensionUse, FieldDescription, FilterGroup, Id, PageConfig, PageSource, PageView, TableDescription } from '@sharetable/shared';
-import type { ChosenField, Surroundings } from '@sharetable/extension-kit/host';
+import { settingsFor } from '@toastable/shared';
+import type { BaseDescription, Change, ExtensionManifest, ExtensionUse, FieldDescription, FilterGroup, Id, PageConfig, PageSource, PageView, TableDescription } from '@toastable/shared';
+import type { ChosenField, Surroundings } from '@toastable/extension-kit/host';
 import { lookOf } from '../../fields/look.ts';
 import { isWritable } from '../../fields/fieldTypes.ts';
 import { PLAIN, tableOnPage } from '../../interfaces/records/pageRecords.ts';

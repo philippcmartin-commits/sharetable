@@ -1,4 +1,4 @@
-import type { FilterGroup, Id, PageDraft, PageView, RestoreAnswer } from '@sharetable/shared';
+import type { FilterGroup, Id, PageDraft, PageView, RestoreAnswer } from '@toastable/shared';
 import { office } from '../automationApi/office.ts';
 import { meant } from './meant.ts';
 

@@ -1,5 +1,5 @@
-import { numbersOf, t } from '@sharetable/shared';
-import type { AutomationDraft, DraftStep, DraftTrigger, Expression, Id } from '@sharetable/shared';
+import { numbersOf, t } from '@toastable/shared';
+import type { AutomationDraft, DraftStep, DraftTrigger, Expression, Id } from '@toastable/shared';
 import { everyStep, findStep, levelsIn } from '../draft/tree.ts';
 import type { StepId } from '../draft/tree.ts';
 import { NUMBER, TEXT, UNKNOWN, itemOf, listOf, shapeAt } from './shapes.ts';

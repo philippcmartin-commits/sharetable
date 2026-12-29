@@ -1,5 +1,5 @@
-import { SEPARATE_PERMISSIONS } from '@sharetable/shared';
-import type { FieldAccess, FilterGroup, Id, SeparatePermission, Scope } from '@sharetable/shared';
+import { SEPARATE_PERMISSIONS } from '@toastable/shared';
+import type { FieldAccess, FilterGroup, Id, SeparatePermission, Scope } from '@toastable/shared';
 import { grantPrincipalFromOption, principalFromOption, scopeOfOption } from './principals.ts';
 import type { GrantPrincipal, RulePrincipal, RoleRef } from './principals.ts';
 

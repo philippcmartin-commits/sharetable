@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Id, MoveState } from '@sharetable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { refused } from '../automationApi/office.ts';
 import { fullBase } from './full.ts';

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, PageType } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, PageType } from '@toastable/shared';
 import { ExtensionToAdd } from '../../../extensions/choosing/ExtensionToAdd.tsx';
 import { Icon } from '../../../parts/Icon.tsx';
 import { Select } from '../../../parts/Select.tsx';

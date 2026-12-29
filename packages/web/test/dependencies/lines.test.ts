@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DependencyItem, Id } from '@sharetable/shared';
+import type { DependencyItem, Id } from '@toastable/shared';
 import { lineOf } from '../../src/dependencies/lines.ts';
 import { pathOf } from '../../src/state/place.ts';
 

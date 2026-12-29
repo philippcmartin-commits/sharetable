@@ -1,6 +1,6 @@
 import { isOver } from '../testing/results.ts';
-import { t } from '@sharetable/shared';
-import type { RunStep, RunView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { RunStep, RunView } from '@toastable/shared';
 import type { CodePlace } from './editor/marks.ts';
 import { findStep } from '../draft/tree.ts';
 import type { StepId } from '../draft/tree.ts';

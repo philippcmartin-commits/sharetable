@@ -1,5 +1,5 @@
-import { TOKEN_RIGHTS, needsReading } from '@sharetable/shared';
-import type { ChosenTable, Id, TokenRight } from '@sharetable/shared';
+import { TOKEN_RIGHTS, needsReading } from '@toastable/shared';
+import type { ChosenTable, Id, TokenRight } from '@toastable/shared';
 
 export interface StoredChoice extends ChosenTable { baseId: Id<'base'>; tableName: string; baseName: string }
 /** The single tables of one token. What is in the trash, by itself or with its base, is left out, so the token does nothing there until it is back. */

@@ -1,4 +1,4 @@
-import { AppError, phrase } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
 import type { Accounts } from './context.ts';
 import { DAY, HOUR, MINUTE, SECOND, timeAt } from './context.ts';
 

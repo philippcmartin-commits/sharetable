@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Said } from '@toastable/shared';
 import { idFor } from '../ids.ts';
 import { isTrueAt, textAt } from '../loose.ts';
 import type { FieldThere, TableThere } from '../schema.ts';

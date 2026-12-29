@@ -1,11 +1,12 @@
-import { fieldsInFilter, fieldsInView, isGroup, SCOPED_PERMISSIONS } from '@sharetable/shared';
-import type { BaseDescription, Field, FieldDefault, FieldDescription, FilterGroup, Id, Permission, Scope, ScopedPermission, TableAccess, TableDescription, ViewConfig, ViewDescription, WorkspaceSummary } from '@sharetable/shared';
+import { baseLookSchema, fieldsInFilter, fieldsInView, isGroup, SCOPED_PERMISSIONS } from '@toastable/shared';
+import type { BaseDescription, BaseLook, Field, FieldDefault, FieldDescription, FilterGroup, Id, Permission, Scope, ScopedPermission, TableAccess, TableDescription, ViewConfig, ViewDescription, WorkspaceSummary } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { toShownFormula } from '../../formula/rename.ts';
 import type { Gate } from '../gate.ts';
 import type { BaseSchema, TableSchema } from '../memory/schema.ts';
 import { prepared } from '../memory/statements.ts';
 import { placesIn } from '../extensions/places.ts';
+import { readLook } from '../looks/rows.ts';
 import { storedInterfaces } from '../pages/stored.ts';
 import { revisionOf } from '../revision.ts';
 import { syncedTable } from '../syncs/places.ts';
@@ -29,13 +30,14 @@ export const isInside = (context: Pick<StructureContext, 'db'>, builder: Pick<Bu
   prepared(context.db, 'SELECT id FROM workspaces WHERE deleted_at IS NULL').all().some((row) => allAt(builder, { level: 'workspace', id: row['id'] as Id<'workspace'> }).length > 0)
   || prepared(context.db, 'SELECT b.id FROM bases b JOIN workspaces w ON w.id = b.workspace_id WHERE b.deleted_at IS NULL AND w.deleted_at IS NULL').all().some((row) => opensBase(context, builder, row['id'] as Id<'base'>));
 
+const lookOf = (stored: unknown): { look?: BaseLook } => { const look = readLook(baseLookSchema, stored); return look ? { look } : {}; };
 /** Whoever has nothing but interfaces learns neither what the base is called nor its workspace: both can say something about others. */
 export function listWorkspaces(context: StructureContext, builder: Builder): WorkspaceSummary[] {
   const { db } = context;
   return prepared(db, 'SELECT id, name FROM workspaces WHERE deleted_at IS NULL ORDER BY position, id').all().flatMap((row) => {
     const id = row['id'] as Id<'workspace'>;
-    const bases = prepared(db, 'SELECT id, name FROM bases WHERE workspace_id = ? AND deleted_at IS NULL ORDER BY position, id').all(id)
-      .map((base) => ({ id: base['id'] as Id<'base'>, name: String(base['name']) })).flatMap((base): WorkspaceSummary['bases'] => {
+    const bases = prepared(db, 'SELECT id, name, look FROM bases WHERE workspace_id = ? AND deleted_at IS NULL ORDER BY position, id').all(id)
+      .map((base) => ({ id: base['id'] as Id<'base'>, name: String(base['name']), ...lookOf(base['look']) })).flatMap((base): WorkspaceSummary['bases'] => {
         if (opensBase(context, builder, base.id)) return [{ ...base, ...(builder.may('access.manage', { level: 'base', id: base.id }) ? { manages: true } : {}) }];
         return storedInterfaces(db, base.id).some((one) => builder.may('record.read', { level: 'interface', id: one.id })) ? [{ id: base.id, name: '', onlyInterfaces: true }] : [];
       });
@@ -50,7 +52,7 @@ export function readBase(context: StructureContext, builder: Builder, id: Id<'ba
   const { db, store } = context;
   const schema = store.memory.schema(id);
   if (!schema || !opensBase(context, builder, id)) throw missing();
-  const row = prepared(db, 'SELECT name, workspace_id FROM bases WHERE id = ?').get(id);
+  const row = prepared(db, 'SELECT name, look, workspace_id FROM bases WHERE id = ?').get(id);
   const seen = seenBy(builder.gate, schema);
   const tables = [...schema.tables.values()].filter((table) => builder.gate.table(table.id).permissions.size > 0).map((table) => describeTable(context, builder, schema, table, seen));
   const permissions = allAt(builder, { level: 'base', id });
@@ -58,7 +60,7 @@ export function readBase(context: StructureContext, builder: Builder, id: Id<'ba
   const arrived = whole && prepared(db, 'SELECT 1 FROM arrival_reports WHERE base_id = ?').get(id) !== undefined;
   const extensions = permissions.includes('record.read') ? placesIn(db, id) : [];
   return {
-    id, name: String(row?.['name']), timeZone: schema.timeZone, workspaceId: row?.['workspace_id'] as Id<'workspace'>, permissions, tables,
+    id, name: String(row?.['name']), ...lookOf(row?.['look']), timeZone: schema.timeZone, workspaceId: row?.['workspace_id'] as Id<'workspace'>, permissions, tables,
     ...(extensions.length > 0 ? { extensions } : {}), ...(whole ? { whole } : {}), ...(arrived ? { arrived } : {}),
   };
 }
@@ -104,10 +106,17 @@ export const revisionOfShown = ({ name, description, type, options }: Field, beg
 function describeField(field: Field, seen: Seen): Field & { incomplete?: true } {
   const nameOf = (id: string): string | null => seen(id as Id<'field'>)?.name ?? null;
   const shown = (id: Id<'field'>): boolean => seen(id) !== undefined;
+  const told = (stored: string) => { const formula = toShownFormula(stored, nameOf); return { formula, isWhole: !/\{fld[A-Za-z0-9]{14}\}/.test(formula) }; };
   const { id, tableId, name, description, type } = field;
   const next = (options: object, incomplete: boolean) => ({ id, tableId, name, description, type, options, ...(incomplete ? { incomplete: true } : {}) }) as Field & { incomplete?: true };
   switch (field.type) {
-    case 'formula': { const formula = toShownFormula(field.options.formula, nameOf); return next({ ...field.options, formula }, /\{fld[A-Za-z0-9]{14}\}/.test(formula)); }
+    case 'formula': { const { formula, isWhole } = told(field.options.formula); return next({ ...field.options, formula }, !isWhole); }
+    case 'button': {
+      const { address } = field.options;
+      if (!address) return field;
+      const { formula, isWhole } = told(address.formula);
+      return next({ ...field.options, address: { ...address, formula } }, !isWhole);
+    }
     case 'lookup': case 'rollup': case 'count': {
       const filter = withoutHidden(field.options.filter, shown);
       const needed = [field.options.linkFieldId, ...(field.type === 'count' ? [] : [field.options.targetFieldId])];
@@ -153,6 +162,10 @@ export function configFor(db: Database, gate: Gate, schema: BaseSchema, view: St
   const { told, shown } = testsFor(db, access, table, seenBy(gate, schema));
   return cut(view.config, told, shown);
 }
+export function describedView(db: Database, gate: Gate, schema: BaseSchema, view: StoredView): ViewDescription | null {
+  const table = schema.tables.get(view.tableId);
+  return table ? describeView(view, testsFor(db, gate.table(view.tableId), table, seenBy(gate, schema))) : null;
+}
 function describeView(view: StoredView, { known, told, shown }: Tests): ViewDescription {
   const { id, name, config, locked } = view;
   const about = { id, name, personal: view.ownerId !== null, locked };
@@ -160,21 +173,31 @@ function describeView(view: StoredView, { known, told, shown }: Tests): ViewDesc
   const complete = config.type === 'form' ? config.fields.every((field) => known(field.fieldId)) && [...fieldsInView(config)].every(known) : [...fieldsInView(config)].every(known);
   const reveals = config.type !== 'form' && config.mayReveal && view.ownerId === null;
   const cutConfig = cut(config, told, shown);
-  return { ...about, revision: revisionOf({ ...about, config: cutConfig }), state: complete ? 'complete' : reveals ? 'partial' : 'blocked', config: cutConfig };
+  // It works, but whoever saved it would lose a condition.
+  const isWhole = cutConfig.type === 'form' || !cutConfig.fields.some(({ showIf }) => showIf?.items.length === 0);
+  return { ...about, revision: revisionOf({ ...about, config: cutConfig }), state: complete ? (isWhole ? 'complete' : 'partial') : reveals ? 'partial' : 'blocked', config: cutConfig };
 }
 
+/** Without conditions in it: the server decides, because this person can't see a field that it uses. If one is gone for everybody, nothing is hidden any more. */
+export const DECIDED_HERE: FilterGroup = { match: 'all', items: [] };
+type Column = Exclude<ViewConfig, { type: 'form' }>['fields'][number];
+function cutShowing(column: Column, known: (id: Id<'field'>) => boolean, shown: (id: Id<'field'>) => boolean): Column {
+  const { showIf, ...rest } = column;
+  if (!showIf || [...fieldsInFilter(showIf)].every(shown)) return column;
+  return [...fieldsInFilter(showIf)].every(known) ? rest : { ...rest, showIf: DECIDED_HERE };
+}
 function cut(config: ViewConfig, known: (id: Id<'field'>) => boolean, shown: (id: Id<'field'>) => boolean): ViewConfig {
   if (config.type === 'form') {
     const fits = (filter: FilterGroup | null, test: (id: Id<'field'>) => boolean): boolean => !filter || [...fieldsInFilter(filter)].every(test);
     return { ...config, fields: config.fields.filter((field) => shown(field.fieldId)).map((field) => ({
-      ...field, showIf: fits(field.showIf, known) ? field.showIf : null, linkChoices: fits(field.linkChoices, shown) ? field.linkChoices : null,
+      ...field, showIf: fits(field.showIf, known) ? field.showIf : null, linkChoices: fits(field.linkChoices, shown) ? field.linkChoices : null, ...(field.linkShows && !shown(field.linkShows) ? { linkShows: undefined } : {}),
     })) };
   }
   const sort = config.sort.filter((one) => known(one.fieldId));
   const { color } = config;
   const colors = color?.by === 'option' ? (known(color.fieldId) ? color : null)
     : color ? { ...color, rules: color.rules.filter((rule) => [...fieldsInFilter(rule.filter)].every(known)) } : null;
-  const rest = { filter: withoutHidden(config.filter, known), sort, color: colors, fields: config.fields.filter((column) => shown(column.fieldId)) };
+  const rest = { filter: withoutHidden(config.filter, known), sort, color: colors, fields: config.fields.filter((column) => shown(column.fieldId)).map((column) => cutShowing(column, known, shown)) };
   if (config.type === 'grid' || config.type === 'timeline') return { ...config, ...rest, group: config.group.filter((level) => known(level.fieldId)) };
   if (config.type === 'kanban' || config.type === 'gallery') return { ...config, ...rest, coverFieldId: config.coverFieldId && known(config.coverFieldId) ? config.coverFieldId : null };
   return { ...config, ...rest };

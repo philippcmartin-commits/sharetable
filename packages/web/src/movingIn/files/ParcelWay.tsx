@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { ParcelFileView } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { ParcelFileView } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
 import { sizeText } from '../../files/fileKinds.ts';
@@ -51,10 +51,10 @@ export function ParcelWay({ workspaceId, isShown, onBack, onStarted }: WayProps)
   const removal = useSubmit(async () => { if (parcel) await draft.remove(parcel.file); setName(null); });
 
   return (
-    <Step title={t('ZIP file of ShareTable')} isShown={isShown} onBack={onBack} next={parcel && { label: t('Move it here'), busy, run: submit }}>
+    <Step title={t('ZIP file of Toastable')} isShown={isShown} onBack={onBack} next={parcel && { label: t('Move it here'), busy, run: submit }}>
       {!parcel && uploads.length === 0 && (
         <>
-          <p className={styles['text']}>{t('In the other ShareTable, open the menu of the base and choose “Download as a ZIP file”. Bring the file here as it is, without unpacking it.')}</p>
+          <p className={styles['text']}>{t('In the other Toastable, open the menu of the base and choose “Download as a ZIP file”. Bring the file here as it is, without unpacking it.')}</p>
           <FilePicker label={t('Choose the ZIP file')} kind="zip" onFiles={(chosen) => { draft.add(chosen); }} hint={t('Or drop it here.')} />
         </>
       )}

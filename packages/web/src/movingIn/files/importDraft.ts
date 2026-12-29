@@ -1,5 +1,5 @@
-import { IMPORT_LIMITS, t, tCount } from '@sharetable/shared';
-import type { CsvFile, Id, ImportFileChange, OfferedLink, ParcelFileView } from '@sharetable/shared';
+import { IMPORT_LIMITS, t, tCount } from '@toastable/shared';
+import type { CsvFile, Id, ImportFileChange, OfferedLink, ParcelFileView } from '@toastable/shared';
 import { ApiError, messageOf } from '../../api/ApiError.ts';
 import { createStore } from '../../state/store.ts';
 import type { DraftMemory } from './draftMemory.ts';

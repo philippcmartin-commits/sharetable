@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { Check } from '../../structure/settings/Setting.tsx';
 import { offerText } from './sheets.ts';

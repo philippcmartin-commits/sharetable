@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription, ListGroup, ListHead, ReadCell } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, ListGroup, ListHead, ReadCell } from '@toastable/shared';
 import type { Stretch } from '../../table/stretches.ts';
 
 /** Records with the same value. `start`: the place of the first one in the list. */

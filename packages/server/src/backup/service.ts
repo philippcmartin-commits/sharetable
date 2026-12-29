@@ -1,5 +1,5 @@
-import { AppError, phrase } from '@sharetable/shared';
-import type { BackupFolder, BackupsAnswer, BackupsInput, Id } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { BackupFolder, BackupsAnswer, BackupsInput, Id } from '@toastable/shared';
 import { recorded } from '../accounts/audit.ts';
 import { callerId } from '../accounts/context.ts';
 import type { Accounts, Caller } from '../accounts/context.ts';
@@ -82,7 +82,7 @@ export class Backups {
     requirePermission(accounts, caller, 'settings.manage');
     const known = new Set(backupFolders(db).map(({ path }) => path));
     const paths = folders && await this.#checked(folders, known, [data, program]);
-    if (typeof password === 'string') checkNewPassword(password, ['ShareTable', 'backup']);
+    if (typeof password === 'string') checkNewPassword(password, ['Toastable', 'backup']);
     const made = typeof password === 'string' ? await newKeyFile(password, accounts.encryptionKey) : null;
     recorded(watched(), { userId: callerId(caller), action: 'updateBackups', address: caller.address }, (note) => {
       requirePermission(accounts, caller, 'settings.manage');

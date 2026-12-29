@@ -1,5 +1,5 @@
 /* The order of the layers: classes of Tailwind win over the parts, and the parts over Tailwind's reset. */
-@layer properties, theme, base, sharetable, components, utilities;
+@layer properties, theme, base, toastable, components, utilities;
 /* The same colours as in the app (`packages/web/src/look/tokens.css`). */
 :root {
   color-scheme: light; --surface: light-dark(#ffffff, #1a201d); --raised: light-dark(#ffffff, #232a26);
@@ -9,7 +9,7 @@
   --danger-soft: light-dark(#fbe7e4, #3d211e); --on-danger: light-dark(#ffffff, #33100c);
 }
 :root.dark { color-scheme: dark; }
-@layer sharetable {
+@layer toastable {
   html { background: var(--surface); color: var(--ink); }
   /* Not on html: the sizes of Tailwind are counted from there. */
   body { margin: 0; font: 0.875rem/1.5 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif; }

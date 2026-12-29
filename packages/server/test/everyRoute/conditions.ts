@@ -1,5 +1,5 @@
 import { expect } from 'vitest';
-import type { RouteName } from '@sharetable/shared';
+import type { RouteName } from '@toastable/shared';
 import type { ActorName, Reply, Send, Site } from './cast.ts';
 
 /*
@@ -15,13 +15,13 @@ export const ASKS_FOR_PASSWORD: ReadonlySet<RouteName> = new Set<RouteName>([
   'createSync', 'changeSync', 'takeOverSync', 'endSync',
   'previewSharing', 'shareInterface',
   'startSsoTie', 'removeTie', 'addSsoProvider', 'changeSsoProvider', 'removeSsoProvider', 'setSsoRules',
-  'previewViewLink', 'createViewLink',
+  'previewViewLink', 'createViewLink', 'previewTableLink', 'createTableLink',
 ]);
 /** What works for someone who still has to set up the second factor that is required of everyone. Before signing in nobody knows who it is. */
 export const WITHOUT_SECOND_FACTOR: ReadonlySet<RouteName> = new Set<RouteName>([
   'setupState', 'setup', 'signIn', 'inviteInfo', 'acceptInvite', 'resetPassword', 'askNewPassword', 'session', 'signOut', 'confirmPassword', 'startTotp', 'finishTotp',
-  'lookForm', 'sendForm', 'formChoices', 'uploadToForm',
-  'openView', 'viewPage', 'viewRecords', 'viewRecord', 'viewItem', 'viewCode', 'viewFile',
+  'lookForm', 'sendForm', 'formChoices', 'formPicture', 'uploadToForm',
+  'openView', 'viewPage', 'viewRecords', 'viewRecord', 'viewItem', 'viewCode', 'viewFile', 'viewPicture', 'viewChange', 'viewCreate', 'viewDelete', 'viewChoices',
   'ssoOffer', 'startSsoSignIn', 'startSsoInvite', 'returnFromSso', 'finishSso', 'startSsoConfirm', 'listTies',
 ]);
 /** What must be in the audit log. */
@@ -40,7 +40,7 @@ export const AUDITED: ReadonlySet<RouteName> = new Set<RouteName>([
   'createSync', 'changeSync', 'pauseSync', 'resumeSync', 'takeOverSync', 'linkSyncNames', 'unlinkSyncNames', 'endSync',
   'createExtension', 'addExtensionFile', 'publishExtension', 'removeExtension', 'restoreExtension', 'createExtensionPlace', 'updateExtensionPlace', 'removeExtensionPlace',
   'finishSso', 'removeTie', 'addSsoProvider', 'changeSsoProvider', 'removeSsoProvider', 'setSsoRules',
-  'previewViewLink', 'createViewLink', 'updateViewLink', 'removeViewLink',
+  'previewViewLink', 'createViewLink', 'updateViewLink', 'removeViewLink', 'createTableLink',
 ]);
 /** Its entry comes when the file is complete, in the transaction that makes it available. `test/exports` has the test for that. */
 const LATER: ReadonlySet<RouteName> = new Set<RouteName>(['createExport']);

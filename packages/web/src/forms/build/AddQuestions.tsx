@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FormConfig, Id, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FormConfig, Id, TableDescription } from '@toastable/shared';
 import { FIELD_ICONS } from '../../fields/fieldTypes.ts';
 import { Button } from '../../parts/Button.tsx';
 import { Icon } from '../../parts/Icon.tsx';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FieldDescription, Id } from '@sharetable/shared';
+import type { FieldDescription, Id } from '@toastable/shared';
 import { fieldRows, looksLike, writableInExamples, writeValue } from '../../src/apiPage/fields.ts';
 
 const field = (more: Partial<FieldDescription> = {}): FieldDescription =>

@@ -1,5 +1,5 @@
-import { cellText, mayContain, newId } from '@sharetable/shared';
-import type { CellContext, Field, StoredCell } from '@sharetable/shared';
+import { cellText, mayContain, newId } from '@toastable/shared';
+import type { CellContext, Field, StoredCell } from '@toastable/shared';
 import { expect, it } from 'vitest';
 
 const field = (type: string, options: object = {}): Field => ({ id: newId('field'), tableId: newId('table'), name: type, description: '', type, options }) as unknown as Field;

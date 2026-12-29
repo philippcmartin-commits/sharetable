@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { Counted, ParcelFileView } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { Counted, ParcelFileView } from '@toastable/shared';
 
 const moment = new Intl.DateTimeFormat(locale(), { dateStyle: 'long', timeStyle: 'short' });
 /** The base, the program that wrote the file, and when. Anything can stand in a file, also a day that is none. */

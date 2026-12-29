@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, TableDescription } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import { Popover } from '../parts/Popover.tsx';
 import { Go } from '../shell/Go.tsx';
 import { basePlace } from '../state/place.ts';
 import { may } from '../structure/rights.ts';
-import { whatIsOpen } from './signs.ts';
+import { whatIsOpen } from './whatIsOpen.ts';
 import styles from './SyncButton.module.css';
 
 /** Beside the name of a copy: where it comes from, and what can be changed here. Nothing for an ordinary table. */

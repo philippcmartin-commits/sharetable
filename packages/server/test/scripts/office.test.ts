@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { constants } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { waitingBase } from '../../src/data/automations/waiting.ts';
 import { office } from '../automationApi/office.ts';

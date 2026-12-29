@@ -1,5 +1,5 @@
-import { operandProblem, operandProblemForField, operandSchema, operatorsFor, phrase } from '@sharetable/shared';
-import type { FieldShape, FilterGroup, FindGroup, Id, Operand, Operator, StepConditionGroup } from '@sharetable/shared';
+import { operandProblem, operandProblemForField, operandSchema, operatorsFor, phrase } from '@toastable/shared';
+import type { FieldShape, FilterGroup, FindGroup, Id, Operand, Operator, StepConditionGroup } from '@toastable/shared';
 import type { PlannedField } from '../fields/planned.ts';
 import { at, isLoose, listAt, numberAt, textAt } from '../loose.ts';
 import { NoCounterpart } from './names.ts';

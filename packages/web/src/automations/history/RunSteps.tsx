@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { DraftStep } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { DraftStep } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { Icon } from '../../parts/Icon.tsx';
 import { MailPreview, Receivers } from '../mail/MailPreview.tsx';

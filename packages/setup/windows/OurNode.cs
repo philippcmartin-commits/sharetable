@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
-/// <summary>Starts the Node that lies in a folder of ShareTable, with `manage.js` beside it. C# 5, because that is what the compiler of Windows knows.</summary>
+/// <summary>Starts the Node that lies in a folder of Toastable, with `manage.js` beside it. C# 5, because that is what the compiler of Windows knows.</summary>
 static class OurNode {
   /// <summary>`openWindow` in `../src/app/open.ts` says it.</summary>
   const string Shown = "The window is open";

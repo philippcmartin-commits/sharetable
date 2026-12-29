@@ -1,5 +1,5 @@
-import { AppError, isId, parcelFileSchema, phrase } from '@sharetable/shared';
-import type { Field, ParcelFile, ParcelRecord, Said, StoredCell } from '@sharetable/shared';
+import { AppError, isId, parcelFileSchema, phrase } from '@toastable/shared';
+import type { Field, ParcelFile, ParcelRecord, Said, StoredCell } from '@toastable/shared';
 import { instantFrom, validateCell } from '../../cells/validate.ts';
 import type { Leftovers } from '../parcel/left.ts';
 import type { Renewal } from '../parcel/renew.ts';

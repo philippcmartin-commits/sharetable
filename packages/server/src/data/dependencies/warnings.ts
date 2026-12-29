@@ -1,5 +1,5 @@
-import { spoken, t, tCount } from '@sharetable/shared';
-import type { DependencyItem, DependencyKind, Said } from '@sharetable/shared';
+import { spoken, t, tCount } from '@toastable/shared';
+import type { DependencyItem, DependencyKind, Said } from '@toastable/shared';
 import type { RecordStore } from '../records/store.ts';
 import type { Builder } from '../structure/request.ts';
 import { rulesReading } from '../structure/reach.ts';

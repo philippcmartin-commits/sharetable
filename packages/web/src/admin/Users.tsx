@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { GroupView, InviteView, UserView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { GroupView, InviteView, UserView } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';

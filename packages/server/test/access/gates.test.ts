@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { createGate, createGates } from '../../src/access/gate.ts';
 import type { Gate } from '../../src/data/gate.ts';
 import { randomWorld } from './randomWorld.ts';

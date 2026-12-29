@@ -50,7 +50,11 @@ export function contentOfSnapshot(file: string): SnapshotContent {
   const db = new DatabaseSync(file, { readOnly: true });
   try {
     const files = new Map<string, FileInDatabase>();
-    for (const row of db.prepare('SELECT storage_name, size, sha256 FROM attachments').iterate()) files.set(String(row['storage_name']), { size: Number(row['size']), sha256: String(row['sha256']) });
+    // A copy that an older version made has no pictures yet.
+    const hasPictures = db.prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'pictures'").get() !== undefined;
+    // no text
+    const stored = `SELECT storage_name, size, sha256 FROM attachments${hasPictures ? ' UNION ALL SELECT storage_name, size, sha256 FROM pictures' : ''}`;
+    for (const row of db.prepare(stored).iterate()) files.set(String(row['storage_name']), { size: Number(row['size']), sha256: String(row['sha256']) });
     return { version: Number(db.prepare('PRAGMA user_version').get()?.['user_version']), files };
   } finally { db.close(); }
 }

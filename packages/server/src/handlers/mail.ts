@@ -1,4 +1,4 @@
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 import type { HandlerInput, Handlers } from '../http/server.ts';
 import type { Post } from '../mail/post.ts';
 import { readMailLog, readMailServer, removeMailServer, setMailServer } from '../mail/server.ts';

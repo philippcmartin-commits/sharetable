@@ -1,5 +1,5 @@
-import type { BaseDescription, ExtensionUse } from '@sharetable/shared';
-import type { HostQuery } from '@sharetable/extension-kit/host';
+import type { BaseDescription, ExtensionUse } from '@toastable/shared';
+import type { HostQuery } from '@toastable/extension-kit/host';
 import { heldInBase } from '../../src/extensions/frame/held.ts';
 import type { AllHeld } from '../../src/extensions/frame/held.ts';
 import { wire } from '../../src/extensions/frame/wiring.ts';

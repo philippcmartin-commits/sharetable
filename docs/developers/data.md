@@ -1,6 +1,6 @@
 # Data
 
-Everything lies in one folder, the data folder. ARCHITECTURE.md lists what is in it. The database is one SQLite file, `sharetable.db`; all tables and columns are in the [reference](reference/database.md).
+Everything lies in one folder, the data folder. ARCHITECTURE.md lists what is in it. The database is one SQLite file, `toastable.db`; all tables and columns are in the [reference](reference/database.md).
 
 ## How it is meant
 

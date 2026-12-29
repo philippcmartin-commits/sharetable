@@ -1,5 +1,5 @@
 import { Say } from '../../parts/Say.tsx';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { RIGHTS, TOKEN_PAGE } from './airtableTexts.ts';
 import styles from '../MovingIn.module.css';
 
@@ -7,7 +7,7 @@ import styles from '../MovingIn.module.css';
 export const TokenHelp = () => (
   <>
     <p className={styles['text']}>
-      {t('A token is like a key that you make in Airtable for one purpose. With it ShareTable can read what you allow, and nothing else. It can’t change anything there. You make it once, and delete it when the base is here.')}
+      {t('A token is like a key that you make in Airtable for one purpose. With it Toastable can read what you allow, and nothing else. It can’t change anything there. You make it once, and delete it when the base is here.')}
     </p>
     <ol className={styles['steps']}>
       <li>

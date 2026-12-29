@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { IMPORT_LIMITS, t, tCount } from '@sharetable/shared';
-import type { CsvFile } from '@sharetable/shared';
+import { IMPORT_LIMITS, t, tCount } from '@toastable/shared';
+import type { CsvFile } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
 import { FilePicker } from '../../importing/FilePicker.tsx';
@@ -62,7 +62,7 @@ export function CsvWay({ workspaceId, isShown, onBack, onStarted }: WayProps) {
 
   return (
     <Step title={t('CSV files')} isShown={isShown} onBack={onBack} isLong next={{ label: t('Move them here'), busy, disabled: files.length === 0 && uploads.length === 0, run: submit }}>
-      <p className={styles['text']}>{t('Each file becomes a table of one new base. ShareTable looks at the files first, so you can check and change everything before you start.')}</p>
+      <p className={styles['text']}>{t('Each file becomes a table of one new base. Toastable looks at the files first, so you can check and change everything before you start.')}</p>
       <FilePicker label={files.length === 0 ? t('Choose CSV files') : t('Add more CSV files')} many onFiles={(chosen) => { setProblem(null); draft.add(chosen); }}
         hint={t('Or drop them here. Up to {files} files with {rows} rows together.', { files: IMPORT_LIMITS.files, rows: IMPORT_LIMITS.rows })} />
       <DraftTrouble draft={draft} state={state} />

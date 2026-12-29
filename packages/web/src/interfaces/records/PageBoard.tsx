@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { Board } from '../../boards/Board.tsx';
 import { GridCards } from '../../boards/GridCards.tsx';
 import { Outdated } from '../../view/Outdated.tsx';

@@ -1,6 +1,6 @@
-import { t } from '@sharetable/shared';
-import type { ApiRecord, FilterGroup, ReadCell } from '@sharetable/shared';
-import type { AppSide, HostQuery } from '@sharetable/extension-kit/host';
+import { t } from '@toastable/shared';
+import type { ApiRecord, FilterGroup, ReadCell } from '@toastable/shared';
+import type { AppSide, HostQuery } from '@toastable/extension-kit/host';
 import { changesOf } from '../../table/openChanges.ts';
 import { TableData } from '../../table/TableData.ts';
 import type { ListAsk } from '../../table/TableData.ts';

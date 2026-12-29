@@ -37,7 +37,7 @@ async function data(stage: Stage) {
   const clientList = await ada.send<{ records: { id: string }[] }>('POST', `/bases/${baseId}/tables/${clients.id}/records/query`, {});
   const known = { outside: other.id, option: state(other)?.id, field: id('Hours'), client: clientList.records[0]?.id, table: clients.id, word: named(other).split(' ')[0] };
   const files = [{ path: 'extension.json', text: JSON.stringify(MANIFEST) }, { path: 'App.jsx', text: readProject('tools/browser/extension/reach.jsx.txt') }];
-  const made = await ada.send<{ id: string; revision: string }>('POST', `/workspaces/${workspaceId}/extensions/file`, { format: 'sharetable-extension', version: 1, name: 'Reach', description: '', files });
+  const made = await ada.send<{ id: string; revision: string }>('POST', `/workspaces/${workspaceId}/extensions/file`, { format: 'toastable-extension', version: 1, name: 'Reach', description: '', files });
   await ada.send('POST', `/workspaces/${workspaceId}/extensions/${made.id}/publish`, { ifRevision: made.revision });
   const shown = (name: string, editable = false): object => ({ fieldId: id(name), editable, shown: true, linkChoices: null });
   const source = {

@@ -5,7 +5,7 @@
 export const COMMON_WORDS: readonly string[] = `
 password passwort passwd passwords pass pwd kennwort geheim geheimnis secret secrets topsecret login logon signin access zugang zugriff account konto
 admin administrator administration root user username benutzer gast guest test testing tester demo default standard changeme change master server system
-sharetable airtable database datenbank table tabelle base computer internet windows microsoft google apple android iphone samsung facebook youtube instagram
+toastable sharetable airtable database datenbank table tabelle base computer internet windows microsoft google apple android iphone samsung facebook youtube instagram
 linkedin netflix amazon website email mail office excel word laptop desktop network netzwerk router wlan wifi firewall security sicherheit
 welcome willkommen hello hallo hey servus moin hi goodbye thanks danke please bitte sorry ja nein yes no okay
 love liebe lover iloveyou ichliebedich ily baby babe honey schatz schatzi sweetheart darling engel angel princess prinzessin prince prinz king koenig queen

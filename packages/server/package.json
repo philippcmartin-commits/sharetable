@@ -1,5 +1,5 @@
 {
-  "name": "@sharetable/server",
+  "name": "@toastable/server",
   "version": "0.4.0",
   "private": true,
   "type": "module",
@@ -10,9 +10,9 @@
     "@fastify/cookie": "11.1.6",
     "@fastify/multipart": "10.1.10",
     "@fastify/websocket": "11.3.8",
-    "@sharetable/extension-kit": "workspace:*",
-    "@sharetable/shared": "workspace:*",
-    "@sharetable/words": "workspace:*",
+    "@toastable/extension-kit": "workspace:*",
+    "@toastable/shared": "workspace:*",
+    "@toastable/words": "workspace:*",
     "fastify": "5.12.10",
     "re2js": "2.13.0"
   }

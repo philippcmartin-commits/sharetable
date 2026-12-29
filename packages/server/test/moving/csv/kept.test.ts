@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { CsvFile, LeftOut } from '@sharetable/shared';
+import type { CsvFile, LeftOut } from '@toastable/shared';
 import { dataFolder, firstAdmin, startIn } from '../../app/client.ts';
 import { wizard } from '../files/importing.ts';
 import type { Sent } from '../files/importing.ts';

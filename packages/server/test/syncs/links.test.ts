@@ -1,4 +1,4 @@
-import type { Id, TableDescription } from '@sharetable/shared';
+import type { Id, TableDescription } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { refused } from '../automationApi/office.ts';
 import { house } from './house.ts';

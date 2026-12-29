@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { AiGroup } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AiGroup } from '@toastable/shared';
 import type { Ask } from './ask.ts';
 import { isObject } from './messages.ts';
 import { TOOL_ROUTES } from './toolRoutes.ts';

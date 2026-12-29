@@ -1,5 +1,5 @@
 import type { Socket } from 'node:net';
-import type { MailProblem } from '@sharetable/shared';
+import type { MailProblem } from '@toastable/shared';
 
 /** Why a mail server didn't take a mail. Its own words are left out on purpose: they can repeat an address or a text. */
 export class SmtpError extends Error {

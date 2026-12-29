@@ -14,7 +14,7 @@ const page = `${one}/pages/:pageId` as const;
 export const pageRoutes = {
   listInterfaces: { method: 'GET', path: all, tokens: 'read', summary: 'Interfaces of a base that the person has a role on, with their pages', guard: { kind: 'signedIn', why: 'record.read is checked for each interface' } },
   createInterface: { method: 'POST', path: all, tokens: 'write', summary: 'Create an interface', guard: { kind: 'permission', permissions: ['interface.edit'], scope: 'baseId' }, audit: 'createInterface', body: createInterfaceSchema },
-  updateInterface: { method: 'PATCH', path: one, summary: 'Change name, description or place', guard: needs('interface.edit'), body: updateInterfaceSchema },
+  updateInterface: { method: 'PATCH', path: one, summary: 'Change name, description, look or place', guard: needs('interface.edit'), body: updateInterfaceSchema },
   removeInterface: { method: 'DELETE', path: one, summary: 'Move to trash with its pages', guard: needs('interface.edit'), audit: 'removeInterface' },
 
   readPage: { method: 'GET', path: page, summary: 'A published page as the person may see it', guard: needs('record.read') },

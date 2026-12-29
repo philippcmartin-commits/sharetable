@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Sure } from '../parts/Sure.tsx';
 import { say } from '../parts/Toasts.tsx';
 import { isPageHeld } from '../state/leaving.ts';

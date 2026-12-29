@@ -486,7 +486,7 @@
   "There can be {number} addresses. Remove one to add another.": "Es kann {number} Adressen geben. Entferne eine, um eine andere hinzuzufügen.",
   "Scripts of this base can now reach {address}.": "Skripte dieser Base können {address} jetzt erreichen.",
   "Addresses in your network": "Adressen in deinem Netzwerk",
-  "Scripts can fetch from every public address on the internet. The computer that ShareTable runs on and the devices in its network are closed to them, except for the addresses in this list. It only counts for this base.": "Skripte können jede öffentliche Adresse im Internet abrufen. Der Computer, auf dem ShareTable läuft, und die Geräte in seinem Netzwerk sind für sie gesperrt, außer den Adressen in dieser Liste. Sie gilt nur für diese Base.",
+  "Scripts can fetch from every public address on the internet. The computer that Toastable runs on and the devices in its network are closed to them, except for the addresses in this list. It only counts for this base.": "Skripte können jede öffentliche Adresse im Internet abrufen. Der Computer, auf dem Toastable läuft, und die Geräte in seinem Netzwerk sind für sie gesperrt, außer den Adressen in dieser Liste. Sie gilt nur für diese Base.",
   "Nothing in the network is open to scripts of this base.": "Nichts im Netzwerk ist für Skripte dieser Base freigegeben.",
   "Open it to scripts": "Für Skripte freigeben",
   "Everybody who may write scripts in this base can then use this device over the network: read what it shows, and change what it lets others change.": "Alle, die in dieser Base Skripte schreiben dürfen, können dieses Gerät dann über das Netzwerk verwenden: lesen, was es zeigt, und ändern, was es andere ändern lässt.",

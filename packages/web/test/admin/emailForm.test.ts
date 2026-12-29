@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { MailServer } from '@sharetable/shared';
+import type { MailServer } from '@toastable/shared';
 import {
   EMPTY_FORM, formOf, hasChanges, mailInput, passwordNeeded, portAfterEncryption, portFor,
 } from '../../src/admin/EmailForm.ts';
@@ -9,7 +9,7 @@ const SERVER: MailServer = {
   port: 587,
   encryption: 'startTls',
   user: 'mailer',
-  sender: { address: 'news@example.com', name: 'ShareTable' },
+  sender: { address: 'news@example.com', name: 'Toastable' },
   allowText: false,
   appAddress: 'https://tables.example.com',
   hasPassword: true,
@@ -28,7 +28,7 @@ describe('mail form', () => {
       user: 'mailer',
       password: '',
       senderAddress: 'news@example.com',
-      senderName: 'ShareTable',
+      senderName: 'Toastable',
       appAddress: 'https://tables.example.com',
       allowText: false,
     });
@@ -55,7 +55,7 @@ describe('mail form', () => {
       port: 587,
       encryption: 'startTls',
       user: 'mailer',
-      sender: { address: 'news@example.com', name: 'ShareTable' },
+      sender: { address: 'news@example.com', name: 'Toastable' },
       allowText: false,
       appAddress: 'https://tables.example.com',
     });

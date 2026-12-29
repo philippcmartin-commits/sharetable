@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, ListGroup, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, ListGroup, TableDescription } from '@toastable/shared';
 import { dayOf, isoOf } from '../../src/boards/dates/days.ts';
 import { partsOf } from '../../src/boards/timeline/groups.ts';
 import { layGroups, packed } from '../../src/boards/timeline/lanes.ts';

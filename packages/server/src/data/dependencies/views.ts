@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { linksOf } from '../forms/linkRows.ts';
 import type { FormId } from '../forms/find.ts';
 import { prepared } from '../memory/statements.ts';

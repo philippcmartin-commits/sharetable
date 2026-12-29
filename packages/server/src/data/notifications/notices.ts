@@ -1,4 +1,4 @@
-import type { Id, NamedUser, NotificationReason, StoredRecord } from '@sharetable/shared';
+import type { Id, NamedUser, NotificationReason, StoredRecord } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { Linking } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';
@@ -13,7 +13,7 @@ export const KEPT_PER_PERSON = 2000;
 /** One stored notification: IDs, and the name of who did it. */
 export interface Notice {
   seq: number; id: Id<'notification'>; baseId: Id<'base'>; tableId: Id<'table'>; recordId: Id<'record'>;
-  reason: NotificationReason; at: string; isRead: boolean; by: NamedUser | null; commentId: Id<'comment'> | null; fieldId: Id<'field'> | null;
+  reason: NotificationReason; at: string; isRead: boolean; by: NamedUser | null; /** Name of the link that somebody without an account used. */ link: string | null; commentId: Id<'comment'> | null; fieldId: Id<'field'> | null;
 }
 /** A base as one person sees it. */
 export interface Place { stage: Linking; spots: Spots }
@@ -33,8 +33,8 @@ export function throughBases<T>(store: RecordStore, gate: Gate, work: (placeOf: 
   } finally { for (const found of open.values()) found?.release(); }
 }
 
-const COLUMNS = `SELECT n.seq, n.id, n.base_id, n.table_id, n.record_id, n.reason, n.at, n.read_at, n.actor_id, a.name, n.comment_id, n.field_id
-  FROM notifications n LEFT JOIN users a ON a.id = n.actor_id LEFT JOIN comments c ON c.id = n.comment_id WHERE n.user_id = ?1 AND c.deleted_at IS NULL`;
+const COLUMNS = `SELECT n.seq, n.id, n.base_id, n.table_id, n.record_id, n.reason, n.at, n.read_at, n.actor_id, a.name, v.name AS link, n.comment_id, n.field_id
+  FROM notifications n LEFT JOIN users a ON a.id = n.actor_id LEFT JOIN view_links v ON v.id = n.view_link_id LEFT JOIN comments c ON c.id = n.comment_id WHERE n.user_id = ?1 AND c.deleted_at IS NULL`;
 const SELECTIONS = {
   all: `${COLUMNS} AND ?2 IS NULL ORDER BY n.seq DESC LIMIT ${KEPT_PER_PERSON}`,
   unread: `${COLUMNS} AND ?2 IS NULL AND n.read_at IS NULL ORDER BY n.seq DESC LIMIT ${KEPT_PER_PERSON}`,
@@ -61,7 +61,7 @@ function noticeFrom(row: Row): Notice {
   return {
     seq: Number(row['seq']), id: row['id'] as Id<'notification'>, baseId: row['base_id'] as Id<'base'>, tableId: row['table_id'] as Id<'table'>, recordId: row['record_id'] as Id<'record'>,
     reason: row['reason'] as NotificationReason, at: String(row['at']), isRead: row['read_at'] !== null,
-    by: row['actor_id'] === null ? null : { id: row['actor_id'] as Id<'user'>, name: String(row['name']) },
+    by: row['actor_id'] === null ? null : { id: row['actor_id'] as Id<'user'>, name: String(row['name']) }, link: row['link'] as string | null,
     commentId: row['comment_id'] as Id<'comment'> | null, fieldId: row['field_id'] as Id<'field'> | null,
   };
 }

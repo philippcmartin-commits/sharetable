@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it } from 'vitest';
-import { ENGLISH, speakAs } from '@sharetable/shared';
+import { ENGLISH, speakAs } from '@toastable/shared';
 import { Say } from '../../src/parts/Say.tsx';
 
 afterEach(() => { speakAs(() => ENGLISH); });

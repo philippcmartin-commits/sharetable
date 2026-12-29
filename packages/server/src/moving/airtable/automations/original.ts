@@ -1,4 +1,4 @@
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import { isLoose } from '../loose.ts';
 
 /** How something was there, for the report and for the note of a step. `leftOut`: a key or a header stood in it. */

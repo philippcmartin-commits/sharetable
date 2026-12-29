@@ -1,6 +1,7 @@
 import type { FieldDefault } from '../model/fieldDefaults.ts';
 import type { Field } from '../model/fields.ts';
 import type { Id } from '../model/ids.ts';
+import type { BaseLook } from '../model/looks.ts';
 import type { ResultType } from '../model/operators.ts';
 import type { ViewConfig } from '../model/views.ts';
 import type { SyncedTable } from './syncs.ts';
@@ -11,12 +12,12 @@ import type { ExtensionPlaceSummary } from './extensions.ts';
 export interface WorkspaceSummary {
   id: Id<'workspace'>; /** Empty for someone who only has interfaces in it. */ name: string; permissions: ScopedPermission[];
   bases: {
-    id: Id<'base'>; /** Empty with `onlyInterfaces`. */ name: string; /** The person manages access here, so the overview has something to say about it. */ manages?: true;
+    id: Id<'base'>; /** Empty with `onlyInterfaces`. */ name: string; /** Never with `onlyInterfaces`. */ look?: BaseLook; /** The person manages access here, so the overview has something to say about it. */ manages?: true;
     /** The person has interfaces of this base and nothing else. Everything about the base is closed but the list of its interfaces. */ onlyInterfaces?: true;
   }[];
 }
 export interface BaseDescription {
-  id: Id<'base'>; name: string; timeZone: string; workspaceId: Id<'workspace'>; permissions: ScopedPermission[]; tables: TableDescription[];
+  id: Id<'base'>; name: string; look?: BaseLook; timeZone: string; workspaceId: Id<'workspace'>; permissions: ScopedPermission[]; tables: TableDescription[];
   /** Beside the tables. Missing: there are none, or the person has a role on single tables only. */ extensions?: ExtensionPlaceSummary[];
   /** The person manages access and nothing in here is hidden from them, so the routes for snapshots are open. */ whole?: true;
   /** Only for them: this base was restored or moved in, and `readArrivalReport` says what came along. */ arrived?: true;

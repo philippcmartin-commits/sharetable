@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Condition } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Condition } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { baseId, options, p, t, tables } from '../records/fixture.ts';
 import { call, create, from, item, runWorld, say, step, text, update } from './running.ts';

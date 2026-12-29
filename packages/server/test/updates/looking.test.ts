@@ -1,6 +1,6 @@
 import type { ServerResponse } from 'node:http';
 import { describe, expect, it } from 'vitest';
-import type { KeptReleases, UpdatesAnswer } from '@sharetable/shared';
+import type { KeptReleases, UpdatesAnswer } from '@toastable/shared';
 import { Updates } from '../../src/updates/updates.ts';
 import type { UpdateAddresses } from '../../src/updates/updates.ts';
 import { certificateFor } from '../mail/certificate.ts';
@@ -35,7 +35,7 @@ describe('looking for newer versions', () => {
     const [{ method, path, headers, body } = { headers: {} } as Seen] = seen;
     expect([method, path, body]).toEqual(['GET', '/repos/invented/table/releases?per_page=20', '']);
     // Everything that is sent. A new header here has to be the same for everybody.
-    expect({ ...headers, host: '' }).toEqual({ host: '', connection: expect.any(String), 'user-agent': 'ShareTable', accept: 'application/vnd.github+json', ...('accept-encoding' in headers ? { 'accept-encoding': expect.any(String) } : {}) });
+    expect({ ...headers, host: '' }).toEqual({ host: '', connection: expect.any(String), 'user-agent': 'Toastable', accept: 'application/vnd.github+json', ...('accept-encoding' in headers ? { 'accept-encoding': expect.any(String) } : {}) });
   });
 
   it('happens once a day, sooner after a failure, and not again after each start', async () => {

@@ -1,4 +1,4 @@
-// Says what this computer still needs to work on ShareTable. Plain JavaScript without packages, so that it also runs with an old Node and before anything is installed.
+// Says what this computer still needs to work on Toastable. Plain JavaScript without packages, so that it also runs with an old Node and before anything is installed.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, statfsSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -26,7 +26,7 @@ const found = [
   { name: 'app', ok: existsSync(`${root}packages/web/dist/index.html`), needed: true, is: existsSync(`${root}packages/web/dist/index.html`) ? 'built' : 'not built', fix: 'node node_modules/vite/bin/vite.js build packages/web' },
   { name: 'git', ok: run('git rev-parse --is-inside-work-tree') === 'true', needed: false, is: 'the checks ask Git which files belong to the project', fix: 'git init' },
   { name: 'browser', ok: browsers.some((path) => existsSync(path)), needed: false, is: 'Chrome or Edge, for the tests in a real browser', fix: 'Install Chrome or Edge, or leave out tools/check-flows.ts' },
-  { name: 'port', ok: await portIsFree(4300), needed: false, is: '4300, where the server listens at first', fix: 'Something runs there already, perhaps ShareTable itself. Take another one with --port' },
+  { name: 'port', ok: await portIsFree(4300), needed: false, is: '4300, where the server listens at first', fix: 'Something runs there already, perhaps Toastable itself. Take another one with --port' },
   { name: 'space', ok: freeGb >= 2, needed: false, is: `${freeGb.toFixed(1)} GB free`, fix: 'Make room: packages, builds and tests take about 1 GB' },
 ].map((one) => ({ ...one, fix: one.ok ? null : one.fix }));
 const isReady = found.every(({ ok, needed }) => ok || !needed);

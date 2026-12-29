@@ -1,4 +1,4 @@
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

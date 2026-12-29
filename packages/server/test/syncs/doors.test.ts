@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { Cause, Id } from '@sharetable/shared';
+import type { Cause, Id } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readTrashed, restoreRecords } from '../../src/data/records/trash.ts';
 import { from, say, update } from '../automations/running.ts';

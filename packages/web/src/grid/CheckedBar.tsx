@@ -1,4 +1,4 @@
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { Button, IconButton } from '../parts/Button.tsx';
 import styles from './CheckedBar.module.css';
 

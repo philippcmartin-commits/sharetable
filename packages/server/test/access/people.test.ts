@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Actor, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { peopleInBase } from '../../src/access/people.ts';
 import { createAccessStore } from '../../src/data/access/store.ts';

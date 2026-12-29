@@ -11,13 +11,14 @@ export type EventKind = 'recordCreated' | 'recordUpdated' | 'recordDeleted' | 'r
 /** Who or what caused a change. */
 export interface Cause {
   userId: Id<'user'> | null;
-  via: 'app' | 'api' | /** Through the API by a program with an AI. */ 'ai' | 'form' | 'import' | 'automation' | 'system'
+  via: 'app' | 'api' | /** Through the API by a program with an AI. */ 'ai' | 'form' | /** By somebody without an account, with a link that may change (decision 034). */ 'link' | 'import' | 'automation' | 'system'
   /** Through a sync between two bases (decision 020). `userId` and `automation` stay those of the change it brings over. */ | 'sync'
   /** Recalculated only because time passed. Removed after matching, so it never becomes history. */ | 'clock';
   tokenId?: Id<'token'>;
   /** Only with "ai": what its owner calls the token. Kept here, because the token can be gone when somebody asks. */ tokenName?: string;
   /** Only with "sync". `passes`: how many syncs it has come through, this one included. Stops a circle of syncs. */ sync?: { syncId: Id<'sync'>; passes: number };
-  /** It began with an answer to a form by somebody without an account, and automations or syncs carried it on. Names nobody. */ byStranger?: true;
+  /** Only with "link". Names the link, never a person. */ viewLinkId?: Id<'viewLink'>;
+  /** It began with something that somebody without an account sent, and automations or syncs carried it on. Names nobody. */ byStranger?: true;
   /** Set when an automation made the change. `depth` counts the links of the chain and stops loops. */
   automation?: { automationId: Id<'automation'>; runId: Id<'run'>; depth: number };
 }

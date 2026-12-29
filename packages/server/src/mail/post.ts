@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id, NetworkAnswer, TestMailAnswer } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, NetworkAnswer, TestMailAnswer } from '@toastable/shared';
 import type { UserActor, Caller } from '../accounts/context.ts';
 import { languageOfPerson } from '../accounts/language.ts';
 import { requirePermission } from '../accounts/permissions.ts';

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { call } from '../../src/api/call.ts';
 import { behindPage, doorFor, doorIn, isBehindPage, isMeantFor, realBase } from '../../src/api/door.ts';
 

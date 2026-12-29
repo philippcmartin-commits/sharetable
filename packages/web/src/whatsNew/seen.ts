@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { compareVersions } from '@sharetable/shared';
-import type { InstalledVersion, SessionInfo } from '@sharetable/shared';
+import { compareVersions } from '@toastable/shared';
+import type { InstalledVersion, SessionInfo } from '@toastable/shared';
 import { createStore, useStore } from '../state/store.ts';
 
 const keyOf = (userId: string): string => `whatsNew:${userId}`;

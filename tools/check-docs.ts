@@ -60,7 +60,7 @@ for (const [path, text] of referencePages()) {
 }
 // Every variable that the program reads is explained once.
 const explained = readProject('docs/developers/getting-started.md');
-const read = new Set(files.filter((path) => isCode(path) && /^(packages\/[^/]+\/src|tools\/build)\//.test(path)).flatMap((path) => readProject(path).match(/\bSHARETABLE_[A-Z_]+/g) ?? []));
+const read = new Set(files.filter((path) => isCode(path) && /^(packages\/[^/]+\/src|tools\/build)\//.test(path)).flatMap((path) => readProject(path).match(/\bTOASTABLE_[A-Z_]+/g) ?? []));
 for (const name of read) if (!explained.includes(`\`${name}\``)) problems.push(`docs/developers/getting-started.md does not explain ${name}`);
 // People read this file in the app, so a line that is left out there would be missed by nobody.
 try {

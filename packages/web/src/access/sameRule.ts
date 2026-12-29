@@ -1,4 +1,4 @@
-import type { AccessAnswer, BaseDescription } from '@sharetable/shared';
+import type { AccessAnswer, BaseDescription } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import type { FieldRuleBody, RecordRuleBody } from './bodies.ts';
 import { principalOption } from './principals.ts';

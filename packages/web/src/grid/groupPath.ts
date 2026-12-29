@@ -1,4 +1,4 @@
-import type { ListGroup } from '@sharetable/shared';
+import type { ListGroup } from '@toastable/shared';
 
 /** The group with all groups around it, the outermost first. */
 export function groupPath(groups: readonly ListGroup[], group: ListGroup): ListGroup[] {

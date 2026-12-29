@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 
 /**
  * What the formula editor shows about each function: how it is written, what it does, an example. The functions themselves are in

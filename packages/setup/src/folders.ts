@@ -71,7 +71,7 @@ function needGoodData(data: string, place: Place): void {
 export class CopyRefused extends Refusal {
   readonly real: string | null;
   constructor(data: string, real: string | null) {
-    super('dataIsCopy', `${data} is a copy that ShareTable has made itself. ${real === null ? 'A backup is brought back with restore --from <folder>'
+    super('dataIsCopy', `${data} is a copy that Toastable has made itself. ${real === null ? 'A backup is brought back with restore --from <folder>'
       : `The tables themselves are probably in ${real}. To use the copy all the same, copy it into a folder of its own`}`);
     this.real = real;
   }

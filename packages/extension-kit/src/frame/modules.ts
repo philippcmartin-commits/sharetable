@@ -34,10 +34,10 @@ function run({ start, files, imports }: Linked, bodies: readonly Body[]): Compon
 
 /** `ready` is called with the component, or with what went wrong. */
 export function runScript(code: string, ready: (component: ComponentType) => void, failed: (error: unknown) => void): void {
-  Object.defineProperty(window, 'sharetableStart', {
+  Object.defineProperty(window, 'toastableStart', {
     configurable: true,
     value: (linked: Linked, bodies: readonly Body[]) => {
-      Reflect.deleteProperty(window, 'sharetableStart');
+      Reflect.deleteProperty(window, 'toastableStart');
       placesAre(linked);
       try { ready(run(linked, bodies)); } catch (error) { failed(error); }
     },

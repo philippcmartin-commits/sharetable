@@ -1,5 +1,5 @@
-import { AppError, phrase } from '@sharetable/shared';
-import type { AccessService, Id, MovingRouteName, Scope } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { AccessService, Id, MovingRouteName, Scope } from '@toastable/shared';
 import type { Moving } from '../data/moving/moving.ts';
 import { needWholeBase } from '../data/moving/snapshots/rights.ts';
 import { prepared } from '../data/memory/statements.ts';

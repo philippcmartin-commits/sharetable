@@ -1,5 +1,5 @@
-import { ID_PREFIXES } from '@sharetable/shared';
-import type { Id, RightsChange, Scope, ScopedPermission } from '@sharetable/shared';
+import { ID_PREFIXES } from '@toastable/shared';
+import type { Id, RightsChange, Scope, ScopedPermission } from '@toastable/shared';
 import type { Principal, RoleGrant, RoleRef, SeparateGrant } from '../data/access/rows.ts';
 import { knownPermissions, personIn } from './reader.ts';
 import type { Reader } from './reader.ts';

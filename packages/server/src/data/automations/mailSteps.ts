@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
-import { AppError, expressionSchema, isMailAddress, phrase } from '@sharetable/shared';
-import type { AutomationDraft, DraftStep, Expression, Said } from '@sharetable/shared';
+import { AppError, expressionSchema, isMailAddress, phrase } from '@toastable/shared';
+import type { AutomationDraft, DraftStep, Expression, Said } from '@toastable/shared';
 import type { Reach } from './reach.ts';
 import { kindOf } from './shapes.ts';
 import type { Shape } from './shapes.ts';

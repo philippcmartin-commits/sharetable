@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { VIEW_LINK, t, tCount } from '@sharetable/shared';
-import type { ViewLinkSummary } from '@sharetable/shared';
+import { VIEW_LINK, t, tCount } from '@toastable/shared';
+import type { ViewLinkSummary } from '@toastable/shared';
 import { Button } from '../../../parts/Button.tsx';
 import { Dialog } from '../../../parts/Dialog.tsx';
 import { FormError } from '../../../parts/FormError.tsx';

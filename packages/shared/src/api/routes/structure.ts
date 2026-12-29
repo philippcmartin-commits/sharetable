@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { idSchema } from '../../model/ids.ts';
 import { nameSchema } from '../../model/names.ts';
+import { baseLookSchema } from '../../model/looks.ts';
 import { timeZoneSchema } from '../../model/dates.ts';
 import { fieldChangesSchema, fieldInputSchema } from '../../model/fields.ts';
 import { revisionSchema } from '../../model/revision.ts';
@@ -34,7 +35,18 @@ export const structureRoutes = {
   createBase: { method: 'POST', path: '/api/v1/workspaces/:workspaceId/bases', summary: 'Create a base', guard: needs('base.manage', 'workspaceId'), audit: 'createBase', body: z.strictObject({ name, timeZone: timeZoneSchema }) },
   readBase: { method: 'GET', path: '/api/v1/bases/:baseId', summary: 'Visible tables, fields and views, without conditions on hidden fields; also for people with a role on one table only', guard: visible, tokens: 'read' },
   readOpenApi: { method: 'GET', path: '/api/v1/bases/:baseId/openapi.json', summary: 'An OpenAPI 3.1 file of this base, with only the tables and fields the user can see', guard: visible, tokens: 'read' },
-  updateBase: { method: 'PATCH', path: '/api/v1/bases/:baseId', summary: 'Rename or change the time zone', guard: needs('base.manage', 'baseId'), body: z.strictObject({ name: name.optional(), timeZone: timeZoneSchema.optional() }) },
+  updateBase: {
+    method: 'PATCH', path: '/api/v1/bases/:baseId', summary: 'Change name, time zone or look', guard: needs('base.manage', 'baseId'),
+    body: z.strictObject({ name: name.optional(), timeZone: timeZoneSchema.optional(), /** null: none. */ look: baseLookSchema.nullable().optional() }) },
+  uploadPicture: {
+    method: 'POST', path: '/api/v1/bases/:baseId/pictures', takes: 'file', summary: 'A picture for the look of a base, an interface or a form (multipart); PNG, JPEG, WebP or GIF, at most 2 MB',
+    guard: { kind: 'signedIn', why: 'whoever may change the look in `place`: base.manage for a base, interface.edit for an interface, view.personal for the forms of a table' },
+    query: z.strictObject({ place: z.union([idSchema('base'), idSchema('interface'), idSchema('table')]) }),
+  },
+  readPicture: {
+    method: 'GET', path: '/api/v1/bases/:baseId/pictures/:pictureId', summary: 'A picture of a look',
+    guard: { kind: 'signedIn', why: 'whoever opens the base; with interfaces only, the pictures of those interfaces and of the forms on them' },
+  },
   removeBase: { method: 'DELETE', path: '/api/v1/bases/:baseId', summary: 'Move to trash', guard: needs('access.manage', 'baseId'), confirm: true, audit: 'removeBase' },
 
   createTable: {

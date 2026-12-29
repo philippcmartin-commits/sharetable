@@ -1,8 +1,11 @@
-import { AppError } from '@sharetable/shared';
-import type { FormChoices, FormFile, FormView, Id } from '@sharetable/shared';
+import { AppError, picturesInLook } from '@toastable/shared';
+import type { FormChoices, FormFile, FormView, Id } from '@toastable/shared';
 import { uploadWaiting } from '../attachments/upload.ts';
 import type { FileContext, SentFile } from '../attachments/upload.ts';
+import type { OpenFile } from '../attachments/read.ts';
 import type { Gate } from '../gate.ts';
+import { openPicture } from '../looks/read.ts';
+import { pictureIn } from '../looks/rows.ts';
 import type { Reading } from '../memory/stage.ts';
 import { onceWithin, wasDone } from '../records/idempotency.ts';
 import type { RecordStore } from '../records/store.ts';
@@ -13,19 +16,20 @@ import { findForm } from './find.ts';
 import type { FormPlace } from './find.ts';
 import { gateFor, strangerWith, uploadGate } from './gate.ts';
 import type { Asking } from './gate.ts';
-import { countAnswer, linkBySecret } from './linkRows.ts';
+import { countAnswer, linkById, linkBySecret } from './linkRows.ts';
 import type { StoredLink } from './linkRows.ts';
 import { endOf, planOfLink } from './openLink.ts';
 import type { Plan } from './plan.ts';
 import { saveAnswer } from './save.ts';
 import { viewOf } from './view.ts';
-import type { FileLimits } from './view.ts';
+import type { FileLimits, PictureAddress } from './view.ts';
 import { questionTurns } from '../query/turns.ts';
 
 /*
  * Everything here is asked by somebody nobody knows. They have a secret and see one form. `secretHash` is all that comes in of the secret.
  */
 type Link = Pick<StoredLink, 'id'>;
+interface FoundLink { link: StoredLink; place: FormPlace }
 interface OpenedLink { linkId: Id<'formLink'>; form: FormView }
 /** Longest text, and most entries of a list, in an answer by link. */
 const BY_LINK = { characters: 20_000, entries: 100 };
@@ -34,8 +38,8 @@ const BY_LINK = { characters: 20_000, entries: 100 };
 const closed = (): AppError => new AppError('notFound', 'This form is closed');
 
 /** First only what stands in the row of the link, so that no such link, off, over and full take the same time. */
-function findLink(store: RecordStore, secretHash: string): { link: StoredLink; place: FormPlace } {
-  const link = linkBySecret(store.db, secretHash);
+const findLink = (store: RecordStore, secretHash: string): FoundLink => openOnly(store, linkBySecret(store.db, secretHash));
+function openOnly(store: RecordStore, link: StoredLink | null): FoundLink {
   if (!link?.isOn || endOf(link, store.nowMs) !== null) throw closed();
   const place = findForm(store.db, link.formId);
   if (!place || !store.memory.schema(place.baseId)) throw closed();
@@ -46,15 +50,23 @@ function planFor(stage: Reading, link: StoredLink, place: FormPlace): Plan {
   if ('problem' in found) throw closed();
   return found.plan;
 }
-function look<T>(store: RecordStore, secretHash: string, work: (stage: Reading, plan: Plan, link: StoredLink) => T): T {
-  const { link, place } = findLink(store, secretHash);
+const look = <T>(store: RecordStore, secretHash: string, work: (stage: Reading, plan: Plan, link: StoredLink) => T): T => lookBehind(store, findLink(store, secretHash), work);
+function lookBehind<T>(store: RecordStore, { link, place }: FoundLink, work: (stage: Reading, plan: Plan, link: StoredLink) => T): T {
   const found = store.lookAtBase(place.baseId);
   if (!found) throw closed();
   try { return work(found.stage, planFor(found.stage, link, place), link); } finally { found.release(); }
 }
 
-export const openByLink = (store: RecordStore, secretHash: string, files: FileLimits): OpenedLink =>
-  look(store, secretHash, (stage, plan, link) => ({ linkId: link.id, form: viewOf(stage, plan, null, files) }));
+/** `addressFor`: signs the address of a picture for this link. */
+export const openByLink = (store: RecordStore, secretHash: string, files: FileLimits, addressFor: (link: Link) => PictureAddress): OpenedLink =>
+  look(store, secretHash, (stage, plan, link) => ({ linkId: link.id, form: viewOf(stage, plan, null, files, addressFor(link)) }));
+
+/** The address was signed a moment ago. Still the link has to be open, and the look that it shows has to have the picture. */
+export function pictureByLink({ store, files }: Pick<FileContext, 'store' | 'files'>, id: Id<'formLink'>, pictureId: Id<'picture'>): Promise<OpenFile> {
+  const found = openOnly(store, linkById(store.db, id));
+  if (!lookBehind(store, found, (_, plan) => picturesInLook(plan.form.look).includes(pictureId))) throw closed();
+  return openPicture({ files }, pictureIn(store.db, found.place.baseId, pictureId));
+}
 
 /** Undoes everything at the end, so that a robot gets the same errors after the same work as everybody else. */
 class Discarded extends Error {}

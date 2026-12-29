@@ -1,5 +1,5 @@
-import { BUILT_IN_ROLE_PERMISSIONS, BUILT_IN_ROLE_RANK, FIELD_ACCESS, SCOPED_PERMISSIONS, SEPARATE_PERMISSIONS } from '@sharetable/shared';
-import type { BuiltInRole, Door, FieldAccess, FilterGroup, Id, Scope, ScopedPermission, SeparatePermission } from '@sharetable/shared';
+import { BUILT_IN_ROLE_PERMISSIONS, BUILT_IN_ROLE_RANK, FIELD_ACCESS, SCOPED_PERMISSIONS, SEPARATE_PERMISSIONS } from '@toastable/shared';
+import type { BuiltInRole, Door, FieldAccess, FilterGroup, Id, Scope, ScopedPermission, SeparatePermission } from '@toastable/shared';
 import type { RoleRef, RulePrincipal } from '../../src/data/access/rows.ts';
 import { byRole, createWorld, everyone, is, listPage, principal, smallOffice } from './world.ts';
 import type { Someone } from './world.ts';

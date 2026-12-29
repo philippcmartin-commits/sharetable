@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Icon } from '../../../parts/Icon.tsx';
 import styles from './ItemTools.module.css';
 import type { Arranging } from './useArranging.ts';

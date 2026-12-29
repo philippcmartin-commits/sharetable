@@ -1,5 +1,5 @@
-import { fieldsInFilter } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { fieldsInFilter, workedAs } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 
 /** `through`: the needed field sits in the table this link field points to. null: in the same record. */
 export interface Need { fieldId: Id<'field'>; through: Id<'field'> | null }
@@ -15,7 +15,8 @@ export interface FieldGraph {
  * A link field needs the primary field of the other table, because its cell shows that name. So everything that uses
  * the link, in this record or further away, is recalculated when a linked record is renamed.
  */
-export function needsOf(field: Field, formulaFields: ReadonlySet<Id<'field'>>, primaryOf: (tableId: Id<'table'>) => Id<'field'> | null): Need[] {
+export function needsOf(one: Field, formulaFields: ReadonlySet<Id<'field'>>, primaryOf: (tableId: Id<'table'>) => Id<'field'> | null): Need[] {
+  const field = workedAs(one);
   const inFilter = (filter: Parameters<typeof fieldsInFilter>[0] | null, through: Id<'field'>): Need[] => (filter ? [...fieldsInFilter(filter)].map((fieldId) => ({ fieldId, through })) : []);
   switch (field.type) {
     case 'formula': return [...formulaFields].map((fieldId) => ({ fieldId, through: null }));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { formCases } from '../../../shared/test/formCases.ts';
 import type { Key, Things } from '../../../shared/test/formCases.ts';
 import type { Answer } from '../../src/forms/fill/answers.ts';

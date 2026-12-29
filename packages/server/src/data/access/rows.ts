@@ -1,6 +1,6 @@
 import type {
   BuiltInRole, FieldAccess, FieldType, Id, InstallationPermission, principalSchema, rulePrincipalSchema, Scope, SeparatePermission, TokenReach,
-} from '@sharetable/shared';
+} from '@toastable/shared';
 
 /** What the store returns. Exactly what is in the database, without any meaning added. */
 export type Principal = ReturnType<typeof principalSchema.parse>;

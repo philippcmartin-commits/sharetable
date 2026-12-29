@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { Stage } from '../../src/data/memory/stage.ts';
 import { Base, count, formula, ids, link, lookup, number, rollup } from './base.ts';
 import { T, c, option, p, studio, t, user } from './studio.ts';

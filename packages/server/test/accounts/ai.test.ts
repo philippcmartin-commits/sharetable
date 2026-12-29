@@ -1,4 +1,4 @@
-import { AI_GROUPS, DEFAULT_AI_SETTINGS } from '@sharetable/shared';
+import { AI_GROUPS, DEFAULT_AI_SETTINGS } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { currentAiSettings, listAiConnections, listTokens, noteAiUse, readAiSettings, readBaseInstructions, removeToken, revisionOfInstructions, createToken, setBaseInstructions, updateAiSettings } from '../../src/accounts/index.ts';
 import { cleanUp } from '../../src/accounts/cleanUp.ts';

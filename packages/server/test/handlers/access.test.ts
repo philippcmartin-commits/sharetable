@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { MINUTE, auditOf, grantInstallation } from '../accounts/world.ts';
 import { baseId, p, tables } from '../records/fixture.ts';
 import { contentSite } from './contentSite.ts';

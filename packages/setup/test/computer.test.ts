@@ -32,14 +32,14 @@ it('Windows: the firewall is opened by the small program with nothing but a numb
   const place = withLauncher();
   const closed = watched({ 'netsh.exe': 1 });
   expect(await windowsComputer(closed.run).openFirewall(4343, place)).toBe('done');
-  expect(closed.ran).toEqual([['netsh.exe', 'advfirewall', 'firewall', 'show', 'rule', 'name=ShareTable-4343'], ['ShareTable.exe', 'firewall-open', '4343']]);
+  expect(closed.ran).toEqual([['netsh.exe', 'advfirewall', 'firewall', 'show', 'rule', 'name=Toastable-4343'], ['Toastable.exe', 'firewall-open', '4343']]);
   const open = watched();
   expect(await windowsComputer(open.run).openFirewall(4343, place)).toBe('done');
   expect(open.ran).toHaveLength(1);
   expect(await windowsComputer(open.run).closeFirewall(4343, place)).toBe('done');
-  expect(open.ran.at(-1)).toEqual(['ShareTable.exe', 'firewall-close', '4343']);
+  expect(open.ran.at(-1)).toEqual(['Toastable.exe', 'firewall-close', '4343']);
   expect(await windowsComputer(closed.run).closeFirewall(4343, place)).toBe('done');
-  expect(await windowsComputer(watched({ 'netsh.exe': 1, 'ShareTable.exe': 2 }).run).openFirewall(4343, place)).toBe('refused');
+  expect(await windowsComputer(watched({ 'netsh.exe': 1, 'Toastable.exe': 2 }).run).openFirewall(4343, place)).toBe('refused');
   expect(await windowsComputer(closed.run).openFirewall(4343, new Place(folder()))).toBe('byHand');
 });
 it.each([0, 80, 1023, 65_536, 4343.5, Number.NaN, '4343 & calc' as unknown as number])('no system takes %s for a port', async (port) => {
@@ -66,11 +66,11 @@ it('Windows: the menu and links lead to the small program, for this account only
   const { run, ran } = watched();
   const place = withLauncher();
   await windowsComputer(run).addToMenu(place);
-  expect(ran[0]?.slice(0, 2)).toEqual(['ShareTable.exe', 'link']);
-  expect(ran[0]?.[2]).toMatch(/Start Menu.Programs.ShareTable\.lnk$/);
-  expect(ran.at(-1)).toEqual(['reg.exe', 'add', 'HKCU\\Software\\Classes\\sharetable\\shell\\open\\command', '/ve', '/d', `"${place.launcher}" "%1"`, '/f']);
-  const listed = Object.fromEntries(ran.filter(([, , key]) => key === 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ShareTable').map(([, , , , name = '', ...rest]) => [name, rest[rest.indexOf('/d') + 1]]));
-  expect(listed).toMatchObject({ DisplayName: 'ShareTable', InstallLocation: place.folder, UninstallString: `"${place.launcher}" remove`, NoModify: '1' });
+  expect(ran[0]?.slice(0, 2)).toEqual(['Toastable.exe', 'link']);
+  expect(ran[0]?.[2]).toMatch(/Start Menu.Programs.Toastable\.lnk$/);
+  expect(ran.at(-1)).toEqual(['reg.exe', 'add', 'HKCU\\Software\\Classes\\toastable\\shell\\open\\command', '/ve', '/d', `"${place.launcher}" "%1"`, '/f']);
+  const listed = Object.fromEntries(ran.filter(([, , key]) => key === 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Toastable').map(([, , , , name = '', ...rest]) => [name, rest[rest.indexOf('/d') + 1]]));
+  expect(listed).toMatchObject({ DisplayName: 'Toastable', InstallLocation: place.folder, UninstallString: `"${place.launcher}" remove`, NoModify: '1' });
   expect(ran.slice(1).every(([, , key]) => key?.startsWith('HKCU\\'))).toBe(true);
 });
 
@@ -79,7 +79,7 @@ it('Windows: takes the menu away only if it leads to this one', async () => {
   // Not with a yes: then it would delete the link in the menu of whoever runs this test.
   const { run, ran } = watched({ 'reg.exe query': 1 });
   await windowsComputer(run).removeFromMenu(place);
-  expect(ran).toEqual([['reg.exe', 'query', 'HKCU\\Software\\Classes\\sharetable\\shell\\open\\command', '/f', `"${place.launcher}" "%1"`, '/d', '/e']]);
+  expect(ran).toEqual([['reg.exe', 'query', 'HKCU\\Software\\Classes\\toastable\\shell\\open\\command', '/f', `"${place.launcher}" "%1"`, '/d', '/e']]);
 });
 
 it('Mac: the certificate counts for connections only', async () => {
@@ -92,5 +92,5 @@ it('Linux: says what it can not do', async () => {
   const linux = linuxComputer(run);
   expect([await linux.trust(certificate), await linux.openFirewall(4343, withLauncher())]).toEqual(['byHand', 'byHand']);
   expect(ran).toEqual([]);
-  expect(desktopFile({ command: '/home/a "b" 5% $HOME\\`x`/sharetable' })).toContain('Exec="/home/a \\\\"b\\\\" 5%% \\\\$HOME\\\\\\\\\\\\`x\\\\`/sharetable" open %u\n');
+  expect(desktopFile({ command: '/home/a "b" 5% $HOME\\`x`/toastable' })).toContain('Exec="/home/a \\\\"b\\\\" 5%% \\\\$HOME\\\\\\\\\\\\`x\\\\`/toastable" open %u\n');
 });

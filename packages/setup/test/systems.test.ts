@@ -7,28 +7,28 @@ import { agentFile, commandInAgent, commandInUnit, linux, unitFile } from '../sr
 import { commandInTask, taskXml, windows } from '../src/systems/windows.ts';
 import { folder } from './world.ts';
 
-const HARD = 'C:\\Users\\Zoë & "Co" <1>\\100% $HOME\\ShareTable.cmd';
+const HARD = 'C:\\Users\\Zoë & "Co" <1>\\100% $HOME\\Toastable.cmd';
 
 test('paths can not become anything else in the files of the systems', () => {
   const xml = taskXml(HARD, 'PC\\Zoë & Co');
   expect(xml).toContain('<UserId>PC\\Zoë &#38; Co</UserId>');
-  expect(xml).toContain('--headless &#34;C:\\Users\\Zoë &#38; &#34;Co&#34; &#60;1&#62;\\100% $HOME\\ShareTable.cmd&#34; run</Arguments>');
-  expect(agentFile('ShareTable', '/Users/a & <b>/sharetable')).toContain('<string>/Users/a &#38; &#60;b&#62;/sharetable</string>');
-  expect(unitFile('/home/a "b" 5% $HOME\\/sharetable')).toContain('ExecStart="/home/a \\"b\\" 5%% $$HOME\\\\/sharetable" run');
+  expect(xml).toContain('--headless &#34;C:\\Users\\Zoë &#38; &#34;Co&#34; &#60;1&#62;\\100% $HOME\\Toastable.cmd&#34; run</Arguments>');
+  expect(agentFile('Toastable', '/Users/a & <b>/toastable')).toContain('<string>/Users/a &#38; &#60;b&#62;/toastable</string>');
+  expect(unitFile('/home/a "b" 5% $HOME\\/toastable')).toContain('ExecStart="/home/a \\"b\\" 5%% $$HOME\\\\/toastable" run');
   expect(unitFile('/x')).toMatch(/NoNewPrivileges=yes\nUMask=0077/);
 });
 
 test('what starts a server is read back as it was written', () => {
-  for (const path of [HARD, '/home/a "b" 5% $HOME\\/sharetable', '/x/&#38; &amp;/sharetable']) expect([commandInTask(taskXml(path, 'x')), commandInUnit(unitFile(path)), commandInAgent(agentFile('ShareTable', path))]).toEqual([path, path, path]);
+  for (const path of [HARD, '/home/a "b" 5% $HOME\\/toastable', '/x/&#38; &amp;/toastable']) expect([commandInTask(taskXml(path, 'x')), commandInUnit(unitFile(path)), commandInAgent(agentFile('Toastable', path))]).toEqual([path, path, path]);
   // As `schtasks` shows it: with names for some signs.
-  expect(commandInTask('<Command>C:\\x\\conhost.exe</Command>\n<Arguments>--headless "C:\\a &amp; b\\ShareTable.cmd" run</Arguments>')).toBe('C:\\a & b\\ShareTable.cmd');
+  expect(commandInTask('<Command>C:\\x\\conhost.exe</Command>\n<Arguments>--headless "C:\\a &amp; b\\Toastable.cmd" run</Arguments>')).toBe('C:\\a & b\\Toastable.cmd');
   expect(commandInTask('<Command>C:\\other.exe</Command>')).toBeNull();
   expect([commandInTask(''), commandInUnit(''), commandInAgent('')]).toEqual([null, null, null]);
   expect([isSameCommand('C:\\Zo?\\x.cmd', 'c:\\Zoë\\X.cmd', true), isSameCommand('C:\\Zo?\\x.cmd', 'D:\\Zoë\\x.cmd', true), isSameCommand('/a/x', '/A/x', false)]).toEqual([true, false, false]);
 });
 
 const isWindows = process.platform === 'win32';
-test.runIf(isWindows)('a name that nobody uses has no task', () => { expect(windows.registeredAt(`ShareTable-test-${process.pid}`)).toBeNull(); });
+test.runIf(isWindows)('a name that nobody uses has no task', () => { expect(windows.registeredAt(`Toastable-test-${process.pid}`)).toBeNull(); });
 test.runIf(isWindows)('a new folder belongs to this account, the system and the administrators alone', () => {
   const here = join(folder(), 'Zoë & 100%');
   mkdirSync(here);
@@ -45,7 +45,7 @@ test('the command finds its version in folders with odd names, hands everything 
   writeFileSync(join(here, 'current'), '1.0.0\n');
   // Stands for `manage.js`; the command starts the Node of the version, which here is a small file that calls the real one.
   writeFileSync(join(version, 'manage.js'), 'console.log(JSON.stringify(process.argv.slice(2))); process.exitCode = Number(process.argv[3] ?? 0);');
-  const command = join(here, isWindows ? 'ShareTable.cmd' : 'sharetable');
+  const command = join(here, isWindows ? 'Toastable.cmd' : 'toastable');
   const text = (isWindows ? windows : linux).command(here);
   writeFileSync(command, isWindows ? text.replace('"%HERE%versions\\%VERSION%\\node.exe"', `"${process.execPath}"`) : text.replace('"$HERE/versions/$VERSION/node"', `"${process.execPath}"`), { mode: 0o755 });
   const call = (...args: string[]) => (isWindows
@@ -66,7 +66,7 @@ test.runIf(isWindows)('the program goes away after it has ended itself, without 
   for (const name of ['current', 'work']) writeFileSync(join(here, name), '1.0.0\n');
   writeFileSync(join(version, 'manage.js'), 'process.exitCode = process.argv[2] === "remove" ? 77 : 1;');
   copyFileSync(process.execPath, join(version, 'node.exe'));
-  const command = join(here, 'ShareTable.cmd');
+  const command = join(here, 'Toastable.cmd');
   writeFileSync(command, windows.command(here));
   // By a program that ends at once, as the app does.
   const source = new URL('../src/systems/windows.ts', import.meta.url).href;

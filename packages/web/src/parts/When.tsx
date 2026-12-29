@@ -1,4 +1,4 @@
-import { locale, t, tCount } from '@sharetable/shared';
+import { locale, t, tCount } from '@toastable/shared';
 const STEPS: readonly (readonly [Intl.RelativeTimeFormatUnit, number])[] = [['minute', 60], ['hour', 3600], ['day', 86_400]];
 const relative = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
 /** "5 minutes ago", and after a week the day. */

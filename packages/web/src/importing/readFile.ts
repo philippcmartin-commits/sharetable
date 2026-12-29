@@ -1,5 +1,5 @@
-import { decodeBytes, findSeparator, spoken, t, whyNoCsv } from '@sharetable/shared';
-import type { Decoded, Separator } from '@sharetable/shared';
+import { decodeBytes, findSeparator, spoken, t, whyNoCsv } from '@toastable/shared';
+import type { Decoded, Separator } from '@toastable/shared';
 
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 

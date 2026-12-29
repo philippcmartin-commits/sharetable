@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { ConfirmPassword } from '../account/ConfirmPassword.tsx';
 import { AcceptInvite, ResetPassword, Setup } from '../account/NewAccount.tsx';
 import { NothingKept } from '../account/NothingKept.tsx';
@@ -51,7 +51,7 @@ function Screen({ note, onReset }: { note: string; onReset: () => void }) {
   if (place.page === 'sso') return <Returned />;
   switch (session.state) {
     case 'loading': return <Loading />;
-    case 'offline': return <Front title={t('ShareTable can\'t be reached')}><p>{session.message}</p><Button onClick={() => { void loadSession(); }}>{t('Try again')}</Button></Front>;
+    case 'offline': return <Front title={t('Toastable can\'t be reached')}><p>{session.message}</p><Button onClick={() => { void loadSession(); }}>{t('Try again')}</Button></Front>;
     case 'setup': {
       const { secret, purpose } = place.page === 'setup' || place.page === 'firstSteps' ? place : { secret: '', purpose: null };
       return <Setup key={secret} secret={secret} purpose={purpose} />;

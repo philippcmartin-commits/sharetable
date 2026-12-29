@@ -42,7 +42,7 @@ function ofServer(text: string): LoggedFault[] {
   });
 }
 
-/** The last errors of the ShareTable on this computer, with only what is known to be harmless. */
+/** The last errors of the Toastable on this computer, with only what is known to be harmless. */
 export const lastErrors = (place: Place): NonNullable<Report['logs']> => (!place.isInstalled ? [] : [
   // no text
   { name: 'the log of the program', faults: newest(ofProgram(endOf(place.log))) },

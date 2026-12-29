@@ -4,10 +4,10 @@ export const ENGLISH_ONLY: readonly string[] = [
   'shared/src/api/routes', 'server/src/handlers/openApi/', 'server/src/mcp/',
   // The languages call themselves by their own name.
   'shared/src/language/',
-  // An error report is read by those who make ShareTable, whatever the person speaks who sends it.
+  // An error report is read by those who make Toastable, whatever the person speaks who sends it.
   'shared/src/reports/',
   // For whoever runs the server: commands, the log, the database. The window of the setup has its texts in `setup/src/guide`.
-  'setup/src/main', 'setup/src/install', 'setup/src/repair', 'setup/src/found', 'setup/src/programFiles', 'setup/src/folders', 'setup/src/refusal', 'setup/src/place', 'setup/src/run', 'setup/src/trial', 'setup/src/restore', 'setup/src/dataCopy', 'setup/src/tables', 'setup/src/systems/', 'setup/src/app/', 'setup/src/join/', 'setup/src/window/',
+  'setup/src/main', 'setup/src/install', 'setup/src/repair', 'setup/src/found', 'setup/src/programFiles', 'setup/src/folders', 'setup/src/refusal', 'setup/src/place', 'setup/src/run', 'setup/src/server/', 'setup/src/trial', 'setup/src/restore', 'setup/src/dataCopy', 'setup/src/tables', 'setup/src/systems/', 'setup/src/app/', 'setup/src/join/', 'setup/src/window/',
   'server/src/app/', 'server/src/db/',
   // The description of the API, for programs and whoever writes them; the words that no password may be made of.
   'server/src/handlers/openApi/', 'server/src/accounts/commonWords',

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
@@ -20,7 +20,7 @@ export function SignIn({ note }: { note?: string }) {
     ? <Button look="quiet" onClick={() => { setForgotten(true); }}>{t('Forgot your password?')}</Button>
     : t('Forgot your password? Ask an admin for a link to set a new one.');
   return (
-    <Front title={t('Sign in to ShareTable')} below={forgotten}>
+    <Front title={t('Sign in to Toastable')} below={forgotten}>
       {note && <p role="status">{note}</p>}
       <SignInForm />
       <SignInWith offer={offer} />

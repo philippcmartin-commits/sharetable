@@ -1,4 +1,4 @@
-import type { BaseDescription, Id, WorkspaceSummary } from '@sharetable/shared';
+import type { BaseDescription, Id, WorkspaceSummary } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { isPassing } from '../api/patiently.ts';
 import { forgetHomes, settle } from './homes.ts';

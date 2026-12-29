@@ -1,4 +1,4 @@
-import type { Field, Id } from '@sharetable/shared';
+import type { Field, Id } from '@toastable/shared';
 import type { Linking } from '../data/memory/stage.ts';
 import { tablesBehind } from '../data/query/eyes.ts';
 import type { Eyes } from '../data/query/eyes.ts';

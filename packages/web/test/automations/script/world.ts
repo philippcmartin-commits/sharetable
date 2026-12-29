@@ -1,4 +1,4 @@
-import type { TableDescription, ViewDescription } from '@sharetable/shared';
+import type { TableDescription, ViewDescription } from '@toastable/shared';
 import { Reading } from '../../../src/automations/script/code/Reading.ts';
 import { treeOf } from '../../../src/automations/script/code/nodes.ts';
 import { offersAt } from '../../../src/automations/script/code/offers.ts';

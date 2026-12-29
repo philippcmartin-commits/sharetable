@@ -1,5 +1,5 @@
-import { ENGLISH, cellText, speakAs } from '@sharetable/shared';
-import type { CellContext, Field } from '@sharetable/shared';
+import { ENGLISH, cellText, speakAs } from '@toastable/shared';
+import type { CellContext, Field } from '@toastable/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { editableNumber, readNumber } from '../../src/fields/editors/NumberEditor.tsx';
 import { textOf } from '../../src/fields/format.ts';

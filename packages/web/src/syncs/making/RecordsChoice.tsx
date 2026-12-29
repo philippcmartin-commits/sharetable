@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, TableDescription } from '@toastable/shared';
 import { FilterEditor } from '../../filter/FilterEditor.tsx';
 import type { Offered, SyncDraft } from './draft.ts';
 import { Ways } from './Ways.tsx';

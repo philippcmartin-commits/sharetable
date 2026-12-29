@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Actor, Id, NotificationLevel } from '@sharetable/shared';
+import type { Actor, Id, NotificationLevel } from '@toastable/shared';
 import { createComment, editComment, removeComment } from '../../src/data/comments/write.ts';
 import { createRecords, deleteRecords, restoreRecords, updateRecords } from '../../src/data/records/write.ts';
 import { gate, p, tables, where } from '../records/fixture.ts';

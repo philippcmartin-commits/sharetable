@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, ScopedPermission, TableDescription, ViewDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, ScopedPermission, TableDescription, ViewDescription } from '@toastable/shared';
 import { useWorkspaces } from '../state/places.ts';
 import { signedInAs } from '../state/session.ts';
 
@@ -9,6 +9,8 @@ export const may = (place: { permissions: readonly ScopedPermission[] }, permiss
 /** Shared views belong to those who manage views, personal ones to their owner, who is the only one that sees them. */
 export const mayChangeView = (table: TableDescription, view: ViewDescription): boolean => may(table, view.personal ? 'view.personal' : 'view.manage');
 export const LOCKED = { personal: t('This view is locked. Unlock it to change what it shows.'), shared: t('This view is locked. Whoever manages the views of this table can unlock it.') };
+/** A table or the whole base by link: it makes an interface, and opens it to everybody with the link. */
+export const mayShareByLink = (base: BaseDescription): boolean => may(base, 'interface.edit') && may(base, 'interface.share');
 /** Whoever writes scripts has their own secrets and those shared with them. Whoever manages the access sees all, and can end their use. */
 export const mayOpenSecrets = (base: { permissions: readonly ScopedPermission[] }): boolean => may(base, 'script.edit') || may(base, 'access.manage');
 export const mayOpenAddresses = (base: { permissions: readonly ScopedPermission[] }): boolean => may(base, 'script.edit') || signedInAs()?.canManageSettings === true;

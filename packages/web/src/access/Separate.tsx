@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { SEPARATE_PERMISSIONS, t } from '@sharetable/shared';
-import type { PeopleAnswer, RoleSummary } from '@sharetable/shared';
+import { SEPARATE_PERMISSIONS, t } from '@toastable/shared';
+import type { PeopleAnswer, RoleSummary } from '@toastable/shared';
 import { losesText } from '../admin/signOutText.ts';
 import { Sure } from '../parts/Sure.tsx';
 import { PERMISSION_TEXTS } from '../admin/permissionTexts.ts';

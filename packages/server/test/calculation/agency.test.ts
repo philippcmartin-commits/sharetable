@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { cellText } from '../../src/data/cells/text.ts';
 import { exportText } from '../../src/data/exports/values.ts';
 import { Base, count, formula, ids, link, lookup, number, rollup } from './base.ts';

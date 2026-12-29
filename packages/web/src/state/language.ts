@@ -1,16 +1,16 @@
-import { ENGLISH, languageAmong, localeFor, speakAs } from '@sharetable/shared';
-import type { Language, Words } from '@sharetable/shared';
+import { ENGLISH, languageAmong, localeFor, speakAs } from '@toastable/shared';
+import type { Language, Words } from '@toastable/shared';
 
 /** What was chosen in this browser. The choice of the account is copied here, so that the next start needs no second try. */
 const PLACE = 'language';
 const chosenHere = (): Language | null => { try { return languageAmong([localStorage.getItem(PLACE) ?? '']); } catch { return null; } };
 
 const WORDS: Record<Language, () => Promise<Words>> = {
-  en: () => Promise.resolve({}), de: () => import('@sharetable/words/web/de').then((all) => all.default), fr: () => import('@sharetable/words/web/fr').then((all) => all.default),
+  en: () => Promise.resolve({}), de: () => import('@toastable/words/web/de').then((all) => all.default), fr: () => import('@toastable/words/web/fr').then((all) => all.default),
 };
 /** Whoever opens a form by its link gets only the words of that page. */
 const FORM_WORDS: typeof WORDS = {
-  en: WORDS.en, de: () => import('@sharetable/words/form/de').then((all) => all.default), fr: () => import('@sharetable/words/form/fr').then((all) => all.default),
+  en: WORDS.en, de: () => import('@toastable/words/form/de').then((all) => all.default), fr: () => import('@toastable/words/form/fr').then((all) => all.default),
 };
 let used: Language = 'en';
 /** That of this page, for the whole time it is open. */

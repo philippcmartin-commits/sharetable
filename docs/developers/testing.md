@@ -14,7 +14,7 @@ runs everything and has to end without `FAIL`. It takes several minutes and want
 | Sizes, borders between folders, unused things, documentation | `node tools/check-size.ts`, `check-borders.ts`, `check-unused.ts`, `check-docs.ts` in the same folder |
 | Texts and their translations | `node tools/check-texts.ts`, after `node tools/build/words.ts` has printed what is missing. If a topic of the help changed: look at its translations, then `node tools/build/words.ts --help-seen <topic>` |
 | Licences and known holes of packages | `node tools/check-licences.ts`, `node tools/check-holes.ts` |
-| The file that people double-click | `node tools/build/trySetup.ts dist/ShareTable-Setup.exe`, a few seconds; `release.ts` makes it |
+| The file that people double-click | `node tools/build/trySetup.ts dist/Toastable-Setup.exe`, a few seconds; `release.ts` makes it |
 | An update from an older version, with data in it | `node tools/build/updateTrial.ts <folder or tag of the older one>`, about a minute |
 | Ten people at once | `node tools/load/ten.ts`, see `tools/load/README.md` |
 

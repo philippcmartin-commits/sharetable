@@ -1,4 +1,4 @@
-import { READ_ONLY_TYPES, t } from '@sharetable/shared';
+import { READ_ONLY_TYPES, t } from '@toastable/shared';
 import { FIELD_NAMES } from '../../../fields/fieldTypes.ts';
 import { destinationOf, optionsAt } from './destination.ts';
 import { GLOBALS, LIST_MEMBERS, membersOf, signatureOf } from './kinds.ts';

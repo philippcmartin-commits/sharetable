@@ -1,0 +1,23 @@
+/** The part of `addresses.ts` about links without an account: managing them, and what strangers ask through them. */
+export const LINK_ADDRESSES = {
+  listViewLinks: 'GET /api/v1/bases/:baseId/interfaces/:interfaceId/view-links',
+  previewViewLink: 'POST /api/v1/bases/:baseId/interfaces/:interfaceId/view-links/preview',
+  createViewLink: 'POST /api/v1/bases/:baseId/interfaces/:interfaceId/view-links',
+  updateViewLink: 'PATCH /api/v1/bases/:baseId/interfaces/:interfaceId/view-links/:viewLinkId',
+  removeViewLink: 'DELETE /api/v1/bases/:baseId/interfaces/:interfaceId/view-links/:viewLinkId',
+  openView: 'POST /api/v1/view/open',
+  viewPage: 'POST /api/v1/view/page',
+  viewRecords: 'POST /api/v1/view/records',
+  viewRecord: 'POST /api/v1/view/record',
+  viewItem: 'POST /api/v1/view/item',
+  viewCode: 'POST /api/v1/view/code',
+  viewPicture: 'GET /api/v1/view/pictures/:viewLinkId/:pictureId',
+  viewFile: 'GET /api/v1/view/files/:viewLinkId/:recordId/:fieldId/:attachmentId',
+  viewChange: 'POST /api/v1/view/change',
+  viewCreate: 'POST /api/v1/view/create',
+  viewDelete: 'POST /api/v1/view/delete',
+  viewChoices: 'POST /api/v1/view/choices',
+  listTableLinks: 'GET /api/v1/bases/:baseId/table-links',
+  previewTableLink: 'POST /api/v1/bases/:baseId/table-links/preview',
+  createTableLink: 'POST /api/v1/bases/:baseId/table-links',
+} as const;

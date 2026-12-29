@@ -4,7 +4,7 @@ A client signs in, lands in one interface, and sees their own projects there and
 
 ## Before you begin
 
-- **Clients must be able to reach your ShareTable.** At first only the computer it runs on can. A client outside your network needs an address on the internet: see [on a server](on-a-server.md). [Other devices](other-devices.md) is about your own network. As long as nobody else can reach it, the window says so.
+- **Clients must be able to reach your Toastable.** At first only the computer it runs on can. A client outside your network needs an address on the internet: see [on a server](on-a-server.md). [Other devices](other-devices.md) is about your own network. As long as nobody else can reach it, the window says so.
 - **You need two rights:** managing access on the base, and managing people for the installation. If you have only the first, the window names who can help.
 - **Each table needs a field that says whose record it is.** For example "Client" in Projects and in Invoices. A link to the table Clients or a select field are best, because nobody can mistype them.
 
@@ -34,7 +34,7 @@ Press **Look at it as they will**. You see the pages as this client will. Nobody
 
 ## 4. Send the link
 
-**Invite them** shows a link once. Send it to the client, or let ShareTable mail it if a mail server is entered. It works once and for some days. The client chooses a password and is in the interface.
+**Invite them** shows a link once. Send it to the client, or let Toastable mail it if a mail server is entered. It works once and for some days. The client chooses a password and is in the interface.
 
 ## Another person, another client
 
@@ -45,7 +45,7 @@ Press **Look at it as they will**. You see the pages as this client will. Nobody
 
 ## What to watch
 
-- **A new page with another table isn't limited by itself.** So ShareTable asks when you publish: the window lists each client with the tables of the page, and you choose there what they see. It refuses to publish as long as a table would be open that you didn't say is open.
+- **A new page with another table isn't limited by itself.** So Toastable asks when you publish: the window lists each client with the tables of the page, and you choose there what they see. It refuses to publish as long as a table would be open that you didn't say is open.
 - **Taking a rule away opens the table** for the group, and you are asked before. To close something, set the rule to "none" instead.
 - **A wider rule isn't asked about.** If you change "Client is Acme" to a condition that fits more records, look at the interface with **Look at it as somebody** afterwards.
 - **Totals are worked out from all records.** A formula, rollup or count can tell a client something about others. The window names such fields; take them off the page if nobody may know the result.

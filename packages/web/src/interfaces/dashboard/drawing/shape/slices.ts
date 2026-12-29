@@ -1,4 +1,4 @@
-import { locale } from '@sharetable/shared';
+import { locale } from '@toastable/shared';
 /** Parts of a circle. Turns go from 0 to 1, clockwise from the top. */
 interface Slice { from: number; to: number }
 export interface Circle { x: number; y: number; outer: number; /** 0: a pie. */ inner: number }

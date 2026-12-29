@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Actor, Id, installationGrantSchema, separateGrantSchema } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, Id, installationGrantSchema, separateGrantSchema } from '@toastable/shared';
 import type { SeparateGrant } from '../../data/access/rows.ts';
 import { samePrincipal, usersBehind } from '../change.ts';
 import { keepingHolders } from '../holders.ts';

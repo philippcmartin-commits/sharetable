@@ -17,7 +17,7 @@ const hidden = (command: string): string => `--headless "${command}" run`;
 export function taskXml(command: string, who: string): string {
   return `<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-  <RegistrationInfo><Description>Keeps ShareTable running</Description></RegistrationInfo>
+  <RegistrationInfo><Description>Keeps Toastable running</Description></RegistrationInfo>
   <Triggers><LogonTrigger><Enabled>true</Enabled><UserId>${escapeXml(who)}</UserId></LogonTrigger></Triggers>
   <Principals><Principal id="Author"><UserId>${escapeXml(who)}</UserId><LogonType>InteractiveToken</LogonType><RunLevel>LeastPrivilege</RunLevel></Principal></Principals>
   <Settings>
@@ -40,7 +40,7 @@ function schtasks(...args: string[]): string {
   if (status !== 0) throw new Error(`Windows refused the task: ${error?.message ?? (stderr || stdout).trim()}`);
   return stdout.replace(/[^\r\n -~]/g, '?');
 }
-/** The other way round. null: it starts no ShareTable. */
+/** The other way round. null: it starts no Toastable. */
 export function commandInTask(xml: string): string | null {
   const given = /<Arguments>([^<]*)<\/Arguments>/.exec(xml)?.[1];
   return /^--headless "(.*)" run$/.exec(plainXml(given ?? ''))?.[1] ?? null;
@@ -62,7 +62,7 @@ set /p VERSION=<"%HERE%current"
 if not "%ERRORLEVEL%"=="77" exit /b %ERRORLEVEL%
 cd /d "%SystemRoot%"
 rd /s /q "%HERE%versions"
-if exist "%HERE%ShareTable.exe" del /q "%HERE%ShareTable.exe"
+if exist "%HERE%Toastable.exe" del /q "%HERE%Toastable.exe"
 del /q "%HERE%current" "%HERE%work"
 (goto) 2>nul & del /q "%~f0" & rd "%HERE%"
 `;
@@ -70,7 +70,7 @@ del /q "%HERE%current" "%HERE%work"
 /** `ask`: tests have something in place of `schtasks.exe`. */
 export const windowsSystem = (ask: Ask = schtasks): System => ({
   kind: 'windows',
-  usual: { program: join(process.env['LOCALAPPDATA'] ?? join(homedir(), 'AppData', 'Local'), 'Programs', 'ShareTable'), data: join(homedir(), 'ShareTable data') },
+  usual: { program: join(process.env['LOCALAPPDATA'] ?? join(homedir(), 'AppData', 'Local'), 'Programs', 'Toastable'), data: join(homedir(), 'Toastable data') },
   // Outside of the user's own folder, Windows lets every account read what is new, and often change it. The two numbers are the system itself and the administrators.
   closeToOthers(folder) {
     const { status } = spawnSync(inSystem('icacls.exe'), [folder, '/inheritance:r', '/grant:r', `${account()}:(OI)(CI)F`, '*S-1-5-18:(OI)(CI)F', '*S-1-5-32-544:(OI)(CI)F'], { windowsHide: true, stdio: 'ignore' });
@@ -82,7 +82,7 @@ export const windowsSystem = (ask: Ask = schtasks): System => ({
     needNotForeign(now, name);
     // One that is only switched off keeps whatever else somebody has set in it.
     if (now === 'off') try { ask('/Change', '/TN', name, '/ENABLE'); if (startsTask(ask, name, command) === 'on') return; } catch { /* Then it is made anew. */ }
-    const folder = mkdtempSync(join(tmpdir(), 'sharetable-task-'));
+    const folder = mkdtempSync(join(tmpdir(), 'toastable-task-'));
     try {
       const file = join(folder, 'task.xml');
       writeFileSync(file, `\ufeff${taskXml(command, account())}`, 'utf16le');

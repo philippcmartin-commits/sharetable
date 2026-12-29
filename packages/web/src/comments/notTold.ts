@@ -1,5 +1,5 @@
-import { list, tCount } from '@sharetable/shared';
-import type { SavedComment } from '@sharetable/shared';
+import { list, tCount } from '@toastable/shared';
+import type { SavedComment } from '@toastable/shared';
 import { say } from '../parts/Toasts.tsx';
 
 /** A mention that reaches nobody would be waited on in vain. */

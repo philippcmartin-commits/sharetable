@@ -24,11 +24,11 @@ exec "$HERE/versions/$VERSION/node" "$HERE/versions/$VERSION/manage.js" "$@"
 `;
 /** Also an empty folder that was there before, which keeps the rights it had. */
 const closeToOthers = (folder: string): void => { chmodSync(folder, 0o700); };
-const usual = { program: join(homedir(), '.local', 'lib', 'sharetable'), data: join(homedir(), 'sharetable-data') };
+const usual = { program: join(homedir(), '.local', 'lib', 'toastable'), data: join(homedir(), 'toastable-data') };
 
 /** systemd reads \`%\` and \`$\` in a path as something else. */
 export const unitFile = (command: string): string => `[Unit]
-Description=ShareTable
+Description=Toastable
 After=network.target
 
 [Service]
@@ -43,7 +43,7 @@ UMask=0077
 [Install]
 WantedBy=default.target
 `;
-/** null: it starts no ShareTable. */
+/** null: it starts no Toastable. */
 export const commandInUnit = (unit: string): string | null => /^ExecStart="(.*)" run$/m.exec(unit)?.[1]?.replace(/\\([\\"])|%%|\$\$/g, (all, sign: string | undefined) => sign ?? all.charAt(0)) ?? null;
 const removeLater = (command: string): Promise<void> => { startAlone([command, 'remove'], homedir()); return Promise.resolve(); };
 /** `home` and `ask`: tests have a folder of their own, and nothing in place of the programs of the system. */

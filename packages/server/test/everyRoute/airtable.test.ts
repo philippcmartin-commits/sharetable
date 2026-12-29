@@ -1,4 +1,4 @@
-import type { AirtableRouteName } from '@sharetable/shared';
+import type { AirtableRouteName } from '@toastable/shared';
 import { everyRoute, inWorkspace } from './matrix.ts';
 import type { Case } from './matrix.ts';
 

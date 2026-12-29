@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { Expression, Field, FunctionName, Id, TriggerData } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Expression, Field, FunctionName, Id, TriggerData } from '@toastable/shared';
 import { isCellError } from '../../data/cells/context.ts';
 import type { BaseSchema } from '../../data/memory/schema.ts';
 import { zoned } from '../../time/zones.ts';

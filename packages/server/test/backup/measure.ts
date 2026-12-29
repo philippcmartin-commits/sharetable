@@ -11,7 +11,7 @@ import { start } from '../../src/app/start.ts';
 import { restore } from '../../src/app/restore.ts';
 
 const [RECORDS, FILES, FILE_BYTES, PEOPLE] = [200_000, 500, 2_000_000, 10];
-const PREFIX = 'sharetable-measure-backup-';
+const PREFIX = 'toastable-measure-backup-';
 const PASSWORD = 'quiet-Lantern-orbit-58';
 const BACKUP_PASSWORD = 'Invented words, 17 of them';
 interface Writers { url: string; cookie: string; csrf: string; path: string; field: string; ids: string[] }

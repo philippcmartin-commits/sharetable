@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import type { Id, SyncView } from '@sharetable/shared';
+import type { Id, SyncView } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { useLoad } from '../parts/useLoad.ts';
 import { live } from '../state/live.ts';

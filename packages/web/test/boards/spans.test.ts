@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FieldDescription } from '@sharetable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import { dayOf, firstWeekday, isoOf, weekStart } from '../../src/boards/dates/days.ts';
 import { datedBy, moved, resized, shifted, spanOf, valueOn } from '../../src/boards/dates/spans.ts';
 import type { Dated, Span } from '../../src/boards/dates/spans.ts';

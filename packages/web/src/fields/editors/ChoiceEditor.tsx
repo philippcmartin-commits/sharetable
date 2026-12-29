@@ -1,7 +1,7 @@
-import { nextOptionColor, t } from '@sharetable/shared';
-import type { ReadCell } from '@sharetable/shared';
+import { nextOptionColor, t } from '@toastable/shared';
+import type { ReadCell } from '@toastable/shared';
 import { homeOf } from '../../state/homes.ts';
-import { mayAddOption } from '../newItems.ts';
+import { mayAddOption } from '../mayAdd.ts';
 import type { CellEditorProps } from '../types.ts';
 import { ListEditor } from './ListEditor.tsx';
 

@@ -1,5 +1,5 @@
-import { pageAddress, phrase, spoken, t, tCount, withNames } from '@sharetable/shared';
-import type { AutomationMessage, InboxEntry, InboxRecord, Said, ServerWarning } from '@sharetable/shared';
+import { pageAddress, phrase, spoken, t, tCount, withNames } from '@toastable/shared';
+import type { AutomationMessage, InboxEntry, InboxRecord, Said, ServerWarning } from '@toastable/shared';
 
 interface Wording { /** Address of the app, without a slash at the end. */ app: string; /** An admin has allowed the text of comments and of what automations tell. */ allowText: boolean }
 
@@ -10,7 +10,7 @@ interface Wording { /** Address of the app, without a slash at the end. */ app: 
 export function notificationMail(records: readonly InboxRecord[], messages: readonly AutomationMessage[], kind: 'atOnce' | 'daily', { app, allowText }: Wording): { subject: string; text: string } {
   const count = records.reduce((sum, { total }) => sum + total, 0) + messages.length;
   const only = count === 1 ? records[0]?.entries[0] : undefined;
-  const subject = only ? sentence(only) : count === 1 ? t('An automation has a message for you') : kind === 'daily' || messages.length > 0 ? tCount(count, '{count} notification in ShareTable', '{count} notifications in ShareTable')
+  const subject = only ? sentence(only) : count === 1 ? t('An automation has a message for you') : kind === 'daily' || messages.length > 0 ? tCount(count, '{count} notification in Toastable', '{count} notifications in Toastable')
     : records.length === 1 ? tCount(count, '{count} notification about a record', '{count} notifications about a record') : t('{count} notifications about {records} records', { count, records: records.length });
   const address = ({ baseId, tableId, recordId, page }: Pick<InboxRecord, 'baseId' | 'tableId' | 'recordId' | 'page'>): string => `${app}${page ? pageAddress({ baseId, recordId, ...page }) : `/${baseId}/${tableId}/${recordId}`}`;
   const blocks = records.map((record) => {
@@ -23,18 +23,18 @@ export function notificationMail(records: readonly InboxRecord[], messages: read
   }
   return { subject, text: `${blocks.join('\n\n')}\n\n--\n${t('You can turn off these emails in your account: {address}', { address: `${app}/account` })}\n` };
 }
-export const testMail = (app: string): { subject: string; text: string } => ({ subject: t('Test from ShareTable'), text: `${t('The mail server works. Emails from ShareTable will come from this address.')}\n${app}/\n` });
+export const testMail = (app: string): { subject: string; text: string } => ({ subject: t('Test from Toastable'), text: `${t('The mail server works. Emails from Toastable will come from this address.')}\n${app}/\n` });
 
 const WARNINGS: Record<ServerWarning['kind'], Said> = {
   noCopy: phrase('There has been no good backup for more than 3 days'),
   folderBehind: phrase('One of the folders for backups has had no good copy for more than 3 days'),
-  lowSpace: phrase('A disk that ShareTable uses has less than 5 GB of free space'),
+  lowSpace: phrase('A disk that Toastable uses has less than 5 GB of free space'),
 };
-/** Without paths: a mail lies in places that ShareTable doesn't know. */
+/** Without paths: a mail lies in places that Toastable doesn't know. */
 export function warningMail(warnings: readonly Pick<ServerWarning, 'kind'>[], app: string): { subject: string; text: string } {
   const kinds = [...new Set(warnings.map(({ kind }) => spoken(WARNINGS[kind])))];
   const why = t('You get this because you manage the settings. You can turn off these emails in your account: {address}', { address: `${app}/account` });
-  return { subject: kinds.length === 1 ? kinds[0] ?? '' : t('ShareTable needs somebody to look after it'), text: `${kinds.map((one) => `- ${one}.`).join('\n')}\n\n  ${app}/\n\n--\n${why}\n` };
+  return { subject: kinds.length === 1 ? kinds[0] ?? '' : t('Toastable needs somebody to look after it'), text: `${kinds.map((one) => `- ${one}.`).join('\n')}\n\n  ${app}/\n\n--\n${why}\n` };
 }
 
 const LONGEST_NAME = 60;

@@ -1,10 +1,10 @@
 # 023 Versions, updates and own changes
 
-ShareTable goes on being developed, and people change their own copy, often with an AI. Both have to go together.
+Toastable goes on being developed, and people change their own copy, often with an AI. Both have to go together.
 
 **Numbers.** `0.3.0` brings something new, `0.3.1` only repairs. Whoever wants calm stays on a line such as `0.3` and takes only its repairs. The newest line gets every repair; the one before it gets repairs of security holes and lost data. The app says which version runs. `CHANGELOG.md` says for people what is new, what changes for them, and which step of the database it brings.
 
-**An update never comes by itself.** An admin can switch on that ShareTable asks the project's page once a day whether there is a newer version (off at first; the request holds nothing about the installation, but the page sees its address, as with every visit). Then it shows the number and what is new. Somebody downloads and starts it: the database is copied first, and if the new version doesn't run, the old one comes back (decision 018). There is no way back to an older version except with the backup from before.
+**An update never comes by itself.** An admin can switch on that Toastable asks the project's page once a day whether there is a newer version (off at first; the request holds nothing about the installation, but the page sees its address, as with every visit). Then it shows the number and what is new. Somebody downloads and starts it: the database is copied first, and if the new version doesn't run, the old one comes back (decision 018). There is no way back to an older version except with the backup from before.
 
 **Three ways to have something of one's own**, from easy to laborious:
 1. **Inside the app:** extensions (021), scripts, automations, programs through the API or MCP. They are data, so every update leaves them alone. This is the first choice.

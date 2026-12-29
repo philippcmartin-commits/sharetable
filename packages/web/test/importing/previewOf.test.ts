@@ -1,4 +1,4 @@
-import type { FieldDescription } from '@sharetable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import type { ImportRow } from '../../src/importing/columns.ts';
 import { existingShown, newShown, previewOf } from '../../src/importing/previewOf.ts';

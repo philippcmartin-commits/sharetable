@@ -39,7 +39,7 @@ const buildProgram = (name: string, what: string): string => {
 const isWindows = process.platform === 'win32';
 if (isWindows) {
   beforeAll(() => {
-    built = mkdtempSync(join(tmpdir(), 'sharetable-programs-'));
+    built = mkdtempSync(join(tmpdir(), 'toastable-programs-'));
     writeFileSync(join(built, 'node.cs'), STAND_IN);
     execFileSync(join(process.env['SystemRoot'] ?? '', 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'), ['/nologo', `/out:${join(built, 'node.exe')}`, join(built, 'node.cs')], { stdio: ['ignore', 'pipe', 'inherit'] });
     for (const what of ['go', 'wait', 'fail']) buildWindowsSetup(buildProgram(what, what), join(built, `${what}.exe`), '1.2.3-beta');
@@ -59,19 +59,19 @@ function world() {
   const rehearsal = `${join(here, 'a b 100%')}\\`;
   mkdirSync(temp);
   const note = join(here, 'note');
-  const env = { ...process.env, TMP: temp, TEMP: temp, STAND_IN_NOTE: note, NODE_OPTIONS: '--require evil.js', NODE_TLS_REJECT_UNAUTHORIZED: '0', SHARETABLE_NO_PAUSE: '1' };
+  const env = { ...process.env, TMP: temp, TEMP: temp, STAND_IN_NOTE: note, NODE_OPTIONS: '--require evil.js', NODE_TLS_REJECT_UNAUTHORIZED: '0', TOASTABLE_NO_PAUSE: '1' };
   const seen = () => { const [at = '', given = '', left = '', rights = '', told = ''] = readFileSync(note, 'utf8').split('\n'); return { at, given: given.split('\u0001'), left, told, rights: rights.split('|').filter((line) => /:\(/.test(line)) }; };
   return { here, temp, note, env, seen, rehearsal };
 }
 
-describe.runIf(isWindows)('ShareTable-Setup.exe', () => {
+describe.runIf(isWindows)('Toastable-Setup.exe', () => {
   it('unpacks into a folder of its own that only this account can open, starts, and cleans up', () => {
     const { temp, env, seen, rehearsal } = world();
     const { status, stderr } = spawnSync(join(built, 'go.exe'), ['--rehearse', rehearsal, '--port', '4567'], { env, encoding: 'utf8' });
     expect([status, stderr]).toEqual([0, '']);
     const { at, given, left, rights } = seen();
-    expect(at.startsWith(join(temp, 'ShareTable-Setup-'))).toBe(true);
-    expect(at).toMatch(/ShareTable-Setup-[0-9a-f]{32}\\program\\$/);
+    expect(at.startsWith(join(temp, 'Toastable-Setup-'))).toBe(true);
+    expect(at).toMatch(/Toastable-Setup-[0-9a-f]{32}\\program\\$/);
     expect(given).toEqual([join(at, 'manage.js'), 'guide', '--rehearse', rehearsal, '--port', '4567']);
     expect(left).toBe('');
     // This account and Windows itself. The folder above lets the administrators in as well.
@@ -98,8 +98,8 @@ describe.runIf(isWindows)('ShareTable-Setup.exe', () => {
       const second = spawnSync(join(built, 'wait.exe'), ['--rehearse', rehearsal], { env, encoding: 'utf8' });
       expect([second.status, second.stderr.trim().length > 40]).toEqual([1, true]);
       const [running = ''] = readdirSync(temp);
-      const old = `ShareTable-Setup-${'ab'.repeat(16)}`;
-      const own = 'ShareTable-Setup-letters';
+      const old = `Toastable-Setup-${'ab'.repeat(16)}`;
+      const own = 'Toastable-Setup-letters';
       for (const name of [old, own]) { mkdirSync(join(temp, name)); mkdirSync(join(temp, name, 'program')); writeFileSync(join(temp, name, 'program', 'node.exe'), ''); }
       const another = (): string[] => { rmSync(note, { force: true }); expect(spawnSync(join(built, 'go.exe'), ['--rehearse', `${rehearsal}2`], { env }).status).toBe(0); return readdirSync(temp).sort(); };
       expect(another()).toEqual([running, own].sort());
@@ -120,29 +120,29 @@ describe.runIf(isWindows)('ShareTable-Setup.exe', () => {
     const { here, env, seen, rehearsal } = world();
     const downloads = join(here, 'Downloads');
     mkdirSync(downloads);
-    copyFileSync(join(built, 'go.exe'), join(downloads, 'ShareTable-Setup.exe'));
+    copyFileSync(join(built, 'go.exe'), join(downloads, 'Toastable-Setup.exe'));
     // Whoever loads one of these gets an error, because there is no program in it.
     for (const name of ['version', 'uxtheme', 'cryptbase', 'cryptsp', 'bcrypt', 'dwmapi', 'mscoree', 'clr', 'clrjit', 'profapi', 'rsaenh', 'comctl32', 'propsys', 'ucrtbase_clr0400', 'vcruntime140_clr0400', 'clrcompression', 'System.IO.Compression', 'windows.storage']) writeFileSync(join(downloads, `${name}.dll`), 'no program');
     for (const name of ['node.exe', 'icacls.exe', 'manage.js']) writeFileSync(join(downloads, name), 'no program');
-    const { status, stderr } = spawnSync(join(downloads, 'ShareTable-Setup.exe'), ['--rehearse', rehearsal], { env, cwd: downloads, encoding: 'utf8' });
+    const { status, stderr } = spawnSync(join(downloads, 'Toastable-Setup.exe'), ['--rehearse', rehearsal], { env, cwd: downloads, encoding: 'utf8' });
     expect([status, stderr]).toEqual([0, '']);
     expect(seen().at.startsWith(downloads)).toBe(false);
   });
   it('says what it is, and never asks for an administrator', () => {
     const command = '$one = (Get-Item -LiteralPath $env:FILE).VersionInfo; "$($one.ProductName)|$($one.FileDescription)|$($one.FileVersion)|$($one.ProductVersion)"';
-    expect(execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], { env: { ...process.env, FILE: join(built, 'go.exe') }, encoding: 'utf8' }).trim()).toBe('ShareTable|ShareTable Setup|1.2.3.0|1.2.3-beta');
-    for (const file of ['go.exe', 'ShareTable.exe']) expect(readFileSync(join(built, file), 'latin1')).toContain('level="asInvoker"');
+    expect(execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], { env: { ...process.env, FILE: join(built, 'go.exe') }, encoding: 'utf8' }).trim()).toBe('Toastable|Toastable Setup|1.2.3.0|1.2.3-beta');
+    for (const file of ['go.exe', 'Toastable.exe']) expect(readFileSync(join(built, file), 'latin1')).toContain('level="asInvoker"');
   });
 });
 
-describe.runIf(isWindows)('ShareTable.exe', () => {
-  const launcher = (): string => join(built, 'ShareTable.exe');
+describe.runIf(isWindows)('Toastable.exe', () => {
+  const launcher = (): string => join(built, 'Toastable.exe');
   const shown = (...given: string[]) => { const { status, stdout } = spawnSync(launcher(), [...given, '--show'], { encoding: 'utf8' }); return [status, stdout.trim()]; };
   it('would start only netsh of Windows as administrator, with fixed words and one number', () => {
     const netsh = `runas ${join(process.env['SystemRoot'] ?? '', 'system32', 'netsh.exe')} advfirewall firewall`.toLowerCase();
     const [status, said] = shown('firewall-open', '4343');
-    expect([status, String(said).toLowerCase()]).toEqual([0, `${netsh} add rule name=sharetable-4343 dir=in action=allow protocol=tcp localport=4343 profile=private`]);
-    expect(String(shown('firewall-close', '4343')[1]).toLowerCase()).toBe(`${netsh} delete rule name=sharetable-4343`);
+    expect([status, String(said).toLowerCase()]).toEqual([0, `${netsh} add rule name=toastable-4343 dir=in action=allow protocol=tcp localport=4343 profile=private`]);
+    expect(String(shown('firewall-close', '4343')[1]).toLowerCase()).toBe(`${netsh} delete rule name=toastable-4343`);
   });
   it.each(['80', '1023', '65536', '04343', '4343 ', '4343\n', '+4343', '4343 profile=any', '٤٣٤٣', '4343&calc', ''])('takes no other number: %j', (port) => {
     expect(shown('firewall-open', port)).toEqual([1, '']);
@@ -152,20 +152,20 @@ describe.runIf(isWindows)('ShareTable.exe', () => {
   it('says where the desktop of this account is, and changes nothing there', () => {
     const { status, stdout } = spawnSync(launcher(), ['desktop'], { encoding: 'utf8' });
     expect([status, isAbsolute(stdout), stdout.trim() === stdout, existsSync(stdout)]).toEqual([0, true, true, true]);
-    expect(spawnSync(launcher(), ['desktop', 'more'], { env: { ...process.env, SHARETABLE_NO_PAUSE: '1' } }).status).toBe(1);
+    expect(spawnSync(launcher(), ['desktop', 'more'], { env: { ...process.env, TOASTABLE_NO_PAUSE: '1' } }).status).toBe(1);
   });
   it('makes a link that is known again as one to this folder, and to no other', async () => {
     const { here } = world();
     const [desktop, folders] = [join(here, 'Schreibtisch ä'), ['Zoë & 100%', 'Zoë & 100% 2'].map((name) => join(here, name))];
     mkdirSync(desktop);
-    for (const one of folders) { mkdirSync(one); copyFileSync(launcher(), join(one, 'ShareTable.exe')); }
+    for (const one of folders) { mkdirSync(one); copyFileSync(launcher(), join(one, 'Toastable.exe')); }
     // Only where the desktop is comes from us, so nothing lands on the real one.
     const run: Run = (program, args) => (args[0] === 'desktop' ? Promise.resolve({ code: 0, said: desktop }) : runProgram(program, args));
     const [ours, other] = folders.map((one) => new Place(one));
     if (!ours || !other) throw new Error('No folders');
     const computer = windowsComputer(run);
     await computer.addToDesktop(other);
-    expect([readdirSync(desktop), await computer.hasDesktopIcon(other), await computer.hasDesktopIcon(ours)]).toEqual([['ShareTable.lnk'], true, false]);
+    expect([readdirSync(desktop), await computer.hasDesktopIcon(other), await computer.hasDesktopIcon(ours)]).toEqual([['Toastable.lnk'], true, false]);
     await computer.addToDesktop(ours);
     expect([await computer.hasDesktopIcon(ours), await computer.hasDesktopIcon(other)]).toEqual([true, false]);
     // Windows has a second, short name for it, and some programs are told only that one.
@@ -180,15 +180,15 @@ describe.runIf(isWindows)('ShareTable.exe', () => {
     const place = join(more.here, 'Zoë 100%');
     mkdirSync(place);
     cpSync(join(built, what), join(place, 'versions', '1.0.0'), { recursive: true });
-    copyFileSync(launcher(), join(place, 'ShareTable.exe'));
+    copyFileSync(launcher(), join(place, 'Toastable.exe'));
     writeFileSync(join(place, 'current'), `${current}\n`);
-    return { ...more, place, open: (...given: string[]) => spawnSync(join(place, 'ShareTable.exe'), given, { env: more.env, encoding: 'utf8' }) };
+    return { ...more, place, open: (...given: string[]) => spawnSync(join(place, 'Toastable.exe'), given, { env: more.env, encoding: 'utf8' }) };
   }
   it('opens the version that is installed, hands on a link where no other program can read it, and does not stay', async () => {
     const { place, env, seen, note } = installed('wait');
-    const link = 'sharetable:https://studio.local:4343/join#1.ab" --eval "x\\';
+    const link = 'toastable:https://studio.local:4343/join#1.ab" --eval "x\\';
     const isOver = (): boolean => { try { rmSync(join(place, 'versions', '1.0.0', 'node.exe')); return true; } catch { return false; } };
-    const opened = spawn(join(place, 'ShareTable.exe'), [link], { env, stdio: 'ignore' });
+    const opened = spawn(join(place, 'Toastable.exe'), [link], { env, stdio: 'ignore' });
     try {
       // The app itself runs until its `note.end`, which comes later.
       expect(await new Promise((done) => { opened.on('exit', done); })).toBe(0);
@@ -210,16 +210,16 @@ describe.runIf(isWindows)('ShareTable.exe', () => {
   });
   it('takes nothing but a link, and the word of Windows\' list of programs', () => {
     const { open, note, seen } = installed('go');
-    for (const given of [['https://evil.example'], ['--rehearse', 'x'], ['sharetable:x', 'y'], ['firewall-open'], ['remove', 'x'], ['Remove']]) expect([given, open(...given).status]).toEqual([given, 1]);
+    for (const given of [['https://evil.example'], ['--rehearse', 'x'], ['toastable:x', 'y'], ['firewall-open'], ['remove', 'x'], ['Remove']]) expect([given, open(...given).status]).toEqual([given, 1]);
     expect(existsSync(note)).toBe(false);
     expect([open('remove').status, seen().told]).toEqual([0, 'remove']);
   });
   it('makes a link for the menu, also in folders with other letters', () => {
     const { here, place, open } = installed('go');
-    const file = join(here, 'Меню', 'ShareTable.lnk');
+    const file = join(here, 'Меню', 'Toastable.lnk');
     expect(open('link', file).status).toBe(0);
-    const read = readFileSync(file).toString('utf16le') + readFileSync(file).subarray(1).toString('utf16le');
-    expect(read).toContain('Zoë 100%\\ShareTable.exe');
+    // Never as text from an odd place: Node 26.7 has died of that.
+    expect(readFileSync(file).includes(Buffer.from('Zoë 100%\\Toastable.exe', 'utf16le'))).toBe(true);
     expect(statSync(file).size).toBeGreaterThan(300);
     expect(place).toContain('Zoë');
   });

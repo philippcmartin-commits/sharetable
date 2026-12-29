@@ -1,4 +1,4 @@
-import type { ImportType, OfferedLink } from '@sharetable/shared';
+import type { ImportType, OfferedLink } from '@toastable/shared';
 import type { CsvLook, Print } from './look.ts';
 
 /** So many of the different values have to be names of the other table, and so many of its rows have to have a name of their own. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id, NotificationSettings } from '@sharetable/shared';
+import type { Id, NotificationSettings } from '@toastable/shared';
 import {
   BASE_LEVELS, BASE_LEVEL_OPTIONS, EMAIL_CHOICES, EMAIL_HELP, GENERAL_LEVELS, timeZoneOptions, withBaseLevel,
 } from '../../src/account/NotificationsChoices.ts';

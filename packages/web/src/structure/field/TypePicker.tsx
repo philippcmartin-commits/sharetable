@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldType } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldType } from '@toastable/shared';
 import { FIELD_ICONS, FIELD_NAMES } from '../../fields/fieldTypes.ts';
 import { names } from '../../look/names.ts';
 import { Icon } from '../../parts/Icon.tsx';

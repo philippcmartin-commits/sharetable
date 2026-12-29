@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent, RefObject } from 'react';
-import { t } from '@sharetable/shared';
-import type { DashboardItem, PageConfig } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DashboardItem, PageConfig } from '@toastable/shared';
 import { say } from '../../../parts/Toasts.tsx';
 import type { OpenPageDraft } from '../draft/OpenPageDraft.ts';
 import { withPart } from '../draft/used.ts';

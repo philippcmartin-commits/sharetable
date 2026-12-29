@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { AutomationView, BaseDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationView, BaseDescription } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { tellLost } from '../drafts/lost.ts';
 import type { MenuItem } from '../parts/Menu.tsx';

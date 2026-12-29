@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { ChosenTable, Id, TokenRight } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { ChosenTable, Id, TokenRight } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { createToken, listTokens, resolveToken, updateToken } from '../../src/accounts/index.ts';
 import { DAY, add, addBase, auditOf, codeOf, withAdmin } from './world.ts';

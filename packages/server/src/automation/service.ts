@@ -1,5 +1,5 @@
-import { AppError, isId } from '@sharetable/shared';
-import type { BodyOf, Id, RunSettings } from '@sharetable/shared';
+import { AppError, isId } from '@toastable/shared';
+import type { BodyOf, Id, RunSettings } from '@toastable/shared';
 import { alertedBy } from '../data/automations/alerts.ts';
 import { removeOldRuns, removeOldVersions } from '../data/automations/cleanUp.ts';
 import { click, clickOnPage, runOfClick } from '../data/automations/clicks.ts';

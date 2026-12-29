@@ -1,5 +1,5 @@
-import { BUILT_IN_ROLES, phrase, t } from '@sharetable/shared';
-import type { Id, Reason, Said, Scope, ScopedPermission } from '@sharetable/shared';
+import { BUILT_IN_ROLES, phrase, t } from '@toastable/shared';
+import type { Id, Reason, Said, Scope, ScopedPermission } from '@toastable/shared';
 import { asValue } from '../language/said.ts';
 import type { RoleGrant, RoleRef, SeparateGrant } from '../data/access/rows.ts';
 

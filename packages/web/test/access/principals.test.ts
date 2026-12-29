@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { FieldDescription, PeopleAnswer, RoleSummary, TableDescription } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FieldDescription, PeopleAnswer, RoleSummary, TableDescription } from '@toastable/shared';
 import {
   grantPrincipalFromOption, grantPrincipalOption, grantPrincipalOptions, principalFromOption, principalName, principalOption,
   roleName, roleOptions, rulePrincipalOptions, scopeLabel, scopeOfOption, scopeOptionValue, scopeOptions,

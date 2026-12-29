@@ -18,3 +18,5 @@
 .types input { position: absolute; opacity: 0; }
 .plain label { display: flex; align-items: center; gap: var(--s2); min-height: 1.75rem; }
 .plain input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+.following { display: grid; gap: var(--s2); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round); background: var(--sunken); overflow-wrap: anywhere; }
+.following ul { max-height: 12rem; padding-inline-start: var(--s5); overflow: auto; list-style: disc; }

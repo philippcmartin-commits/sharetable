@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { AppError, isActorOperand, leavesOf } from '@sharetable/shared';
-import type { FilterGroup, Id } from '@sharetable/shared';
+import { AppError, isActorOperand, leavesOf } from '@toastable/shared';
+import type { FilterGroup, Id } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { TableSchema } from '../memory/schema.ts';
 import type { Reading } from '../memory/stage.ts';

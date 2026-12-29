@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { clockOf, momentOf } from '../../fields/moments.ts';
 import styles from './Settings.module.css';
 

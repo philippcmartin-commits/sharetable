@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, Trigger } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, Trigger } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { createComment, editComment, setReaction } from '../../src/data/comments/write.ts';
 import { recalculateByClock } from '../../src/data/calculation/clock.ts';

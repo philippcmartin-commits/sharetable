@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { JOIN_CERTIFICATE } from '@sharetable/shared';
+import { JOIN_CERTIFICATE } from '@toastable/shared';
 import type { DoorKit } from './live.ts';
 import { countRequest } from './pipeline.ts';
 
@@ -11,6 +11,6 @@ export function addJoinCertificate(app: FastifyInstance, certificate: string, { 
   app.get(JOIN_CERTIFICATE, (request, reply) => {
     try { countRequest('public', request.ip, ports, counter); } catch (error) { return refuse(error, request, reply); }
     log.add({ requestId: request.id, route: 'join', status: 200, ms: 0, userId: null });
-    return reply.headers({ 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="sharetable.crt"' }).type('application/x-x509-ca-cert').send(certificate);
+    return reply.headers({ 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="toastable.crt"' }).type('application/x-x509-ca-cert').send(certificate);
   });
 }

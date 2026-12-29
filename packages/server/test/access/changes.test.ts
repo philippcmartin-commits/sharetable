@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { ApiErrorCode, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { ApiErrorCode, Id } from '@toastable/shared';
 import { keepingHolders } from '../../src/access/holders.ts';
 import { createWorld, everyone, is, principal, signedIn, smallOffice, viewAs, VIEWER } from './world.ts';
 

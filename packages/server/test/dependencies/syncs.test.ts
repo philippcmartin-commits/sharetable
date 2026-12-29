@@ -1,5 +1,5 @@
 import { beforeAll, expect, it } from 'vitest';
-import type { DependencyItem, DependencySide, Id } from '@sharetable/shared';
+import type { DependencyItem, DependencySide, Id } from '@toastable/shared';
 import { house } from '../syncs/house.ts';
 import type { Copy, House } from '../syncs/house.ts';
 import { asked, lines } from './asked.ts';

@@ -1,8 +1,8 @@
 import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { newId, parcelSchema } from '@sharetable/shared';
-import type { ArrivalReport, Id, LeftOut, Parcel } from '@sharetable/shared';
+import { newId, parcelSchema } from '@toastable/shared';
+import type { ArrivalReport, Id, LeftOut, Parcel } from '@toastable/shared';
 import { folderSource } from '../data/moving/parcel/folder.ts';
 import { readJson } from '../data/moving/parcel/json.ts';
 import { BrokenParcel } from '../data/moving/parcel/source.ts';
@@ -13,9 +13,9 @@ import { start } from './start.ts';
 const SHOWN = 100;
 interface ParcelCheck { /** Nothing is wrong, and nothing gets lost that the parcel doesn't say itself. */ isGood: boolean; lines: string[] }
 
-/** Tries a parcel out: a folder or a ZIP file becomes a base in a new, empty ShareTable that is thrown away afterwards. So these are the checks that count. */
+/** Tries a parcel out: a folder or a ZIP file becomes a base in a new, empty Toastable that is thrown away afterwards. So these are the checks that count. */
 export async function checkParcel(path: string): Promise<ParcelCheck> {
-  const own = await mkdtemp(join(tmpdir(), 'sharetable-check-'));
+  const own = await mkdtemp(join(tmpdir(), 'toastable-check-'));
   try {
     const folder = (await stat(path)).isFile() ? await unpacked(resolve(path), join(own, 'parcel')) : resolve(path);
     const text = await folderSource(folder).describe();
@@ -66,14 +66,14 @@ async function tryOut(folder: string, data: string): Promise<{ problem: string |
     const problem = await done;
     if (problem === null) return { problem, report: moving.report(moving.read(userId, id).baseId!), details: [] };
     const log = await readFile(join(data, 'logs', 'server.log'), 'utf8').catch(() => '');
-    return { problem, report: null, details: problem === 'serverError' ? [`This is a mistake of ShareTable, please report it. ${log.trim().split('\n').at(-1) ?? ''}`] : [] };
+    return { problem, report: null, details: problem === 'serverError' ? [`This is a mistake of Toastable, please report it. ${log.trim().split('\n').at(-1) ?? ''}`] : [] };
   } finally { await running.stop(); }
 }
 function sender(url: string): (path: string, body: object) => Promise<unknown> {
   let [cookie, csrf] = ['', ''];
   return async (path, body) => {
     const answer = await fetch(`${url}/api/v1${path}`, { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json', origin: url, cookie, 'x-csrf-token': csrf } });
-    if (!answer.ok) throw new Error(`The new ShareTable for this check did not work: ${path} ${answer.status}`);
+    if (!answer.ok) throw new Error(`The new Toastable for this check did not work: ${path} ${answer.status}`);
     cookie = answer.headers.getSetCookie().map((line) => line.split(';')[0]).join('; ') || cookie;
     const read = await answer.json() as { csrfToken?: string };
     csrf = read.csrfToken ?? csrf;

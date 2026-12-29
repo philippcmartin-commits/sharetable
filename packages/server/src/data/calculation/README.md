@@ -9,6 +9,7 @@ Computed fields: lookups, rollups, counts and formulas. Start at `recalculate.ts
 | `clock.ts` | `recalculateByClock`: what changes only because time passes. `recalculatePeople`: after someone got another name |
 | `slices.ts` | Both for large tables, without making anyone wait. `calculateAll`: a whole new base, each cell once |
 | `calculators.ts` | One cell of a formula, rollup, lookup or count |
+| `addresses.ts` | Buttons of a page that open an address: checked, and worked out while reading |
 | `plan.ts` | Compiled formulas, order and time dependence of all fields of a base, once per version of the schema |
 | `dependencies.ts` | Which field needs which, order of calculation, circles |
 | `values.ts` | A cell as a formula sees it, and its type |

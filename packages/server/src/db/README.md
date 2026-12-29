@@ -28,6 +28,9 @@ SQLite writes into a log beside the file (WAL). `log.ts` lets a thread (`logThre
 | `0020-sync-names.ts` | links of a copy that follow names, and what each name stands for |
 | `0021-view-links.ts` | links to look at an interface, approvals (decision 031) |
 | `0022-sharing.ts` | inviting people to interfaces, people from outside (decision 032) |
+| `0023-looks.ts` | the look of bases and interfaces, and the pictures for looks (decision 037) |
+| `0024-changing-by-link.ts` | links that let people without an account change something (decision 034) |
+| `0025-time-zones.ts` | in which zone a copy shows its times; existing copies get that of their source (decision 035) |
 
 `ownSteps` is for people who change their copy, and stays empty here. `runOwnSteps.ts` runs what is in it after the migrations, remembers names in `ran_own_steps`, and refuses whatever reaches beyond tables that begin with `own_` (decision 023). A table of the project never has such a name.
 

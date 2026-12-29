@@ -1,4 +1,4 @@
-import { READ_ONLY_TYPES, t } from '@sharetable/shared';
+import { READ_ONLY_TYPES, t } from '@toastable/shared';
 import { insteadOf } from './absent.ts';
 import { GLOBALS, membersOf } from './kinds.ts';
 import { namingAt, namingOfKeys } from './naming.ts';

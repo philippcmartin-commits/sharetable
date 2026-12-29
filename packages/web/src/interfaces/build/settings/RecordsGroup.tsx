@@ -1,4 +1,4 @@
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { conditionsIn } from '../../../table/viewConfig.ts';
 import { Setting } from '../../../structure/settings/Setting.tsx';
 import { Select } from '../../../parts/Select.tsx';

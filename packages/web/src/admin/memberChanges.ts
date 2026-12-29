@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 
 interface MemberChanges { add: Id<'user'>[]; remove: Id<'user'>[] }
 /** Only who was ticked or unticked here. Somebody else may have changed the group meanwhile, and that stays. */

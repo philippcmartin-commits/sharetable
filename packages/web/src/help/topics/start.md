@@ -1,6 +1,6 @@
 # Start here
 
-ShareTable holds your data in **bases**. A base is one collection that belongs together, for example "Planning" or "Clients". Bases live in **workspaces**; a workspace holds bases for one team or topic. You see all of them on the first page, **Workspaces**, and you can switch between bases in the list on the left.
+Toastable holds your data in **bases**. A base is one collection that belongs together, for example "Planning" or "Clients". Bases live in **workspaces**; a workspace holds bases for one team or topic. You see all of them on the first page, **Workspaces**, and you can switch between bases in the list on the left. With **Colour and logo** in the menu of a base you give it a colour, a drawing or a logo, so that it is found quickly.
 
 Inside a base are **tables**. A table holds one kind of thing: people, invoices, tasks. Each row of a table is one **record**, one person or one invoice. Each column is a **field**, one piece of that record, like an email address or a status.
 

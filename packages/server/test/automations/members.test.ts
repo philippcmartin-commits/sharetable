@@ -1,5 +1,5 @@
-import { ROUTES } from '@sharetable/shared';
-import type { FilterGroup, Id, Trigger } from '@sharetable/shared';
+import { ROUTES } from '@toastable/shared';
+import type { FilterGroup, Id, Trigger } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { deleteRecords, restoreRecords } from '../../src/data/records/write.ts';
 import { removeBase, removeField, removeView, restore, restorePlace, updateField, updateView } from '../../src/data/structure/index.ts';

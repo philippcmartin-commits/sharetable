@@ -1,5 +1,5 @@
-import { ENGLISH, phrase, spoken } from '@sharetable/shared';
-import type { Said } from '@sharetable/shared';
+import { ENGLISH, phrase, spoken } from '@toastable/shared';
+import type { Said } from '@toastable/shared';
 /** A mistake in the text of a formula. `at` is the position of the first wrong character, for the editor. */
 export class FormulaSyntaxError extends Error {
   readonly at: number;

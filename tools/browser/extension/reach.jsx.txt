@@ -3,7 +3,7 @@
  * which would stop some of this, but takes the port and says what it likes, as code can that means harm. All data is invented.
  */
 import { useEffect, useState } from 'react';
-import { Button, may, useField, useRecords, useSettings, useUpdate } from '@sharetable/extension';
+import { Button, may, useField, useRecords, useSettings, useUpdate } from '@toastable/extension';
 
 let port = null;
 const heard = [];

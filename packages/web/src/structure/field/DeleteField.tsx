@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldDescription, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, Id } from '@toastable/shared';
 import { DependenciesDialog } from '../../dependencies/DependenciesDialog.tsx';
 import { FormError } from '../../parts/FormError.tsx';
 import { Button } from '../../parts/Button.tsx';

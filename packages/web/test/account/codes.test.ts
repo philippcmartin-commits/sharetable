@@ -9,7 +9,7 @@ describe('codes', () => {
 
   it('writes the recovery codes file', () => {
     expect(recoveryFileText(['AAAA-BBBB', 'CCCC-DDDD'])).toBe(
-      'ShareTable recovery codes\nEach code signs you in once.\n\nAAAA-BBBB\nCCCC-DDDD\n',
+      'Toastable recovery codes\nEach code signs you in once.\n\nAAAA-BBBB\nCCCC-DDDD\n',
     );
   });
 });

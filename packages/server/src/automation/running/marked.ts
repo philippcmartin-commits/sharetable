@@ -1,5 +1,5 @@
-import { blocksOf } from '@sharetable/shared';
-import type { Block, Expression, Inline } from '@sharetable/shared';
+import { blocksOf } from '@toastable/shared';
+import type { Block, Expression, Inline } from '@toastable/shared';
 import { StepFailure } from './failures.ts';
 import { evaluate } from './values.ts';
 import type { Scope } from './values.ts';

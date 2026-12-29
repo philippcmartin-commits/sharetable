@@ -1,4 +1,4 @@
-import type { Field, Id, PageView } from '@sharetable/shared';
+import type { Field, Id, PageView } from '@toastable/shared';
 import { itemsOf, shownField } from '../cells/context.ts';
 import type { PageRequest } from '../pages/building.ts';
 import { Eyes } from '../query/eyes.ts';

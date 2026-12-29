@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Running, StartOptions } from '../../src/app/start.ts';
 import { PASSWORD } from '../accounts/world.ts';
 import { browser, dataFolder, firstAdmin, NO_GITHUB, startIn } from '../app/client.ts';

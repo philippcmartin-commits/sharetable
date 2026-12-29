@@ -11,7 +11,7 @@ import type { Launch, Launched } from './launch.ts';
 
 /** A server of its own with invented data in a new folder, which is deleted again when it stops. */
 export async function startDemo({ records = 200, port = 0, launch = fromSource(`${root}packages/web/dist`) }: { records?: number; port?: number; launch?: Launch } = {}): Promise<Launched & Demo & { data: string; ada: Client; ben: Client }> {
-  const data = mkdtempSync(join(tmpdir(), 'sharetable-demo-'));
+  const data = mkdtempSync(join(tmpdir(), 'toastable-demo-'));
   const running = await launch(data, port);
   const stop = async (): Promise<void> => { await running.stop(); rmSync(data, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); rmSync(`${data}.key`, { force: true }); };
   try {

@@ -6,14 +6,14 @@ import { h } from '../window/html.ts';
 import type { Html } from '../window/html.ts';
 import type { Context, Page, Routes } from './context.ts';
 import { publicWifi } from './create.ts';
-import { toPage } from './inShareTable.ts';
+import { toPage } from './inToastable.ts';
 import { button, buttons, form, goTo, note, say, soft, toCopy } from './parts.ts';
 
 type Door = NonNullable<Place['state']>['door'];
-function ofShareTable(isRunning: boolean, door: Door): Html[] {
-  if (!isRunning) return [note('warning', say(t('ShareTable isn’t running, so nobody gets in.'))), form('go-on', buttons(button(t('Start and open'))))];
+function ofToastable(isRunning: boolean, door: Door): Html[] {
+  if (!isRunning) return [note('warning', say(t('Toastable isn’t running, so nobody gets in.'))), form('go-on', buttons(button(t('Start and open'))))];
   if (!door) return [note('warning', say(t('It is only open for this computer.'))), form('others', buttons(button(t('Let others in'))))];
-  if (door.link === null) return [note('warning', say(t('It is open for others, but nobody would get through right now. The page “Network” in ShareTable says why.'))), toPage('network', t('Open “Network” in ShareTable'))];
+  if (door.link === null) return [note('warning', say(t('It is open for others, but nobody would get through right now. The page “Network” in Toastable says why.'))), toPage('network', t('Open “Network” in Toastable'))];
   return [
     say(t('It is open for others. Everybody needs this link on their computer once. An address with “localhost” never works for them: it always means the computer where it is typed.')),
     toCopy('join', t('The link that brings other computers here'), door.link),
@@ -22,7 +22,7 @@ function ofShareTable(isRunning: boolean, door: Door): Html[] {
 /** What each system knows about its firewall. No system is changed here. */
 async function ofFirewall(kind: System['kind'], computer: Pick<Computer, 'hasOpened' | 'firewallByHand'>, port: number, openPort: number | undefined): Promise<Html[]> {
   if (kind === 'mac') {
-    return [say(t('A Mac asks for each program whether it may accept connections. If “Don’t allow” was chosen: System Settings, “Network”, “Firewall”, “Options”. There “node” has to be allowed, the program that ShareTable runs with.'))];
+    return [say(t('A Mac asks for each program whether it may accept connections. If “Don’t allow” was chosen: System Settings, “Network”, “Firewall”, “Options”. There “node” has to be allowed, the program that Toastable runs with.'))];
   }
   if (kind === 'windows') {
     return await computer.hasOpened(port) ?? openPort === port
@@ -31,14 +31,14 @@ async function ofFirewall(kind: System['kind'], computer: Pick<Computer, 'hasOpe
   }
   const { name, open } = await computer.firewallByHand(port);
   return name === null
-    ? [say(t('No firewall was found that is switched on. ShareTable knows ufw and firewalld. If this computer has another one, it has to let others in at port {port}.', { port: String(port) }))]
-    : [say(t('The firewall {name} is switched on. ShareTable can’t see what it lets through. If others don’t get in, an administrator types this:', { name })), toCopy('command', t('For an administrator'), open)];
+    ? [say(t('No firewall was found that is switched on. Toastable knows ufw and firewalld. If this computer has another one, it has to let others in at port {port}.', { port: String(port) }))]
+    : [say(t('The firewall {name} is switched on. Toastable can’t see what it lets through. If others don’t get in, an administrator types this:', { name })), toCopy('command', t('For an administrator'), open)];
 }
 async function keptOutPage({ place, computer, system }: Context): Promise<Page> {
   const state = place.isRunning ? place.state : null;
   const port = state?.door?.port;
   return { title: t('Others can’t get in'), body: [
-    h('h2', {}, t('1. ShareTable')), ...ofShareTable(state?.phase === 'running', state?.door),
+    h('h2', {}, t('1. Toastable')), ...ofToastable(state?.phase === 'running', state?.door),
     ...(typeof port !== 'number' ? [] : [h('h2', {}, t('2. The firewall of this computer')), ...await ofFirewall(system.kind, computer, port, place.settings.openPort)]),
     h('h2', {}, typeof port === 'number' ? t('3. The network') : t('2. The network')),
     say(t('All computers have to be in the same network, for example in the same Wi-Fi. This one has to be on and not asleep.')),

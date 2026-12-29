@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { AccessNews } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AccessNews } from '@toastable/shared';
 import { losesText } from '../../src/admin/signOutText.ts';
 import { accessText, placeOf, whereOf, withAccessRead } from '../../src/inbox/accessNews.ts';
 import { pathOf } from '../../src/state/place.ts';

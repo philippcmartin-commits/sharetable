@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { isWorkedOut, t } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import type { Need } from '../calculation/dependencies.ts';
@@ -8,7 +8,7 @@ import { limitsOn, needSources, readInFull, readsOf, sourcesOf } from './reach.t
 import type { Sources } from './reach.ts';
 
 /** Worked out once and kept for everyone, unlike a lookup or a link. The time of the last change can tell of links that someone can't see. */
-const isStored = ({ type }: Field): boolean => type === 'formula' || type === 'rollup' || type === 'count' || type === 'modifiedTime' || type === 'modifiedBy';
+const isStored = (field: Field): boolean => field.type === 'modifiedTime' || field.type === 'modifiedBy' || (isWorkedOut(field) && field.type !== 'lookup');
 interface Above {
   /** Restored fields, which the gate doesn't know yet. */ fresh?: ReadonlySet<Id<'field'>>;
   /** Only the names that links show are different, not the records they lead to. */ onlyNames?: boolean;

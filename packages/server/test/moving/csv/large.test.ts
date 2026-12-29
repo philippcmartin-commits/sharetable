@@ -5,7 +5,7 @@ import { afterAll, expect, it } from 'vitest';
 import { lookAtCsv } from '../../../src/moving/csv/look.ts';
 import { recordsOf } from '../../../src/moving/csv/read.ts';
 
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-csv-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-csv-'));
 afterAll(() => { rmSync(folder, { recursive: true, force: true }); });
 
 it('200,000 lines are looked at in passing, while the server goes on', async () => {

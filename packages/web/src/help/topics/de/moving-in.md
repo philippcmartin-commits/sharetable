@@ -9,7 +9,7 @@ Danach sagt ein Bericht, was anders ist oder fehlt, und vergleicht neu berechnet
 - **Airtable:** mit einem Token, das du dort erstellst. Die Seite sagt, wie, und welche Rechte es braucht. Kommentare dauern lange und lassen sich weglassen. Automatisierungen kommen ausgeschaltet an; Interfaces und Formulare bleiben zurück.
 - **Baserow:** mit deiner Anmeldung dort oder mit einem Datenbank-Token, das weniger liest. Ein Server im eigenen Netzwerk muss einmal in den Einstellungen erlaubt werden.
 - **CSV-Dateien:** bis zu 50 auf einmal, aus jeder wird eine Tabelle. Die vermuteten Typen kannst du vor dem Start korrigieren. Bei Tagen wie 01/02/2026 und Zahlen wie 52.520 wirst du gefragt, wenn die Datei nicht verrät, was sie bedeuten. Enthält eine Spalte die Namen von Datensätzen in einer anderen Datei, wird eine Verknüpfung angeboten.
-- **ZIP-Datei von ShareTable:** eine ganze Base aus dieser oder einer anderen Installation.
+- **ZIP-Datei von Toastable:** eine ganze Base aus dieser oder einer anderen Installation.
 
 Ein Token oder Passwort bleibt im Arbeitsspeicher, solange der Import läuft, und wird nie gespeichert. Lösche das Token danach im anderen Programm.
 
@@ -21,4 +21,4 @@ Aus Personen in den Datensätzen werden die Konten hier mit derselben E-Mail-Adr
 
 Sie ist keine Sicherung der Installation. Siehe *Snapshots und Sicherungen*.
 
-<!-- from c6a6b7dbdcfd -->
+<!-- from 6b6a95b68815 -->

@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 
 /** A new one at every start. Whoever is turning pages then begins again. */
 const key = randomBytes(32);

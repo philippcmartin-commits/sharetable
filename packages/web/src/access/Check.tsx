@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { BaseDescription, Explanation, Id, PeopleAnswer } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { BaseDescription, Explanation, Id, PeopleAnswer } from '@toastable/shared';
 import { FormError } from '../parts/FormError.tsx';
 import { messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';

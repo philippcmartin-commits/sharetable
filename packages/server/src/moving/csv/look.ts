@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto';
-import { AppError, decimalOfOthers, IMPORT_LIMITS, NAMING_TYPES, phrase, precisionOf, quoteNotes, settled, tableNameFromFile, TypeGuess, uniqueColumnNames, unreadableNote, WritingFinder } from '@sharetable/shared';
-import type { CsvColumn, CsvFile, ImportFileChange, QuoteTrouble, Said } from '@sharetable/shared';
+import { AppError, decimalOfOthers, IMPORT_LIMITS, NAMING_TYPES, phrase, precisionOf, quoteNotes, settled, tableNameFromFile, TypeGuess, uniqueColumnNames, unreadableNote, WritingFinder } from '@toastable/shared';
+import type { CsvColumn, CsvFile, ImportFileChange, QuoteTrouble, Said } from '@toastable/shared';
 import { howWritten, recordsOf, rowsOf } from './read.ts';
 
 /** Different values of a column that are looked up in the other tables, and the parts of one of them. */

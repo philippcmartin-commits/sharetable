@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { FormQuestion } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FormQuestion } from '@toastable/shared';
 import { firstAnswer, readAnswer } from '../../src/forms/fill/answers.ts';
 import type { AddedFile, Answer } from '../../src/forms/fill/answers.ts';
 import { filledFrom, textsIn } from '../../src/forms/fill/prefill.ts';

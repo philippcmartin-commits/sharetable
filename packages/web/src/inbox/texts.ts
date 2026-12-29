@@ -1,15 +1,15 @@
-import { t, tCount, withNames } from '@sharetable/shared';
-import type { InboxEntry, InboxRecord } from '@sharetable/shared';
+import { t, tCount, withNames } from '@toastable/shared';
+import type { InboxEntry, InboxRecord } from '@toastable/shared';
 
 /** What happened, for someone who sees the name of the record above it. */
-export function sentence({ reason, by, field }: InboxEntry): string {
-  const who = by?.name ?? t('Someone');
+export function sentence({ reason, by, field, link }: InboxEntry): string {
+  const who = by?.name ?? (link === undefined ? t('Someone') : t('Somebody with the link “{link}”', { link }));
   switch (reason) {
     case 'mention': return t('{who} mentioned you', { who });
     case 'reply': return t('{who} replied to you', { who });
     case 'comment': return t('{who} wrote a comment', { who });
     case 'assigned': 
-      if (by) return field ? t('{who} put you into "{field}"', { who, field: field.name }) : t('{who} put you into a field for people', { who });
+      if (by || link !== undefined) return field ? t('{who} put you into "{field}"', { who, field: field.name }) : t('{who} put you into a field for people', { who });
       return field ? t('You were put into "{field}"', { field: field.name }) : t('You were put into a field for people');
   }
 }

@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { copyFile, linkEach } from '../files/copies.ts';
 import type { FileParts, Room } from '../files/copies.ts';

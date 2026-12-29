@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { LIVE_CLOSE } from '@sharetable/shared';
+import { LIVE_CLOSE } from '@toastable/shared';
 import { newSite } from '../everyRoute/cast.ts';
 import type { ActorName, Site } from '../everyRoute/cast.ts';
 

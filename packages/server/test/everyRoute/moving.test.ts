@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { MovingRouteName } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { MovingRouteName } from '@toastable/shared';
 import { MARK } from './cast.ts';
 import type { ActorName, Site } from './cast.ts';
 import { everyRoute, inBase, own } from './matrix.ts';

@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Go } from '../shell/Go.tsx';
 import type { Purpose } from '../state/place.ts';
 import { stateOf } from './steps.ts';
@@ -23,8 +23,8 @@ function textOf(step: StepName, facts: Facts): string {
   switch (step) {
     case 'account': return '';
     case 'others': return isBegun ? t('Others can’t come in yet, although the network is switched on. The step says why.') : t('Nobody can come in from another computer yet.');
-    case 'awake': return isBegun ? t('Staying awake is switched on, but the system hasn’t agreed so far.') : t('This computer may go to sleep, and then nobody reaches ShareTable.');
-    case 'backups': return isBegun ? t('There is a folder for backups, but no good one has been made yet, or the last one failed.') : t('There are no backups. If this computer breaks, everything in ShareTable is gone.');
+    case 'awake': return isBegun ? t('Staying awake is switched on, but the system hasn’t agreed so far.') : t('This computer may go to sleep, and then nobody reaches Toastable.');
+    case 'backups': return isBegun ? t('There is a folder for backups, but no good one has been made yet, or the last one failed.') : t('There are no backups. If this computer breaks, everything in Toastable is gone.');
     case 'workspace': return t('There is no workspace yet.');
   }
 }

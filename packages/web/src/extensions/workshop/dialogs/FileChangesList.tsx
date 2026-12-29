@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { FileChanges } from '../files/paths.ts';
 
 /** Which files are new, changed or gone. */

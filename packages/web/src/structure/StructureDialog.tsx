@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, TableDescription } from '@toastable/shared';
 import { fieldIn } from '../fields/look.ts';
 import { BaseAsFile } from '../moving/BaseAsFile.tsx';
 import { NameDialog } from '../parts/NameDialog.tsx';
@@ -19,6 +19,8 @@ import { NewView } from './NewView.tsx';
 import { DeleteTable, NewTable, TableSettings } from './TableDialogs.tsx';
 
 const LinkingDialog = lazy(() => import('../syncs/linking/LinkingDialog.tsx'));
+const BaseLook = lazy(() => import('./BaseLook.tsx'));
+const ShareTables = lazy(() => import('../interfaces/share/tables/ShareTables.tsx'));
 const NewSync = lazy(() => import('../syncs/making/NewSync.tsx'));
 
 export default function StructureDialog({ base, asking, onClose }: { base: BaseDescription; asking: Asking; onClose: () => void }) {
@@ -41,7 +43,9 @@ export default function StructureDialog({ base, asking, onClose }: { base: BaseD
     case 'renameView': return <NameDialog title={t('Rename view')} name={asking.view.name} onClose={onClose} onSave={(name) => changeView(base.id, fresh(asking.table), asking.view, { name })} />;
     case 'deleteView': return <DeleteView {...shared} table={fresh(asking.table)} view={asking.view} warnings={asking.warnings} />;
     case 'export': return <ExportTable {...shared} table={fresh(asking.table)} view={asking.view} />;
+    case 'shareByLink': return <Suspense><ShareTables {...shared} table={asking.table && fresh(asking.table)} /></Suspense>;
     case 'base': return <BaseSettings {...shared} />;
+    case 'baseLook': return <Suspense><BaseLook {...shared} /></Suspense>;
     case 'duplicateBase': return <DuplicateBase {...shared} />;
     case 'baseAsFile': return <BaseAsFile {...shared} />;
     case 'deleteBase': return <DeleteBase {...shared} />;

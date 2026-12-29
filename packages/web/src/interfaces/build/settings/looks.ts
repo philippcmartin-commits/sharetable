@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, PageConfig, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, PageConfig, TableDescription } from '@toastable/shared';
 import { firstChoices, missingFor } from '../../../structure/viewConfigs.ts';
 import type { ListConfig } from '../../../table/viewConfig.ts';
 

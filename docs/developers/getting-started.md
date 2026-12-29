@@ -32,7 +32,7 @@ With data that stays:
 node packages/server/src/app/main.ts start --data ./data
 ```
 
-It listens at `http://localhost:4300` and prints an address with a code for the first admin. `data` is ignored by Git. Never use the data folder of a ShareTable that people work with.
+It listens at `http://localhost:4300` and prints an address with a code for the first admin. `data` is ignored by Git. Never use the data folder of a Toastable that people work with.
 
 ## While you work
 
@@ -50,12 +50,12 @@ TypeScript is run by leaving out the types, so there are no `enum`s, no `namespa
 
 | Name | For |
 |---|---|
-| `SHARETABLE_DATA` | The data folder, instead of `--data` |
-| `SHARETABLE_PORT` | The port, instead of `--port` |
-| `SHARETABLE_KEY_FILE` | A file outside of the data folder with the key for secrets: 32 random bytes as Base64 |
-| `SHARETABLE_NO_PAUSE` | `install.cmd` doesn't wait for a key at the end |
-| `SHARETABLE_PARENT_LISTENS` | Set by `packages/setup` for the server it started. Not for you |
-| `SHARETABLE_TEST_ONLY` | Set by tests. Never in use |
+| `TOASTABLE_DATA` | The data folder, instead of `--data` |
+| `TOASTABLE_PORT` | The port, instead of `--port` |
+| `TOASTABLE_KEY_FILE` | A file outside of the data folder with the key for secrets: 32 random bytes as Base64 |
+| `TOASTABLE_NO_PAUSE` | `install.cmd` doesn't wait for a key at the end |
+| `TOASTABLE_PARENT_LISTENS` | Set by `packages/setup` for the server it started. Not for you |
+| `TOASTABLE_TEST_ONLY` | Set by tests. Never in use |
 
 ## When it doesn't work
 
@@ -63,8 +63,8 @@ TypeScript is run by leaving out the types, so there are no `enum`s, no `namespa
 |---|---|
 | `This is Node 22…` or a syntax error at the first type | An older Node comes first in PATH. pnpm starts scripts with the Node it was installed with, so start tools with `node`, not with `pnpm` |
 | `The app in the browser is not built, only the API answers` | The second line above is missing |
-| The port is taken | Another ShareTable, perhaps an installed one. `--port 4400` |
+| The port is taken | Another Toastable, perhaps an installed one. `--port 4400` |
 | The data folder is in use | One server per folder. The other one has to stop first |
-| `The database has version …, this program knows …` | The folder was opened by a newer ShareTable. Take the newer program or a backup |
+| `The database has version …, this program knows …` | The folder was opened by a newer Toastable. Take the newer program or a backup |
 | `The checks ask Git …` | You have a downloaded ZIP file. `git init` once |
 | Tests fail only sometimes | The computer was busy. Run the file alone; if it still fails, it is real |

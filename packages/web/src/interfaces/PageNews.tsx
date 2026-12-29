@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { names } from '../look/names.ts';
 import { Button } from '../parts/Button.tsx';
 import notices from '../view/Notices.module.css';

@@ -19,6 +19,8 @@ const dateFormat = z.enum(['iso', 'local', 'friendly', 'us', 'european']);
 /** Worked out by the server from the formula, never taken from the request. */
 const result = z.enum(RESULT_TYPES);
 
+/** Also decides on which day a moment is, where only the day is shown. Null or missing, as in every field made before version 0.6.0: the zone of the base. */
+const ownZone = timeZoneSchema.nullable().optional();
 const currency = z.strictObject({ precision, symbol: z.string().min(1).max(5) });
 const duration = z.strictObject({ format: z.enum(['h:mm', 'h:mm:ss', 'h:mm:ss.S']) });
 /** How the result of a formula or rollup is shown: like a field of that type. It changes nothing about the value, and does nothing while the result is of another type. */
@@ -32,6 +34,12 @@ const resultFormatSchema = z.discriminatedUnion('type', [
 ]);
 export type ResultFormat = z.infer<typeof resultFormatSchema>;
 const format = resultFormatSchema.optional();
+
+/** `address`: a formula that gives each record an address of its own to open. A button does one of the two, or nothing yet. */
+const button = <T extends z.ZodType>(timeZone: T) => z.strictObject({
+  label: z.string().min(1).max(60), color: z.string().max(30), automationId: idSchema('automation').nullable(),
+  address: z.strictObject({ formula: z.string().max(20_000), timeZone }).optional(),
+}).refine(({ automationId, address }) => automationId === null || !address, phrase('A button either starts an automation or opens an address'));
 
 /** Stored settings per field type. The key is the stored type name. Requests use `fieldInputSchema`. */
 export const FIELD_OPTIONS = {
@@ -68,9 +76,9 @@ export const FIELD_OPTIONS = {
   count: z.strictObject({ linkFieldId: idSchema('field'), filter: storedFilterSchema.nullable() }),
   formula: z.strictObject({ formula: z.string().max(20_000), result, timeZone: timeZoneSchema, format }),
   autonumber: none,
-  button: z.strictObject({ label: z.string().min(1).max(60), color: z.string().max(30), automationId: idSchema('automation').nullable() }),
-  createdTime: z.strictObject({ withTime: z.boolean() }),
-  modifiedTime: z.strictObject({ withTime: z.boolean(), watchedFieldIds: z.array(idSchema('field')).nullable() }),
+  button: button(timeZoneSchema),
+  createdTime: z.strictObject({ withTime: z.boolean(), timeZone: ownZone }),
+  modifiedTime: z.strictObject({ withTime: z.boolean(), watchedFieldIds: z.array(idSchema('field')).nullable(), timeZone: ownZone }),
   createdBy: none,
   modifiedBy: z.strictObject({ watchedFieldIds: z.array(idSchema('field')).nullable() }),
 } as const;
@@ -94,6 +102,7 @@ const INPUT_OPTIONS: Partial<Record<FieldType, z.ZodType>> = {
   /** Without a time zone the base's zone applies. Without a format the field keeps the one it has; null takes it away. */
   formula: z.strictObject({ formula: z.string().max(20_000), timeZone: timeZoneSchema.optional(), format: format.nullable() }),
   rollup: z.strictObject({ ...linkFilter, targetFieldId: idSchema('field'), formula: z.string().max(20_000), timeZone: timeZoneSchema.optional(), format: format.nullable() }),
+  button: button(timeZoneSchema.optional()),
 };
 
 export const fieldInputSchema = z.strictObject({

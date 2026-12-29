@@ -1,5 +1,5 @@
-import { SECRET_LENGTH, SECRET_NAME, t, tCount } from '@sharetable/shared';
-import type { SecretSummary, SecretUse } from '@sharetable/shared';
+import { SECRET_LENGTH, SECRET_NAME, t, tCount } from '@toastable/shared';
+import type { SecretSummary, SecretUse } from '@toastable/shared';
 import { quotedList } from '../../parts/quoted.ts';
 
 /** Why a new secret can't have this name. null: it can. */

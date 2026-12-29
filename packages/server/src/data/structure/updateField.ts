@@ -1,5 +1,5 @@
-import { AppError, NAMING_TYPES, phrase, READ_ONLY_TYPES, t, tCount } from '@sharetable/shared';
-import type { BodyOf, CellProblem, Field, FieldUpdate, Id } from '@sharetable/shared';
+import { AppError, isWorkedOut, NAMING_TYPES, phrase, READ_ONLY_TYPES, t, tCount } from '@toastable/shared';
+import type { BodyOf, CellProblem, Field, FieldUpdate, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import { fieldWarnings } from '../dependencies/warnings.ts';
@@ -111,7 +111,10 @@ function change(work: Change, before: Field, after: Field): Changed {
     // The history doesn't go back for ever, so what is known already is only given up for another choice of fields.
     const fills = (after.type === 'modifiedTime' || after.type === 'modifiedBy') && !sameWatched(before, after);
     if (fills) fillModified(db, after);
-    return { ...NOTHING_LOST, field: after, rewritten: fills ? [table.id] : [] };
+    // A button that opens nothing any more has no addresses either.
+    const empties = isWorkedOut(before) && !isWorkedOut(after);
+    if (empties) clearCells(db, table.id, after.id);
+    return { ...NOTHING_LOST, field: after, rewritten: fills || empties ? [table.id] : [] };
   }
   needWholeTable({ access });
   if (!READ_ONLY_TYPES.has(before.type) && access.fields.get(before.id) !== 'editable') throw notAllowed(phrase('You cannot edit this field, so you cannot change its values'));

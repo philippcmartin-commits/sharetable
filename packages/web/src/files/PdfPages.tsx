@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Failed, Loading } from '../parts/Loading.tsx';
 import { openPdf } from './openPdf.ts';
 import styles from './PdfPages.module.css';

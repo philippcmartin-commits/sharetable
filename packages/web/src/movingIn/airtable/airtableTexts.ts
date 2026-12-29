@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { AirtableLook } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { AirtableLook } from '@toastable/shared';
 
 /** Where one makes a token, and deletes it again. */
 export const TOKEN_PAGE = 'https://airtable.com/create/tokens';

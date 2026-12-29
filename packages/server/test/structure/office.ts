@@ -1,4 +1,4 @@
-import type { FieldDescription, Id, TableDescription } from '@sharetable/shared';
+import type { FieldDescription, Id, TableDescription } from '@toastable/shared';
 import * as structure from '../../src/data/structure/index.ts';
 import { input, workshop } from './workshop.ts';
 

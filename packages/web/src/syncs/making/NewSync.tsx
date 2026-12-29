@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, CreatedSync } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, CreatedSync } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { FilterFormContext, useFilterForm } from '../../filter/filterForm.ts';
 import { Button } from '../../parts/Button.tsx';
@@ -94,7 +94,7 @@ export default function NewSync({ base, onClose }: { base: BaseDescription; onCl
         <Button look="main" type="submit" busy={busy} disabled={!wanted || !called.trim()}>{step === 'summary' ? t('Make the sync') : t('Next')}</Button></>}>
       <h3 ref={heading} tabIndex={-1} className={styles['step']}>{titleOf(step, at + 1, steps.length)}</h3>
       {step === 'source' && <SourceStep into={base} chosen={chosen} onChoose={(next) => { setChosen(next); setName(null); setWanted(null); setAlong(new Map()); }} onSource={take} name={called} nameError={nameError} onName={setName} />}
-      {wanted && step === 'fields' && <FieldsChoice table={wanted.source.table} fields={wanted.fields} draft={wanted.draft} onChange={change} />}
+      {wanted && step === 'fields' && <FieldsChoice table={wanted.source.table} fields={wanted.fields} zones={wanted.source.offer.zones} draft={wanted.draft} onChange={change} />}
       {wanted && step === 'linked' && <FilterFormContext value={form}>
         <LinkedTables into={base} main={wanted} linked={linked} along={along} problem={problemThere} onChange={(next) => { setProblemThere(null); setAlong(next); }} />
       </FilterFormContext>}

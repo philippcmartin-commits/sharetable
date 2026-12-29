@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 
 /** The record that the comments belong to, as the server wants it. */
 export interface CommentsPlace { baseId: Id<'base'>; tableId: Id<'table'>; recordId: Id<'record'> }

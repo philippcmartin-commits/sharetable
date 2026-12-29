@@ -4,7 +4,7 @@
  * The first argument says how it misbehaves before a script comes.
  */
 import { appendFileSync } from 'node:fs';
-import type { FromRunner, ScriptStart, ToRunner } from '@sharetable/shared';
+import type { FromRunner, ScriptStart, ToRunner } from '@toastable/shared';
 
 const mode = process.argv[2] ?? 'fine';
 if (process.env['PIDS']) appendFileSync(process.env['PIDS'], `${process.pid}\n`);

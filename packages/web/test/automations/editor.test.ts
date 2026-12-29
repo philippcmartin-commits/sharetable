@@ -1,8 +1,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { numbersOf } from '@sharetable/shared';
-import type { Expression, FunctionName, Id, ViewDescription } from '@sharetable/shared';
+import { numbersOf } from '@toastable/shared';
+import type { Expression, FunctionName, Id, ViewDescription } from '@toastable/shared';
 import { changedIn } from '../../src/automations/list/useAutomationMenu.tsx';
 import { ViewChoice } from '../../src/automations/settings/PlaceChoices.tsx';
 import { changesOfTest } from '../../src/automations/testing/results.ts';

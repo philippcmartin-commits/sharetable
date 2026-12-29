@@ -1,4 +1,4 @@
-import type { AccessService, Id, PageDraft, PageRouteName } from '@sharetable/shared';
+import type { AccessService, Id, PageDraft, PageRouteName } from '@toastable/shared';
 import type { AutomationService } from '../automation/service.ts';
 import { pageClickState } from '../data/automations/clicks.ts';
 import { pageCode } from '../data/extensions/places.ts';

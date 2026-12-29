@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, TableDescription } from '@toastable/shared';
 import { cardFields, coverOf, filled, firstFields, namerOf } from '../../src/boards/cards/cardFields.ts';
 import { Tops } from '../../src/boards/cards/Tops.ts';
 import { lackOf } from '../../src/boards/fits.ts';

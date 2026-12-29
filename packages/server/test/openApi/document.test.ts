@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, FieldDescription, Id, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, Id, TableDescription } from '@toastable/shared';
 import { openApiDocument } from '../../src/handlers/openApi/build.ts';
 
 const fld = (id: string, tableId: string, name: string, more: Partial<FieldDescription> = {}): FieldDescription =>

@@ -1,5 +1,5 @@
-import { list, locale, t } from '@sharetable/shared';
-import type { Id, PeopleAnswer, RoleSummary, Scope, WorkspaceAccessAnswer } from '@sharetable/shared';
+import { list, locale, t } from '@toastable/shared';
+import type { Id, PeopleAnswer, RoleSummary, Scope, WorkspaceAccessAnswer } from '@toastable/shared';
 import { PERMISSION_TEXTS } from '../../admin/permissionTexts.ts';
 import { principalName, roleName } from '../principals.ts';
 import type { GrantPrincipal } from '../principals.ts';

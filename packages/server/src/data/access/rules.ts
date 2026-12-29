@@ -1,4 +1,4 @@
-import type { FieldAccess, Id } from '@sharetable/shared';
+import type { FieldAccess, Id } from '@toastable/shared';
 import type { Row, Statements } from './statements.ts';
 import type { FieldRule, RecordRule, RulePrincipal } from './rows.ts';
 

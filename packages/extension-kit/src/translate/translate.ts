@@ -1,5 +1,5 @@
 import { Worker } from 'node:worker_threads';
-import type { ExtensionFile } from '@sharetable/shared';
+import type { ExtensionFile } from '@toastable/shared';
 import { TRANSLATE_THREAD } from '../ownFiles.ts';
 import type { Translated } from './work.ts';
 

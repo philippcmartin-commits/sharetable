@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { dashboard, list, overview, source, when } from '../pages/studio.ts';
 import { HIDDEN, shop } from './shop.ts';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Shop } from './shop.ts';
 
 /** Whoever has the link is nobody we know, and asks for whatever they like. */
@@ -27,6 +27,39 @@ describe('a stranger with a link', () => {
     const hidden = [HIDDEN, 'Tasks', 'Studio', '7770777', s.base, s.workspaceId, s.portal, s.clients, s.harbour, s.tower, s.other, s.owner, s.price, s.notes, s.secretFiles, s.secretPlan, s.otherPlan, s.log, String(s.options[`${HIDDEN} lost to a rival`])];
     for (const word of hidden) expect(all, word).not.toContain(word);
     expect(all).not.toMatch(/\bAda\b|\bWork\b/);
+  });
+  it('gets no button of the table, and no address that one opens', async () => {
+    const opens = await s.field(s.tasks, 'Opens', 'button', { label: 'Map', color: 'blue', automationId: null, address: { formula: `"https://maps.example/" & {${s.name}}` } });
+    const page = await s.page(list(source(s.tasks, [s.name, opens])), 'With a button');
+    const link = await s.linkTo([page]);
+    const place = { pageId: page };
+    const all = [await s.look(link.secret, page), await s.records(link.secret, {}, place), await s.record(link.secret, s.roof, place)];
+    expect(Object.keys(all[2]?.body.fields)).toEqual([s.name]);
+    for (const { text } of all) for (const word of ['maps.example', opens, 'Map']) expect(text).not.toContain(word);
+  });
+  it('gets no button of the page either, and no address of one', async () => {
+    const page = await s.page(list(source(s.tasks, [s.name]), { buttons: [{ id: 'look', label: 'Map', address: { formula: `"https://maps.example/" & {${s.name}}`, timeZone: 'UTC' } }] }), 'With an address');
+    const link = await s.linkTo([page]);
+    const place = { pageId: page };
+    const all = [await s.look(link.secret, page), await s.records(link.secret, {}, place), await s.record(link.secret, s.roof, place)];
+    expect(all.map(({ status }) => status)).toEqual([200, 200, 200]);
+    for (const { text } of all) for (const word of ['maps.example', 'Map', '"look"']) expect(text).not.toContain(word);
+  });
+  it('gets nothing of a field that a condition hides, and never learns the condition', async () => {
+    const hiding = (id: string) => ({ fieldId: s.total, showIf: when(id as Id<'field'>, 'contains', 'Roof') }) as never;
+    const page = await s.page(list(source(s.tasks, [s.name, hiding(s.name)])), 'With a condition');
+    const link = await s.linkTo([page]);
+    const place = { pageId: page };
+    const [look, records, roof, door] = [await s.look(link.secret, page), await s.records(link.secret, {}, place), await s.record(link.secret, s.roof, place), await s.record(link.secret, s.door, place)];
+    expect(look.text).not.toMatch(/showIf|contains/);
+    expect([roof.body.hides, roof.body.fields[s.total]]).toEqual([[], 42]);
+    expect(door.body.hides).toEqual([s.total]);
+    expect(door.body.fields).toEqual({ [s.name]: 'Door' });
+    expect(records.body.records.find((one: { id: string }) => one.id === s.door).fields).toEqual({ [s.name]: 'Door' });
+    // A rule for everybody hides the field that decides. Then nobody can say, and a stranger gets less and not more.
+    const second = await s.page(list(source(s.tasks, [s.name, { fieldId: s.notes, shown: false }, hiding(s.notes)])), 'With a hidden field');
+    const other = await s.linkTo([second]);
+    expect((await s.record(other.secret, s.roof, { pageId: second })).body.fields[s.total]).toBe(42);
   });
   it('gets no page, record, table or part that is not on the link, and the same answer as for one that never was', async () => {
     const beside = await s.page(list(source(s.tasks, [s.notes])), 'Beside');

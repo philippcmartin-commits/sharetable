@@ -1,5 +1,5 @@
 import { beforeEach, expect, it } from 'vitest';
-import type { Id, LiveDoor } from '@sharetable/shared';
+import type { Id, LiveDoor } from '@toastable/shared';
 import type { ContentSite } from '../handlers/contentSite.ts';
 import { Screen } from '../live/screen.ts';
 import { filesWith, TASKS, workshop } from './workshop.ts';

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { EXTENSION_FRAME } from '@sharetable/shared';
-import type { ExtensionCode, Id } from '@sharetable/shared';
-import { openFrame } from '@sharetable/extension-kit/host';
-import type { EndReason } from '@sharetable/extension-kit/host';
+import { EXTENSION_FRAME } from '@toastable/shared';
+import type { ExtensionCode, Id } from '@toastable/shared';
+import { openFrame } from '@toastable/extension-kit/host';
+import type { EndReason } from '@toastable/extension-kit/host';
 import { useIsStranger } from '../../interfaces/link/stranger.ts';
 import { useMedia } from '../../parts/useMedia.ts';
 import { signedInAs } from '../../state/session.ts';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id, TrashItem } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, TrashItem } from '@toastable/shared';
 import { filterTrash, tableNameOf, TRASH_KINDS } from '../../src/trash/trashList.ts';
 
 const tableId = newId('table');

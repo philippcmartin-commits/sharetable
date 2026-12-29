@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { BodyOf, Id, PlanAnswer } from '@sharetable/shared';
+import type { BodyOf, Id, PlanAnswer } from '@toastable/shared';
 import { messageOf } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
 

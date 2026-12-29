@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { AccountRouteName } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AccountRouteName } from '@toastable/shared';
 import { OTHER_PASSWORD, PASSWORD } from '../accounts/world.ts';
 import { hashSecret, newSecret } from '../../src/accounts/secrets.ts';
 import { storeMailServer } from '../../src/data/mail/server.ts';

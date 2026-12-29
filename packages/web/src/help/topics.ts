@@ -3,8 +3,8 @@
  * others. The first line of a file is its title, the same as in this list; the tests in `packages/web/test/help` compare them.
  * Every button and limit the texts name stands in the app; nothing here describes a plan.
  */
-import { t } from '@sharetable/shared';
-import type { Language } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Language } from '@toastable/shared';
 
 type Who = 'everybody' | 'builders' | 'admins';
 interface Topic { id: string; title: string; who: Who }
@@ -22,17 +22,21 @@ export const TOPICS = [
   { id: 'interfaces', title: t('Interfaces'), who: 'everybody' },
   { id: 'problems', title: t('When something fails'), who: 'everybody' },
   { id: 'fields', title: t('Fields'), who: 'builders' },
+  { id: 'buttons', title: t('Buttons and conditions'), who: 'builders' },
   { id: 'dependencies', title: t('What uses a field'), who: 'builders' },
   { id: 'formulas', title: t('Formulas'), who: 'builders' },
   { id: 'links', title: t('Linked records'), who: 'builders' },
   { id: 'copying', title: t('Copying tables and fields'), who: 'builders' },
   { id: 'copying-bases', title: t('Duplicating a base'), who: 'builders' },
+  { id: 'time-zones', title: t('Time zones'), who: 'builders' },
   { id: 'syncs', title: t('Syncs between bases'), who: 'builders' },
   { id: 'sync-links', title: t('Links in a synced table'), who: 'builders' },
   { id: 'forms', title: t('Forms'), who: 'builders' },
   { id: 'building-interfaces', title: t('Building interfaces'), who: 'builders' },
   { id: 'sharing-interfaces', title: t('Sharing an interface'), who: 'builders' },
   { id: 'interface-links', title: t('Interfaces by link'), who: 'builders' },
+  { id: 'looks', title: t('Colours, logos and pictures'), who: 'builders' },
+  { id: 'link-editing', title: t('Changing something by link'), who: 'builders' },
   { id: 'automations', title: t('Automations'), who: 'builders' },
   { id: 'telling', title: t('Messages from automations'), who: 'builders' },
   { id: 'scripts', title: t('Scripts'), who: 'builders' },

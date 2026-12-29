@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Actor } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor } from '@toastable/shared';
 import { createWorld, signedIn, smallOffice, viewAs } from './world.ts';
 
 describe('rights on something in the trash', () => {

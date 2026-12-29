@@ -1,5 +1,5 @@
-import { DEFAULT_RUN_SETTINGS, newId } from '@sharetable/shared';
-import type { Condition, DateOperand, FilterGroup, Id, RunSettings, Trigger, TriggerData, ViewConfig } from '@sharetable/shared';
+import { DEFAULT_RUN_SETTINGS, newId } from '@toastable/shared';
+import type { Condition, DateOperand, FilterGroup, Id, RunSettings, Trigger, TriggerData, ViewConfig } from '@toastable/shared';
 import { Matcher } from '../../src/automation/matching/matcher.ts';
 import { recalculate } from '../../src/data/calculation/recalculate.ts';
 import type { Gate } from '../../src/data/gate.ts';

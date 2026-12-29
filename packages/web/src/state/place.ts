@@ -1,5 +1,6 @@
-import { pageAddress } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { pageAddress } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
+import { keptPlain } from './plain.ts';
 import { createStore, useStore } from './store.ts';
 
 const OWN_PARTS = ['automations', 'trash', 'access', 'api', 'snapshots', 'arrival', 'syncs'] as const;
@@ -7,7 +8,7 @@ type OwnPart = (typeof OWN_PARTS)[number] | 'extension';
 /** Where a base can come from. */
 export const MOVE_SOURCES = ['airtable', 'baserow', 'csv', 'zip'] as const;
 export type MoveSource = (typeof MOVE_SOURCES)[number];
-/** What the computer is that ShareTable runs on: only for oneself, for others too, or always on. */
+/** What the computer is that Toastable runs on: only for oneself, for others too, or always on. */
 export const PURPOSES = ['me', 'others', 'always'] as const;
 export type Purpose = (typeof PURPOSES)[number];
 /** What the address bar shows. `APP_PATH` in `packages/shared` has the same addresses for the server. */
@@ -122,7 +123,7 @@ export const usePlace = (): Place => useStore(place);
 export const currentPlace = (): Place => place.get();
 /** `replace`: the button "back" doesn't lead to where one is now. */
 export function goTo(next: Place, { replace = false }: { replace?: boolean } = {}): void {
-  const path = pathOf(next);
+  const path = keptPlain(pathOf(next));
   if (path !== `${location.pathname}${location.search}` || location.hash) history[replace ? 'replaceState' : 'pushState'](null, '', path);
   place.set(next);
 }

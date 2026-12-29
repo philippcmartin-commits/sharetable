@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { uploadAttachment } from '../../src/data/attachments/upload.ts';
 import type { SentFile } from '../../src/data/attachments/upload.ts';
 import { UPLOADS_AT_ONCE } from '../../src/data/attachments/slots.ts';

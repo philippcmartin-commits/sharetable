@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { InterfaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { InterfaceSummary } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
 import { Empty, Failed, Loading } from '../../parts/Loading.tsx';

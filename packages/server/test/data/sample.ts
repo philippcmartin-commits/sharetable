@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Field, FieldType, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Field, FieldType, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import type { FilterContext } from '../../src/data/filter/compile.ts';
 
 /** Invented fields, people and records for tests that need no database. */

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import type { ApiError as ApiErrorType } from '../../src/api/ApiError.ts';
 
 vi.mock('../../src/state/live.ts', () => ({ live: { listen: () => () => {}, open: () => {}, close: () => {} } }));

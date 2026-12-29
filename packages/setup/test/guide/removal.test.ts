@@ -29,12 +29,12 @@ it('is offered in the app: says what goes and what stays, and takes back what th
   expect([zoe.path, computer.asked, existsSync(known.folder)]).toEqual(['/removed', ['close 4344', 'distrust'], false]);
   expect([zoe.text.includes(data), zoe.page.includes('data-page="last"'), zoe.page.includes('id="command"')]).toEqual([true, true, false]);
   // Its own program runs out of that folder, so the files go only once it has ended.
-  expect([zoe.guide.isOver, place.isInstalled, existsSync(join(data, 'sharetable.db'))]).toEqual([true, true, true]);
+  expect([zoe.guide.isOver, place.isInstalled, existsSync(join(data, 'toastable.db'))]).toEqual([true, true, true]);
 });
 it('goes on when somebody says no, and says how the rest is taken back', async () => {
   const { app, place, known } = await installed({ firewall: 'refused', distrust: 'refused' });
   const zoe = await new Visitor(app).send('/remove');
-  for (const one of ['name=ShareTable-4344', 'certutil -user -delstore Root']) expect(zoe.text).toContain(one);
+  for (const one of ['name=Toastable-4344', 'certutil -user -delstore Root']) expect(zoe.text).toContain(one);
   // The person is not asked a second time by the command that follows.
   expect([place.settings.openPort, known.servers.length]).toEqual([undefined, 1]);
 });
@@ -44,7 +44,7 @@ it('is not there for a setup file, and comes from Windows\' list of programs, bu
   expect([(await setup.go('/home')).page.includes('href="remove"'), (await setup.go('/remove')).path, (await setup.send('/remove')).path]).toEqual([false, '/home', '/home']);
   expect((await setup.go('/removed')).path).toBe('/home');
   expect((await new Visitor(app, 'remove').go('/')).path).toBe('/remove');
-  expect((await new Visitor(app, 'sharetable:remove').go('/')).path).toBe('/connect');
+  expect((await new Visitor(app, 'toastable:remove').go('/')).path).toBe('/connect');
   expect(computer.asked).toEqual([]);
 });
 it('starts the removal once the last page was shown and the app is closed', async () => {
@@ -53,13 +53,13 @@ it('starts the removal once the last page was shown and the app is closed', asyn
   const over = openApp(app, 'remove', () => {});
   const address = async (): Promise<string> => { for (;;) { const one = computer.asked.find((what) => what.startsWith('window ')); if (one) return one.slice(7); await new Promise((done) => { setTimeout(done, 20); }); } };
   const page = await fetch(await address());
-  expect(await page.text()).toContain('Remove ShareTable from this computer?');
+  expect(await page.text()).toContain('Remove Toastable from this computer?');
   const live = await fetch(new URL('live?on=waiting', page.url));
   await fetch(new URL('remove', page.url), { method: 'POST', headers: { origin: new URL(page.url).origin }, body: new URLSearchParams() });
   while (!computer.asked.includes('distrust')) await new Promise((done) => { setTimeout(done, 20); });
   expect([removed, place.isWindowOpen]).toEqual([[], true]);
   const last = await fetch(new URL('removed', page.url));
-  expect(await last.text()).toContain('ShareTable is being removed');
+  expect(await last.text()).toContain('Toastable is being removed');
   expect((await fetch(new URL('style.css', page.url))).status).toBe(200);
   await live.body?.cancel();
   expect(await over).toBe(true);

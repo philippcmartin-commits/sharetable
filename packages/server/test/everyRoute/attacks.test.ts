@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { newId, pathParams, routeList } from '@sharetable/shared';
+import { newId, pathParams, routeList } from '@toastable/shared';
 import { MARK, newSite } from './cast.ts';
 import type { Site } from './cast.ts';
 

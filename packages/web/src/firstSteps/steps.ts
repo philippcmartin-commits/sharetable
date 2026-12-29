@@ -1,4 +1,4 @@
-import type { AwakeState, BackupsAnswer, NetworkAnswer } from '@sharetable/shared';
+import type { AwakeState, BackupsAnswer, NetworkAnswer } from '@toastable/shared';
 import { isSettled } from '../admin/networkForm.ts';
 import type { Purpose } from '../state/place.ts';
 

@@ -1,5 +1,5 @@
 import { argon2, randomBytes, timingSafeEqual } from 'node:crypto';
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 
 interface HashCost { memoryKib: number; passes: number; parallelism: number }
 /** OWASP asks for at least 19 MiB with 2 passes. This is more than twice the memory, about 0.1 s per try. */

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { DASHBOARD_MOST, newId } from '@sharetable/shared';
-import type { FilterGroup, Id, ItemAnswer } from '@sharetable/shared';
+import { DASHBOARD_MOST, newId } from '@toastable/shared';
+import type { FilterGroup, Id, ItemAnswer } from '@toastable/shared';
 import { refused } from '../automationApi/office.ts';
 import { dashboard, list, source, studio, when } from './studio.ts';
 import type { Studio } from './studio.ts';
@@ -67,8 +67,8 @@ describe('groups', () => {
       [['Art', 1], ['Zoo', 2], ['EMPTY', 1]], [['Ada', 1], ['EMPTY', 2]], [['a', 2], ['b', 1]], [['2.0', 1], ['10.0', 1], ['EMPTY', 1]], [['Not checked', 2], ['Checked', 1]],
     ]);
   });
-  it('dates by day, week, month, quarter and year, in the time zone of the base', async () => {
-    const at = await o.field(o.tasks, 'At', 'dateTime', { format: 'iso', hour12: false, timeZone: 'UTC' });
+  it('dates by day, week, month, quarter and year, in the time zone that the field shows', async () => {
+    const at = await o.field(o.tasks, 'At', 'dateTime', { format: 'iso', hour12: false, timeZone: null });
     // In Berlin the first one is in the new year already, and the second one in the next month.
     await add([{ [at]: '2025-12-31T23:30:00.000Z' }, { [at]: '2026-06-30T22:00:00.000Z' }, { [at]: '2026-06-30T21:59:00.000Z' }, { [at]: '2026-01-04T12:00:00.000Z' }]);
     const intervals = ['day', 'week', 'month', 'quarter', 'year'];
@@ -77,6 +77,9 @@ describe('groups', () => {
       [['2026-01-01', 1], ['2026-01-04', 1], ['2026-06-30', 1], ['2026-07-01', 1]], [['2025-12-29', 2], ['2026-06-29', 2]],
       [['2026-01-01', 2], ['2026-06-01', 1], ['2026-07-01', 1]], [['2026-01-01', 2], ['2026-04-01', 1], ['2026-07-01', 1]], [['2026-01-01', 4]],
     ]);
+    // With a zone of its own, the groups are the days that its cells show.
+    await o.must('ada', 'PATCH', `/bases/${o.base}/tables/${o.tasks}/fields/${at}`, { field: { type: 'dateTime', options: { format: 'iso', hour12: false, timeZone: 'UTC' } } });
+    expect(bars(await answer(page))).toEqual([['2025-12-31', 1], ['2026-01-04', 1], ['2026-06-30', 2]]);
   });
   it('a second field makes series, each with a value for every group', async () => {
     const [open, done] = optionsOf(o.status);

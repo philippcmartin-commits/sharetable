@@ -1,19 +1,20 @@
-import { t } from '@sharetable/shared';
-import type { FieldType, HistoryChange, HistoryEntry, ReadCell } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldType, HistoryChange, HistoryEntry, ReadCell } from '@toastable/shared';
 
 /** `field`: the name of the only one that changed. */
 const DONE: Readonly<Record<HistoryEntry['kind'], (field: string | undefined) => string>> = {
   recordCreated: () => t('created this record'), recordDeleted: () => t('moved this record to the trash'), recordRestored: () => t('brought this record back'),
   recordUpdated: (field) => (field === undefined ? t('changed|several fields') : t('changed {field}', { field })),
 };
-const VIA: Readonly<Record<HistoryEntry['via'], string>> = { app: '', api: t('through the API'), ai: t('through an AI'), form: t('through a form'),
+const VIA: Readonly<Record<HistoryEntry['via'], string>> = { app: '', api: t('through the API'), ai: t('through an AI'), form: t('through a form'), link: '',
   import: t('in an import'), automation: t('by an automation'), sync: t('through the sync'), system: '' };
-const NOBODY: Readonly<Record<HistoryEntry['via'], string>> = { app: t('Someone'), api: t('The API'), ai: t('An AI'), form: t('A form'), import: t('An import'), automation: t('An automation'), sync: t('A sync'), system: 'ShareTable' };
+const NOBODY: Readonly<Record<HistoryEntry['via'], string>> = { app: t('Someone'), api: t('The API'), ai: t('An AI'), form: t('A form'), link: t('Someone'),
+  import: t('An import'), automation: t('An automation'), sync: t('A sync'), system: 'Toastable' };
 
 /** Every change says what caused it, also when no person did. `field`: the name of the only one that changed. */
-export function entryText({ kind, by, via, tokenName }: Pick<HistoryEntry, 'kind' | 'by' | 'via' | 'tokenName'>, field?: string): { who: string; what: string } {
+export function entryText({ kind, by, via, tokenName, viewLink }: Pick<HistoryEntry, 'kind' | 'by' | 'via' | 'tokenName' | 'viewLink'>, field?: string): { who: string; what: string } {
   const done = DONE[kind](field);
-  if (!by) return { who: NOBODY[via], what: done };
+  if (!by) return { who: viewLink === undefined ? NOBODY[via] : t('Somebody with the link “{link}”', { link: viewLink }), what: done };
   const what = VIA[via] === '' ? done : t('{done} {how}', { done, how: VIA[via] });
   return { who: by.name, what: tokenName === undefined ? what : t('{what} (token “{token}”)', { what, token: tokenName }) };
 }

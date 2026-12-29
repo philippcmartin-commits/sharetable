@@ -55,7 +55,7 @@ async function leaveOutAll(stage: Stage): Promise<void> {
   await fits(page);
   const missing = page.getByRole('region', { name: 'Overview' }).getByRole('listitem');
   assert.deepEqual((await missing.allInnerTexts()).map((text) => text.split('.')[0]), [
-    'Nobody can come in from another computer yet', 'This computer may go to sleep, and then nobody reaches ShareTable', 'There are no backups', 'There is no workspace yet',
+    'Nobody can come in from another computer yet', 'This computer may go to sleep, and then nobody reaches Toastable', 'There are no backups', 'There is no workspace yet',
   ]);
   await press(page, 'Back');
   await isAt(page, 'First workspace');
@@ -78,7 +78,7 @@ async function inviteWhileClosed(page: Page): Promise<void> {
   await page.goto(new URL('/admin/users', page.url()).href);
   await press(page, 'Invite someone');
   const dialog = page.getByRole('dialog');
-  await dialog.getByText('From another computer nobody can reach this ShareTable yet').waitFor();
+  await dialog.getByText('From another computer nobody can reach this Toastable yet').waitFor();
   await dialog.getByLabel('Email').fill('fay@example.com');
   await dialog.getByRole('button', { name: 'Make the link' }).click();
   await dialog.getByText('The link below works only on this computer.').waitFor();
@@ -134,7 +134,7 @@ async function theRest(page: Page): Promise<void> {
   await isAt(page, 'Stay awake');
   await page.getByRole('button', { name: 'Keep this computer awake' }).waitFor();
   await press(page, 'Leave out');
-  const folder = mkdtempSync(join(tmpdir(), 'sharetable-first-backup-'));
+  const folder = mkdtempSync(join(tmpdir(), 'toastable-first-backup-'));
   try {
     await isAt(page, 'Backups');
     await page.getByLabel('Folder', { exact: true }).fill(`"${folder}"`);
@@ -170,17 +170,17 @@ async function joining(stage: Stage, link: JoinLink): Promise<void> {
   page.on('request', (request) => { sent.push([request.url().split('#')[0], JSON.stringify(request.headers()), request.postData() ?? ''].join(' ')); });
   const origin = link.origin.replace('studio-pc', 'localhost');
   await page.goto(`${origin}/join#1.${link.fingerprint}.${link.invite}.`);
-  await isAt(page, 'You are invited to ShareTable');
+  await isAt(page, 'You are invited to Toastable');
   await page.getByText('It has to be installed on this computer').waitFor();
-  const inApp = await page.getByRole('link', { name: 'Open the ShareTable app' }).getAttribute('href');
+  const inApp = await page.getByRole('link', { name: 'Open the Toastable app' }).getAttribute('href');
   assert(inApp, 'There is no way into the app');
-  assert.match(inApp, /^sharetable:https:\/\//);
-  assert.equal(readJoinLink(inApp.slice('sharetable:'.length))?.invite, link.invite);
+  assert.match(inApp, /^toastable:https:\/\//);
+  assert.equal(readJoinLink(inApp.slice('toastable:'.length))?.invite, link.invite);
   // The app can't be handed a link there, so nothing may promise that.
   const mac = await stage.page(PHONE, { ignoreHTTPSErrors: true, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15' });
   await mac.goto(page.url());
   await mac.getByText('On a Mac, copy this link').waitFor();
-  assert.equal(await mac.getByRole('link', { name: 'Open the ShareTable app' }).count(), 0);
+  assert.equal(await mac.getByRole('link', { name: 'Open the Toastable app' }).count(), 0);
   await mac.getByRole('button', { name: 'Copy link' }).waitFor();
   await mac.close();
   await page.getByText('Without the app, for example on a phone').click();

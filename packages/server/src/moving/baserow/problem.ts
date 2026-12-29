@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { MoveProblem, Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { MoveProblem, Said } from '@toastable/shared';
 import { SaidError } from '../../language/said.ts';
 import { WebProblem } from '../web/problem.ts';
 

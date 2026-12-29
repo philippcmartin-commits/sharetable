@@ -1,4 +1,4 @@
-import type { Id, Scope } from '@sharetable/shared';
+import type { Id, Scope } from '@toastable/shared';
 import type { Row, Statements } from './statements.ts';
 import type { CustomRole, Principal, RoleGrant, SeparateGrant } from './rows.ts';
 

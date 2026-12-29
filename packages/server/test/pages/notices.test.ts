@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { APP_PATH, pageAddress } from '@sharetable/shared';
-import type { Id, InboxPage, InboxRecord } from '@sharetable/shared';
+import { APP_PATH, pageAddress } from '@toastable/shared';
+import type { Id, InboxPage, InboxRecord } from '@toastable/shared';
 import { notificationMail } from '../../src/mail/wording.ts';
 import { dashboard, list, source, studio, when } from './studio.ts';
 import type { Studio } from './studio.ts';

@@ -1,4 +1,4 @@
-import type { AutomationDraft } from '@sharetable/shared';
+import type { AutomationDraft } from '@toastable/shared';
 import type { Likely } from '../draft/newStep.ts';
 import { findStep } from '../draft/tree.ts';
 import type { Level } from '../draft/tree.ts';

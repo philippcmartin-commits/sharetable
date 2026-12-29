@@ -50,7 +50,7 @@ With a token for some tables:
 
 ## Being told of changes
 
-There are no webhooks. Inside ShareTable, an automation with a script can call an address when a record changes. From outside, ask again with a filter on a "last modified" field.
+There are no webhooks. Inside Toastable, an automation with a script can call an address when a record changes. From outside, ask again with a filter on a "last modified" field.
 
 ## What stays
 

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { list, t } from '@sharetable/shared';
-import type { BaseDescription, Id } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { BaseDescription, Id } from '@toastable/shared';
 import { FormError } from '../../parts/FormError.tsx';
 import { Failed, Loading } from '../../parts/Loading.tsx';
 import { useLoad } from '../../parts/useLoad.ts';
@@ -63,7 +63,7 @@ export function Bring({ into, main, tableId, wanted, coming, onChange }: BringPr
   const change = (next: Wanted['draft']): void => { onChange({ ...wanted, draft: next }); };
   return (
     <div className={styles['bring']}>
-      <FieldsChoice broughtBy={main.source.table} table={source.table} fields={fields} draft={draft} onChange={change} />
+      <FieldsChoice broughtBy={main.source.table} table={source.table} fields={fields} zones={source.offer.zones} draft={draft} onChange={change} />
       <p>{t('All records of this table that you choose here come along, not only those that are linked.')}</p>
       <RecordsChoice base={source.base} table={source.table} fields={fields} draft={draft} onChange={change} />
       <WaysChoice fields={fields} missingFor={source.offer.missingFor} draft={draft} onChange={change} />

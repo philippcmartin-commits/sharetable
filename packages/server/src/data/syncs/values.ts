@@ -1,4 +1,4 @@
-import type { Field, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import type { Field, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import { cellOf, isEmptyCell } from '../cells/context.ts';
 import type { LinkField } from '../memory/schema.ts';
 import type { Reading } from '../memory/stage.ts';

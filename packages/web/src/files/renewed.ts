@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ReadAttachment, ReadCell } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ReadAttachment, ReadCell } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { isByLink } from '../api/linkDoor.ts';
 import { itemsOf } from '../fields/look.ts';

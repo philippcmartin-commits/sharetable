@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { RunSummary } from '@sharetable/shared';
+import type { RunSummary } from '@toastable/shared';
 import { hourly } from '../../src/app/jobs.ts';
 import { create, from, say, update } from '../automations/running.ts';
 import { office, refused } from './office.ts';

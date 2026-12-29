@@ -1,4 +1,4 @@
-import type { Expression, OutputRecord } from '@sharetable/shared';
+import type { Expression, OutputRecord } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { evaluate } from '../../src/automation/running/values.ts';
 import type { Scope } from '../../src/automation/running/values.ts';

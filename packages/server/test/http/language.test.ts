@@ -1,6 +1,6 @@
 import fastify from 'fastify';
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import { AppError, ENGLISH, phrase, phraseCount, t, spoken } from '@sharetable/shared';
+import { AppError, ENGLISH, phrase, phraseCount, t, spoken } from '@toastable/shared';
 import { errorAnswer } from '../../src/http/errors.ts';
 import { languageOf } from '../../src/http/language.ts';
 import { inLanguage } from '../../src/language/inLanguage.ts';

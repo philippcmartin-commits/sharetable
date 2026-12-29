@@ -1,5 +1,5 @@
-import { AppError, COMPUTED_TYPES, NAMING_TYPES, newId, phrase, t } from '@sharetable/shared';
-import type { Field, FieldDefault, FieldInput, Id, Said } from '@sharetable/shared';
+import { AppError, isWorkedOut, NAMING_TYPES, newId, phrase, t } from '@toastable/shared';
+import type { Field, FieldDefault, FieldInput, Id, Said } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import { asValue } from '../../../language/said.ts';
 import { compileField, planOf } from '../../calculation/plan.ts';
@@ -39,7 +39,7 @@ export class Settling {
 
   async all(candidates: readonly Candidate[]): Promise<void> {
     for (const one of candidates) this.#candidates.set(one.id, one);
-    const needsOthers = ({ type }: Candidate): boolean => COMPUTED_TYPES.has(type) || type === 'modifiedTime' || type === 'modifiedBy';
+    const needsOthers = (one: Candidate): boolean => isWorkedOut(one) || one.type === 'modifiedTime' || one.type === 'modifiedBy';
     for (const one of candidates) if (!needsOthers(one)) { const problem = this.#settle(one); if (problem !== null) this.#giveUp(one, problem); await this.#breaks.maybe(); }
     this.#pairLinks();
     await this.#computed(candidates.filter(needsOthers));
@@ -69,10 +69,15 @@ export class Settling {
     this.#schema.fields.set(field.id, field);
   }
   #say({ tableId, name, type, options }: Candidate, how: 'changed' | 'missing', why: Said): void {
-    this.#left.add({ where: `${this.#schema.tables.get(tableId)?.name ?? ''} / ${name}`, what: isFormula({ type }) ? 'formula' : 'field', how, why, original: { type, options } });
+    this.#left.add({ where: `${this.#schema.tables.get(tableId)?.name ?? ''} / ${name}`, what: isFormula({ type, options }) ? 'formula' : 'field', how, why, original: { type, options } });
   }
   /** What can't be worked out here stays as a text if the last results are there. */
   #giveUp(one: Candidate, why: Said): void {
+    if (one.type === 'button' && isWorkedOut(one)) {
+      // Without its address it can still be there, and somebody can write another one.
+      const { address: _address, ...options } = one.options as Record<string, unknown>;
+      if (this.#settle({ ...one, options }) === null) { this.#say(one, 'changed', phrase('The button opens nothing any more. {why}', { why: asValue(why) })); return; }
+    }
     if (!one.hasResults) { this.#say(one, 'missing', why); return; }
     this.texts.add(one.id);
     this.#add({ id: one.id, tableId: one.tableId, name: one.name, description: one.description, type: 'longText', options: { rich: false } });
@@ -133,7 +138,7 @@ export class Settling {
       await this.#breaks.maybe();
       const wanted = table.fields.find((field) => field.id === table.primaryFieldId);
       if (wanted && NAMING_TYPES.has(wanted.type)) continue;
-      let field = table.fields.find((one) => NAMING_TYPES.has(one.type) && !(plain && COMPUTED_TYPES.has(one.type)));
+      let field = table.fields.find((one) => NAMING_TYPES.has(one.type) && !(plain && isWorkedOut(one)));
       if (!field) {
         const taken = new FreeNames();
         for (const one of table.fields) taken.take(one.name, one.name);
@@ -150,12 +155,12 @@ export class Settling {
     for (let isFirst = true; ; isFirst = false) {
       await this.#choosePrimaries(!isFirst);
       const { circular } = planOf(this.schema).graph;
-      const onIt = [...circular].flatMap((id) => { const field = this.#schema.fields.get(id); return field && COMPUTED_TYPES.has(field.type) ? [field] : []; });
+      const onIt = [...circular].flatMap((id) => { const field = this.#schema.fields.get(id); return field && isWorkedOut(field) ? [field] : []; });
       if (onIt.length === 0) return;
       for (const field of onIt) { this.#take(field); this.#giveUp(this.#candidates.get(field.id)!, phrase('This field would need its own result')); }
       // Whatever read one of them is checked again, because that is a text now or gone.
       for (const field of [...this.#schema.fields.values()]) {
-        if (!COMPUTED_TYPES.has(field.type) || !namedIn(field).some((id) => circular.has(id))) continue;
+        if (!isWorkedOut(field) || !namedIn(field).some((id) => circular.has(id))) continue;
         this.#take(field);
         const candidate = this.#candidates.get(field.id)!;
         const problem = this.#settle(candidate);
@@ -175,4 +180,4 @@ const needsOf = (one: Candidate): Id<'field'>[] => {
   return 'why' in input ? [] : namedIn({ ...one, options: input.options } as Field);
 };
 /** Its text can name fields by their names. */
-const isFormula = ({ type }: Pick<Candidate, 'type'>): boolean => type === 'formula' || type === 'rollup';
+const isFormula = ({ type, options }: Pick<Candidate, 'type' | 'options'>): boolean => type === 'formula' || type === 'rollup' || (type === 'button' && isWorkedOut({ type, options }));

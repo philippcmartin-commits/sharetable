@@ -6,7 +6,7 @@ Die Typen:
 
 - Text und Zahlen: **Text**, **Langer Text**, **Zahl**, **Währung**, **Prozent**, **Dauer**, **Bewertung**, **Checkbox**.
 - Auswahl: **Einfachauswahl**, **Mehrfachauswahl**.
-- Zeitpunkte: **Datum**, **Datum und Uhrzeit**.
+- Zeitpunkte: **Datum**, **Datum und Uhrzeit**. Siehe *Zeitzonen*.
 - Personen: **Person**, **Personen**.
 - Dateien und Adressen: **Dateien**, **Webadresse**, **E-Mail**, **Telefon**.
 - Zu anderen Tabellen: **Verknüpfung zu Datensätzen**, **Lookup**, **Rollup**, **Anzahl**. Siehe *Verknüpfte Datensätze*.
@@ -32,4 +32,4 @@ Der Wert wird auch bei Personen eingetragen, die das Feld nicht sehen können. S
 
 Im Menü einer Spalte stehen auch **Beschreibung ändern**, **Mit Werten duplizieren** und ohne (siehe *Tabellen und Felder kopieren*), **Ausblenden** und **Feld löschen**. Das erste Feld einer Tabelle gibt den Datensätzen ihren Namen; es steht immer vorn und lässt sich weder löschen noch ausblenden.
 
-<!-- from 7da1e00a5022 -->
+<!-- from ebaf4056fb73 -->

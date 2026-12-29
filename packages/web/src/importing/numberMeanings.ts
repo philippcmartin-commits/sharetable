@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 type Sign = ',' | '.';
 interface NumberMeaning { decimal: Sign; /** The size of the number, in words that no comma or point can blur. */ title: string; text: string }
 

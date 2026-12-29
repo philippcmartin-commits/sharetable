@@ -1,4 +1,4 @@
-import type { BaseDescription } from '@sharetable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { may } from '../../structure/rights.ts';
 import { RIGHTS } from './guarded.ts';
 import type { Guarded } from './guarded.ts';

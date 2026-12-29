@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { FieldDependencies, Id } from '@sharetable/shared';
+import type { FieldDependencies, Id } from '@toastable/shared';
 import { create, from, script } from '../automations/running.ts';
 import { TASKS, workshop } from '../extensions/workshop.ts';
 import type { Workshop } from '../extensions/workshop.ts';

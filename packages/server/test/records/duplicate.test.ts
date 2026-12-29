@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { linkNamed, Room } from '../../src/data/files/copies.ts';
 import { StorageUse } from '../../src/data/files/storage.ts';
 import type { Gate } from '../../src/data/gate.ts';

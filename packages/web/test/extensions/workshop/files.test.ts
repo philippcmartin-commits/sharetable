@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ExtensionFiles } from '@sharetable/shared';
+import type { ExtensionFiles } from '@toastable/shared';
 import { textForAi } from '../../../src/extensions/workshop/files/aiText.ts';
 import { nameIn, readAnswer } from '../../../src/extensions/workshop/files/answer.ts';
 import { fileChanges, inOrder, pathProblem, withFiles } from '../../../src/extensions/workshop/files/paths.ts';

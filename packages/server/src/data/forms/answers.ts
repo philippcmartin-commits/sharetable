@@ -1,5 +1,5 @@
-import { AppError, goThrough, phrase } from '@sharetable/shared';
-import type { AnswerCells, Field, Id, Said, StoredCell } from '@sharetable/shared';
+import { AppError, goThrough, phrase } from '@toastable/shared';
+import type { AnswerCells, Field, Id, Said, StoredCell } from '@toastable/shared';
 import { isEmptyCell } from '../cells/context.ts';
 import { validateCell } from '../cells/validate.ts';
 import type { Reading } from '../memory/stage.ts';

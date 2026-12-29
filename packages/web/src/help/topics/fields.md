@@ -6,7 +6,7 @@ The types:
 
 - Text and numbers: **Text**, **Long text**, **Number**, **Currency**, **Percent**, **Duration**, **Rating**, **Checkbox**.
 - Choices: **Single choice**, **Several choices**.
-- Moments: **Date**, **Date and time**.
+- Moments: **Date**, **Date and time**. See *Time zones*.
 - People: **Person**, **People**.
 - Files and links: **Files**, **Web address**, **Email**, **Phone**.
 - To other tables: **Link to records**, **Lookup**, **Rollup**, **Count**. See *Linked records*.
@@ -16,7 +16,7 @@ You cannot type into a field that is worked out: the server makes its value, fro
 
 ## Changing a field
 
-**Change field** opens the settings of a field: name, description, type and what belongs to the type, for example the options of a choice or the steps of a number.
+**Change field** opens the settings of a field: name, description, type and what belongs to the type, such as the options of a choice or the steps of a number.
 
 Changing the type can empty cells. The server refuses a change that would take values away, and the app shows you first what would be lost. Whoever may take snapshots of the base can take one right there. Nothing is lost without your yes.
 
@@ -30,4 +30,4 @@ The value is also written for people who can't see the field. They are not told.
 
 ## More
 
-The menu of a column also offers **Change description**, **Duplicate with values** and without (see *Copying tables and fields*), **Hide** and **Delete field**. The first field of a table names the records; it always comes first and cannot be deleted or hidden.
+A column menu also offers **Change description**, **Duplicate with values** and without (see *Copying tables and fields*), **Hide** and **Delete field**. The first field of a table names the records; it always comes first and cannot be deleted or hidden.

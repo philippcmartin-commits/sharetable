@@ -1,4 +1,4 @@
-import type { BaseDescription, FieldDescription, ReadCell } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, ReadCell } from '@toastable/shared';
 import { itemsOf, lookOf } from '../../fields/look.ts';
 import { momentOf } from '../../fields/moments.ts';
 import { dayOf, isoOf } from './days.ts';

@@ -1,5 +1,5 @@
-import { AppError, phrase } from '@sharetable/shared';
-import type { BodyOf, Id, PublishPlan } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { BodyOf, Id, PublishPlan } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { asValue } from '../../language/said.ts';
@@ -16,9 +16,11 @@ import { readConfig, storedPage } from './stored.ts';
 interface Place { interfaceId: Id<'interface'>; pageId: Id<'page'> }
 
 /** Exactly the draft that the person has seen, and only if they have themselves what it hands out. `open`: tables that people from outside may see whole, see `Opening`. */
-export function publishPage(building: PageRequest, place: Place, { ifRevision, open }: BodyOf<'publishPage'>): void {
-  const { store: { db, opening }, baseId, gate } = building;
-  inTransaction(db, () => { opening.watch(baseId, { actor: gate.actor, open }, () => { publish(building, place, ifRevision); }, place); });
+export function publishPage(building: PageRequest, place: Place, asked: BodyOf<'publishPage'>): void { inTransaction(building.store.db, () => { publishWithin(building, place, asked); }); }
+/** Inside a transaction of whoever calls. */
+export function publishWithin(building: PageRequest, place: Place, { ifRevision, open }: BodyOf<'publishPage'>): void {
+  const { store: { opening }, baseId, gate } = building;
+  opening.watch(baseId, { actor: gate.actor, open }, () => { publish(building, place, ifRevision); }, place);
 }
 /** Carries the answer out of the transaction, which is then undone. */
 class Planned extends Error {

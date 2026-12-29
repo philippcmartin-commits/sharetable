@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FieldDescription } from '@sharetable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import { cellText, copyOf, pasted, planClear, planFill, planPaste } from '../../src/grid/blockActions.ts';
 import type { Copied } from '../../src/grid/blockActions.ts';
 import type { Column } from '../../src/grid/columns.ts';

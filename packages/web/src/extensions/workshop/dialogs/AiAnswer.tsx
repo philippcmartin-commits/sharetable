@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { list, t, tCount } from '@sharetable/shared';
-import type { ExtensionFiles } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { ExtensionFiles } from '@toastable/shared';
 import { Button } from '../../../parts/Button.tsx';
 import { Dialog } from '../../../parts/Dialog.tsx';
 import { Labelled } from '../../../parts/TextField.tsx';

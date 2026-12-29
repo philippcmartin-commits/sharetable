@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button, IconButton } from '../../../parts/Button.tsx';
 import { Say } from '../../../parts/Say.tsx';
 import { Select } from '../../../parts/Select.tsx';

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { OverviewAnswer, OverviewBase } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { OverviewAnswer, OverviewBase } from '@toastable/shared';
 import { sizeText } from '../files/fileKinds.ts';
 import { UNKNOWN, changesOf, numberText, sumOf, tablesText } from './figures.ts';
 import styles from './Sums.module.css';

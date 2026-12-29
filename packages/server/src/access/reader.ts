@@ -1,5 +1,5 @@
-import { BUILT_IN_ROLE_PERMISSIONS, BUILT_IN_ROLE_RANK, BUILT_IN_ROLES, pageConfigSchema, phrase, SCOPED_PERMISSIONS } from '@sharetable/shared';
-import type { BuiltInRole, Id, PageConfig, Scope, ScopedPermission } from '@sharetable/shared';
+import { BUILT_IN_ROLE_PERMISSIONS, BUILT_IN_ROLE_RANK, BUILT_IN_ROLES, pageConfigSchema, phrase, SCOPED_PERMISSIONS } from '@toastable/shared';
+import type { BuiltInRole, Id, PageConfig, Scope, ScopedPermission } from '@toastable/shared';
 import type { AccessField, AccessPage, FieldRule, Place, RecordRule, RoleRef } from '../data/access/rows.ts';
 import type { AccessStore } from '../data/access/store.ts';
 import type { SyncLimits } from '../data/syncs/limits.ts';

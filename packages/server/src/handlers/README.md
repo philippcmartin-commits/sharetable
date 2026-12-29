@@ -13,7 +13,8 @@ One function per route in `packages/shared/src/api`. It takes the checked reques
 | `attachments.ts` | Uploading and downloading files |
 | `exports.ts` | CSV exports, and what to do about interrupted ones when the server starts |
 | `forms.ts` | Forms: filling in, links, and the public routes for strangers |
-| `viewLinks.ts` | Looking at an interface by link: the links, and the public routes for strangers |
+| `viewLinks.ts` | Looking at an interface by link and changing something there: the links, and the public routes for strangers |
+| `tableLinks.ts` | Sharing tables by link in one step |
 | `comments.ts` | Comments and reactions |
 | `records.ts` | Query, one record, writes, history, bringing back a value |
 | `notifications.ts` | Inbox, marks, levels, following |

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, DashboardItem, FieldDescription, Id, PageConfig, PageSource, PageSummary, PageType, TableDescription, ViewDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, DashboardItem, FieldDescription, Id, PageConfig, PageSource, PageSummary, PageType, TableDescription, ViewDescription } from '@toastable/shared';
 import { newForm } from '../../../forms/build/questions.ts';
 import { orderedFields } from '../../../grid/columns.ts';
 import type { ListConfig } from '../../../table/viewConfig.ts';

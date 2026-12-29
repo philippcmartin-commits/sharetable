@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { BaseDescription, ComparedField } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaseDescription, ComparedField } from '@toastable/shared';
 import { Say } from '../../parts/Say.tsx';
 import { Go } from '../../shell/Go.tsx';
 import { basePlace } from '../../state/place.ts';

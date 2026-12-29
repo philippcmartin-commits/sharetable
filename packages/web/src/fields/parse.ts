@@ -1,4 +1,4 @@
-import { locale, t } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
 import { decimalSign, inWords } from './numerals.ts';
 import type { Look } from './look.ts';
 

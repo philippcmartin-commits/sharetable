@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readDate } from '../../src/fields/editors/DateEditor.tsx';
+import { readDate } from '../../src/fields/readDate.ts';
 import { dayAfterKey, weeksOf } from '../../src/fields/editors/month.ts';
 import { editableNumber, readNumber } from '../../src/fields/editors/NumberEditor.tsx';
 import type { Look } from '../../src/fields/look.ts';

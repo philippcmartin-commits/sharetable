@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Id, RunView } from '@sharetable/shared';
+import type { Id, RunView } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { TestRun } from '../../src/automations/testing/TestRun.ts';
 import { step } from './invented.ts';

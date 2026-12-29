@@ -18,7 +18,7 @@ export const NO_AIRTABLE: Addresses = { api: 'https://nowhere.invalid/v0', mcp: 
 export const NO_GITHUB: UpdateAddresses = { api: 'https://nowhere.invalid', web: { hosts: [] } };
 
 export function dataFolder(): string {
-  const folder = mkdtempSync(join(tmpdir(), 'sharetable-app-'));
+  const folder = mkdtempSync(join(tmpdir(), 'toastable-app-'));
   ends.push(() => { rmSync(folder, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); });
   return folder;
 }

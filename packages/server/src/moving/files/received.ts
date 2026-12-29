@@ -3,7 +3,7 @@ import { createWriteStream } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { AppError, LOOKED_AT_BYTES, whyNoCsv } from '@sharetable/shared';
+import { AppError, LOOKED_AT_BYTES, whyNoCsv } from '@toastable/shared';
 import type { SentFile } from '../../data/attachments/upload.ts';
 import { cleanFilename } from '../../data/files/detect.ts';
 import { BrokenParcel } from '../../data/moving/parcel/source.ts';

@@ -26,7 +26,7 @@ A form is a view of a table or a page. There are three ways in, and one renderer
 
 **A link** is `/f#<secret>`. Browsers don't send what stands after "#", so the secret is in no log on the way. It is sent in the body and stored as a hash. The link shows a copy from the moment it was published. If a field of the copy is gone or has another type, the question is left out, or the form is closed if it was required. Links have a name, can be switched off, end at a time or after a number of answers.
 
-What a link gives: the questions, options of select fields, names of records that the builder's filter offers (search from two letters, at most 20), and "thank you". No IDs of new records, no counts, no names of people, table or base. Fields for people aren't offered by link. A closed link gives one answer, whether it is unknown, off, over, full or its form is gone.
+What a link gives: the questions, options of select fields, names of records that the builder's filter offers (search from two letters, at most 20; a filter without conditions offers all, and one more field can stand beside the name, see 037), its look, and "thank you". No IDs of new records, no counts, no names of people, table or base. Fields for people aren't offered by link. A closed link gives one answer, whether it is unknown, off, over, full or its form is gone.
 
 **Names of people** stand on a page only in its fields and in comments. Who else changed the record, reacted, resolved or assigned something is “someone” for a person with an interface only (`namedBeside`). So clients of the same agency don't learn of each other or of its staff.
 

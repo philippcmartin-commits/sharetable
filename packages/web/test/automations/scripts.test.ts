@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DraftStep, SecretSummary, SecretUse } from '@sharetable/shared';
+import type { DraftStep, SecretSummary, SecretUse } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { guardedIn, refusedKind, withStored } from '../../src/automations/draft/guarded.ts';
 import { refusedForSecret, whyGoneForGood, withoutLockedSecrets } from '../../src/automations/draft/scripts.ts';

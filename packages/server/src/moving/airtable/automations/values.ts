@@ -1,5 +1,5 @@
-import { FUNCTIONS, phrase } from '@sharetable/shared';
-import type { Expression, FunctionName } from '@sharetable/shared';
+import { FUNCTIONS, phrase } from '@toastable/shared';
+import type { Expression, FunctionName } from '@toastable/shared';
 import type { PlannedField } from '../fields/planned.ts';
 import type { PlannedTable } from '../plan.ts';
 import { idFor } from '../ids.ts';

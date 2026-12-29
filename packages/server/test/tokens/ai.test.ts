@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { TokenRight } from '@sharetable/shared';
+import type { TokenRight } from '@toastable/shared';
 import { TOOLS } from '../../src/mcp/tools/index.ts';
 import { aiProgram, only } from '../mcp/client.ts';
 import { must } from '../pentest/studio.ts';

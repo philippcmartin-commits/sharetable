@@ -1,4 +1,4 @@
-import type { Cause, Id } from '@sharetable/shared';
+import type { Cause, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { isByStranger } from '../automations/sent.ts';
 import { prepared } from '../memory/statements.ts';
@@ -33,8 +33,11 @@ export function originOf(db: Database, syncId: Id<'sync'>, causes: readonly Caus
   const passes = Math.min(...told.map(passesOf)) + (isOwn(syncId)(cause) ? 0 : 1);
   return { userId: cause.userId, passes, ...(cause.automation ? { automation: cause.automation } : {}), ...(told.some((one) => isByStranger(db, one)) ? { byStranger: true } : mark) };
 }
-/** One that only gets into the copy now, because time went by or somebody chose other conditions, and that a stranger wrote. */
+/** One that only gets into the copy now, because time went by or somebody chose other conditions, and that a stranger wrote or changed. */
 function isStrangersRecord(db: Database, { sourceId, pair }: Pick<Couple, 'sourceId' | 'pair'>): boolean {
-  const made = sourceId && !pair ? prepared(db, "SELECT cause FROM events WHERE record_id = ? AND kind = 'recordCreated' ORDER BY seq LIMIT 1").get(sourceId) : undefined;
+  if (!sourceId) return false;
+  if (prepared(db, "SELECT 1 FROM events WHERE record_id = ? AND json_extract(cause, '$.via') = 'link' LIMIT 1").get(sourceId)) return true;
+  if (pair) return false;
+  const made = prepared(db, "SELECT cause FROM events WHERE record_id = ? AND kind = 'recordCreated' ORDER BY seq LIMIT 1").get(sourceId);
   return made !== undefined && isByStranger(db, JSON.parse(String(made['cause'])) as Cause);
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import styles from './Access.module.css';
 

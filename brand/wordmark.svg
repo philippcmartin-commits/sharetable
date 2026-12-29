@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 120"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 58 H78" stroke="#17634b" stroke-width="8"/>
+  <path d="M23 62 L19 102 M69 62 L73 102" stroke="#17634b" stroke-width="7"/>
+  <path d="M112 42 L108 76 H90 M92 78 L89 102 M108 76 L112 102" stroke="#f2b84b" stroke-width="7"/>
+</g>
+<path d="M27 47 H65 Q62 53 55 53 H37 Q30 53 27 47 Z" fill="#9fc4b4"/>
+<g transform="translate(46 46) scale(0.78)"><path d="M-15 0 V-17 C-23 -19 -22 -34 -10 -34 H10 C22 -34 23 -19 15 -17 V0 Z" fill="#c9853f" stroke="#c9853f" stroke-width="4" stroke-linejoin="round"/><path d="M-15 0 V-17 C-23 -19 -22 -34 -10 -34 H10 C22 -34 23 -19 15 -17 V0 Z" fill="#f6d9a4" transform="translate(0 -3.2) scale(.8)"/></g><text x="138" y="77" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.2" fill="#0f4636">Toastable</text></svg>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Actor, Cause, HistoryAnswer, Id } from '@sharetable/shared';
+import type { Actor, Cause, HistoryAnswer, Id } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import { HISTORY_PAGE, recordHistory } from '../../src/data/query/history.ts';
 import { recordMatches } from '../../src/data/query/matches.ts';

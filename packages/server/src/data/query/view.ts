@@ -1,5 +1,5 @@
-import { AppError, fieldsInView, viewConfigSchema } from '@sharetable/shared';
-import type { Field, FilterGroup, Id, TableAccess, ViewConfig } from '@sharetable/shared';
+import { AppError, fieldsInView, viewConfigSchema } from '@toastable/shared';
+import type { Field, FilterGroup, Id, TableAccess, ViewConfig } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { TableSchema } from '../memory/schema.ts';
 import type { Reading } from '../memory/stage.ts';

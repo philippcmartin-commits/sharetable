@@ -1,17 +1,16 @@
-import { list, t, tCount } from '@sharetable/shared';
-import type { FormLinkView } from '@sharetable/shared';
-
+import { list, t, tCount } from '@toastable/shared';
+import type { FormLinkView } from '@toastable/shared';
 
 /** What strangers get beyond the questions, by the names people see. `missing`: questions that need an answer and can't be asked by link. */
-export interface ShownByLink { records: readonly { name: string; table: string }[]; renamed: readonly string[]; missing: readonly string[] }
+export interface ShownByLink { records: readonly { name: string; table: string; /** What stands beside the names. */ beside?: string }[]; renamed: readonly string[]; missing: readonly string[] }
 /** What has to be said before a link shows more than questions. */
 export function warningsFor({ records, renamed, missing }: ShownByLink): string[] {
   return [
-    ...(records.length > 0 ? [t('They can search and read names of records: {questions}. The filter of the question decides which.',
-      { questions: list(records.map(({ name, table }) => t('“{name}” shows {table}', { name, table }))) })] : []),
+    ...(records.length > 0 ? [t('They can search and read names of records: {questions}. The question decides which.',
+      { questions: list(records.map(({ name, table, beside }) => (beside ? t('“{name}” shows {table} with “{beside}”', { name, table, beside }) : t('“{name}” shows {table}', { name, table })))) })] : []),
     ...(renamed.length > 0 ? [t('They can find out how these fields are really called, because the address can bring answers: {names}.', { names: list(renamed) })] : []),
     ...(missing.length > 0 ? [[missing.length === 1 ? t('{names} needs an answer but can\'t be asked by link, so this can\'t be published.', { names: list(missing) })
-      : t('{names} need answers but can\'t be asked by link, so this can\'t be published.', { names: list(missing) }), t('Fields for people never are, and links to records need a filter.')].join(' ')] : []),
+      : t('{names} need answers but can\'t be asked by link, so this can\'t be published.', { names: list(missing) }), t('Fields for people never are, and links to records need to say which may be chosen.')].join(' ')] : []),
   ];
 }
 /** The link is open up to the end of a day, as the clock of this device shows it. */

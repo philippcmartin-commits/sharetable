@@ -1,5 +1,5 @@
-import type { ExtensionManifest, ToFrame } from '@sharetable/shared';
-import { extensionManifestSchema } from '@sharetable/shared';
+import type { ExtensionManifest, ToFrame } from '@toastable/shared';
+import { extensionManifestSchema } from '@toastable/shared';
 import { openFrame } from '../../src/host/openFrame.ts';
 import type { AppSide, ChosenField, Opening, Place } from '../../src/host/given.ts';
 

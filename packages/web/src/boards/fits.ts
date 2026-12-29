@@ -1,4 +1,4 @@
-import type { BaseDescription, FieldDescription, Id, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, Id, TableDescription } from '@toastable/shared';
 import { lookOf } from '../fields/look.ts';
 import type { ListConfig } from '../table/viewConfig.ts';
 

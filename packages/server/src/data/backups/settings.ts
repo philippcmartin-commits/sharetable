@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import type { BackupProblem } from '@sharetable/shared';
+import type { BackupProblem } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

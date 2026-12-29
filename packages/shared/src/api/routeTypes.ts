@@ -29,7 +29,7 @@ export interface Route {
   /** Needs the password again within the last 10 minutes. */ confirm?: true;
   /** Written to the audit log when the work is done or has failed, with its result. An export writes it when the file is ready, with the number of records. */ audit?: string;
   /**
-   * How much the body may be, more than usual. `usual`: of a public route, for lists of fields and conditions. `large`: fields with thousands of options, views, filters, long lists of people. `bulk`: many records at once.
+   * How much the body may be, more than usual. `usual`: of a public route, for lists of fields and conditions, or one record. `large`: fields with thousands of options, views, filters, long lists of people. `bulk`: many records at once.
    * `file`: one file as multipart, which may take as long as it needs to arrive. Reading JSON holds up everyone else, so give no more than needed.
    */
   takes?: 'usual' | 'large' | 'bulk' | 'file';

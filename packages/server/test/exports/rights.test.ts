@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Actor, FilterGroup, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, FilterGroup, Id } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import { look, notSecret } from '../query/fixture.ts';
 import { p, refusal, t, tables, users, where } from '../records/fixture.ts';

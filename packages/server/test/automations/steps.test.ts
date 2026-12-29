@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { OutputRecord, Step, StepOutputs } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { OutputRecord, Step, StepOutputs } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { deleteRecords } from '../../src/data/records/write.ts';
 import { baseId, eventsAfter, lastSeq, options, p, t, tables, users, where } from '../records/fixture.ts';

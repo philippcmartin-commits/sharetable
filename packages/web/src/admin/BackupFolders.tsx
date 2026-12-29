@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { BackupFolder } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BackupFolder } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { sizeText } from '../files/fileKinds.ts';
 import { Button, IconButton } from '../parts/Button.tsx';
@@ -40,7 +40,7 @@ export function BackupFolders({ folders, onChange }: { folders: readonly BackupF
       {folders.length < MOST && (
         <form className={styles['add']} noValidate onSubmit={(event) => { event.preventDefault(); submit(); }}>
           <TextField label={folders.length === 0 ? t('Folder') : t('Another folder')} value={path} onChange={setPath} autoComplete="off" spellCheck={false}
-            hint={t('The whole path on the computer that ShareTable runs on, for example E:\\Backups. The folder has to be there already.')} error={errorAt('folders')} />
+            hint={t('The whole path on the computer that Toastable runs on, for example E:\\Backups. The folder has to be there already.')} error={errorAt('folders')} />
           <Button type="submit" busy={busy} disabled={wanted === ''}>{t('Add')}</Button>
           <FormError>{error}</FormError>
         </form>

@@ -1,5 +1,5 @@
-import { readable, t } from '@sharetable/shared';
-import type { FieldDescription, FieldType, Id, Writing } from '@sharetable/shared';
+import { readable, t } from '@toastable/shared';
+import type { FieldDescription, FieldType, Id, Writing } from '@toastable/shared';
 import { pickColumns } from './columns.ts';
 import type { ImportRow, NewColumn } from './columns.ts';
 

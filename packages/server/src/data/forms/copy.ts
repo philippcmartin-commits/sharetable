@@ -1,5 +1,5 @@
-import { fieldsInForm, viewConfigSchema } from '@sharetable/shared';
-import type { Field, FieldDefault, FormConfig, Id } from '@sharetable/shared';
+import { fieldsInForm, viewConfigSchema } from '@toastable/shared';
+import type { Field, FieldDefault, FormConfig, Id } from '@toastable/shared';
 import type { BaseSchema } from '../memory/schema.ts';
 
 /** A field as it was. Name and options are what a link shows; the type says whether an answer still fits. */

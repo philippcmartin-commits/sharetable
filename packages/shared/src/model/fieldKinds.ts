@@ -4,6 +4,11 @@ import type { FieldType } from './fields.ts';
 export const READ_ONLY_TYPES: ReadonlySet<FieldType> = new Set([
   'lookup', 'rollup', 'count', 'formula', 'autonumber', 'button', 'createdTime', 'modifiedTime', 'createdBy', 'modifiedBy',
 ]);
+/**
+ * Never changed by somebody without an account who has a link to a page, whatever the page allows (decision 034). People are not named to strangers, a file can be
+ * anything, and the rest nobody fills in.
+ */
+export const NEVER_BY_LINK: ReadonlySet<FieldType> = new Set([...READ_ONLY_TYPES, 'singleUser', 'multiUser', 'attachment']);
 /** Values that depend on other cells and are recalculated in the same transaction as the change. */
 export const COMPUTED_TYPES: ReadonlySet<FieldType> = new Set(['lookup', 'rollup', 'count', 'formula']);
 /**

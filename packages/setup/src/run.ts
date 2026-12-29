@@ -99,7 +99,7 @@ async function serveOnce(place: Place, told: Told, isOver: () => boolean, wellMs
   told.say(stateNow(place, 'starting'));
   const child = spawn(place.node(version), ['--disable-warning=ExperimentalWarning', join(place.version(version), 'server.js'), 'start', '--data', data, '--port', String(port)], {
     // A folder that stays, so that no version is held by it.
-    cwd: place.folder, env: { ...process.env, [PARENT_LISTENS]: '1', ...(keyFile ? { SHARETABLE_KEY_FILE: keyFile } : {}) }, stdio: ['ignore', 'pipe', 'pipe', 'ipc'], windowsHide: true,
+    cwd: place.folder, env: { ...process.env, [PARENT_LISTENS]: '1', ...(keyFile ? { TOASTABLE_KEY_FILE: keyFile } : {}) }, stdio: ['ignore', 'pipe', 'pipe', 'ipc'], windowsHide: true,
   });
   let said = '';
   let runningSince = 0;

@@ -1,5 +1,5 @@
-import { newId, phrase } from '@sharetable/shared';
-import type { Field, Id, ParcelFile } from '@sharetable/shared';
+import { newId, phrase } from '@toastable/shared';
+import type { Field, Id, ParcelFile } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import type { FileFolder, SavedFile } from '../../files/folder.ts';
 import type { StorageUse } from '../../files/storage.ts';

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ItemAnswer, PageView } from '@sharetable/shared';
+import type { ItemAnswer, PageView } from '@toastable/shared';
 import { behindPage, isMeantFor } from '../../api/door.ts';
 import { call } from '../../api/call.ts';
 import { isPassing } from '../../api/patiently.ts';

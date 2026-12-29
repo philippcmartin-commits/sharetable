@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { ApiRecord, FieldAccess, Id, LookupItem, StoredCell, TableAccess, ViewConfig } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { ApiRecord, FieldAccess, Id, LookupItem, StoredCell, TableAccess, ViewConfig } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import type { Recalculate } from '../../src/data/memory/stage.ts';
 import { ReadBudget } from '../../src/data/query/budget.ts';

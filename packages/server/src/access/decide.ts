@@ -1,5 +1,5 @@
-import { INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS, t } from '@sharetable/shared';
-import type { Decision, Id, Permission, Reason, Scope, ScopedPermission } from '@sharetable/shared';
+import { INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS, t } from '@toastable/shared';
+import type { Decision, Id, Permission, Reason, Scope, ScopedPermission } from '@toastable/shared';
 import type { Place, RoleRef } from '../data/access/rows.ts';
 import type { Reader } from './reader.ts';
 import { installationGrants, rightsOnPath } from './role.ts';

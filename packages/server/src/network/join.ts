@@ -1,5 +1,5 @@
-import { THIS_COMPUTER, writeJoinLink } from '@sharetable/shared';
-import type { NetworkAnswer, Reach } from '@sharetable/shared';
+import { THIS_COMPUTER, writeJoinLink } from '@toastable/shared';
+import type { NetworkAnswer, Reach } from '@toastable/shared';
 
 type Now = Pick<NetworkAnswer, 'network' | 'addresses' | 'problem' | 'authority'>;
 

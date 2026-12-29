@@ -1,5 +1,5 @@
-import { AppError, keptReleasesSchema, phrase } from '@sharetable/shared';
-import type { KeptReleases, UpdatesAnswer } from '@sharetable/shared';
+import { AppError, keptReleasesSchema, phrase } from '@toastable/shared';
+import type { KeptReleases, UpdatesAnswer } from '@toastable/shared';
 import { WebClient } from '../moving/web/client.ts';
 import type { WebOptions } from '../moving/web/client.ts';
 import { WebProblem } from '../moving/web/problem.ts';
@@ -56,7 +56,7 @@ export class Updates {
 
   async lookNow(): Promise<UpdatesAnswer> {
     const { project, isOn } = this.#options;
-    if (!project) throw new AppError('conflict', phrase('This copy of ShareTable doesn\'t say where the project lies.'));
+    if (!project) throw new AppError('conflict', phrase('This copy of Toastable doesn\'t say where the project lies.'));
     if (!isOn()) throw new AppError('conflict', phrase('Looking for newer versions is switched off.'));
     await this.#look(project);
     return this.answer;

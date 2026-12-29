@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { BackupsAnswer } from '@sharetable/shared';
+import type { BackupsAnswer } from '@toastable/shared';
 import { BACKUP_THREAD } from '../../src/app/program.ts';
 import { runRound } from '../../src/backup/run.ts';
 import { PASSWORD } from '../accounts/world.ts';
@@ -128,7 +128,7 @@ describe('which folders may be chosen', () => {
     symlinkSync(s.folder, toTarget, 'junction');
     await s.round();
     expect((await s.one()).problem?.reason).toBe('insideData');
-    expect(readdirSync(s.folder).filter((name) => name.startsWith('sharetable-'))).toEqual([]);
+    expect(readdirSync(s.folder).filter((name) => name.startsWith('toastable-'))).toEqual([]);
   });
 });
 
@@ -268,7 +268,7 @@ it('nobody can be told of it twice at once, files are not cleaned up meanwhile, 
   await s.running.stop();
   expect(performance.now() - began).toBeLessThan(8000);
   expect(existsSync(join(s.folder, 'backups/work'))).toBe(false);
-  const names = Object.keys(contentOf(s.target)).filter((name) => /^sharetable-[^/]+\/copies\//.test(name));
+  const names = Object.keys(contentOf(s.target)).filter((name) => /^toastable-[^/]+\/copies\//.test(name));
   expect(names.filter((name) => !name.includes('.part'))).toEqual([]);
 });
 it('a cleanup that is going on is waited for', async () => {

@@ -1,5 +1,5 @@
-import { COMPUTED_TYPES } from '@sharetable/shared';
-import type { Cause, CellChange, EventKind, Field, Id, RecordEvent, StoredCell, StoredRecord, TriggerType } from '@sharetable/shared';
+import { isWorkedOut } from '@toastable/shared';
+import type { Cause, CellChange, EventKind, Field, Id, RecordEvent, StoredCell, StoredRecord, TriggerType } from '@toastable/shared';
 import { behaviourOf, cellOf, itemsOf } from '../cells/context.ts';
 import { cellText } from '../cells/text.ts';
 import { primaryOf } from '../memory/names.ts';
@@ -43,7 +43,7 @@ function changeOf(field: Field, from: StoredCell, to: StoredCell): CellChange {
     const [before, after] = [new Set((from ?? []) as Id<'record'>[]), new Set((to ?? []) as Id<'record'>[])];
     return { added: [...after].filter((id) => !before.has(id)), removed: [...before].filter((id) => !after.has(id)) };
   }
-  return COMPUTED_TYPES.has(field.type) && JSON.stringify([from, to]).length > MAX_COMPUTED ? { tooLong: true } : { from, to };
+  return isWorkedOut(field) && JSON.stringify([from, to]).length > MAX_COMPUTED ? { tooLong: true } : { from, to };
 }
 /** Also created, modified and number, which are not among the stored cells. */
 function allCells(stage: Stage, record: StoredRecord): RecordEvent['after'] {

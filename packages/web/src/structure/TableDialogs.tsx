@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { NAMING_TYPES, t } from '@sharetable/shared';
-import type { BaseDescription, Id, TableDescription } from '@sharetable/shared';
+import { NAMING_TYPES, t } from '@toastable/shared';
+import type { BaseDescription, Id, TableDescription } from '@toastable/shared';
 import { FormError } from '../parts/FormError.tsx';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';

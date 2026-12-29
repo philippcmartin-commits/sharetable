@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { BodyInput, FieldDefault, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { BodyInput, FieldDefault, Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { createRecords } from '../../src/data/records/write.ts';
 import { is } from '../access/world.ts';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { list, source, studio, when } from '../pages/studio.ts';
 import { ask, house, when as whenIn } from '../forms/house.ts';
 

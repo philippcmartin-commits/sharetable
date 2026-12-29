@@ -8,9 +8,9 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// `ShareTable.exe`: opens the app without a black window. And the two things that Node can't do by itself: asking for an administrator, and making a link for the menu.
-///   (nothing) | sharetable:...                       opens the app
-///   remove                                           opens the app where it asks whether to remove ShareTable. For Windows' list of programs
+/// `Toastable.exe`: opens the app without a black window. And the two things that Node can't do by itself: asking for an administrator, and making a link for the menu.
+///   (nothing) | toastable:...                       opens the app
+///   remove                                           opens the app where it asks whether to remove Toastable. For Windows' list of programs
 ///   firewall-open | firewall-close PORT [--show]     a rule for one port. --show only says what would run
 ///   link FILE.lnk                                    a link to this program
 ///   desktop                                          says where the desktop of this account is
@@ -27,17 +27,17 @@ static class Launcher {
       if (first == "firewall-open" || first == "firewall-close") return Firewall(first == "firewall-open", given);
       if (first == "link" && given.Length == 2) { MenuLink.Make(given[1], Application); return 0; }
       if (first == "desktop" && given.Length == 1) { SayDesktop(); return 0; }
-      if (given.Length > 1 || (first != "" && first != "remove" && !first.StartsWith("sharetable:", StringComparison.OrdinalIgnoreCase))) return 1;
+      if (given.Length > 1 || (first != "" && first != "remove" && !first.StartsWith("toastable:", StringComparison.OrdinalIgnoreCase))) return 1;
       return Open(first);
     } catch (Exception error) {
-      if (first == "" || first == "remove" || first.StartsWith("sharetable:", StringComparison.OrdinalIgnoreCase)) Said.Aloud(Said.NotStarted, error.Message, IsQuiet);
+      if (first == "" || first == "remove" || first.StartsWith("toastable:", StringComparison.OrdinalIgnoreCase)) Said.Aloud(Said.NotStarted, error.Message, IsQuiet);
       else Console.Error.WriteLine(error.Message);
       return 1;
     }
   }
   static string Application { get { return System.Reflection.Assembly.GetExecutingAssembly().Location; } }
   /// <summary>Tests set this, so that no message waits on a screen where nobody is.</summary>
-  static bool IsQuiet { get { return Environment.GetEnvironmentVariable("SHARETABLE_NO_PAUSE") == "1"; } }
+  static bool IsQuiet { get { return Environment.GetEnvironmentVariable("TOASTABLE_NO_PAUSE") == "1"; } }
 
   static int Open(string told) {
     string here = Path.GetDirectoryName(Application);
@@ -68,8 +68,8 @@ static class Launcher {
     if ((given.Length != 2 && !show) || !Regex.IsMatch(given[1], @"^[1-9][0-9]{3,4}\z") || !int.TryParse(given[1], NumberStyles.None, CultureInfo.InvariantCulture, out port) || port < 1024 || port > 65535) return 1;
     string number = port.ToString(CultureInfo.InvariantCulture);
     string rule = open
-      ? "advfirewall firewall add rule name=ShareTable-" + number + " dir=in action=allow protocol=TCP localport=" + number + " profile=private"
-      : "advfirewall firewall delete rule name=ShareTable-" + number;
+      ? "advfirewall firewall add rule name=Toastable-" + number + " dir=in action=allow protocol=TCP localport=" + number + " profile=private"
+      : "advfirewall firewall delete rule name=Toastable-" + number;
     var info = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "netsh.exe"), rule) { Verb = "runas", UseShellExecute = true, WindowStyle = ProcessWindowStyle.Hidden, WorkingDirectory = Environment.SystemDirectory };
     if (show) { Console.Out.WriteLine(info.Verb + " " + info.FileName + " " + info.Arguments); return 0; }
     try {
@@ -100,7 +100,7 @@ static class MenuLink {
     var link = (IShellLinkW)new ShellLink();
     link.SetPath(program);
     link.SetWorkingDirectory(Path.GetDirectoryName(program));
-    link.SetDescription("ShareTable");
+    link.SetDescription("Toastable");
     Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file)));
     ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Save(Path.GetFullPath(file), true);
   }

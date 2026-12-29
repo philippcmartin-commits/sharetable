@@ -1,4 +1,4 @@
-import type { AutomationAlert, Id } from '@sharetable/shared';
+import type { AutomationAlert, Id } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import { prepared } from '../memory/statements.ts';
 import type { RecordStore } from '../records/store.ts';

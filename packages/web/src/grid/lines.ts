@@ -1,4 +1,4 @@
-import type { ListGroup } from '@sharetable/shared';
+import type { ListGroup } from '@toastable/shared';
 
 /** What stands below each other in the grid. `place` counts the records of the list from 0, also those in closed groups. */
 /** `row`: the number that screen readers get, with heads of groups counted. 1 is the row with the names of the fields. */

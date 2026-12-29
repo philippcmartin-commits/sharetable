@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { tableNameFromFile, uniqueColumnNames } from '@sharetable/shared';
-import type { FieldDescription, FieldType, Id } from '@sharetable/shared';
+import { tableNameFromFile, uniqueColumnNames } from '@toastable/shared';
+import type { FieldDescription, FieldType, Id } from '@toastable/shared';
 import {
   defaultMapping, defaultNewColumns, fieldsOfRow, fixNamingType, mappingProblem, newTableFields,
   newTableProblem, offeredFields, openNumberProblem, pickColumns, prepareRows, readingsOf, suggestImportType,

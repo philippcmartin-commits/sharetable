@@ -1,4 +1,4 @@
-import type { ChosenTable, Id, TokenReach } from '@sharetable/shared';
+import type { ChosenTable, Id, TokenReach } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { CHOSEN_TABLES, chosenTables } from './chosenTables.ts';
 import type { StoredChoice } from './chosenTables.ts';

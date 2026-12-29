@@ -79,7 +79,7 @@ describe('a test mail', () => {
     expect(await o.must(o.ada, 'POST', '/mail-server/test')).toEqual({ sent: false, problem: 'signInRefused', code: 535 });
     await o.turnOn();
     expect(await o.must(o.ada, 'POST', '/mail-server/test')).toEqual({ sent: true, problem: null, code: null });
-    expect(o.fake.taken).toMatchObject([{ to: 'ada@example.com', subject: 'Test from ShareTable' }]);
+    expect(o.fake.taken).toMatchObject([{ to: 'ada@example.com', subject: 'Test from Toastable' }]);
   });
   it('only one at a time', async () => {
     const o = await office({ fake: { answers: { MAIL: null } }, start: { smtp: { replyMs: 200 } } });

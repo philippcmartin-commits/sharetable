@@ -1,5 +1,5 @@
-import { AppError, newId, nextOptionColor, phrase } from '@sharetable/shared';
-import type { Field } from '@sharetable/shared';
+import { AppError, newId, nextOptionColor, phrase } from '@toastable/shared';
+import type { Field } from '@toastable/shared';
 import type { Stage } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';
 import { needMayAddOptions } from '../syncs/limits.ts';

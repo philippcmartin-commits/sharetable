@@ -1,5 +1,5 @@
-import { spoken, t, tCount } from '@sharetable/shared';
-import type { ColumnChange } from '@sharetable/shared';
+import { spoken, t, tCount } from '@toastable/shared';
+import type { ColumnChange } from '@toastable/shared';
 
 /** What is different in a column of the file once it is in the table. */
 export interface Changed extends ColumnChange { column: number }

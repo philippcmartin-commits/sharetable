@@ -1,12 +1,12 @@
-import { fieldsInFilter, sourcesIn } from '@sharetable/shared';
-import type { Id, PageConfig } from '@sharetable/shared';
+import { fieldsInFilter, fieldsInShowing, sourcesIn } from '@toastable/shared';
+import type { Id, PageConfig } from '@toastable/shared';
 import type { BaseSchema } from '../memory/schema.ts';
 import { drawnOn } from './fingerprint.ts';
 
 interface Place {
   item: number | null; tableId: Id<'table'>;
   /** Fields whose values somebody can read there: those that are shown, and those that a number or a chart is made of. */ fieldIds: Id<'field'>[];
-  /** The page only sorts or filters by them. */ usedIds: Id<'field'>[]; /** Those of them, and of the others, that decide about the order. */ sortIds: Id<'field'>[];
+  /** The page only sorts, filters or hides fields by them. */ usedIds: Id<'field'>[]; /** Those of them, and of the others, that decide about the order. */ sortIds: Id<'field'>[];
 }
 /** Per place of a page. */
 export function readIn(page: PageConfig): Place[] {
@@ -15,7 +15,7 @@ export function readIn(page: PageConfig): Place[] {
     const measured = one?.kind === 'number' ? [one.measure.fieldId] : one?.kind === 'chart' ? [one.measure.fieldId, one.groupBy, one.splitBy] : [];
     const fieldIds = new Set([...fields.filter(({ shown }) => shown).map(({ fieldId }) => fieldId), ...measured.filter((id) => id !== null)]);
     const sortIds = sort.map(({ fieldId }) => fieldId);
-    const used = new Set([...sortIds, ...(filter ? fieldsInFilter(filter) : [])]);
+    const used = new Set([...sortIds, ...(filter ? fieldsInFilter(filter) : []), ...fieldsInShowing(fields)]);
     return { item, tableId, fieldIds: [...fieldIds], usedIds: [...used].filter((id) => !fieldIds.has(id)), sortIds };
   });
 }

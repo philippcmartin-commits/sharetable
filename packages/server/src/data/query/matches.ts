@@ -1,4 +1,4 @@
-import type { FilterGroup, Id } from '@sharetable/shared';
+import type { FilterGroup, Id } from '@toastable/shared';
 import { compileFilter } from '../filter/compile.ts';
 import { prepared } from '../memory/statements.ts';
 import type { RecordStore } from '../records/store.ts';

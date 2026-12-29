@@ -1,5 +1,5 @@
-import { automationDraftSchema, newId, readDraft, spoken } from '@sharetable/shared';
-import type { AutomationDraft, LeftOut } from '@sharetable/shared';
+import { automationDraftSchema, newId, readDraft, spoken } from '@toastable/shared';
+import type { AutomationDraft, LeftOut } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { MISSING } from '../../../../script-runner/src/index.ts';
 import { Leftovers } from '../../../src/data/moving/parcel/left.ts';

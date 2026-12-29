@@ -1,4 +1,4 @@
-import { addToDay, dayOf, startOfDay } from '@sharetable/shared';
+import { addToDay, dayOf, startOfDay } from '@toastable/shared';
 
 export type Interval = 'day' | 'week' | 'month' | 'quarter' | 'year';
 

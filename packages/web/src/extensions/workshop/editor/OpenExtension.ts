@@ -1,4 +1,4 @@
-import type { ExtensionDraft, ExtensionFiles } from '@sharetable/shared';
+import type { ExtensionDraft, ExtensionFiles } from '@toastable/shared';
 import { call } from '../../../api/call.ts';
 import { OpenDraft } from '../../../drafts/OpenDraft.ts';
 import type { DraftState } from '../../../drafts/OpenDraft.ts';

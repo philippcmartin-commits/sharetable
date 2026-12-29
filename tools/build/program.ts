@@ -51,7 +51,7 @@ export async function buildProgram(folder: string, systems: readonly System[], v
   // The program looks for newer versions there, once the project has a place and somebody has switched that on.
   // Error reports go to the address in `bugs`. Without it nobody is offered to send one.
   const { repository, bugs } = JSON.parse(readProject('package.json')) as { repository?: unknown; bugs?: unknown };
-  writeFileSync(join(folder, 'package.json'), `${JSON.stringify({ name: 'sharetable', version, private: true, type: 'module', engines: { node: '>=26' }, ...(repository === undefined ? {} : { repository }), ...(bugs === undefined ? {} : { bugs }) }, null, 2)}\n`);
+  writeFileSync(join(folder, 'package.json'), `${JSON.stringify({ name: 'toastable', version, private: true, type: 'module', engines: { node: '>=26' }, ...(repository === undefined ? {} : { repository }), ...(bugs === undefined ? {} : { bugs }) }, null, 2)}\n`);
   for (const file of ['CHANGELOG.md', 'LICENSE']) cpSync(join(root, file), join(folder, file));
   cpSync(join(root, 'docs/changes'), join(folder, 'changes'), { recursive: true });
   writeFileSync(join(folder, 'LICENCES.txt'), licenceTexts());

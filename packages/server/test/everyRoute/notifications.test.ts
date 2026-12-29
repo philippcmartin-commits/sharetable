@@ -1,4 +1,4 @@
-import type { NotificationRouteName } from '@sharetable/shared';
+import type { NotificationRouteName } from '@toastable/shared';
 import { everyRoute, inBase, inTable, installation, own } from './matrix.ts';
 import type { Case } from './matrix.ts';
 

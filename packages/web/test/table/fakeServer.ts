@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import type { ApiRecord } from '@sharetable/shared';
+import type { ApiRecord } from '@toastable/shared';
 
 /** A server with one table, in memory. Sorted by the field "fldSort", in batches as the real one, and with the same errors. */
 export class FakeServer {

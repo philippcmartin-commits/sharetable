@@ -1,4 +1,4 @@
-import { list, t, tCount } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
 import { signedInAs } from '../state/session.ts';
 
 const NAMED = 3;

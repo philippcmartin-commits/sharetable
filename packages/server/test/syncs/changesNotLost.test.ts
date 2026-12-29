@@ -1,5 +1,5 @@
-import type { Id } from '@sharetable/shared';
-import { newId } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
+import { newId } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { removeOldEvents } from '../../src/data/records/oldEvents.ts';
 import { readSync } from '../../src/data/syncs/rows.ts';

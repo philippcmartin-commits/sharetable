@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scrypt } from 'node:crypto';
-import { backupKeySchema } from '@sharetable/shared';
+import { backupKeySchema } from '@toastable/shared';
 
 /** OWASP's first choice for scrypt: 128 MB for each try, about a third of a second. It runs in a thread of its own. */
 const COST = { N: 2 ** 17, r: 8, p: 1 };
@@ -14,7 +14,7 @@ export class DamagedKeyFile extends Error { constructor() { super('The file with
 const derive = (password: string, salt: Buffer, { N, r, p }: typeof COST): Promise<Buffer> => new Promise((resolve, reject) => {
   scrypt(Buffer.from(password.normalize('NFKC'), 'utf8'), salt, KEY, { N, r, p, maxmem: 256 * N * r }, (error, key) => { if (error) reject(error); else resolve(key); });
 });
-/** Everything but the password, so nobody can put a weaker cost or another set into the file. */
+/** Everything but the password, so nobody can put a weaker cost or another set into the file. The name in it is that of the program before 0.6.0: with another one, no older key file would open. */
 const about = (set: string, { N, r, p }: typeof COST): Buffer => Buffer.from(JSON.stringify(['ShareTable backup key', 1, set, N, r, p]));
 const sumOf = (parts: readonly unknown[]): string => createHash('sha256').update(JSON.stringify(parts)).digest('hex');
 

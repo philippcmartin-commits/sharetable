@@ -1,15 +1,21 @@
-import { AppError, isId } from '@sharetable/shared';
-import type { AccessService, CreatedTable, Id, StructureRouteName } from '@sharetable/shared';
+import { AppError, isId, LOOK_PICTURE_LIMITS } from '@toastable/shared';
+import type { AccessService, CreatedTable, Id, StructureRouteName } from '@toastable/shared';
 import { readDependencies } from '../data/dependencies/read.ts';
+import type { FileContext } from '../data/attachments/upload.ts';
+import { readPicture } from '../data/looks/read.ts';
+import { uploadPicture } from '../data/looks/upload.ts';
 import { onceAlongside } from '../data/records/idempotency.ts';
 import * as structure from '../data/structure/index.ts';
 import type { Builder, StructureContext } from '../data/structure/index.ts';
+import { FileAnswer } from '../http/answers.ts';
 import type { HandlerInput, Handlers } from '../http/server.ts';
+import { sentFile } from './attachments.ts';
 import { gateFor, pathId } from './content.ts';
 import type { ContentContext } from './content.ts';
 
 export interface StructureParts extends ContentContext, StructureContext {
   access: Pick<AccessService, 'can' | 'canInTrash'>;
+  /** For pictures of a look. */ uploads: Omit<FileContext, 'store'>;
   /** Tells open screens that the list of automations is another one. */ automationsChanged?(baseId: Id<'base'>): void;
 }
 
@@ -36,6 +42,8 @@ export function structureHandlers(context: StructureParts): Pick<Handlers, Exclu
     createBase: (input) => structure.createBase(context, builder(input), pathId(input, 'workspaceId'), input.body),
     readBase: (input) => structure.readBase(context, builder(input), pathId(input, 'baseId')),
     updateBase(input) { structure.updateBase(context, builder(input), pathId(input, 'baseId'), input.body); },
+    uploadPicture: (input) => uploadPicture({ ...context, ...context.uploads }, () => builder(input), { baseId: pathId(input, 'baseId'), place: input.query.place }, () => sentFile(input, LOOK_PICTURE_LIMITS.bytes)),
+    readPicture: async (input) => new FileAnswer(await readPicture({ db: context.db, files: context.uploads.files }, builder(input), pathId(input, 'baseId'), pathId(input, 'pictureId'))),
     removeBase(input) { structure.removeBase(context, builder(input), pathId(input, 'baseId')); },
 
     createTable(input) {

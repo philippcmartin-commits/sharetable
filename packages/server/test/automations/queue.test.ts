@@ -1,5 +1,5 @@
-import { DEFAULT_RUN_SETTINGS, newId } from '@sharetable/shared';
-import type { Cause, Id } from '@sharetable/shared';
+import { DEFAULT_RUN_SETTINGS, newId } from '@toastable/shared';
+import type { Cause, Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { enqueue } from '../../src/data/automations/queue.ts';
 import type { NewRun } from '../../src/data/automations/queue.ts';

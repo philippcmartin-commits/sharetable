@@ -1,10 +1,14 @@
-import type { Id, PageSource } from '@sharetable/shared';
+import type { Id, PageSource } from '@toastable/shared';
 
 type Listed = PageSource['fields'][number];
 type FieldId = Id<'field'>;
 /** What is hidden can't be changed either. Whether it stays in the list because something uses it is decided by `../draft/used.ts`. */
 export function withShown(fields: readonly Listed[], ids: readonly FieldId[], shown: boolean): Listed[] {
-  const known = fields.map((field) => (ids.includes(field.fieldId) && field.shown !== shown ? { ...field, shown, ...(shown ? {} : { editable: false, linkChoices: null }) } : field));
+  const known = fields.map((field) => {
+    if (!ids.includes(field.fieldId) || field.shown === shown) return field;
+    const { showIf: _showIf, ...rest } = field;
+    return shown ? { ...field, shown } : { ...rest, shown, editable: false, linkChoices: null };
+  });
   const added = shown ? ids.filter((id) => !fields.some(({ fieldId }) => fieldId === id)).map((fieldId) => ({ fieldId, editable: false, shown, linkChoices: null })) : [];
   // What is shown from now on comes last, where it can be seen that it has come.
   const isNew = (field: Listed): boolean => shown && ids.includes(field.fieldId) && !fields.includes(field);

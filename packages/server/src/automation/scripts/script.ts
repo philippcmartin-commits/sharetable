@@ -1,5 +1,5 @@
-import { SCRIPT_EXIT_MEMORY, SCRIPT_MOST, readMessage } from '@sharetable/shared';
-import type { RunnerMessage, ScriptError, ScriptStart, ScriptLimits, Step } from '@sharetable/shared';
+import { SCRIPT_EXIT_MEMORY, SCRIPT_MOST, readMessage } from '@toastable/shared';
+import type { RunnerMessage, ScriptError, ScriptStart, ScriptLimits, Step } from '@toastable/shared';
 import { Halt } from '../running/failures.ts';
 import type { ScriptResult } from '../running/scripts.ts';
 import { carryOutCall } from './calls.ts';

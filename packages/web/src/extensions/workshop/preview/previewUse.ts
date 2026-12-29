@@ -1,4 +1,4 @@
-import type { BaseDescription, ExtensionManifest, ExtensionUse, Id } from '@sharetable/shared';
+import type { BaseDescription, ExtensionManifest, ExtensionUse, Id } from '@toastable/shared';
 import { isWritable } from '../../../fields/fieldTypes.ts';
 import { sourceFor, suggestUse, withVersion } from '../../choosing/chosen.ts';
 import type { Source, TableNeed } from '../../choosing/chosen.ts';

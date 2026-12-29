@@ -1,4 +1,4 @@
-import { isShallow } from '@sharetable/shared';
+import { isShallow } from '@toastable/shared';
 
 /** JSON-RPC 2.0 as MCP uses it: what may be in a body, and how answers look. Nothing in here knows a tool. */
 export const RPC = { parseError: -32700, invalidRequest: -32600, unknownMethod: -32601, invalidParams: -32602, internal: -32603 } as const;

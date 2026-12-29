@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { t } from '@sharetable/shared';
-import type { WorkspaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { WorkspaceSummary } from '@toastable/shared';
 import { Empty, Failed, Loading } from '../../parts/Loading.tsx';
 import type { Place } from '../../state/place.ts';
 import { loadWorkspaces, useWorkspaces } from '../../state/places.ts';

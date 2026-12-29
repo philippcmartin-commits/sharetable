@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, SharedField, SharedTable, ViewLinkPreview } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, SharedField, SharedTable, ViewLinkPreview } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { PageRequest } from '../pages/building.ts';
 import { schemaOf } from '../pages/building.ts';
@@ -7,21 +7,23 @@ import { readPage } from '../pages/describe.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import { isReadable, sourcesOf } from '../structure/reach.ts';
 import { versionsOf } from './links.ts';
-import type { SharablePage } from './links.ts';
+import type { SharablePage, Trial } from './links.ts';
 import { requestOf } from './open.ts';
 import { namedBy, readIn, tablesOf, workedOutFrom } from './readable.ts';
 import type { LinkContext } from './open.ts';
 import { hasRulesForSome } from './rows.ts';
-import type { StoredViewLink } from './rows.ts';
 
 /** Through the trial itself, so that nothing is said here that the link then does otherwise. */
-export function describeTrial(context: LinkContext, { request, pages, link }: { request: PageRequest; pages: readonly SharablePage[]; link: StoredViewLink }): Omit<ViewLinkPreview, 'secret'> {
+export function describeTrial(context: LinkContext, { request, pages, link }: Trial): Omit<ViewLinkPreview, 'secret'> {
   const pageIds = pages.map(({ page }) => page.id);
   const stranger = requestOf(context, { kind: 'viewLink', viewLinkId: link.id, interfaceId: link.interfaceId, pageIds, from: '' }, request.baseId);
-  return { ...describeShared(stranger, request, link.interfaceId, pages), versions: versionsOf(request, pages) };
+  return { ...describeShared(stranger, request, link.interfaceId, pages), versions: versionsOf(request, pages, link.mayChange) };
 }
 
-interface Shown { pages: Set<string>; fields: Map<Id<'field'>, SharedField>; used: Set<Id<'field'>>; names: Set<Id<'table'>>; workedOut: Set<Id<'table'>>; /** Asked for rules, the same as when the link is made. */ behind: Set<Id<'table'>> }
+interface Shown {
+  pages: Set<string>; fields: Map<Id<'field'>, SharedField>; used: Set<Id<'field'>>; names: Set<Id<'table'>>; workedOut: Set<Id<'table'>>;
+  /** Asked for rules, the same as when the link is made. */ behind: Set<Id<'table'>>; /** What can be written into. */ written: Set<string>; create: boolean; delete: boolean;
+}
 
 /**
  * In words what everybody with the link can read. `stranger` looks through the link, `person` is whoever is about to make it: a field or a table that
@@ -36,10 +38,14 @@ function describeShared(stranger: PageRequest, person: PageRequest, interfaceId:
     if (extension) extensions.push({ page: name, name: extension.name });
     for (const place of readIn(config)) {
       const { item, tableId, fieldIds, usedIds } = place;
-      const shown = tables.get(tableId) ?? { pages: new Set(), fields: new Map(), used: new Set(), names: new Set(), workedOut: new Set(), behind: new Set() };
+      const shown = tables.get(tableId) ?? { pages: new Set(), fields: new Map(), used: new Set(), names: new Set(), workedOut: new Set(), behind: new Set(), written: new Set(), create: false, delete: false };
       tables.set(tableId, shown);
       shown.pages.add(name);
-      const seen = new Set(parts.find((part) => part.item === item)?.table.fields.map(({ id }) => id));
+      const table = parts.find((part) => part.item === item)?.table;
+      const seen = new Set(table?.fields.map(({ id }) => id));
+      for (const field of table?.fields ?? []) if (field.access === 'editable') shown.written.add(nameOfField(person.gate, schema, field.id));
+      shown.create ||= table?.permissions.includes('record.create') === true;
+      shown.delete ||= table?.permissions.includes('record.delete') === true;
       // A rule for everyone can hide a field that the page shows, or that a number is made of.
       for (const id of fieldIds) if (seen.has(id)) addField(shown, schema, person, seen, id);
       for (const id of usedIds) shown.used.add(id);
@@ -48,8 +54,8 @@ function describeShared(stranger: PageRequest, person: PageRequest, interfaceId:
   }
   const nameOf = (id: Id<'table'>): string => (person.gate.table(id).permissions.has('record.read') ? schema.tables.get(id)?.name : undefined) ?? t('a table you cannot open');
   const fieldName = (id: Id<'field'>): string => nameOfField(person.gate, schema, id);
-  return { extensions, tables: [...tables].map(([id, { pages, fields, used, names, workedOut, behind }]): SharedTable => ({
-    name: nameOf(id), pages: [...pages], fields: [...fields.values()], names: [...names].map(nameOf), workedOutFrom: [...workedOut].map(nameOf),
+  return { extensions, tables: [...tables].map(([id, { pages, fields, used, names, workedOut, behind, written, ...may }]): SharedTable => ({
+    name: nameOf(id), changes: { fields: [...written], create: may.create, delete: may.delete }, pages: [...pages], fields: [...fields.values()], names: [...names].map(nameOf), workedOutFrom: [...workedOut].map(nameOf),
     hasOtherRules: hasRulesForSome(person.store.db, [...behind]), used: [...new Set([...used].filter((one) => !fields.has(one) && schema.fields.has(one)).map(fieldName))],
   })) };
 }

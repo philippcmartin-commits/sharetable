@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Id, RunView } from '@sharetable/shared';
+import type { Id, RunView } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { isPassing } from '../../api/patiently.ts';
 import { useLoad } from '../../parts/useLoad.ts';

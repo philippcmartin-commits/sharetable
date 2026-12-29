@@ -26,7 +26,7 @@ Copies of the whole installation while people work, and bringing one back (decis
 A folder that somebody chose
 
 ```
-sharetable-<installation>/
+toastable-<installation>/
   READ ME.txt
   lock
   copies/<time>-<random>/   list, database, key (only with a password)

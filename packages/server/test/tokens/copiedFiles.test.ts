@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { TokenRight } from '@sharetable/shared';
+import type { TokenRight } from '@toastable/shared';
 import { must } from '../pentest/studio.ts';
 import { twoTables } from './two.ts';
 

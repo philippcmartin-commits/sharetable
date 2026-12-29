@@ -1,4 +1,4 @@
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 
 const STAYS = t('What you entered stays here.');

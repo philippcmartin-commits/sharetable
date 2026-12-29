@@ -7,7 +7,7 @@ import { cleanFilename, detectType } from '../../src/data/files/detect.ts';
 import { FileFolder } from '../../src/data/files/folder.ts';
 import { csvLine } from '../../src/data/files/csv.ts';
 
-const root = mkdtempSync(join(tmpdir(), 'sharetable-files-'));
+const root = mkdtempSync(join(tmpdir(), 'toastable-files-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 const bytes = (value: string): Uint8Array => Uint8Array.from(value, (char) => char.charCodeAt(0));
 const files = (): string[] => readdirSync(root, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => entry.name);

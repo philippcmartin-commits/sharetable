@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ROUTES } from '@sharetable/shared';
-import type { BodyInput, Id } from '@sharetable/shared';
+import { ROUTES } from '@toastable/shared';
+import type { BodyInput, Id } from '@toastable/shared';
 import * as structure from '../../src/data/structure/index.ts';
 import { code, office } from './office.ts';
 import { input, view } from './workshop.ts';

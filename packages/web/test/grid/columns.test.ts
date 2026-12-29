@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FieldDescription, Id } from '@sharetable/shared';
+import type { FieldDescription, Id } from '@toastable/shared';
 import { changedFields, columnsBetween, columnsOf, movedFields } from '../../src/grid/columns.ts';
 
 const table = { primaryFieldId: 'fldName' as Id<'field'>, fields: ['fldA', 'fldName', 'fldB', 'fldNew'].map((id) => ({ id, type: 'text' }) as FieldDescription) };

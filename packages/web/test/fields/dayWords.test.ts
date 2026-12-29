@@ -1,9 +1,10 @@
-import { ENGLISH, cellText, speakAs } from '@sharetable/shared';
-import type { CellContext, Field, Language } from '@sharetable/shared';
-import de from '@sharetable/words/web/de';
-import fr from '@sharetable/words/web/fr';
+import { ENGLISH, cellText, speakAs } from '@toastable/shared';
+import type { CellContext, Field, Language } from '@toastable/shared';
+import de from '@toastable/words/web/de';
+import fr from '@toastable/words/web/fr';
 import { afterEach, describe, expect, it } from 'vitest';
-import { exampleOf, readDate } from '../../src/fields/editors/DateEditor.tsx';
+import { exampleOf } from '../../src/fields/editors/DateEditor.tsx';
+import { readDate } from '../../src/fields/readDate.ts';
 import { textOf } from '../../src/fields/format.ts';
 import { parseDay } from '../../src/fields/parse.ts';
 

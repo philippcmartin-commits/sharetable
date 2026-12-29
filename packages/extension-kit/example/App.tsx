@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, may, useRecords, useSettings } from '@sharetable/extension';
+import { Button, may, useRecords, useSettings } from '@toastable/extension';
 import { NewTask } from './NewTask';
 import { Task } from './Task';
 

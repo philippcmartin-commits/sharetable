@@ -5,7 +5,7 @@ import type { System } from '../../src/systems/system.ts';
 import { madeUpSystem } from '../world.ts';
 import { Visitor, freshSetting, madeUpComputer } from './world.ts';
 
-/** A ShareTable with an admin, and the app on the same computer. `chosen`: the boxes of the setup. */
+/** A Toastable with an admin, and the app on the same computer. `chosen`: the boxes of the setup. */
 export async function withApp({ kind = 'windows', answers = {}, chosen = { autostart: 'yes', desktop: 'yes' } }: { kind?: System['kind']; answers?: Parameters<typeof madeUpComputer>[0]; chosen?: Record<string, string> } = {}) {
   const computer = madeUpComputer(answers);
   const world = freshSetting({ behaviour: 'quiet', computer });

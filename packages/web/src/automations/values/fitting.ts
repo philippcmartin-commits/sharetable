@@ -1,4 +1,4 @@
-import type { FieldDescription, Id } from '@sharetable/shared';
+import type { FieldDescription, Id } from '@toastable/shared';
 import { itemOf, shapeOfField } from './shapes.ts';
 import type { Base, Shape } from './shapes.ts';
 

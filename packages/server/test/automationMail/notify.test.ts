@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { AutomationMessage, Expression, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AutomationMessage, Expression, Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { cell, join, noticeStep, say, studio } from './studio.ts';
 import type { Studio } from './studio.ts';

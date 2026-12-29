@@ -1,6 +1,6 @@
 import { afterEach } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { FieldAccess, FilterGroup, Id, LiveMessage } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FieldAccess, FilterGroup, Id, LiveMessage } from '@toastable/shared';
 import type { ContentSite, Member } from '../handlers/contentSite.ts';
 import { baseId } from '../records/fixture.ts';
 

@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { IconButton } from '../../parts/Button.tsx';
 import type { IconName } from '../../parts/Icon.tsx';
-import { ticked } from '@sharetable/shared';
+import { ticked } from '@toastable/shared';
 import { RichText } from '../../parts/RichText.tsx';
 import type { CellEditorProps } from '../types.ts';
 import { marked } from './marking.ts';

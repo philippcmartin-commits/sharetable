@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 import { join } from 'node:path';
-import { newId, PARCEL_LIMITS } from '@sharetable/shared';
-import type { ArrivalReport, Id, LeftOut } from '@sharetable/shared';
+import { newId, PARCEL_LIMITS } from '@toastable/shared';
+import type { ArrivalReport, Id, LeftOut } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { inLanguage } from '../../src/language/inLanguage.ts';
 import { office } from '../automationApi/office.ts';
@@ -20,7 +20,7 @@ const field = (name: string, type = 'text', options: unknown = {}, more: Loose =
 const table = (name: string, fields: { id: string }[], more: Loose = {}) => ({ id: newId('table'), name, primaryFieldId: fields[0]!.id, fields, views: [], records: 0, ...more });
 const record = (cells: Loose = {}, more: Loose = {}) => ({ id: newId('record'), createdAt: NOW, cells, ...more });
 const parcel = (tables: object[], more: Loose = {}) => ({
-  format: 'sharetable-parcel', version: 1, from: { program: 'By hand', id: null, readAt: NOW }, base: { name: 'Moved in', timeZone: 'UTC' }, people: [], tables, automations: [], interfaces: [], left: [], ...more,
+  format: 'toastable-parcel', version: 1, from: { program: 'By hand', id: null, readAt: NOW }, base: { name: 'Moved in', timeZone: 'UTC' }, people: [], tables, automations: [], interfaces: [], left: [], ...more,
 });
 interface Came { base: Id<'base'>; report: ArrivalReport; left: LeftOut[]; rows(sql: string): Loose[] }
 async function unpack(folder: string): Promise<{ why: string | null; came: Came }> {
@@ -168,7 +168,7 @@ describe('files', () => {
     const before = filesIn(join(s.folder, 'attachments')).length;
     const cell = (...some: object[]) => record({ [files.id]: some });
     const came = await comes(parcel([one]), { [one.id]: [
-      cell(right), cell({ ...right, path: '../../sharetable.db' }), cell({ ...right, sha256: '0'.repeat(64) }), cell({ ...right, size: 3 }), cell({ ...right, size: 1e12 - 1e12 + 9 }), cell({ ...right, path: 'b'.repeat(16) }), cell({ path: 1 }),
+      cell(right), cell({ ...right, path: '../../toastable.db' }), cell({ ...right, sha256: '0'.repeat(64) }), cell({ ...right, size: 3 }), cell({ ...right, size: 1e12 - 1e12 + 9 }), cell({ ...right, path: 'b'.repeat(16) }), cell({ path: 1 }),
       record({ [files.id]: ['attAAAAAAAAAAAAAA'] }),
     ] }, { [right.path]: content });
     const rows = came.rows('SELECT a.filename FROM attachments a JOIN fields f ON f.id = a.field_id JOIN tables t ON t.id = f.table_id WHERE t.base_id = ?');

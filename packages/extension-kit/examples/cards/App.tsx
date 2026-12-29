@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CellValue, Input, Select, may, openRecord, useField, useFields, useRecords, useSettings, useUpdate } from '@sharetable/extension';
-import type { Option, RecordItem } from '@sharetable/extension';
+import { CellValue, Input, Select, may, openRecord, useField, useFields, useRecords, useSettings, useUpdate } from '@toastable/extension';
+import type { Option, RecordItem } from '@toastable/extension';
 
 export default function App() {
   const { isNarrow } = useSettings<{ isNarrow: boolean }>();

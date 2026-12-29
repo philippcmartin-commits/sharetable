@@ -20,7 +20,7 @@ export const updateExtensionSchema = z.strictObject({ name: name.optional(), des
   .refine(({ files, ifRevision }) => files === undefined || ifRevision !== undefined, { error: phrase('Say which revision the files build on'), path: ['ifRevision'] });
 export const publishExtensionSchema = z.strictObject({ ifRevision: revisionSchema, /** What is new, for those who use it. */ note: z.string().max(2000).default('') });
 /** An extension as a file, for another workspace or another installation. */
-export const extensionFileSchema = z.strictObject({ format: z.literal('sharetable-extension'), version: z.literal(1), name, description: description.default(''), files: extensionFilesSchema });
+export const extensionFileSchema = z.strictObject({ format: z.enum(['toastable-extension', /** Until 0.6.0. */ 'sharetable-extension']), version: z.literal(1), name, description: description.default(''), files: extensionFilesSchema });
 export type SavedExtension = z.infer<typeof extensionFileSchema>;
 
 export const createExtensionPlaceSchema = z.strictObject({ name, use: extensionUseSchema });

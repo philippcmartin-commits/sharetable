@@ -8,6 +8,7 @@
   "This server takes too long to answer": "Ce serveur met trop de temps à répondre",
   "{name} copy": "{name} (copie)",
   "A sync keeps the original up to date. The duplicate is an ordinary table: no sync changes it, and everybody can change it as their rights allow": "Une synchronisation tient l’original à jour. La copie est une table ordinaire : aucune synchronisation ne la modifie, et chaque personne peut la modifier selon ses droits",
+  "This form is closed": "Ce formulaire est fermé",
   "Only people can do this": "Seules les personnes peuvent le faire",
   "Your role in this base does not allow you to export": "Votre rôle dans cette base ne vous permet pas d’exporter",
   "Only people have notifications": "Seules les personnes ont des notifications",

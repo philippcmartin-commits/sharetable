@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { Id, ReadUser, Step } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Id, ReadUser, Step } from '@toastable/shared';
 import { getsIn, tellMessage } from '../../data/notifications/messages.ts';
 import type { MessagePart } from '../../data/notifications/messageParts.ts';
 import { membersOf, namedPeople } from '../../data/notifications/people.ts';

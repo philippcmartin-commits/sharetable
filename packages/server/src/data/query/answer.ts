@@ -1,16 +1,22 @@
-import { AppError, ROUTES } from '@sharetable/shared';
-import type { ApiRecord, Field, Id, ReadCell, StoredCell, StoredRecord } from '@sharetable/shared';
+import { AppError, ROUTES } from '@toastable/shared';
+import type { ApiRecord, Field, Id, ReadCell, StoredCell, StoredRecord } from '@toastable/shared';
 import { readCell } from '../cells/read.ts';
 import { doorQuery } from '../gate.ts';
 import type { Gate } from '../gate.ts';
 import type { Eyes } from './eyes.ts';
 
 /** A record as this person gets it, with every asked field, empty ones as null. The caller has checked that the row is visible. */
-export const apiRecord = (eyes: Eyes, record: StoredRecord, columns: readonly Field[], names: boolean): ApiRecord => ({
-  id: record.id, number: record.number, revision: record.revision, createdAt: record.createdAt,
-  // fromEntries, because a field may be called "__proto__".
-  fields: Object.fromEntries(columns.map((field) => [names ? field.name : field.id, shown(eyes, record, field, eyes.see(record, field))])),
-});
+export function apiRecord(eyes: Eyes, record: StoredRecord, columns: readonly Field[], names: boolean): ApiRecord {
+  const buttons = eyes.addresses(record);
+  const hides = eyes.hides(record);
+  const withheld = eyes.withheld(record);
+  return {
+    id: record.id, number: record.number, revision: record.revision, createdAt: record.createdAt,
+    // fromEntries, because a field may be called "__proto__".
+    fields: Object.fromEntries(columns.filter(({ id }) => !withheld.includes(id)).map((field) => [names ? field.name : field.id, shown(eyes, record, field, eyes.see(record, field))])),
+    ...(buttons ? { buttons } : {}), ...(hides ? { hides } : {}),
+  };
+}
 
 /** One value, now or from the history. `cell` is already reduced to what the person sees. */
 export const shown = (eyes: Eyes, record: StoredRecord, field: Field, cell: StoredCell): ReadCell =>

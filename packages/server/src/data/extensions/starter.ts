@@ -1,5 +1,5 @@
-import { MANIFEST_FILE } from '@sharetable/shared';
-import type { ExtensionFiles } from '@sharetable/shared';
+import { MANIFEST_FILE } from '@toastable/shared';
+import type { ExtensionFiles } from '@toastable/shared';
 
 // no text
 const CODE = `export default function Extension() {

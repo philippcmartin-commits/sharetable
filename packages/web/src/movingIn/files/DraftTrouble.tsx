@@ -1,4 +1,4 @@
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import type { DraftState, ImportDraft } from './importDraft.ts';
 import styles from '../MovingIn.module.css';

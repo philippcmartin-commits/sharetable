@@ -1,5 +1,5 @@
-import { isGroup, locale, t, tCount } from '@sharetable/shared';
-import type { DraftStep, Expression, FieldDescription, Id, Operator } from '@sharetable/shared';
+import { isGroup, locale, t, tCount } from '@toastable/shared';
+import type { DraftStep, Expression, FieldDescription, Id, Operator } from '@toastable/shared';
 import { fieldIn, itemsOf, lookOf } from '../../fields/look.ts';
 import { operatorName, valueKind } from '../../filter/conditions.ts';
 import { standInFor } from '../conditions/standIn.ts';

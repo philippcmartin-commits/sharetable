@@ -16,7 +16,7 @@ function world(script: string) {
   const notes: string[] = [];
   const keeper = new TunnelKeeper(place, (text) => { notes.push(text); });
   atEnd(() => keeper.end());
-  const open = (id = ID): void => { place.openWay({ host: 'app.example.com', id, name: 'sharetable-x', program: process.execPath, port: 4343 }, 'settings'); };
+  const open = (id = ID): void => { place.openWay({ host: 'app.example.com', id, name: 'toastable-x', program: process.execPath, port: 4343 }, 'settings'); };
   return { place, keeper, notes, open, starts: () => readFileSync(join(place.folder, 'starts'), 'utf8').trim().split('\n') };
 }
 const until = (keeper: TunnelKeeper, state: TunnelKeeper['state']) => vi.waitFor(() => { keeper.look(DOOR); expect(keeper.state).toBe(state); }, { timeout: 8000, interval: 50 });
@@ -52,7 +52,7 @@ it('writes down what went wrong, but no page that somebody opened', async () => 
   await vi.waitFor(() => { keeper.look(DOOR); expect(notes).toHaveLength(1); }, { timeout: 5000, interval: 50 });
   expect(notes).toEqual(['Tunnel: x ERR Failed to dial']);
 });
-it.each([['closed', undefined], ['for another address', { ...DOOR, address: 'https://other.example.com' }], ['at another port', { ...DOOR, port: 4344 }]])('ends when the door of ShareTable is %s, and begins again with it', async (_, door) => {
+it.each([['closed', undefined], ['for another address', { ...DOOR, address: 'https://other.example.com' }], ['at another port', { ...DOOR, port: 4344 }]])('ends when the door of Toastable is %s, and begins again with it', async (_, door) => {
   const { keeper, open, starts } = world(`say('x INF Registered tunnel connection connIndex=0'); setInterval(() => {}, 1000);`);
   open();
   await until(keeper, 'connected');

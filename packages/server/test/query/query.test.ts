@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { readRecord } from '../../src/data/query/read.ts';
 import { c, options, p, refusal, t, tables, users, where } from '../records/fixture.ts';
 import { look, person, world } from './fixture.ts';

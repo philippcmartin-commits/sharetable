@@ -1,5 +1,5 @@
-import { AppError, INSTALLATION_PERMISSIONS } from '@sharetable/shared';
-import type { Id, InstallationPermission } from '@sharetable/shared';
+import { AppError, INSTALLATION_PERMISSIONS } from '@toastable/shared';
+import type { Id, InstallationPermission } from '@toastable/shared';
 import type { AccessStore } from '../data/access/store.ts';
 import { usersBehind } from './change.ts';
 import { createReader } from './reader.ts';

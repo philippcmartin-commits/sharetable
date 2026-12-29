@@ -1,5 +1,5 @@
-import { ENGLISH, phrase, spoken } from '@sharetable/shared';
-import type { Said } from '@sharetable/shared';
+import { ENGLISH, phrase, spoken } from '@toastable/shared';
+import type { Said } from '@toastable/shared';
 
 /** Something with a message that is not in a language yet, because it can also go into a report that somebody else reads. */
 export type Unsaid<T extends { message: string }> = Omit<T, 'message'> & { message: Said };

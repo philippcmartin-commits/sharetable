@@ -1,4 +1,4 @@
-import type { CoveredTable, Field, Id } from '@sharetable/shared';
+import type { CoveredTable, Field, Id } from '@toastable/shared';
 import type { AccessField } from '../data/access/rows.ts';
 import { rightsAt } from './decide.ts';
 import { linkedTables } from './links.ts';

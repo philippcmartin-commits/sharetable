@@ -1,4 +1,4 @@
-import { LIVE_LIMITS } from '@sharetable/shared';
+import { LIVE_LIMITS } from '@toastable/shared';
 
 /** Everything a test may want to be smaller or faster. */
 export interface LiveOptions {

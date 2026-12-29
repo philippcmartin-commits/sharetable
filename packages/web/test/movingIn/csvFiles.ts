@@ -1,4 +1,4 @@
-import type { CsvFile } from '@sharetable/shared';
+import type { CsvFile } from '@toastable/shared';
 
 type Column = CsvFile['columns'][number];
 /** A file as the server describes it: one text column for each name, changed by what a test needs. */

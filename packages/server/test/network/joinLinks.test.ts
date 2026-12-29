@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { readJoinLink } from '@sharetable/shared';
-import type { NetworkAnswer } from '@sharetable/shared';
+import { readJoinLink } from '@toastable/shared';
+import type { NetworkAnswer } from '@toastable/shared';
 import { joinLinkOf, mailedInviteLink } from '../../src/network/join.ts';
 
 const FINGERPRINT = '0123456789ABCDEF'.repeat(4).replace(/..(?!$)/g, '$&:');

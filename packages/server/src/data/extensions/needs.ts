@@ -1,5 +1,5 @@
-import { chosenFields, fitsSetting, phrase } from '@sharetable/shared';
-import type { ExtensionManifest, ExtensionUse, Field, Id, PageProblem, Said } from '@sharetable/shared';
+import { chosenFields, fitsSetting, phrase } from '@toastable/shared';
+import type { ExtensionManifest, ExtensionUse, Field, Id, PageProblem, Said } from '@toastable/shared';
 import type { Unsaid } from '../../language/said.ts';
 
 /** `problems`: without it the extension can't do its work. `hints`: it can, but it asks for more than it gets, or gets something it has no use for. */

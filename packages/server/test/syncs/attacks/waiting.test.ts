@@ -1,6 +1,6 @@
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { setTimeout } from 'node:timers/promises';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import type { LinkField } from '../../../src/data/memory/schema.ts';
 import type { Stage } from '../../../src/data/memory/stage.ts';

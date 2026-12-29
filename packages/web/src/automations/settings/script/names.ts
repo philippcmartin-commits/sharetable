@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { ScriptStep } from '../../draft/scripts.ts';
 
 export type Inputs = NonNullable<ScriptStep['inputs']>;

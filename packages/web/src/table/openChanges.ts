@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { Changes } from './Changes.ts';
 import { forgetUnsettled } from './unsettled.ts';
 

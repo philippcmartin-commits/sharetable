@@ -1,5 +1,5 @@
-import { cutShort, DEPENDENCY_LIMITS, numbersOf } from '@sharetable/shared';
-import type { AutomationDraft, AutomationRole, AutomationSpot, AutomationState, DependencyItem, DraftStep, DraftTrigger, Id, InVersions } from '@sharetable/shared';
+import { cutShort, DEPENDENCY_LIMITS, numbersOf } from '@toastable/shared';
+import type { AutomationDraft, AutomationRole, AutomationSpot, AutomationState, DependencyItem, DraftStep, DraftTrigger, Id, InVersions } from '@toastable/shared';
 import { namesOneOf } from '../automations/scripts.ts';
 import { prepared } from '../memory/statements.ts';
 import { Roles } from './roles.ts';

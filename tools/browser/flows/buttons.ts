@@ -3,7 +3,7 @@ import { panel, until } from '../stage.ts';
 import type { Flow } from '../stage.ts';
 
 export const buttons: Flow = {
-  name: 'a button gets its automation and works in the grid, with the keyboard, in the record and on a card', records: 5,
+  name: 'a button starts its automation or opens its address, in the grid, with the keyboard, in the record and on a card', records: 5,
   async run(stage) {
     const { site: { ada, baseId, tables: { clients } } } = stage;
     const { fields } = await ada.send<{ fields: { id: string; name: string }[] }>('GET', `/bases/${baseId}`)
@@ -53,6 +53,36 @@ export const buttons: Flow = {
     await ada.send('POST', `${api}/records/${recordId ?? ''}/clicks`, { fieldId });
     await inRow(3).click();
     await until(() => inRow(3).innerText(), (now) => now === 'Already running', 'It says that the click before still counts');
+
+    // The other kind: an address for each record, in a tab that has no hold of this one.
+    await page.getByRole('columnheader', { name: 'Move' }).click({ button: 'right' });
+    await page.getByRole('menuitem', { name: 'Insert to the right', exact: true }).click();
+    await dialog.getByLabel('Name', { exact: true }).fill('Map');
+    await dialog.getByRole('button', { name: /^Type/ }).or(dialog.getByRole('combobox')).first().click();
+    await page.keyboard.type('button');
+    await page.keyboard.press('Enter');
+    await dialog.getByLabel('Text on the button').fill('Look');
+    await dialog.getByLabel('A click').selectOption({ label: 'opens an address' });
+    await dialog.getByLabel('Formula', { exact: true }).fill('"javascript:" & {Nowhere}');
+    await dialog.getByRole('button', { name: 'Create field' }).click();
+    await dialog.getByText('There is no field with this name (character 17)').waitFor();
+    await dialog.getByLabel('Formula', { exact: true }).fill(`IF({City} = "Moved", "${stage.site.url}/health?at=" & ENCODE_URL_COMPONENT({City}), IF({City} = "", "", "javascript:alert(1)"))`);
+    await dialog.getByRole('button', { name: 'Create field' }).click();
+    const map = (row: number) => page.locator(`#cell-${row}-3`);
+    await map(0).getByRole('link', { name: 'Look' }).waitFor();
+    const opened = async (how: () => Promise<void>): Promise<void> => {
+      const [tab] = await Promise.all([page.context().waitForEvent('page'), how()]);
+      await tab.waitForURL(/health\?at=Moved/);
+      assert.deepEqual(await tab.evaluate('[window.opener === null, document.referrer]'), [true, ''], 'The new tab knows nothing of ours');
+      await tab.close();
+    };
+    await opened(() => map(0).getByRole('link', { name: 'Look' }).click());
+    await page.locator('#cell-1-2').click({ position: { x: 4, y: 4 } });
+    await page.keyboard.press('ArrowRight');
+    await opened(() => page.keyboard.press('Enter'));
+    assert.equal(await map(5).getByRole('link').count(), 0, 'What is no safe address is no link');
+    await map(5).getByRole('button', { name: 'Look' }).click({ force: true });
+    await page.getByText('This is no address that a button can open.').first().waitFor();
 
     const view = await ada.send<{ id: string }>('POST', `${api}/views`, { name: 'Cards', personal: false, config: { type: 'gallery', filter: null, sort: [], fields: [], color: null, coverFieldId: null } });
     await page.goto(`${stage.site.url}/${baseId}/${clients.id}/${view.id}`);

@@ -1,6 +1,6 @@
-import { t } from '@sharetable/shared';
-import type { FramePicture, ReadAttachment } from '@sharetable/shared';
-import type { AppSide } from '@sharetable/extension-kit/host';
+import { t } from '@toastable/shared';
+import type { FramePicture, ReadAttachment } from '@toastable/shared';
+import type { AppSide } from '@toastable/extension-kit/host';
 import { ApiError, messageOf } from '../../../api/ApiError.ts';
 import { renewFor } from '../../../files/renewed.ts';
 import type { Renew } from '../../../files/renewed.ts';

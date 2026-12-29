@@ -53,8 +53,10 @@ Who may do what. The rules in words are in `docs/decisions/002-access-rules.md`;
 - Rights are the page's own actions, cut by the role on the interface: a Viewer can't edit an editable field.
 - "Not shown" fields are `hidden` in `fields` and listed in `doorFields`. Only the page's own sort, grouping and measures may use those. A shown field that a rule hides is `hidden` and no door field, so the page can't sort by it for this person. In a draft, a rule that hides the field also removes it from `doorFields`, because nobody has decided to publish it yet. For the same reason a draft opens only what the person can also read through the base, and allows no action and no change of a field that the base does not allow them.
 - A dashboard can use one table several times. `Door.item` picks one item. Without it, only what all of them allow is open and all filters apply together. Adding them up would show the fields of one item for the records of another.
+- `doorButtons` are the buttons of a page that open an address. Neither a draft nor a link for strangers has any.
 - `doorSort` is the order of the page, for requests that name none. A shown field that a rule hides from this person is left out of it. Several parts at once have none.
 - Linked names are only given for tables that the page's link and lookup fields lead to. Rules for everyone on the linked table count as rules of the person.
+- **Somebody with a link that may change something** gets on its pages what the page allows, cut by both switches of the link and that of the installation, and by the rules for everyone. `NEVER_BY_LINK` stays closed whatever the page says (decision 034).
 - `linkChoices`: which records a link field of the page may be given in addition. Without a condition none. In a draft also none if the condition reads a field that the person can't read. A form decides by itself, so it has no entry there.
 - A form page has `record.create` and no reading. See decision 017.
 

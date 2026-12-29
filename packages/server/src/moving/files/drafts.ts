@@ -1,5 +1,5 @@
-import { AppError, IMPORT_LIMITS, newId, phrase, spoken, toldLeft } from '@sharetable/shared';
-import type { CsvFile, Id, ImportFileChange, ImportView, OfferedLink, ParcelFileView } from '@sharetable/shared';
+import { AppError, IMPORT_LIMITS, newId, phrase, spoken, toldLeft } from '@toastable/shared';
+import type { CsvFile, Id, ImportFileChange, ImportView, OfferedLink, ParcelFileView } from '@toastable/shared';
 import type { SentFile } from '../../data/attachments/upload.ts';
 import { offeredLinks } from '../csv/links.ts';
 import { lookAtCsv } from '../csv/look.ts';

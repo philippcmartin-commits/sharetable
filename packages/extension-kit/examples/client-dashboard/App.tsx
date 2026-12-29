@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Select, useRecords, useSettings } from '@sharetable/extension';
+import { Select, useRecords, useSettings } from '@toastable/extension';
 import { Decided, Waiting } from './Reviews';
 import { Projects } from './Projects';
 import { Wishes } from './Wishes';

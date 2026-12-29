@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, OverviewAnswer } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, OverviewAnswer } from '@toastable/shared';
 import { sizeText } from '../files/fileKinds.ts';
 import { IconButton } from '../parts/Button.tsx';
 import { Icon } from '../parts/Icon.tsx';

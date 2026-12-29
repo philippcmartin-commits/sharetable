@@ -1,4 +1,4 @@
-import type { PageView } from '@sharetable/shared';
+import type { PageView } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { isPassing } from '../api/patiently.ts';
 

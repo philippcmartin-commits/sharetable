@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import {
   AUDIT_PAGE, acceptInvite, changePassword, confirmPassword, createResetCodeOnServer, createResetLink, createToken, currentSettings, finishTotp, inviteUser, listTokens, readAudit,
@@ -18,7 +18,7 @@ describe('API tokens', () => {
   it('are shown once, stored as a hash, and give an actor', async () => {
     const w = await withAdmin();
     const { ben, base, id, secret } = await withToken(w);
-    expect(secret).toMatch(/^sharetable_token_[\w-]{43}$/);
+    expect(secret).toMatch(/^toastable_token_[\w-]{43}$/);
     expect(JSON.stringify([w.db.prepare('SELECT * FROM api_tokens').all(), listTokens(w.accounts, ben.own)])).not.toContain(secret);
     expect(resolveToken(w.accounts, secret)).toEqual({ kind: 'token', userId: ben.id, tokenId: id, baseIds: [base], canWrite: false });
     expect(listTokens(w.accounts, ben.own)).toMatchObject([{ id, name: 'Sync', lastUsedAt: '2026-12-25T10:00:00.000Z' }]);

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DraftStep } from '@toastable/shared';
 import { branchName } from '../settings/problemWords.ts';
 import type { Scope } from '../values/scope.ts';
 import { NO_NAMES, isObject } from './cells.ts';

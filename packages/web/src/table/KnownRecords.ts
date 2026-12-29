@@ -1,4 +1,4 @@
-import type { ApiRecord } from '@sharetable/shared';
+import type { ApiRecord } from '@toastable/shared';
 import type { OwnValues } from './OwnValues.ts';
 
 export interface Known extends ApiRecord {

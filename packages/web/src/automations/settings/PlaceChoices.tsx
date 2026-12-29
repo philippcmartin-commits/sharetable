@@ -1,5 +1,5 @@
-import { asksForUser, t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, Id, TableDescription, ViewDescription } from '@sharetable/shared';
+import { asksForUser, t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, Id, TableDescription, ViewDescription } from '@toastable/shared';
 import { Select } from '../../parts/Select.tsx';
 import { Setting } from '../../structure/settings/Setting.tsx';
 

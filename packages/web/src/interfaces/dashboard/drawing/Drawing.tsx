@@ -1,4 +1,4 @@
-import type { ChartGroup, DashboardItem, ItemAnswer, TableDescription } from '@sharetable/shared';
+import type { ChartGroup, DashboardItem, ItemAnswer, TableDescription } from '@toastable/shared';
 import { ChartDrawing } from './ChartDrawing.tsx';
 import { NumberDrawing } from './NumberDrawing.tsx';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { create, from, say } from '../automations/running.ts';
 import { p, tables } from '../records/fixture.ts';
 import { script, scriptWorld, standIn, until } from './world.ts';

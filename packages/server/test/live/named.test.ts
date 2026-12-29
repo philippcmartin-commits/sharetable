@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { LIVE_CLOSE, newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { LIVE_CLOSE, newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { deleteRecords, updateRecords } from '../../src/data/records/write.ts';
 import { contentSite } from '../handlers/contentSite.ts';
 import type { ContentSite, Member } from '../handlers/contentSite.ts';

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { CommentPage, Id, ReadComment } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { CommentPage, Id, ReadComment } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { isMeantFor } from '../api/door.ts';
 import { Button } from '../parts/Button.tsx';

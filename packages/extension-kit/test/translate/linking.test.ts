@@ -11,7 +11,7 @@ async function run(files: Record<string, string>): Promise<{ start: unknown; cod
   const made = await work(extension(files));
   if (!made.ok) throw new Error(JSON.stringify(made.problems));
   let given: [Linked, Module[]] | undefined;
-  runInNewContext(made.code, { sharetableStart: (head: Linked, modules: Module[]) => { given = [head, modules]; } });
+  runInNewContext(made.code, { toastableStart: (head: Linked, modules: Module[]) => { given = [head, modules]; } });
   if (!given) throw new Error('It did not call the start');
   const [head, modules] = given;
   const loaded: string[] = [];

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Actor, Id, RightsChange } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, Id, RightsChange } from '@toastable/shared';
 import { byRole, createWorld, everyone, is, signedIn, smallOffice, VIEWER } from './world.ts';
 
 /** A manager of users who is Editor in the base, and a base they know nothing about. */

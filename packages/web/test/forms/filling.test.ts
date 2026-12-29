@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { FormChoices, FormFile, FormQuestion, FormSent, FormView } from '@sharetable/shared';
+import type { FormChoices, FormFile, FormQuestion, FormSent, FormView } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import type { Answer } from '../../src/forms/fill/answers.ts';
 import { Filling } from '../../src/forms/fill/Filling.ts';

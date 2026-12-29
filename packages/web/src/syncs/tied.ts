@@ -1,4 +1,4 @@
-import type { BaseDescription, Id, SyncView } from '@sharetable/shared';
+import type { BaseDescription, Id, SyncView } from '@toastable/shared';
 
 /**
  * Syncs that one person keeps together, because a link in one copy leads to another copy: this one and all that hang on it. Whoever takes one over

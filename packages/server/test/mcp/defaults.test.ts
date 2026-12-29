@@ -24,6 +24,14 @@ it('sets default values, sees them, and takes them away', async () => {
   await call('update_field', { base_id, table_id, field_id: tags, default: null });
   const fields = (await call('describe_base', { base_id, table_ids: [table_id] })).data.tables[0].fields as { name: string; default?: unknown }[];
   expect(fields.map(({ name, default: begins }) => [name, begins])).toEqual([['Name', undefined], ['Status', { is: 'value', value: expect.stringMatching(/^sel/) }], ['Due', { is: 'now' }], ['Tags', undefined]]);
+  // A button opens an address, keeps it with another label, and gives it up for what takes its place.
+  const button = async (options: object) => {
+    await call('update_field', { base_id, table_id, field_id: open, options });
+    return (await call('describe_base', { base_id, table_ids: [table_id] })).data.tables[0].fields.find(({ id }: { id: string }) => id === open).options;
+  };
+  const open = (await call('create_field', { base_id, table_id, name: 'Look', type: 'button', options: { address: { formula: '"https://example.com/" & {Name}' } } })).data.id;
+  expect(await button({ label: 'Map' })).toMatchObject({ label: 'Map', address: { formula: '"https://example.com/" & {Name}' } });
+  expect((await ai.call('update_field', { base_id, table_id, field_id: open, options: { automationId: 'autAAAAAAAAAAAAAA' } })).text).not.toContain('either starts');
   const after = await made();
   expect([after.Status, after.Tags ?? null]).toEqual(['Done', null]);
   expect((await ai.call('update_field', { base_id, table_id, field_id: status, default: { is: 'value', value: 'Nowhere' } })).isError).toBe(true);

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { SecretSharing, Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { SecretSharing, Step } from '@toastable/shared';
 import { say, script } from '../automations/running.ts';
 import { refused } from './office.ts';
 import { chosen, code, group, list, maker, NOT_SHARED, secretsOf, studio } from './secretStudio.ts';

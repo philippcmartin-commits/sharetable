@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { Id, TrashItem } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { Id, TrashItem } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';

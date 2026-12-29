@@ -13,6 +13,7 @@
 .state { display: flex; align-items: center; gap: var(--s1); color: var(--accent); font-weight: 500; }
 .card[data-state='paused'] .state { color: var(--warn); }
 .pause { display: grid; gap: var(--s1); padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); }
+.zones { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
 .facts { display: grid; grid-template-columns: minmax(9rem, auto) minmax(0, 1fr); gap: var(--s1) var(--s4); margin: 0; }
 .facts dt { color: var(--ink-soft); }
 .facts dd { margin: 0; }

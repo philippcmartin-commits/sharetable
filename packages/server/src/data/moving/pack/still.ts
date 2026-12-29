@@ -1,5 +1,5 @@
-import type { Field, Id, StoredRecord } from '@sharetable/shared';
-import { COMPUTED_TYPES } from '@sharetable/shared';
+import type { Field, Id, StoredRecord } from '@toastable/shared';
+import { isWorkedOut } from '@toastable/shared';
 import { openReader } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import { planOf } from '../../calculation/plan.ts';
@@ -61,5 +61,5 @@ export function comparableFields(schema: BaseSchema): ReadonlySet<Id<'field'>> {
   const moving = new Set<Id<'field'>>(clock.keys());
   // What is added during the loop is visited too.
   for (const id of moving) for (const { fieldId } of graph.neededBy.get(id) ?? []) moving.add(fieldId);
-  return new Set([...schema.fields.values()].filter((field: Field) => COMPUTED_TYPES.has(field.type) && !moving.has(field.id)).map((field) => field.id));
+  return new Set([...schema.fields.values()].filter((field: Field) => isWorkedOut(field) && !moving.has(field.id)).map((field) => field.id));
 }

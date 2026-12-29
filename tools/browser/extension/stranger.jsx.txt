@@ -1,6 +1,6 @@
 /* For the browser test `viewLink`: says what an extension learns about somebody who only has a link, and tries to change and to open something. All data is invented. */
 import { useState } from 'react';
-import { Button, may, openRecord, usePerson, useRecords, useUpdate } from '@sharetable/extension';
+import { Button, may, openRecord, usePerson, useRecords, useUpdate } from '@toastable/extension';
 
 export default function App() {
   const { records } = useRecords('jobs');

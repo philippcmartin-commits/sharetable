@@ -1,4 +1,4 @@
-import { ENGLISH, speakAs } from '@sharetable/shared';
+import { ENGLISH, speakAs } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { dateFunctions } from '../../src/formula/functions/dates.ts';
 import type { FormulaFunction } from '../../src/formula/functionTypes.ts';

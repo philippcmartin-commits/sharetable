@@ -12,3 +12,10 @@ div.above { padding-inline-start: calc(var(--s4) + var(--beside-button, 0rem)); 
 .outside strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :global([data-sidebar='closed']) .outside { display: flex; }
 :global([data-sidebar='closed']) .outside ~ * { --beside-button: 0rem; }
+/* The page with the look of its interface. Without one it changes nothing. */
+.look { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.look[data-ground]:not([data-ground='plain']), .look[style*='color-scheme'] { background: var(--ground); }
+.look > img { height: clamp(3rem, 14vh, 8rem); }
+.tabs { flex: none; padding: 0 var(--s4) 0 calc(var(--s4) + var(--beside-button, 0rem)); border-bottom: 1px solid var(--line); }
+.tabs ~ * { --beside-button: 0rem; }
+@media (max-height: 500px) { .look > img { display: none; } }

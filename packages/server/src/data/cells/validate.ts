@@ -1,5 +1,5 @@
-import { AppError, daySchema, isId, phrase, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { Field, IdKind, Said, StoredCell } from '@sharetable/shared';
+import { AppError, daySchema, isId, phrase, READ_ONLY_TYPES } from '@toastable/shared';
+import type { Field, IdKind, Said, StoredCell } from '@toastable/shared';
 
 const refuse = (message: Said): never => { throw new AppError('invalidValue', message); };
 const MAX_TEXT = 100_000;

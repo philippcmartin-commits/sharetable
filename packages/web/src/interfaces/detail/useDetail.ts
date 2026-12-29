@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { Id, PageSource, PageView } from '@sharetable/shared';
+import type { Id, PageSource, PageView } from '@toastable/shared';
 import { usePage } from '../usePage.ts';
 import type { OpenPage } from '../usePage.ts';
 

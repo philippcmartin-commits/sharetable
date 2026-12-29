@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldDescription, Id, PageSource } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, Id, PageSource } from '@toastable/shared';
 import { Button } from '../../../parts/Button.tsx';
 import { useDragOrder } from '../../../shell/useDragOrder.ts';
 import type { OpenPart } from '../building.ts';
@@ -18,6 +18,8 @@ export function FieldsGroup({ part, table, change, mayEdit, hint }: OpenPart & {
   const [text, setText] = useState('');
   const { fields } = part.source;
   const { seen, unseen } = usesOf(part);
+  // Where a record opens on a page of its own, that one has its own conditions.
+  const opensHere = !('measure' in part) && part.source.detailPageId === null;
   const setFields = (make: (fields: Listed[]) => Listed[], label: string, topic?: string): void => { change((now) => ({ source: { ...now.source, fields: make(now.source.fields) } }), label, topic); };
   const shown = fields.filter((one) => one.shown);
   const move = (id: Id<'field'>, before: Id<'field'> | null): void => { setFields((all) => movedBefore(all, id, before), t('the move of a field')); };
@@ -30,8 +32,9 @@ export function FieldsGroup({ part, table, change, mayEdit, hint }: OpenPart & {
   const show = (ids: readonly Id<'field'>[], isShown: boolean): void => { setFields((all) => withShown(all, ids, isShown), isShown ? t('showing a field') : t('hiding a field')); };
   const rowOf = (field: FieldDescription, at: number | null) => (
     <FieldRow field={field} listed={fields.find(({ fieldId }) => fieldId === field.id)} neededBy={seen.get(field.id)} usedBy={unseen.get(field.id)} mayEdit={mayEdit}
+      conditional={field.id !== table.primaryFieldId && (opensHere || fields.some((one) => one.fieldId === field.id && one.showIf)) ? table : null}
       onShown={(isShown) => { show([field.id], isShown); }}
-      onListed={(changes, topic) => { setFields((all) => all.map((one) => (one.fieldId === field.id ? { ...one, ...changes } : one)), t('the change of a field'), topic); }}
+      onListed={(changes, topic) => { setFields((all) => all.map((one) => (one.fieldId === field.id ? typeof changes === 'function' ? changes(one) : { ...one, ...changes } : one)), t('the change of a field'), topic); }}
       onUp={at !== null && at > 0 ? () => { move(field.id, shown[at - 1]?.fieldId ?? null); } : null} onDown={at !== null && at < shown.length - 1 ? () => { move(field.id,
         shown[at + 2]?.fieldId ?? null); } : null} />
   );

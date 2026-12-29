@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Kinds } from '../Kinds.tsx';
 import type { HostAnswers } from './baserowTexts.ts';
 import styles from '../MovingIn.module.css';
@@ -9,7 +9,7 @@ export function FileHosts({ hosts, answers, missing, onAnswers }: { hosts: reado
     <section className={styles['part']} aria-label={t('Files on other servers')}>
       <h3>{t('Files on other servers')}</h3>
       <p className={styles['text']}>
-        {t('Some files don’t lie on the Baserow server itself. To bring them along, ShareTable has to ask these servers, which then see the address of this one. Say yes only to those you know. The login is not sent to them.')}
+        {t('Some files don’t lie on the Baserow server itself. To bring them along, Toastable has to ask these servers, which then see the address of this one. Say yes only to those you know. The login is not sent to them.')}
       </p>
       {hosts.map((host, at) => (
         <div key={host} className={styles['part']}>

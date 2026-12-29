@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { AppError, phrase } from '@sharetable/shared';
-import type { Actor, Id } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { Actor, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { companionNow, savedTogether } from '../../db/together.ts';
 import { doorQuery } from '../gate.ts';

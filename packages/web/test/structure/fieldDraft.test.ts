@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, FieldDescription, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, TableDescription } from '@toastable/shared';
 import { draftOf, isSameContent, problemIn, requestOf, withType } from '../../src/structure/field/fieldDraft.ts';
 import type { FieldDraft } from '../../src/structure/field/fieldDraft.ts';
 import { offeredTypes, searchTypes, TYPE_GROUPS } from '../../src/structure/field/typeGroups.ts';

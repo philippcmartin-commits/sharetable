@@ -1,4 +1,4 @@
-import type { PeopleAnswer, RoleSummary } from '@sharetable/shared';
+import type { PeopleAnswer, RoleSummary } from '@toastable/shared';
 import { Select } from '../parts/Select.tsx';
 import { grantPrincipalOptions, rulePrincipalOptions } from './principals.ts';
 

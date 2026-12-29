@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { RecordButton } from '../../clicks/RecordButton.tsx';
 import { CellView } from '../../fields/CellView.tsx';
 import { names } from '../../look/names.ts';
@@ -43,7 +43,7 @@ export const Card = memo(function Card({ record, look, isStop = false, isPending
         <dl>
           {fields.map(({ field, look: how }) => (
             <div key={field.id}><dt title={field.name}>{field.name}</dt><dd>
-              {how.as === 'button' ? <RecordButton field={field} recordId={record.id} look={how} tabIndex={isStop ? 0 : -1} /> : <CellView
+              {how.as === 'button' ? <RecordButton field={field} record={record} look={how} tabIndex={isStop ? 0 : -1} /> : <CellView
                 value={record.fields[field.id] as never} look={how} size="line" />}</dd></div>
           ))}
         </dl>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ReadComment } from '@sharetable/shared';
+import type { ReadComment } from '@toastable/shared';
 import { authorsOf } from '../../src/comments/authors.ts';
 import { BODY_OF, choiceOf, levelText } from '../../src/comments/levels.ts';
 import { joined, threadsOf } from '../../src/comments/threads.ts';

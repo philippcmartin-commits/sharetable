@@ -1,4 +1,4 @@
-import { locale, moneyIn, shareIn, signsIn, wordsPlace } from '@sharetable/shared';
+import { locale, moneyIn, shareIn, signsIn, wordsPlace } from '@toastable/shared';
 
 /** Whose signs numbers and dates in words have: "9,180.50" for whoever reads English, wherever they are, and "9.180,50" in German. */
 export const inWords = (): string => wordsPlace(locale());

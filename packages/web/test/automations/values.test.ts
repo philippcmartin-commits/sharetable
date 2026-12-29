@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { numbersOf } from '@sharetable/shared';
-import type { AutomationDraft, Expression, FieldDescription } from '@sharetable/shared';
+import { numbersOf } from '@toastable/shared';
+import type { AutomationDraft, Expression, FieldDescription } from '@toastable/shared';
 import { choicesFor, leadsToFit, searchChoices } from '../../src/automations/values/choices.ts';
 import type { Choice } from '../../src/automations/values/choices.ts';
 import type { Target } from '../../src/automations/values/fitting.ts';

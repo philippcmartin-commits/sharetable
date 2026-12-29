@@ -1,4 +1,4 @@
-import type { RecordRouteName } from '@sharetable/shared';
+import type { RecordRouteName } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { MARK, upload } from './cast.ts';
 import type { ActorName, Send, Site, Things } from './cast.ts';
@@ -32,6 +32,7 @@ export const recordCases: Record<RecordRouteName, Case> = {
   duplicateRecords: { alone: true, expected: inTable('editor'), request: (t) => [`${t.inTable}/records/duplicate`, { ids: [t.record] }] },
   linkNewRecords: { alone: true, expected: inTable('editor'), request: (t) => [`${t.inTable}/records/${t.record}/fields/${t.linkField}/new`, { links: [{ name: cell }] }] },
   deleteRecords: { expected: inTable('editor', { ...write, but: { archivist: 'yes' } }), request: (t) => [`${t.inTable}/records/delete`, { ids: [t.record] }] },
+  readHiddenFields: { expected: inTable('viewer', { reads: true }), request: (t) => [`${t.inTable}/views/${t.view}/hidden/${t.record}`] },
   recordHistory: { expected: inTable('viewer', { tokens: 'read', reads: true }), request: (t) => [`${t.inTable}/records/${t.record}/history`] },
   restoreValue: { alone: true, expected: inTable('editor'), request: async (t, _actor, send) => [`${t.inTable}/records/${t.record}/history/restore`, { entry: (await send('boss', 'GET', `${t.inTable}/records/${t.record}/history`)).body.entries.at(-1).id, fieldId: t.nameField, side: 'after' }] },
   uploadAttachment: { alone: true, expected: inTable('editor', write), request: (t) => [`${t.inTable}/records/${t.record}/fields/${t.filesField}/attachments`, upload()] },

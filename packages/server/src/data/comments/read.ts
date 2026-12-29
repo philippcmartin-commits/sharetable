@@ -1,5 +1,5 @@
-import { AppError, COMMENTS_PER_PAGE, REACTION_NAMES } from '@sharetable/shared';
-import type { CommentPage, CommentVersions, Id, NamedUser, ReadComment, ReadReaction } from '@sharetable/shared';
+import { AppError, COMMENTS_PER_PAGE, REACTION_NAMES } from '@toastable/shared';
+import type { CommentPage, CommentVersions, Id, NamedUser, ReadComment, ReadReaction } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import { prepared } from '../memory/statements.ts';

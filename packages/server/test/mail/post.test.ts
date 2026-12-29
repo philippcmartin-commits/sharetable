@@ -156,7 +156,7 @@ describe('daily', () => {
     const until = async (time: string) => { o.clock.ms = Date.parse(time); await o.round(); return o.fake.taken.length; };
     expect(await until('2027-03-27T06:59:59.999Z')).toBe(0);
     expect(await until('2027-03-27T07:00:00.000Z')).toBe(1);
-    expect(o.fake.taken[0]).toMatchObject({ subject: '2 notifications in ShareTable' });
+    expect(o.fake.taken[0]).toMatchObject({ subject: '2 notifications in Toastable' });
     expect(o.fake.taken[0]?.text.match(/\/rec/g)).toHaveLength(2);
     await o.signIn(); await o.say(ben(o));
     expect(await until('2027-03-28T05:59:59.999Z')).toBe(1);

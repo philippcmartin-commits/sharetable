@@ -1,5 +1,5 @@
-import { AppError, isId, phrase } from '@sharetable/shared';
-import type { Field, FieldType, Id, Said } from '@sharetable/shared';
+import { AppError, isId, phrase } from '@toastable/shared';
+import type { Field, FieldType, Id, Said } from '@toastable/shared';
 import { asValue } from '../../language/said.ts';
 import { convertToCell } from '../cells/convert.ts';
 import { instantFrom } from '../cells/validate.ts';

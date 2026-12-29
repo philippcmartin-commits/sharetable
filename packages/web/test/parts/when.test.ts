@@ -1,6 +1,6 @@
-import { ENGLISH, speakAs } from '@sharetable/shared';
-import de from '@sharetable/words/web/de';
-import fr from '@sharetable/words/web/fr';
+import { ENGLISH, speakAs } from '@toastable/shared';
+import de from '@toastable/words/web/de';
+import fr from '@toastable/words/web/fr';
 import { afterEach, expect, it } from 'vitest';
 import { sinceText, whenText } from '../../src/parts/When.tsx';
 

@@ -1,13 +1,13 @@
-import { list, t, tCount } from '@sharetable/shared';
-import type { BackupProblem, BackupsAnswer } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { BackupProblem, BackupsAnswer } from '@toastable/shared';
 
 export const PROBLEMS: Record<BackupProblem, string> = {
-  folderMissing: t('The folder can’t be found. If it is on a stick or a network drive, connect it. ShareTable looks again every few minutes.'),
+  folderMissing: t('The folder can’t be found. If it is on a stick or a network drive, connect it. Toastable looks again every few minutes.'),
   insideData: t('This path leads into the folder with the data or the program now, for example because a link was changed. Choose another folder.'),
-  notWritable: t('ShareTable may not write into this folder.'),
+  notWritable: t('Toastable may not write into this folder.'),
   noSpace: t('There is not enough space on this disk.'),
   noSpaceHere: t('There is not enough space beside the data to prepare the backup.'),
-  inUse: t('Another ShareTable is writing into this folder at the moment.'),
+  inUse: t('Another Toastable is writing into this folder at the moment.'),
   notReadBack: t('What was written came back different. This disk may be failing, so use another one.'),
   databaseDamaged: t('The database that is in use didn’t pass its check. Keep the older backups. They are the good ones.'),
   stopped: t('It was stopped before it was finished.'),

@@ -36,7 +36,7 @@ it('while ten people write: the copy is one moment, with no half save in it, and
 
   const { data, error } = await restoreFrom(target, ['']);
   expect(error).toBeNull();
-  const copy = new DatabaseSync(join(data, 'sharetable.db'), { readOnly: true });
+  const copy = new DatabaseSync(join(data, 'toastable.db'), { readOnly: true });
   const hours = (id: string | undefined): number => JSON.parse(String(copy.prepare('SELECT cells FROM records WHERE id = ?').get(id ?? '')?.['cells']))[o.hours];
   const found = pairs.map(([one, other]) => [hours(one), hours(other)]);
   copy.close();

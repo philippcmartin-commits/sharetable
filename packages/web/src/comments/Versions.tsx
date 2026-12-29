@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, ReadComment } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, ReadComment } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Dialog } from '../parts/Dialog.tsx';
 import { Failed, Loading } from '../parts/Loading.tsx';

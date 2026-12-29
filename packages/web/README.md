@@ -31,7 +31,7 @@ The app in the browser: React, built with Vite. Why it is built like this: `docs
 
 Rules
 - The first screen loads at most 250 kB compressed (`tools/check-web.ts`). What few people open is loaded when they open it: `lazy(() => import(…))`.
-- No packages besides React. Types from `@sharetable/shared` come with `import type`; values only from files there without schemas.
+- No packages besides React. Types from `@toastable/shared` come with `import type`; values only from files there without schemas.
 - Nothing decides here who may see something. The app hides buttons that would fail, and the server refuses.
 - Everything works with the keyboard and has a name for screen readers. Colours come from `look/tokens.css`.
 - Texts are short and say what happens. A button says what it does, an error what to do next.

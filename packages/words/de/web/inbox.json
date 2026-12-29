@@ -54,6 +54,7 @@
     "other": "{count} Datensätze, die du erstellt oder geändert hast, sind nicht mehr in „{table}“, weil sie die Bedingungen des Syncs nicht erfüllen. In der Quelle sind sie noch."
   },
   "Someone": "Jemand",
+  "Somebody with the link “{link}”": "Jemand mit dem Link „{link}“",
   "{who} mentioned you": "{who} hat dich erwähnt",
   "{who} replied to you": "{who} hat dir geantwortet",
   "{who} wrote a comment": "{who} hat einen Kommentar geschrieben",

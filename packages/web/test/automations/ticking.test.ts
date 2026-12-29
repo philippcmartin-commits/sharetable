@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, Id } from '@sharetable/shared';
+import type { BaseDescription, Id } from '@toastable/shared';
 import { tickingFields } from '../../src/automations/settings/ticking.ts';
 
 const field = (tableId: string, id: string, type: string, options: object = {}) => ({ id, tableId, name: id, type, options });

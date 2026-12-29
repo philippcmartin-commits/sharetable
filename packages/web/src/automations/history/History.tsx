@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id } from '@toastable/shared';
 import { Empty } from '../../parts/Loading.tsx';
 import { Go } from '../../shell/Go.tsx';
 import { basePlace } from '../../state/place.ts';

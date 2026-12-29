@@ -6,10 +6,10 @@ import { isLanguage } from '../../../shared/src/language/languages.ts';
 import { isBrowser } from '../window/installed.ts';
 import type { BrowserName } from '../window/installed.ts';
 
-/** What a new ShareTable here is for, as it was said when it was made. */
+/** What a new Toastable here is for, as it was said when it was made. */
 export const USES = ['me', 'others', 'always', 'public'] as const;
 export type Use = (typeof USES)[number];
-/** A ShareTable that this computer has been connected to. `authority`: its certificate, if one was installed for it. */
+/** A Toastable that this computer has been connected to. `authority`: its certificate, if one was installed for it. */
 export interface KnownServer { origin: string; others: string[]; authority: string | null }
 interface Kept { language: Language | null; use: Use | null; browser: BrowserName | null; desktop: boolean; servers: KnownServer[] }
 
@@ -18,8 +18,8 @@ const EMPTY: Kept = { language: null, use: null, browser: null, desktop: false, 
 
 /** The folder of the app, apart from the program and from the data of a server. */
 export function usualAppFolder(platform = process.platform, env = process.env): string {
-  if (platform === 'win32') return join(env['LOCALAPPDATA'] ?? join(homedir(), 'AppData', 'Local'), 'ShareTable app');
-  return platform === 'darwin' ? join(homedir(), 'Library', 'Application Support', 'ShareTable app') : join(env['XDG_CONFIG_HOME'] ?? join(homedir(), '.config'), 'sharetable-app');
+  if (platform === 'win32') return join(env['LOCALAPPDATA'] ?? join(homedir(), 'AppData', 'Local'), 'Toastable app');
+  return platform === 'darwin' ? join(homedir(), 'Library', 'Application Support', 'Toastable app') : join(env['XDG_CONFIG_HOME'] ?? join(homedir(), '.config'), 'toastable-app');
 }
 
 /**
@@ -52,7 +52,7 @@ export class Known {
   set language(language: Language) { this.#keep({ language }); }
   get use(): Use | null { return this.#kept.use; }
   set use(use: Use) { this.#keep({ use }); }
-  /** What ShareTable opens with. null: with the browser that this computer uses for websites. */ get browser(): BrowserName | null { return this.#kept.browser; }
+  /** What Toastable opens with. null: with the browser that this computer uses for websites. */ get browser(): BrowserName | null { return this.#kept.browser; }
   set browser(browser: BrowserName | null) { this.#keep({ browser }); }
   /** The person wants an icon on the desktop. Whether one is there is asked at the computer; this is only for a repair, which puts it back. */ get desktop(): boolean { return this.#kept.desktop; }
   set desktop(desktop: boolean) { this.#keep({ desktop }); }

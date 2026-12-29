@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { pathParams, routeList } from '@sharetable/shared';
-import type { ViewLinkRouteName } from '@sharetable/shared';
+import { pathParams, routeList } from '@toastable/shared';
+import type { TableLinkRouteName, ViewLinkRouteName } from '@toastable/shared';
 import { MARK, newSite } from './cast.ts';
 import type { Site, Things } from './cast.ts';
 import { everyRoute, inBase, open } from './matrix.ts';
@@ -14,9 +14,14 @@ const atStart = (t: Things) => ({ pages: [{ pageId: t.pages.start }] });
 const byLink = (request: Case['request']): Case => ({ expected: open(), alone: true, request });
 const onFiles = (t: Things) => ({ secret: t.viewSecret, pageId: t.pages.files, tableId: t.table });
 
+const onChanged = (t: Things) => ({ secret: t.changeSecret, pageId: t.pages.changed, tableId: t.table });
+
+const tableLinks = (t: Things) => `/bases/${t.base}/table-links`;
+const shares = (t: Things) => ({ name: `${MARK} Shared`, tables: [{ tableId: t.table, fieldIds: [t.nameField] }], mayChange: true });
+
 // The interface alone gives no right to look at its links: whoever has only that gets "not allowed" instead of "not found".
 const sees = <T extends Case['expected']>(expected: T): T => ({ ...expected, pageOnly: 'notAllowed' });
-const cases: Record<ViewLinkRouteName, Case> = {
+const cases: Record<ViewLinkRouteName | TableLinkRouteName, Case> = {
   listViewLinks: { expected: sees(managers), request: (t) => [links(t)] },
   previewViewLink: { expected: sees(sharers), request: (t) => [`${links(t)}/preview`, atStart(t)] },
   createViewLink: {
@@ -33,6 +38,22 @@ const cases: Record<ViewLinkRouteName, Case> = {
   viewRecord: byLink((t) => ['/view/record', { ...onFiles(t), pageId: t.pages.actions, recordId: t.record }]),
   viewItem: byLink((t) => ['/view/item', { secret: t.viewSecret, pageId: t.pages.numbers, item: 0, asked: {} }]),
   viewCode: byLink((t) => ['/view/code', { secret: t.viewSecret, pageId: t.pages.board }]),
+  viewPicture: byLink(async (t, _actor, send) => [String((await send('stranger', 'POST', '/view/open', { secret: t.viewSecret })).body.look.banner).replace('/api/v1', '')]),
+  listTableLinks: { expected: sharers, request: (t) => [tableLinks(t)] },
+  previewTableLink: { expected: sharers, request: (t) => [`${tableLinks(t)}/preview`, shares(t)] },
+  createTableLink: {
+    expected: sharers, request: async (t, _actor, send) => {
+      const { version = 'none' } = (await send('boss', 'POST', `${tableLinks(t)}/preview`, shares(t))).body;
+      return [tableLinks(t), { ...shares(t), version, expiresAt: null, despiteRules: true }];
+    },
+  },
+  viewChange: byLink(async (t, _actor, send) => {
+    const { version } = (await send('stranger', 'POST', '/view/record', { ...onChanged(t), recordId: t.record })).body;
+    return ['/view/change', { ...onChanged(t), recordId: t.record, version, fields: { [t.linkField]: [] } }];
+  }),
+  viewCreate: byLink((t) => ['/view/create', { ...onChanged(t), fields: {} }]),
+  viewDelete: { expected: open(), request: (t) => ['/view/delete', { ...onChanged(t), recordId: t.record }] },
+  viewChoices: byLink((t) => ['/view/choices', { secret: t.changeSecret, pageId: t.pages.changed, fieldId: t.linkField, search: 'open' }]),
   viewFile: byLink(async (t, _actor, send) => [String((await send('stranger', 'POST', '/view/record', { ...onFiles(t), recordId: t.record })).body.fields[t.filesField][0].url).replace('/api/v1', '')]),
 };
 everyRoute(cases);
@@ -49,7 +70,7 @@ it('the secret of a link opens no other route, in whatever place somebody sends 
   const { url } = as('stranger');
   const secret = t.viewSecret;
   const places: { headers?: Record<string, string>; query?: string }[] = [
-    { headers: { authorization: `Bearer ${secret}` } }, { headers: { 'x-form-secret': secret, 'x-view-secret': secret } }, { headers: { cookie: `sharetable=${secret}; __Host-sharetable=${secret}`, 'x-csrf-token': secret } },
+    { headers: { authorization: `Bearer ${secret}` } }, { headers: { 'x-form-secret': secret, 'x-view-secret': secret } }, { headers: { cookie: `toastable=${secret}; __Host-toastable=${secret}`, 'x-csrf-token': secret } },
     { query: `?page=${t.pages.files}` }, { query: `?secret=${secret}` },
   ];
   const changes = () => Number(db.prepare('SELECT total_changes() AS n').get()?.['n']);

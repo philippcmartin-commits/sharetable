@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { Encoding, ImportFileChange, Separator } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { Encoding, ImportFileChange, Separator } from '@toastable/shared';
 import { NewColumns } from '../../importing/NewColumns.tsx';
 import { newShown, previewOf } from '../../importing/previewOf.ts';
 import { Preview } from '../../importing/Preview.tsx';

@@ -1,4 +1,4 @@
-import type { ApiRecord } from '@sharetable/shared';
+import type { ApiRecord } from '@toastable/shared';
 
 /**
  * Values that this person has entered and the server hasn't answered yet, by record. They lie in layers over what the server sent, the newest on top:

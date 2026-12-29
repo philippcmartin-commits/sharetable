@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, TableDescription } from '@toastable/shared';
 import { isWritable } from '../../fields/fieldTypes.ts';
 import { Conditions } from '../../interfaces/build/settings/Conditions.tsx';
 import { ChoiceList } from '../../parts/ChoiceList.tsx';

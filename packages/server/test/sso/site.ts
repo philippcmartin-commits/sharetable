@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, SsoProviderInput } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, SsoProviderInput } from '@toastable/shared';
 import { afterEach } from 'vitest';
 import type { Running } from '../../src/app/start.ts';
 import { PASSWORD } from '../accounts/world.ts';

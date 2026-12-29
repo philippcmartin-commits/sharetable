@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationDraft, BaseDescription, DraftStep, Id, RunStatus, RunStep, RunView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationDraft, BaseDescription, DraftStep, Id, RunStatus, RunStep, RunView } from '@toastable/shared';
 import { everyStep, findStep } from '../draft/tree.ts';
 import type { StepId } from '../draft/tree.ts';
 

@@ -1,5 +1,5 @@
-import { fitsSetting, settingsFor, t } from '@sharetable/shared';
-import type { ExtensionManifest, ExtensionUse } from '@sharetable/shared';
+import { fitsSetting, settingsFor, t } from '@toastable/shared';
+import type { ExtensionManifest, ExtensionUse } from '@toastable/shared';
 import { Select } from '../../parts/Select.tsx';
 import { Labelled, TextField } from '../../parts/TextField.tsx';
 import { Check, Setting } from '../../structure/settings/Setting.tsx';

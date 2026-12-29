@@ -1,5 +1,5 @@
-import { PARCEL_LIMITS, phrase } from '@sharetable/shared';
-import type { FieldType, Id, ParcelTable } from '@sharetable/shared';
+import { PARCEL_LIMITS, phrase } from '@toastable/shared';
+import type { FieldType, Id, ParcelTable } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import type { PlannedField } from './fields/planned.ts';
 import { idFor } from './ids.ts';

@@ -1,7 +1,7 @@
 import { lstatSync, mkdirSync, readdirSync, rmSync, statfsSync } from 'node:fs';
 import { join, posix } from 'node:path';
-import type { BackupProblem } from '@sharetable/shared';
-import { isBackupPlace } from '@sharetable/shared';
+import type { BackupProblem } from '@toastable/shared';
+import { isBackupPlace } from '@toastable/shared';
 import { holdFolder } from '../data/backups/hold.ts';
 import { contentOfSnapshot, databaseTrouble, faultInDatabase, takeSnapshot } from '../data/backups/snapshot.ts';
 import type { SnapshotContent } from '../data/backups/snapshot.ts';
@@ -22,7 +22,8 @@ export type FolderOutcome = { id: string; done: CopyDone & { at: string; encrypt
 /** Called when the database has been read, so that whoever waited for its log can go on. */
 interface RoundWatch extends Watch { snapshotTaken(): void }
 
-export const DATABASE_FILE = 'sharetable.db';
+export const DATABASE_FILE = 'toastable.db';
+/** Until 0.6.0. */ export const FORMER_DATABASE_FILE = 'sharetable.db';
 /** In the data folder, because the copy of the database lies open in it for a while. */
 const WORK = join('backups', 'work');
 /** Stays free on the disk with the data. */

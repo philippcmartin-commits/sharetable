@@ -1,4 +1,4 @@
-import type { Id, Parcel, ParcelFile, Said } from '@sharetable/shared';
+import type { Id, Parcel, ParcelFile, Said } from '@toastable/shared';
 import { SaidError } from '../../../language/said.ts';
 
 /** A parcel to read from, wherever it is kept. Nothing about its content is checked yet. */

@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { DraftStep, Id } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { DraftStep, Id } from '@toastable/shared';
 import { grantPrincipalOptions } from '../../../access/principals.ts';
 import { call } from '../../../api/call.ts';
 import { ChoiceList } from '../../../parts/ChoiceList.tsx';

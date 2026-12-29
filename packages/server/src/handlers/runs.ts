@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id, RunSettings } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, RunSettings } from '@toastable/shared';
 import type { AutomationService } from '../automation/service.ts';
 import { clickState } from '../data/automations/clicks.ts';
 import { listRuns, readRun, runIn } from '../data/automations/history.ts';

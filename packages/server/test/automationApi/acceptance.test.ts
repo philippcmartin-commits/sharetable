@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Expression, Id, Step, StepCondition } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Expression, Id, Step, StepCondition } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { call, create, from, item, say, step, text, update } from '../automations/running.ts';
 import { office } from './office.ts';

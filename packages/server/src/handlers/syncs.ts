@@ -1,4 +1,4 @@
-import type { AccessService, Id } from '@sharetable/shared';
+import type { AccessService, Id } from '@toastable/shared';
 import type { Holder } from '../data/syncs/rights.ts';
 import type { HandlerInput, Handlers } from '../http/server.ts';
 import type { SyncService } from '../syncs/service.ts';

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { locale, newId } from '@sharetable/shared';
+import { locale, newId } from '@toastable/shared';
 import { byText, contentText, nameForCopy, nameOf } from '../../src/moving/snapshots/snapshotTexts.ts';
 
 it('says who took a snapshot, or why it was taken by itself', () => {

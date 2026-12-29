@@ -1,5 +1,5 @@
-import { AppError, newId, phrase } from '@sharetable/shared';
-import type { Field, Id, ReadAttachment } from '@sharetable/shared';
+import { AppError, newId, phrase } from '@toastable/shared';
+import type { Field, Id, ReadAttachment } from '@toastable/shared';
 import { readCell } from '../cells/read.ts';
 import type { FileUrl } from '../cells/read.ts';
 import { MAX_ITEMS } from '../cells/validate.ts';

@@ -1,4 +1,4 @@
-import type { Id, WorkspaceSummary } from '@sharetable/shared';
+import type { Id, WorkspaceSummary } from '@toastable/shared';
 import { useWorkspaces } from '../state/places.ts';
 
 const bases = (workspaces: readonly WorkspaceSummary[] | null) => (workspaces ?? []).flatMap((workspace) => workspace.bases);

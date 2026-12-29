@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { FIELD_TYPES } from '@sharetable/shared';
-import type { FieldType, Id, StoredCell } from '@sharetable/shared';
+import { FIELD_TYPES } from '@toastable/shared';
+import type { FieldType, Id, StoredCell } from '@toastable/shared';
 import { input, workshop } from './workshop.ts';
 import type { Workshop } from './workshop.ts';
 

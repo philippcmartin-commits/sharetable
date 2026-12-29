@@ -2,8 +2,8 @@ import { createWriteStream } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { cutShort, PARCEL_LIMITS, PARCEL_VERSION, phrase } from '@sharetable/shared';
-import type { Parcel, ParcelField, ParcelTable } from '@sharetable/shared';
+import { cutShort, PARCEL_LIMITS, PARCEL_VERSION, phrase } from '@toastable/shared';
+import type { Parcel, ParcelField, ParcelTable } from '@toastable/shared';
 import { Leftovers } from '../../data/moving/parcel/left.ts';
 import { MoveEnded } from '../../data/moving/progress.ts';
 import type { Progress } from '../../data/moving/progress.ts';
@@ -62,7 +62,7 @@ async function write({ server: options, databaseId, base, fileHosts, room, now, 
     written.push({ id: tableId(table.there.id), name: table.there.name, description: '', primaryFieldId: fieldId(table.there.fields[0]?.id ?? 0), nextNumber: null, views, records, fields: fieldsOf(table, around) });
   }
   const parcel: Parcel = {
-    format: 'sharetable-parcel', version: PARCEL_VERSION, from: { program: 'Baserow', id: String(databaseId), readAt: now }, // no text
+    format: 'toastable-parcel', version: PARCEL_VERSION, from: { program: 'Baserow', id: String(databaseId), readAt: now }, // no text
     base: { name: base.name ?? (cutShort(database.name.trim(), 255) || 'Baserow'), timeZone: base.timeZone }, tables: written, automations: [], interfaces: [], // no text
     people: peopleOf(around, database.workspace ? members.get(database.workspace.id) ?? [] : []), left: entriesOf(left, database.name),
     counted: { ...seen, ...around.there, ...(seenViews === null ? {} : { views: seenViews }) },

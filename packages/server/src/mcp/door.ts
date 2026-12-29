@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { AI_PATH, AppError, BODY_LIMITS } from '@sharetable/shared';
-import type { Actor, AiSettings, Id, Route } from '@sharetable/shared';
+import { AI_PATH, AppError, BODY_LIMITS } from '@toastable/shared';
+import type { Actor, AiSettings, Id, Route } from '@toastable/shared';
 import { errorAnswer } from '../http/errors.ts';
 import type { DoorKit } from '../http/live.ts';
 import { REQUESTS_PER_MINUTE } from '../http/limits.ts';

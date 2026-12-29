@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Id, LiveDoor } from '@sharetable/shared';
+import type { Id, LiveDoor } from '@toastable/shared';
 import { Turns } from '../../src/data/query/turns.ts';
 import type { ContentSite } from '../handlers/contentSite.ts';
 import { Screen, until } from '../live/screen.ts';

@@ -3,13 +3,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { build } from 'vite';
+import { GROUNDS } from '../packages/web/src/look/accent.ts';
 import { report, root } from './files.ts';
 import { MAX_FIRST_SCREEN_KB, MAX_FORM_PAGE_KB } from './limits.ts';
 
 /** Builds the app in the browser into a folder of its own and looks at the result: how much the first screen loads, and what must not be in it. */
 interface Chunk { file: string; isEntry?: boolean; imports?: string[]; css?: string[]; assets?: string[] }
-const out = mkdtempSync(join(tmpdir(), 'sharetable-web-'));
+const out = mkdtempSync(join(tmpdir(), 'toastable-web-'));
 const problems: string[] = [];
+const tokens = readFileSync(`${root}packages/web/src/look/tokens.css`, 'utf8');
+for (const [key, name] of [['ground', 'ground'], ['surface', 'surface'], ['raised', 'raised'], ['hover', 'hover'], ['ink', 'ink'], ['inkSoft', 'ink-soft'], ['lineControl', 'line-control']] as const) {
+  if (!tokens.includes(`--${name}: light-dark(${GROUNDS.light[key]}, ${GROUNDS.dark[key]});`)) problems.push(`--${name} is another colour in look/accent.ts than in look/tokens.css, so chosen colours are measured against the wrong one`);
+}
 try {
   await build({ root: `${root}packages/web`, configFile: `${root}packages/web/vite.config.ts`, logLevel: 'error', build: { outDir: out, emptyOutDir: true } });
   const manifest = JSON.parse(readFileSync(join(out, '.vite/manifest.json'), 'utf8')) as Record<string, Chunk>;

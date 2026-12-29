@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ImportFileChange } from '@sharetable/shared';
+import type { ImportFileChange } from '@toastable/shared';
 import { messageOf } from '../../api/ApiError.ts';
 
 /** Reads a file again as soon as somebody chooses another way. */

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';
 import { loadBase, useBase } from '../state/places.ts';
 import { mayUseSnapshots } from '../structure/rights.ts';

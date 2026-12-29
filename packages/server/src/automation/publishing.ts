@@ -1,5 +1,5 @@
-import { AppError, EMPTY_DRAFT, phrase, readDraft } from '@sharetable/shared';
-import type { AutomationDefinition, BodyOf, Id } from '@sharetable/shared';
+import { AppError, EMPTY_DRAFT, phrase, readDraft } from '@toastable/shared';
+import type { AutomationDefinition, BodyOf, Id } from '@toastable/shared';
 import { definitionOf } from '../data/automations/checks.ts';
 import { needSameRevision, problemsFor } from '../data/automations/definitions.ts';
 import type { Building } from '../data/automations/definitions.ts';

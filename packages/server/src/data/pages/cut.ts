@@ -1,5 +1,6 @@
-import type { DashboardItem, Field, FilterGroup, Id, PageConfig, PageSource, TableAccess } from '@sharetable/shared';
-import { withoutHidden } from '../structure/describe.ts';
+import { fieldsInFilter } from '@toastable/shared';
+import type { DashboardItem, Field, FilterGroup, Id, PageConfig, PageSource, TableAccess } from '@toastable/shared';
+import { DECIDED_HERE, withoutHidden } from '../structure/describe.ts';
 import { chartProblems, colorFits, layoutProblems, measureProblem } from './fits.ts';
 import type { Look } from './fits.ts';
 
@@ -8,9 +9,10 @@ interface ReaderEyes {
   /** Through this page, at this place of it. */ access(item: number | null, tableId: Id<'table'>): TableAccess;
   field: Look['field'];
   isPublished(pageId: Id<'page'>): boolean;
-  /** A click would start something. */ works(tableId: Id<'table'>, automationId: Id<'automation'>): boolean;
+  /** A click would start something, or open an address. */ works(page: Extract<PageConfig, { type: 'list' | 'record' }>, button: PageButton): boolean;
 }
 type List = Extract<PageConfig, { type: 'list' }>;
+type PageButton = List['buttons'][number];
 type Looks = Pick<List, 'layout' | 'color'>;
 const PLAIN: List['layout'] = { as: 'grid', group: [], rowHeight: 'short' };
 const isShown = ({ fields }: Pick<TableAccess, 'fields'>, id: Id<'field'>): boolean => (fields.get(id) ?? 'hidden') !== 'hidden';
@@ -25,7 +27,7 @@ export function cutForReader(page: PageConfig, eyes: ReaderEyes): PageConfig {
     case 'form': return { ...page, fields: [] };
     case 'record': case 'list': {
       const access = eyes.access(null, page.source.tableId);
-      const buttons = access.permissions.has('record.read') ? page.buttons.filter(({ automationId }) => eyes.works(page.source.tableId, automationId)) : [];
+      const buttons = access.permissions.has('record.read') ? page.buttons.filter((button) => (button.pageId ? eyes.isPublished(button.pageId) : eyes.works(page, button))).map(cutButton) : [];
       const common = { source: cutSource(page.source, access, eyes), buttons };
       return page.type === 'record' ? { ...page, ...common } : { ...page, ...common, ...cutLooks(page, access, eyes), userFilters: page.userFilters.filter((id) => isShown(access, id)) };
     }
@@ -33,6 +35,8 @@ export function cutForReader(page: PageConfig, eyes: ReaderEyes): PageConfig {
     case 'extension': return cutExtension(page, eyes);
   }
 }
+/** Each record comes with its address, and nobody needs to know how it is worked out. */
+const cutButton = (button: PageButton): PageButton => (button.address ? { ...button, address: { formula: '', timeZone: 'UTC' } } : button);
 /** Each table keeps its place, because the place is part of every address. */
 export function cutExtension<P extends Extract<PageConfig, { type: 'extension' }>>(page: P, eyes: Pick<ReaderEyes, 'access' | 'isPublished'>): P {
   return { ...page, sources: page.sources.map(({ key, source, fields }, index) => {
@@ -57,18 +61,24 @@ export function isItemOpen(item: Exclude<DashboardItem, { kind: 'text' }>, acces
   return item.kind === 'list' || (item.kind === 'number' ? measureProblem(item.measure, look) === null : chartProblems(item, look).length === 0);
 }
 
-function cutSource(source: PageSource, access: TableAccess, { isPublished }: Pick<ReaderEyes, 'isPublished'>): PageSource {
+function cutSource(source: PageSource, access: TableAccess, { isPublished, field = () => undefined }: Pick<ReaderEyes, 'isPublished'> & Partial<Pick<ReaderEyes, 'field'>>): PageSource {
   const { permissions } = access;
   return {
     tableId: source.tableId, filter: cutFilter(source.filter, access), sort: source.sort.filter(({ fieldId }) => isShown(access, fieldId)),
-    fields: source.fields.filter(({ fieldId }) => isShown(access, fieldId)).map(({ fieldId, linkChoices }) => {
+    fields: source.fields.filter(({ fieldId }) => isShown(access, fieldId)).map(({ fieldId, linkChoices, showIf }) => {
       const editable = access.fields.get(fieldId) === 'editable';
       // Which records are offered is worked out here. That there are any is all the app needs to know.
-      return { fieldId, editable, shown: true, linkChoices: editable && linkChoices ? { match: 'all', items: [] } : null };
+      return { fieldId, editable, shown: true, linkChoices: editable && linkChoices ? DECIDED_HERE : null, ...cutShowing(showIf, access, field) };
     }),
     allowCreate: permissions.has('record.create'), allowDelete: permissions.has('record.delete'), allowComments: permissions.has('comment.create'),
     detailPageId: source.detailPageId && isPublished(source.detailPageId) ? source.detailPageId : null,
   };
+}
+/** With a field that this reader doesn't see, each record says whether the field is hidden. With one that is gone, nothing is. */
+function cutShowing(showIf: FilterGroup | undefined, access: TableAccess, field: ReaderEyes['field']): { showIf?: FilterGroup } {
+  const named = showIf ? [...fieldsInFilter(showIf)] : [];
+  if (!showIf || !named.every((id) => field(id))) return {};
+  return { showIf: named.every((id) => isShown(access, id)) ? showIf : DECIDED_HERE };
 }
 function cutFilter(filter: FilterGroup | null, access: TableAccess): FilterGroup | null {
   const left = withoutHidden(filter, (id) => isShown(access, id));

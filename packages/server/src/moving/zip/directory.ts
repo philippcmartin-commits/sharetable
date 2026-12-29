@@ -1,5 +1,5 @@
 import type { FileHandle } from 'node:fs/promises';
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import { BrokenZip, CENTRAL, CENTRAL_BYTES, DEFLATED, END, END_BYTES, FAR_END, FAR_END_BYTES, FLAGS, LOCAL, LOCAL_BYTES, MOST_BYTES, MOST_ENTRIES, MOST_PACKED, PACKED_FREELY, STORED } from './format.ts';
 import { keyOf, nameFrom, plainPath } from './names.ts';
 
@@ -13,7 +13,7 @@ const [KIND, PLAIN, FOLDER] = [0o170000, 0o100000, 0o040000];
 const MOST_AT_ONCE = 200;
 
 const cutOff = (): BrokenZip => new BrokenZip(phrase('This is not a ZIP file, or a part of it is missing'));
-const tooLarge = (): BrokenZip => new BrokenZip(phrase('This ZIP file is larger than ShareTable reads: at most 4 GB and 65,534 entries'));
+const tooLarge = (): BrokenZip => new BrokenZip(phrase('This ZIP file is larger than Toastable reads: at most 4 GB and 65,534 entries'));
 
 async function bytesAt(file: FileHandle, start: number, length: number): Promise<Buffer> {
   const bytes = Buffer.alloc(length);
@@ -91,7 +91,7 @@ function listedAt(directory: Buffer, at: number): Listed {
   const path = plainPath(nameFrom(name));
   if ([packed, size, offset].some((one) => one > MOST_BYTES)) throw tooLarge();
   if (flags & (FLAGS.encrypted | FLAGS.stronglyEncrypted | FLAGS.hiddenHeaders)) throw new BrokenZip(phrase('This ZIP file is protected with a password. Make one without'));
-  if (flags & FLAGS.patched || (method !== STORED && method !== DEFLATED)) throw new BrokenZip(phrase('This ZIP file is packed in a way that ShareTable does not read. Make a usual one (“Deflate”)'));
+  if (flags & FLAGS.patched || (method !== STORED && method !== DEFLATED)) throw new BrokenZip(phrase('This ZIP file is packed in a way that Toastable does not read. Make a usual one (“Deflate”)'));
   const kind = (attributes >>> 16) & KIND;
   if (![0, PLAIN, FOLDER].includes(kind) || attributes & REPARSE) throw new BrokenZip(phrase('The ZIP file has a link in it, and a link could lead anywhere'));
   const isFolder = path.endsWith('/') || path === '';

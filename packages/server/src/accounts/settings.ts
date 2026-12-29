@@ -1,5 +1,5 @@
-import { AppError, DEFAULT_SETTINGS, newId, settingsSchema } from '@sharetable/shared';
-import type { Id, Settings } from '@sharetable/shared';
+import { AppError, DEFAULT_SETTINGS, newId, settingsSchema } from '@toastable/shared';
+import type { Id, Settings } from '@toastable/shared';
 import { recorded } from './audit.ts';
 import { callerId } from './context.ts';
 import type { Accounts, Caller } from './context.ts';
@@ -20,7 +20,7 @@ export function currentSettings(context: Pick<Accounts, 'data'>): Settings {
 /** Whoever has one of these can open the whole installation to others. */
 export const isManager = (context: Accounts, userId: Id<'user'>): boolean => (['settings.manage', 'users.manage'] as const)
   .some((right) => context.access.can({ kind: 'user', userId, sessionId: newId('session') }, right, null).allowed);
-/** Why a password alone isn't enough. `internet`: anybody can try passwords there, so it isn't for those who manage this ShareTable. */
+/** Why a password alone isn't enough. `internet`: anybody can try passwords there, so it isn't for those who manage this Toastable. */
 export function needsSecondFactor(context: Accounts, userId: Id<'user'>): 'everyone' | 'internet' | null {
   if (currentSettings(context).requireSecondFactor) return 'everyone';
   return context.data.installation.isOnInternet() && isManager(context, userId) ? 'internet' : null;

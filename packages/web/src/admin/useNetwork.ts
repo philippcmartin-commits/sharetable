@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { NetworkAnswer, NetworkInput } from '@sharetable/shared';
+import type { NetworkAnswer, NetworkInput } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { isSettled } from './networkForm.ts';
 

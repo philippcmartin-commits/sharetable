@@ -16,7 +16,7 @@ const minute = (at: string): string => (/^\d{4}-\d\d-\d\dT\d\d:\d\d/.exec(at)?.[
 export function reportText({ version, system, browser, where, now, fault, logs = [], doing }: Report): string {
   const wrote = doing.trim();
   return [
-    `ShareTable ${VERSION.test(version) ? version : 'from the source'}`, `System: ${system}`, `Browser: ${browser}`, `Where: ${where}`, `Time: ${minute(now.toISOString())} UTC`,
+    `Toastable ${VERSION.test(version) ? version : 'from the source'}`, `System: ${system}`, `Browser: ${browser}`, `Where: ${where}`, `Time: ${minute(now.toISOString())} UTC`,
     ...(wrote === '' ? [] : ['', 'What I say about it:', wrote]),
     ...(fault === null ? [] : ['', 'What happened:', faultText(fault)]),
     ...logs.flatMap(({ name, faults }) => (faults.length === 0 ? [] : ['', `Last errors in ${name}:`, ...faults.map((one) => `${minute(one.at)} ${faultText(one)}`)])),

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AiGroup, AiSettings } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AiGroup, AiSettings } from '@toastable/shared';
 
 type AiSwitch = 'isOn' | AiGroup;
 export type AiSwitches = Record<AiSwitch, boolean>;

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { AiHint } from '../admin/AiHint.tsx';
 import { Instructions } from '../admin/Instructions.tsx';
 import { call } from '../api/call.ts';

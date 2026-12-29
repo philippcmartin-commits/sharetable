@@ -42,7 +42,7 @@ describe('new passwords', () => {
   it.each([
     'password1234', 'P@ssw0rd2024!', 'Passwort-1234', 'qwertyuiop12', 'Qwertz123456', '1qaz2wsx3edc', '1q2w3e4r5t6z', 'iloveyou2020', 'Sommer2026!!', 'unbelievable',
     'administrator', 'correct horse battery staple', 'aaaaaaaaaaaaaa', 'abcabcabcabc', 'kx!kx!kx!kx!', '123456789012', '19901225199012', 'liverpool1234', 'zyxwvutsrqpo',
-    'ＰＡＳＳＷＯＲＤ１２３４', 'monkeydragon', 'welcome.to.berlin', 'ShareTable2026', 'Fußball-Bayern7',
+    'ＰＡＳＳＷＯＲＤ１２３４', 'monkeydragon', 'welcome.to.berlin', 'Toastable2026', 'Fußball-Bayern7',
   ])('refuses %s', (password) => { expect(isCommon(password)).toBe(true); });
   it('covers far more than a thousand of them', () => {
     const variants = COMMON_WORDS.flatMap((word) => ['1234', '2026', '123456', '!', ' love'].flatMap((end) => [`${word}${end}`, `${word.toUpperCase()}${word}${end}`]))

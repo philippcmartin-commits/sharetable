@@ -1,6 +1,6 @@
 # Hier anfangen
 
-ShareTable bewahrt deine Daten in **Bases** auf. Eine Base ist eine Sammlung, die zusammengehört, zum Beispiel „Planung“ oder „Kunden“. Bases liegen in **Arbeitsbereichen**; ein Arbeitsbereich enthält die Bases für ein Team oder ein Thema. Du siehst sie alle auf der ersten Seite, **Arbeitsbereiche**, und in der Liste links wechselst du zwischen den Bases.
+Toastable bewahrt deine Daten in **Bases** auf. Eine Base ist eine Sammlung, die zusammengehört, zum Beispiel „Planung“ oder „Kunden“. Bases liegen in **Arbeitsbereichen**; ein Arbeitsbereich enthält die Bases für ein Team oder ein Thema. Du siehst sie alle auf der ersten Seite, **Arbeitsbereiche**, und in der Liste links wechselst du zwischen den Bases. Mit **Farbe und Logo** im Menü einer Base gibst du ihr eine Farbe, eine Zeichnung oder ein Logo, damit man sie schnell findet.
 
 In einer Base gibt es **Tabellen**. Eine Tabelle enthält eine Art von Dingen: Personen, Rechnungen, Aufgaben. Jede Zeile einer Tabelle ist ein **Datensatz**, also eine Person oder eine Rechnung. Jede Spalte ist ein **Feld**, also eine einzelne Angabe dazu, etwa eine E-Mail-Adresse oder ein Status.
 
@@ -14,4 +14,4 @@ Was du änderst, wird sofort gespeichert, Feld für Feld. Hat jemand anderes die
 
 Was geschieht, wenn zwei Personen gleichzeitig schreiben, steht unter *Zellen bearbeiten*. Die Wörter und Buttons der einzelnen Teile erklären die weiteren Seiten: Die Liste links geht vom Alltag über das Aufbauen bis zur Verwaltung.
 
-<!-- from 33fab86925fb -->
+<!-- from 156e64ab170b -->

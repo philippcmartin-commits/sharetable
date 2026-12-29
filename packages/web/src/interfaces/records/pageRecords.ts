@@ -1,4 +1,4 @@
-import type { BaseDescription, FilterGroup, Id, PageConfig, PageSource, PageView, TableDescription, ViewDescription } from '@sharetable/shared';
+import type { BaseDescription, FilterGroup, Id, PageConfig, PageSource, PageView, TableDescription, ViewDescription } from '@toastable/shared';
 import { behindPage } from '../../api/door.ts';
 import { buttonField } from '../../clicks/pageButtons.ts';
 import { settle } from '../../state/homes.ts';
@@ -37,7 +37,8 @@ export function tableOnPage({ page, isDraft, item, name, source, looks: { layout
   const table: TableDescription = { ...part.table, fields, primaryFieldId };
   // A builder sees conditions on fields that aren't shown. The server uses them, but takes none of them from here.
   const filter = source.filter && conditionsIn(source.filter).every(({ fieldId }) => isThere(fieldId)) ? source.filter : null;
-  const common = { filter, sort: source.sort, fields: fields.map(({ id }) => ({ fieldId: id, hidden: false })), color, mayReveal: false };
+  const conditions = new Map(source.fields.map(({ fieldId, showIf }) => [fieldId, showIf]));
+  const common = { filter, sort: source.sort, fields: fields.map(({ id }) => { const showIf = conditions.get(id); return { fieldId: id, hidden: false, ...(showIf ? { showIf } : {}) }; }), color, mayReveal: false };
   const saved: ListConfig = layout.as === 'grid' ? { type: 'grid', ...common, group: layout.group.filter(({ fieldId }) => isThere(fieldId)), rowHeight: layout.rowHeight }
     : layout.as === 'kanban' ? { type: 'kanban', ...common, stackFieldId: layout.stackFieldId, coverFieldId: layout.coverFieldId }
     : layout.as === 'calendar' ? { type: 'calendar', ...common, startFieldId: layout.startFieldId, endFieldId: layout.endFieldId }

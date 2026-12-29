@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { DashboardItem, FieldDescription, Id, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DashboardItem, FieldDescription, Id, TableDescription } from '@toastable/shared';
 import { Select } from '../../../parts/Select.tsx';
 import { Setting } from '../../../structure/settings/Setting.tsx';
 import { useBuilding } from '../building.ts';

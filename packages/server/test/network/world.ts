@@ -3,7 +3,7 @@ import { createServer, request as plainRequest } from 'node:http';
 import { request as secureRequest } from 'node:https';
 import type { AddressInfo } from 'node:net';
 import { expect } from 'vitest';
-import type { NetworkAnswer, NetworkInput } from '@sharetable/shared';
+import type { NetworkAnswer, NetworkInput } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { ADMIN, dataFolder, startIn } from '../app/client.ts';
 import type { Browser } from '../app/client.ts';

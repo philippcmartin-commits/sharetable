@@ -7,7 +7,7 @@ import { browser, startIn } from '../app/client.ts';
 import { BACKUP_PASSWORD, original, restoreFrom } from './original.ts';
 import { INSTALLATION, newSet, place } from './shelves.ts';
 
-const nameIn = (data: string) => { const db = new DatabaseSync(join(data, 'sharetable.db'), { readOnly: true }); try { return db.prepare('SELECT name FROM bases').get()?.['name']; } finally { db.close(); } };
+const nameIn = (data: string) => { const db = new DatabaseSync(join(data, 'toastable.db'), { readOnly: true }); try { return db.prepare('SELECT name FROM bases').get()?.['name']; } finally { db.close(); } };
 
 it('a newer copy without a password beside encrypted ones is not taken without a word', async () => {
   const p = place();

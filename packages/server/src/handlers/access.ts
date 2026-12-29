@@ -1,5 +1,5 @@
-import { ROUTES } from '@sharetable/shared';
-import type { AccessRouteName, Id, InstallationPermission } from '@sharetable/shared';
+import { ROUTES } from '@toastable/shared';
+import type { AccessRouteName, Id, InstallationPermission } from '@toastable/shared';
 import type { AccessChanges } from '../access/changes/index.ts';
 import type { PathScope } from '../access/changes/check.ts';
 import { everyone, peopleInBase } from '../access/people.ts';

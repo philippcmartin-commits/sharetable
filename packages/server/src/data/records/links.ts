@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { linkRows, sideOf } from '../memory/linkRows.ts';
 import type { LinkField } from '../memory/schema.ts';
 import type { Stage } from '../memory/stage.ts';

@@ -11,7 +11,7 @@ describe('the text of a report', () => {
   it('has these parts and no others', () => {
     const fault = faultOf(Object.assign(new TypeError('x is not a function'), { stack: '' }));
     expect(reportText({ ...given, fault, doing: ' I moved a card. \n', logs: [{ name: 'the log', faults: [{ ...fault, at: '2026-12-28T10:19:00.123Z' }, { ...fault, at: SECRETS.person }] }, { name: 'nothing', faults: [] }] })).toBe([
-      'ShareTable 0.3.0', 'System: Windows 11', 'Browser: Edge 143', 'Where: help', 'Time: 2026-12-28 10:20 UTC', '', 'What I say about it:', 'I moved a card.', '', 'What happened:', 'TypeError: … is not a function',
+      'Toastable 0.3.0', 'System: Windows 11', 'Browser: Edge 143', 'Where: help', 'Time: 2026-12-28 10:20 UTC', '', 'What I say about it:', 'I moved a card.', '', 'What happened:', 'TypeError: … is not a function',
       '', 'Last errors in the log:', '2026-12-28 10:19 TypeError: … is not a function', 'at some time TypeError: … is not a function',
     ].join('\n'));
     expect(reportText(given).split('\n')).toHaveLength(5);

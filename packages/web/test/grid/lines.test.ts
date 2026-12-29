@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ListGroup } from '@sharetable/shared';
+import type { ListGroup } from '@toastable/shared';
 import { Lines } from '../../src/grid/lines.ts';
 
 const heights = { record: 10, group: 20 };

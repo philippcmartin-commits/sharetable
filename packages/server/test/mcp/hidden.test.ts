@@ -1,4 +1,4 @@
-import { AppError, newId } from '@sharetable/shared';
+import { AppError, newId } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { refusalText } from '../../src/mcp/saying.ts';
 import { PASSWORD } from '../accounts/world.ts';

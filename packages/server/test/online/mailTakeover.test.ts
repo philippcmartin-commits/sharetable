@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { fakeServer } from '../mail/fakeServer.ts';
 import { APP, linkOffice, secretIn } from '../mail/linkOffice.ts';

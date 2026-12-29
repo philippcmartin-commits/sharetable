@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { t } from '@sharetable/shared';
-import type { Expression } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Expression } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { IconButton } from '../../parts/Button.tsx';
 import { Icon } from '../../parts/Icon.tsx';

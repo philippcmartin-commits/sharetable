@@ -1,4 +1,4 @@
-import type { Field, Id } from '@sharetable/shared';
+import type { Field, Id } from '@toastable/shared';
 import { dayOf } from '../../time/zones.ts';
 import type { RecordStore } from '../records/store.ts';
 import { planOf } from './plan.ts';

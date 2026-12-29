@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Expression } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Expression } from '@toastable/shared';
 import { Menu } from '../../parts/Menu.tsx';
 import type { MenuItem } from '../../parts/Menu.tsx';
 import { HELPERS, helpersFor, unwrapped, withHelper, withoutHelper } from './changes.ts';

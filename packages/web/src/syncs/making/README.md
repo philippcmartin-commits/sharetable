@@ -3,6 +3,7 @@
 The windows for a new sync and for changing one. Both use the same three questions.
 
 - `draft.ts` what was chosen so far, what is still missing, and what is sent. Everything that can be tested without a screen is here.
+- `zonePicks.ts` what was chosen for times whose source names no zone, `ZonesChoice.tsx` asks for it.
 - `along.ts` linked tables that come along: which there are, what is still missing for them, and how links between them go. Without a screen too.
 - `NewSync.tsx` the steps: `SourceStep.tsx` base and table, the three questions, `LinkedTables.tsx` after the fields if one of them is a link, `Summary.tsx` who will see what of each table. `Made.tsx` stands there afterwards, while the records come in.
 - `ChangeSync.tsx` the three questions in one window. If the conditions were the reason for a pause, saving also lets the sync go on.

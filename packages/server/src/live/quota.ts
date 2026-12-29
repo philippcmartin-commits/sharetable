@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { LiveOptions } from './limits.ts';
 
 const MINUTE_MS = 60_000;

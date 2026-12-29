@@ -1,4 +1,4 @@
-import type { ReadAttachment } from '@sharetable/shared';
+import type { ReadAttachment } from '@toastable/shared';
 
 const AT_ONCE = 3;
 /** Of what is fetched. An extension that wants more waits, so it can't keep a slow connection busy for itself. */

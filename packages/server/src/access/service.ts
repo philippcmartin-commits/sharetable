@@ -1,4 +1,4 @@
-import type { AccessService, Actor, Cause, Door } from '@sharetable/shared';
+import type { AccessService, Actor, Cause, Door } from '@toastable/shared';
 import type { AccessStore } from '../data/access/store.ts';
 import type { Gate } from '../data/gate.ts';
 import { decide, decideInTrash, grantRightsIn } from './decide.ts';

@@ -1,4 +1,4 @@
-import type { Cause, FilterGroup, Id, RunSettings, TriggerData } from '@sharetable/shared';
+import type { Cause, FilterGroup, Id, RunSettings, TriggerData } from '@toastable/shared';
 import { fillMembers, joins, leaves, newestSeq } from '../../data/automations/members.ts';
 import { enqueue } from '../../data/automations/queue.ts';
 import type { NewRun, StartKey } from '../../data/automations/queue.ts';
@@ -18,7 +18,7 @@ export type TableAutomation = LiveAutomation & { definition: { trigger: TableTri
 const isOnTable = (automation: LiveAutomation): automation is TableAutomation => automation.definition.trigger.type !== 'schedule';
 const tableAutomations = (stage: Pick<Linking, 'db' | 'schema'>): TableAutomation[] => liveAutomations(stage.db, stage.schema.id).filter(isOnTable);
 
-const FAULT = 'ShareTable could not work out whether this should start, because of a fault in the program. The log on the server says more.';
+const FAULT = 'Toastable could not work out whether this should start, because of a fault in the program. The log on the server says more.';
 /** With the database itself nothing can be saved. Any other fault concerns one automation only, and the others go on. */
 export const isFromDatabase = (error: unknown): boolean => error instanceof Error && 'errcode' in error;
 interface Surroundings { limits: RunSettings; address: string; onFault: (error: unknown) => void; /** A run that is over before it began, inside the transaction. */ onFailed: (run: Id<'run'>) => void }

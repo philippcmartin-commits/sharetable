@@ -1,4 +1,4 @@
-import type { Field, FieldDefault, Id } from '@sharetable/shared';
+import type { Field, FieldDefault, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from './statements.ts';
 

@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 
 const AT_ONCE = 4;
 const MOST_WAITING = 60;

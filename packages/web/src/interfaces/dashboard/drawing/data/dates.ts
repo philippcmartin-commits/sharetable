@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { DashboardItem } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { DashboardItem } from '@toastable/shared';
 import { dateOf, dayOf } from '../../../../boards/dates/days.ts';
 import type { Day } from '../../../../boards/dates/days.ts';
 import { dayName, rangeName } from '../../../../boards/dates/names.ts';
@@ -10,7 +10,7 @@ type Interval = NonNullable<Extract<DashboardItem, { kind: 'chart' }>['interval'
 const MOST_DATES = 800;
 const STEPS: Readonly<Record<Interval, Temporal.DurationLike>> = { day: { days: 1 }, week: { weeks: 1 }, month: { months: 1 }, quarter: { months: 3 }, year: { years: 1 } };
 
-/** The day that a group begins with, in the time zone of the base. null: the group is no date. */
+/** The day that a group begins with. The server has worked it out in the time zone of the field. null: the group is no date. */
 export function dayOfKey(key: string | number | boolean | null, timeZone: string): Day | null {
   if (typeof key !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(key)) return null;
   try { return dayOf(dayText(key, 'iso', timeZone)); } catch { return null; }

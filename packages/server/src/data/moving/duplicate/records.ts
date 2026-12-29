@@ -1,4 +1,4 @@
-import type { Field, FieldDefault, Id, StoredCell } from '@sharetable/shared';
+import type { Field, FieldDefault, Id, StoredCell } from '@toastable/shared';
 import { inPassingTransaction } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import type { BaseSchema, TableSchema } from '../../memory/schema.ts';

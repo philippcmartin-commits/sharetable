@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaserowLook, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaserowLook, Id } from '@toastable/shared';
 import { ImportServersDialog } from '../../admin/ImportServers.tsx';
 import { ApiError } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
@@ -61,7 +61,7 @@ export function LoginStep({ workspaceId, isShown, entered, refused, onEntered, o
               <div><Button onClick={() => { setManagesServers(true); }}>{t('Servers in your own network')}</Button></div>
             </div>
           : <p className={styles['text']}>{t('A server in your own network has to be allowed first, by somebody who manages the settings of this installation.')}</p>}
-        <Kinds legend={t('How ShareTable gets in')} name="baserow-login" value={kind} kinds={LOGINS} onChange={(next) => { edit({ kind: next }); setTried(false); }} />
+        <Kinds legend={t('How Toastable gets in')} name="baserow-login" value={kind} kinds={LOGINS} onChange={(next) => { edit({ kind: next }); setTried(false); }} />
         <div className={styles['fields']}>
           {kind === 'token'
             ? <TextField key="token" label={t('Database token')} type="password" value={token} onChange={(next) => { edit({ token: next }); }} autoComplete="off" spellCheck={false} maxLength={500} error={missing.token ?? badLogin} />
@@ -71,7 +71,7 @@ export function LoginStep({ workspaceId, isShown, entered, refused, onEntered, o
                 <TextField key="password" label={t('Password in Baserow')} type="password" value={password} onChange={(next) => { edit({ password: next }); }} autoComplete="off" maxLength={1000} error={missing.password ?? badLogin} />
               </>
             )}
-          <p className={styles['soft']}>{t('It stays in this window until you start. ShareTable keeps it in memory while it reads, changes nothing in Baserow and never saves it.')}</p>
+          <p className={styles['soft']}>{t('It stays in this window until you start. Toastable keeps it in memory while it reads, changes nothing in Baserow and never saves it.')}</p>
         </div>
         {busy && <p role="status">{t('The server is being asked. That can take a moment.')}</p>}
         <FormError>{error}</FormError>

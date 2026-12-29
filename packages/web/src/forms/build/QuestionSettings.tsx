@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, FormConfig, FormField, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, FormConfig, FormField, TableDescription } from '@toastable/shared';
 import { isWritable } from '../../fields/fieldTypes.ts';
 import { FilterEditor } from '../../filter/FilterEditor.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { Labelled, TextField } from '../../parts/TextField.tsx';
 import { Check } from '../../structure/settings/Setting.tsx';
+import { LinkChoices } from './LinkChoices.tsx';
 import { filterOf, problemOf, tableBefore } from './questions.ts';
 import styles from './Settings.module.css';
 import { ValueChoice } from './ValueChoice.tsx';
@@ -52,7 +53,7 @@ export function QuestionSettings({ base, table, fields, question, field, onChang
             <div className={styles['part']}><h3>{t('Suggested answer')}</h3><p>{t('It is filled in at first and can be changed. Without one, the question begins with the default value of the field.')}</p>
               <ValueChoice key={field.id} base={base} field={field} value={question.defaultValue} onChange={suggest} /></div>
           )}
-          {field.type === 'link' && <LinkChoices {...{ base, field, question }} onChange={change} />}
+          {field.type === 'link' && <LinkChoices key={question.fieldId} {...{ base, field, question, onChange }} />}
           <Condition {...{ base, table, fields, question }} onChange={change} />
         </>
       ) : (
@@ -71,19 +72,6 @@ function Condition({ base, table, fields, question, onChange }: Changing & Pick<
       <h3>{t('Ask only if')}</h3>
       {before.fields.length === 0 && !question.showIf ? <p>{t('This is the first question, so there is no answer yet that could decide it.')}</p>
         : <FilterEditor key={question.fieldId} base={base} table={before} mayUseMe={false} filter={filterOf(question.showIf)} none={t('It is always asked.')} onChange={(showIf) => { onChange({ showIf }); }} />}
-    </div>
-  );
-}
-function LinkChoices({ base, field, question, onChange }: Changing & { field: Extract<FieldDescription, { type: 'link' }> }) {
-  const linked = base.tables.find(({ id }) => id === field.options.tableId);
-  return (
-    <div className={styles['part']}>
-      <h3>{t('Which records can be chosen')}</h3>
-      {!question.linkChoices && <p>{t('By link, and on a page of an interface, this is only asked when you say here which records can be chosen. Strangers can then search their names.')}</p>}
-      {linked ? (
-        <FilterEditor key={question.fieldId} base={base} table={linked} mayUseMe={false} filter={filterOf(question.linkChoices)} none={t('People of the base choose from all records they can see.')}
-          onChange={(linkChoices) => { onChange({ linkChoices }); }} />
-      ) : <p>{t('You can\'t see the table that this field links to.')}</p>}
     </div>
   );
 }

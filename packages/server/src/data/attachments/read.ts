@@ -1,7 +1,7 @@
 import { once } from 'node:events';
 import type { Readable } from 'node:stream';
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { itemsOf, shownField } from '../cells/context.ts';
 import type { Gate } from '../gate.ts';
 import { prepared } from '../memory/statements.ts';

@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { PageConfig } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { PageConfig } from '@toastable/shared';
 import { Button, IconButton } from '../../../parts/Button.tsx';
 import { Select } from '../../../parts/Select.tsx';
 import { Labelled, TextField } from '../../../parts/TextField.tsx';

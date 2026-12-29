@@ -1,16 +1,21 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react';
-import { t } from '@sharetable/shared';
-import type { InterfaceSummary } from '@sharetable/shared';
+import { pictureAddress, shownLook, t } from '@toastable/shared';
+import type { InterfaceSummary } from '@toastable/shared';
+import { styleOf } from '../look/style.ts';
+import { Banner } from '../looks/LookPictures.tsx';
 import { Button } from '../parts/Button.tsx';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';
 import { loadInterfaces, useInterfaces } from '../state/interfaces.ts';
 import { goTo, interfacePlace, pathOf } from '../state/place.ts';
 import type { InterfacePlace } from '../state/place.ts';
+import { usePlain } from '../state/plain.ts';
 import { InterfaceTiles } from './InterfaceTiles.tsx';
 import { Page } from './Page.tsx';
 import { PageNews } from './PageNews.tsx';
+import { PageTabs } from './PageTabs.tsx';
 import { usePage } from './usePage.ts';
 import type { PageAt } from './usePage.ts';
+import { PageWayProvider } from './way.ts';
 import type { PageWay } from './way.ts';
 import { may } from '../structure/rights.ts';
 import { askPage } from './askPage.ts';
@@ -49,6 +54,7 @@ const NotFound = () => <Empty title={t('Not found')}><p>{t('There is nothing her
 function OpenPage({ at, place, inside }: { at: PageAt; place: InterfacePlace; inside: InterfaceSummary | undefined }) {
   const open = usePage(at);
   const { page, error, isGone, reload } = open;
+  const isPlain = usePlain();
   const way = useMemo((): PageWay => {
     const { recordId, item, filter } = place;
     const to = (pageId: InterfacePlace['pageId']): InterfacePlace => interfacePlace(place.baseId, { interfaceId: place.interfaceId, pageId });
@@ -58,12 +64,16 @@ function OpenPage({ at, place, inside }: { at: PageAt; place: InterfacePlace; in
     };
   }, [place, inside]);
   if (!page) return isGone ? <NotFound /> : error !== null ? <Failed error={error} onRetry={reload} /> : <Loading />;
+  const isWhole = !isPlain && inside !== undefined;
+  const look = inside?.look && shownLook(inside.look, (id) => pictureAddress(place.baseId, id));
   return (
-    <>
-      {inside && (may(inside, 'interface.edit') || mayShare(inside)) && !isGone && <ForBuilders inside={inside} place={place} page={inside.pages.find(({ id }) => id === at.pageId)} />}
-      {inside && <OutsideHead inside={inside} />}
+    <div className={styles['look']} data-ground={look?.background} style={styleOf(look)}><PageWayProvider value={way}>
+      {isWhole && (may(inside, 'interface.edit') || mayShare(inside)) && !isGone && <ForBuilders inside={inside} place={place} page={inside.pages.find(({ id }) => id === at.pageId)} />}
+      {isWhole && <OutsideHead inside={inside} />}
+      {!isPlain && <Banner look={look} />}
+      {isWhole && inside.navigation === 'top' && inside.pages.length > 1 && <div className={styles['tabs']}><PageTabs pages={inside.pages} pageId={at.pageId} at="top" /></div>}
       <PageNews of={open} className={styles['above']} />
       <Page page={page} way={way} />
-    </>
+    </PageWayProvider></div>
   );
 }

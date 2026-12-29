@@ -1,5 +1,6 @@
-import type { AccessService, Actor, Cause, Door, FormRouteName, Id } from '@sharetable/shared';
-import { countOne, currentSettings, hashSecret, needRoom, newSecret, openFor, placeOf, startOf } from '../accounts/index.ts';
+import { AppError, isId, ROUTES } from '@toastable/shared';
+import type { AccessService, Actor, Cause, Door, FormRouteName, Id } from '@toastable/shared';
+import { countOne, currentSettings, hashSecret, needRoom, newSecret, openFor, pictureFits, placeOf, signPicture, startOf } from '../accounts/index.ts';
 import type { Accounts, Counter } from '../accounts/index.ts';
 import type { FileContext } from '../data/attachments/upload.ts';
 import type { FormContext } from '../data/forms/index.ts';
@@ -7,6 +8,7 @@ import * as forms from '../data/forms/index.ts';
 import type { FormId } from '../data/forms/index.ts';
 import type { Gate } from '../data/gate.ts';
 import type { ReadBudget } from '../data/query/budget.ts';
+import { FileAnswer } from '../http/answers.ts';
 import type { HandlerInput, Handlers } from '../http/server.ts';
 import { sentFile } from './attachments.ts';
 import { pathId } from './content.ts';
@@ -20,7 +22,7 @@ interface FormParts extends FileContext {
 
 export function formHandlers(parts: FormParts): Pick<Handlers, FormRouteName> { return { ...forPeople(parts), ...byLink(parts) }; }
 
-type ByLink = 'lookForm' | 'sendForm' | 'formChoices' | 'uploadToForm';
+type ByLink = 'lookForm' | 'sendForm' | 'formChoices' | 'formPicture' | 'uploadToForm';
 function forPeople({ access, ...parts }: FormParts): Pick<Handlers, Exclude<FormRouteName, ByLink>> {
   const context: FormContext & forms.LinkContext = {
     ...parts, createGate: access.createGate, may: (...asked) => access.can(...asked).allowed, canGrant: (...asked) => access.canGrant(...asked),
@@ -57,9 +59,16 @@ function byLink(parts: FormParts): Pick<Handlers, ByLink> {
   const uploads = new forms.LinkUploads();
   const fileBytes = (): number => Math.min(limits().fileBytes, settings().formFileMaxMb * MB);
   const answersOf = (address: string, linkId: Id<'formLink'>): Counter[] => [{ what: 'formAnswersPerAddress', of: placeOf(address) }, { what: 'formAnswersPerLink', of: linkId }];
+  const addressFor = (link: { id: Id<'formLink'> }) => (id: Id<'picture'>): string =>
+    `${ROUTES.formPicture.path.replace(':formLinkId', link.id).replace(':pictureId', id)}?${new URLSearchParams(signPicture(accounts, link, id)).toString()}`;
   return {
+    async formPicture({ params: { formLinkId, pictureId }, query }) {
+      const isGood = isId('formLink', formLinkId) && isId('picture', pictureId) && pictureFits(accounts, { id: formLinkId }, pictureId, query);
+      if (!isGood) throw new AppError('notFound', 'This form is closed');
+      return new FileAnswer(await forms.pictureByLink(parts, formLinkId, pictureId));
+    },
     lookForm(input) {
-      const { linkId, form } = forms.openByLink(store, hashSecret(input.body.secret), { mostBytes: fileBytes(), most: settings().formFilesPerAnswer });
+      const { linkId, form } = forms.openByLink(store, hashSecret(input.body.secret), { mostBytes: fileBytes(), most: settings().formFilesPerAnswer }, addressFor);
       return { ...form, startedAt: startOf(accounts, linkId), waitSeconds: settings().formSeconds };
     },
     sendForm({ address, body: { secret, startedAt, trap, key, values } }) {

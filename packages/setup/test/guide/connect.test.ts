@@ -16,7 +16,7 @@ it('connects: shows what the link leads to, installs the certificate after a yes
   await zoe.send('/connect', { link: `  ${writeJoinLink(link).replace('#', '#\r\n')}\n` });
   expect([zoe.path, zoe.title]).toEqual(['/trust', 'Is this the right one?']);
   expect(zoe.text).toContain(new URL(origin).host);
-  expect(zoe.text).toContain('ShareTable on studio-pc');
+  expect(zoe.text).toContain('Toastable on studio-pc');
   expect(zoe.page).not.toContain(INVITE);
   expect([computer.asked, existsSync(place.folder), known.servers]).toEqual([[], false, []]);
 
@@ -69,7 +69,7 @@ it('leaves the certificate as a file where every browser has a list of its own',
   const zoe = await new Visitor(setting).send('/connect', { link: writeJoinLink(link) });
   await zoe.send('/trust');
   expect([zoe.path, known.servers]).toEqual(['/by-hand', []]);
-  const file = join(here, 'downloads', 'ShareTable certificate.crt');
+  const file = join(here, 'downloads', 'Toastable certificate.crt');
   expect(zoe.text).toContain(file);
   expect(new X509Certificate(readFileSync(file)).raw.equals(new X509Certificate(authority).raw)).toBe(true);
   expect((await zoe.send('/open-found')).gone).toBe(`${origin}/invite#${INVITE}`);
@@ -107,10 +107,10 @@ it('a second link that fails does not leave the first one open', async () => {
 it('a link that a website handed over is only shown until the person goes on', async () => {
   const { link, seen } = await door();
   const { setting, computer } = freshSetting({ mode: 'app' });
-  const zoe = await new Visitor(setting, `sharetable:${writeJoinLink(link)}`).go('/');
-  expect([zoe.path, zoe.text.includes(link.origin), zoe.text.includes('sharetable:')]).toEqual(['/connect', true, false]);
+  const zoe = await new Visitor(setting, `toastable:${writeJoinLink(link)}`).go('/');
+  expect([zoe.path, zoe.text.includes(link.origin), zoe.text.includes('toastable:')]).toEqual(['/connect', true, false]);
   expect([seen, computer.asked]).toEqual([[], []]);
-  expect((await zoe.go('/back')).title).toBe('ShareTable');
-  const evil = await new Visitor(setting, 'sharetable:"><script>alert(1)</script>').go('/');
+  expect((await zoe.go('/back')).title).toBe('Toastable');
+  const evil = await new Visitor(setting, 'toastable:"><script>alert(1)</script>').go('/');
   expect(evil.page).not.toContain('<script>alert');
 });

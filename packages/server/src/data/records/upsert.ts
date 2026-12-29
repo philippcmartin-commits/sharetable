@@ -1,5 +1,5 @@
-import { AppError, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { Field, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import { AppError, READ_ONLY_TYPES } from '@toastable/shared';
+import type { Field, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import { isEmptyCell } from '../cells/context.ts';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';

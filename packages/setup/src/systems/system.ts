@@ -13,7 +13,7 @@ export interface System {
   register(name: string, command: string): void;
   /** Takes it back, if it is that of `command`. */ unregister(name: string, command: string): void;
   /** The other way round, for an entry that is `on`: it is `off` afterwards, stays known to the system, and what runs goes on. */ switchOff(name: string): void;
-  /** What starts under this name, as it was given to `register`. null: nothing, or something that is no ShareTable. On Windows a "?" may stand for letters that aren't English. */ registeredAt(name: string): string | null;
+  /** What starts under this name, as it was given to `register`. null: nothing, or something that is no Toastable. On Windows a "?" may stand for letters that aren't English. */ registeredAt(name: string): string | null;
   /** Whether that starts `command` with the account or the computer. */ startsItself(name: string, command: string): Autostart;
   /** Starts it now, on its own, so it goes on when this program ends. `direct`: program and arguments, for when no task or service of `command` is there. */
   start(name: string, command: string, direct: readonly [string, ...string[]]): void;
@@ -31,11 +31,11 @@ export function startAlone([program, ...args]: readonly [string, ...string[]], c
 export const isName = (name: string): boolean => /^[A-Za-z][A-Za-z0-9-]{0,40}$/.test(name);
 /** Before anything is written under this name. */
 export function needNotForeign(now: Autostart, name: string): void {
-  if (now === 'foreign') throw new Error(`Under the name ${name} this computer starts something else by itself. That was left as it is. With --name, ShareTable gets another name`);
+  if (now === 'foreign') throw new Error(`Under the name ${name} this computer starts something else by itself. That was left as it is. With --name, Toastable gets another name`);
 }
-/** Whether the entry under a name can start this ShareTable. The person may have switched it off: that is about signing in, not about now. */
+/** Whether the entry under a name can start this Toastable. The person may have switched it off: that is about signing in, not about now. */
 export const isEntryOurs = (now: Autostart): boolean => now === 'on' || now === 'off';
-/** Whether a ShareTable that `register` was given is where it was. Also one that is damaged, or on a disk that isn't connected. Windows may have lost some letters of the path: then nobody can look. */
+/** Whether a Toastable that `register` was given is where it was. Also one that is damaged, or on a disk that isn't connected. Windows may have lost some letters of the path: then nobody can look. */
 export function isStillThere(command: string): boolean {
   const folder = dirname(command);
   return command.includes('?') || !existsSync(parse(folder).root) || [command, ...['versions', 'settings.json', 'state.json'].map((name) => join(folder, name))].some((path) => existsSync(path));

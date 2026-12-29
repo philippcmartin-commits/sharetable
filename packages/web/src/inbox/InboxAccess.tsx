@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AccessNews } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AccessNews } from '@toastable/shared';
 import { names } from '../look/names.ts';
 import { IconButton } from '../parts/Button.tsx';
 import { When } from '../parts/When.tsx';

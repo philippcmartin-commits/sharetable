@@ -1,5 +1,5 @@
-import { asksForUser } from '@sharetable/shared';
-import type { FilterGroup, Id } from '@sharetable/shared';
+import { asksForUser } from '@toastable/shared';
+import type { FilterGroup, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import { VIEW, viewFrom } from '../structure/storedViews.ts';

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { ask, house, when } from '../forms/house.ts';
 
@@ -57,7 +57,7 @@ it('a link to a form that is switched off, deleted or never was', async () => {
   await h.must('ada', 'DELETE', `${h.formOf(form)}/links/${gone.id}`);
   for (const [language, at] of LANGUAGES) {
     const answers = [];
-    for (const secret of [off.secret, gone.secret, `sharetable_form_${'A'.repeat(43)}`]) {
+    for (const secret of [off.secret, gone.secret, `toastable_form_${'A'.repeat(43)}`]) {
       answers.push(await refusal(language, 'POST', '/forms/open', { secret }), await refusal(language, 'POST', '/forms/send', { secret, startedAt: '1.x', key: randomUUID(), values: { [h.name]: 'x' } }));
     }
     expect(new Set(answers), language).toEqual(new Set([told(404, 'notFound', words[at] ?? '')]));

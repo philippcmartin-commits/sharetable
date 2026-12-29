@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Actor } from '@sharetable/shared';
+import type { Actor } from '@toastable/shared';
 import * as structure from '../../src/data/structure/index.ts';
 import type { Builder } from '../../src/data/structure/index.ts';
 import { is, signedIn } from '../access/world.ts';

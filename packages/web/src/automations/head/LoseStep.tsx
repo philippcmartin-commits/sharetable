@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Sure } from '../../parts/Sure.tsx';
 
 /** Somebody is about to delete a step that they may not write. The server would refuse it when "Undo" brings it back. */

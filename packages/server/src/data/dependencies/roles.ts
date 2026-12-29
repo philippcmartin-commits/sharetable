@@ -1,5 +1,5 @@
-import { fieldsInFilter } from '@sharetable/shared';
-import type { FilterGroup } from '@sharetable/shared';
+import { fieldsInFilter } from '@toastable/shared';
+import type { FilterGroup } from '@toastable/shared';
 import type { FieldId } from './uses.ts';
 
 /** What some settings do with each field they name. */

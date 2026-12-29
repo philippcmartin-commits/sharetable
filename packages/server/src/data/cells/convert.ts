@@ -1,5 +1,5 @@
-import { AppError, daySchema, isId, phrase } from '@sharetable/shared';
-import type { Field, Id, Said, StoredCell } from '@sharetable/shared';
+import { AppError, daySchema, isId, phrase, zoneOf } from '@toastable/shared';
+import type { Field, Id, Said, StoredCell } from '@toastable/shared';
 import type { CellContext } from './context.ts';
 import { MAX_ITEMS, instantFrom, validateCell } from './validate.ts';
 
@@ -125,7 +125,7 @@ export function convertToCell(field: Field, value: unknown, context: CellContext
       return /^(false|no|unchecked|0)$/i.test(text) ? { cell: null } : refuse(phrase('Expected yes or no'));
     }
     case 'date': return { cell: validateCell(field, dayFrom(text, field.options.format)) };
-    case 'dateTime': return { cell: timeFrom(text, field.options.format, field.options.timeZone ?? context.timeZone) };
+    case 'dateTime': return { cell: timeFrom(text, field.options.format, zoneOf(field, context)) };
     default: return { cell: validateCell(field, value) };
   }
 }

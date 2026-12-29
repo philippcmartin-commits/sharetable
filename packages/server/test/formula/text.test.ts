@@ -36,7 +36,7 @@ describe('text functions', () => {
   ]);
 
   table('LEFT', [
-    ['the first characters', ['ShareTable', 5], 'Share'],
+    ['the first characters', ['SugarTable', 5], 'Sugar'],
     ['more than the text gives the text', ['ab', 10], 'ab'],
     ['zero gives empty', ['ab', 0], ''],
     ['a fraction is cut down', ['abc', 2.9], 'ab'],
@@ -50,7 +50,7 @@ describe('text functions', () => {
   ]);
 
   table('RIGHT', [
-    ['the last characters', ['ShareTable', 5], 'Table'],
+    ['the last characters', ['SugarTable', 5], 'Table'],
     ['a little more than the text gives the text', ['abcdef', 10], 'abcdef'],
     ['more than the text gives the text', ['ab', 10], 'ab'],
     ['zero gives empty', ['ab', 0], ''],
@@ -63,9 +63,9 @@ describe('text functions', () => {
   ]);
 
   table('MID', [
-    ['the middle characters', ['ShareTable', 6, 5], 'Table'],
-    ['from the start', ['ShareTable', 1, 3], 'Sha'],
-    ['fractions are cut down', ['ShareTable', 5.9, 2.9], 'eT'],
+    ['the middle characters', ['SugarTable', 6, 5], 'Table'],
+    ['from the start', ['SugarTable', 1, 3], 'Sug'],
+    ['fractions are cut down', ['SugarTable', 5.9, 2.9], 'rT'],
     ['a start beyond the text is empty', ['ab', 5, 2], ''],
     ['a zero count is empty', ['ab', 1, 0], ''],
     ['the count may run past the end', ['abcdef', 3, 100], 'cdef'],
@@ -76,7 +76,7 @@ describe('text functions', () => {
   ]);
 
   table('LEN', [
-    ['counts characters', ['ShareTable'], 10],
+    ['counts characters', ['SugarTable'], 10],
     ['empty text is 0', [''], 0],
     ['a blank is 0', [null], 0],
     ['counts code points, not halves', ['😀🙂'], 2],
@@ -150,7 +150,7 @@ describe('text functions', () => {
   ]);
 
   table('REPLACE', [
-    ['replaces the middle', ['ShareTable', 6, 5, 'Hub'], 'ShareHub'],
+    ['replaces the middle', ['SugarTable', 6, 5, 'Hub'], 'SugarHub'],
     ['a zero count inserts', ['abc', 2, 0, 'X'], 'aXbc'],
     ['it inserts at the start', ['abc', 1, 0, 'X'], 'Xabc'],
     ['it inserts at the end', ['abc', 4, 0, 'X'], 'abcX'],

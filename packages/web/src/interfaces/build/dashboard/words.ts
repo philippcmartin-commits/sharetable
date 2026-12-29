@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { DashboardItem } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DashboardItem } from '@toastable/shared';
 
 /** What something on a dashboard is, inside a sentence. */
 export const ITEM_WORDS: Readonly<Record<DashboardItem['kind'], string>> = { number: t('number'), chart: t('chart'), list: t('list'), text: t('text') };

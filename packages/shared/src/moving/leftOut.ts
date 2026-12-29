@@ -17,7 +17,7 @@ export const leftOutSchema = z.strictObject({
   why: z.string().max(LONGEST_WHY),
   /** How it was in the other program, so a person or an AI can build it again. */ original: z.string().max(200_000).optional(),
   /** How often. The same in many cells is one entry, with the first one as the example. */ count: z.int().min(1).default(1),
-  /** `where` and `why` with their values apart, for whoever reads the report in another language. Only ShareTable writes it, and never into a file that somebody takes away. */
+  /** `where` and `why` with their values apart, for whoever reads the report in another language. Only Toastable writes it, and never into a file that somebody takes away. */
   said: z.strictObject({ where: saidSchema.optional(), why: saidSchema.optional() }).optional(),
 });
 export type LeftOut = z.infer<typeof leftOutSchema>;

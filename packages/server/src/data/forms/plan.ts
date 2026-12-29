@@ -1,5 +1,5 @@
-import { AppError, READ_ONLY_TYPES, fieldsInFilter } from '@sharetable/shared';
-import type { AnswerCells, Field, FilterGroup, FormConfig, FormField, Id, StoredCell } from '@sharetable/shared';
+import { AppError, READ_ONLY_TYPES, fieldsInFilter } from '@toastable/shared';
+import type { AnswerCells, Field, FilterGroup, FormConfig, FormField, Id, StoredCell } from '@toastable/shared';
 import { validateCell } from '../cells/validate.ts';
 import { defaultCell } from '../records/defaults.ts';
 import type { Gate } from '../gate.ts';
@@ -7,14 +7,16 @@ import type { Reading } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';
 import { filterProblem } from '../structure/settle.ts';
 import { isTakenAway, limitsOf } from '../syncs/limits.ts';
-import { freeIn, isOffered, offerOf } from './choices.ts';
+import { besideFor } from './beside.ts';
+import { freeIn } from '../records/sight.ts';
+import { isOffered, offerOf } from './choices.ts';
 import type { Offer } from './choices.ts';
 import { reduced } from './conditions.ts';
 import { asCopied, stillFits } from './copy.ts';
 import type { FormCopy } from './copy.ts';
 
 /** Who fills it in. `gate`: as a person of the base or the page sees it. `mayFilterBy`: whether a filter may use this field in front of them. */
-export type Way = { by: 'link'; copy: FormCopy } | { by: 'person'; gate: Gate; onPage: boolean; mayFilterBy(id: Id<'field'>): boolean };
+export type Way = { by: 'link'; copy: FormCopy } | { by: 'person'; gate: Gate; onPage: boolean; mayFilterBy(id: Id<'field'>): boolean; /** Somebody published it, as a page. */ isDecided: boolean };
 export interface Question {
   config: FormField; field: Field; /** Names only other questions of the plan. */ showIf: FilterGroup | null;
   /** What it begins with: what the form suggests, or else the default value of the field. undefined: nothing. */ suggested: unknown;
@@ -72,7 +74,7 @@ function questionOf(stage: Reading, config: FormField, now: Field, way: Way): Om
   const filter = config.linkChoices;
   // Without a filter a page and a link offer nothing: nobody said which records may be known there.
   if (filter ? !isUsable(stage, field.options.tableId, filter, way) : way.by === 'link' || way.onPage) return null;
-  return { config, field, suggested: config.defaultValue, offer: offerOf(stage, field, filter, way.by === 'person' ? way.gate : null) };
+  return { config, field, suggested: config.defaultValue, offer: { ...offerOf(stage, field, filter, way.by === 'person' ? way.gate : null), beside: besideFor(stage, field, config.linkShows, way) } };
 }
 function isUsable({ schema }: Reading, tableId: Id<'table'>, filter: FilterGroup, way: Way): boolean {
   const may = way.by === 'person' ? way.mayFilterBy : (id: Id<'field'>) => stillFits(way.copy.fields.find((one) => one.id === id), schema.fields.get(id));
@@ -92,7 +94,7 @@ function fixedCell(stage: Reading, field: Field, value: unknown): StoredCell | u
   return field.type === 'singleUser' ? cell : left as StoredCell;
 }
 function linkable(stage: Reading, field: Extract<Field, { type: 'link' }>): (id: string) => boolean {
-  const isFree = freeIn(stage, field);
+  const isFree = freeIn(stage.schema, field);
   return (id) => { const record = stage.record(field.options.tableId, id as Id<'record'>); return record !== undefined && isFree(record); };
 }
 const isPerson = ({ db }: Reading, id: string): boolean => prepared(db, "SELECT 1 FROM users WHERE id = ? AND status <> 'removed'").get(id) !== undefined;

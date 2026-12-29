@@ -1,9 +1,9 @@
 {
   "A folder on another computer needs a drive letter. Connect it as a drive first.": "Un dossier sur un autre ordinateur a besoin d’une lettre de lecteur. Connectez-le d’abord comme lecteur.",
   "Enter the whole path, for example E:\\Backups.": "Saisissez le chemin complet, par exemple E:\\Backups.",
-  "There is no such folder on the computer that ShareTable runs on.": "Ce dossier n’existe pas sur l’ordinateur où ShareTable s’exécute.",
-  "Choose a folder outside of the folders with the data and the program of ShareTable.": "Choisissez un dossier en dehors de ceux qui contiennent les données et le programme de ShareTable.",
-  "ShareTable may not write into this folder.": "ShareTable n’a pas le droit d’écrire dans ce dossier.",
+  "There is no such folder on the computer that Toastable runs on.": "Ce dossier n’existe pas sur l’ordinateur où Toastable s’exécute.",
+  "Choose a folder outside of the folders with the data and the program of Toastable.": "Choisissez un dossier en dehors de ceux qui contiennent les données et le programme de Toastable.",
+  "Toastable may not write into this folder.": "Toastable n’a pas le droit d’écrire dans ce dossier.",
   "This folder is there twice.": "Ce dossier figure deux fois.",
   "This is a restored copy. Say first that it is the one to go on with": "Ceci est une copie restaurée. Indiquez d’abord que c’est avec elle qu’il faut continuer",
   "Choose a folder for backups first": "Choisissez d’abord un dossier pour les sauvegardes",

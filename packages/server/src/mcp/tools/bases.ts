@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, TableDescription } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, TableDescription } from '@toastable/shared';
 import { ANSWER_MOST, lengthOf, withoutEmpty } from '../saying.ts';
 import { tool } from '../tool.ts';
 import type { Said, Tool } from '../tool.ts';

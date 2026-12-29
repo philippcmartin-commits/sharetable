@@ -82,7 +82,7 @@ export class PageServer {
     return `${this.#origin}/${this.#entrance}`;
   }
   /**
-   * For a browser that shows something else than these pages, such as ShareTable. What stands behind this address may be a secret, and other programs can read with
+   * For a browser that shows something else than these pages, such as Toastable. What stands behind this address may be a secret, and other programs can read with
    * which words a browser was started: so this leads on to it, once. `isAwaited` false: only for somebody who may copy it, so nothing waits for that.
    */
   wayTo(address: string, taken: () => void, isAwaited = true): string {
@@ -148,7 +148,7 @@ export class PageServer {
   /** The same for everything that isn't right, so nobody learns what is here. */
   #nothing(response: ServerResponse): void {
     response.writeHead(404, { ...HEADERS, 'content-type': 'text/plain; charset=utf-8', connection: 'close' })
-      .end('Not found. If this was ShareTable: open it again from its own window, or from the menu of this computer.');
+      .end('Not found. If this was Toastable: open it again from its own window, or from the menu of this computer.');
   }
   /** Each page keeps this open. When the last one is gone, so is the window. */
   #keep(response: ServerResponse, page: string): void {

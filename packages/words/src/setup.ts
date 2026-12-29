@@ -1,5 +1,5 @@
 // Written by `node tools/build/words.ts`.
-import type { Words } from '@sharetable/shared';
+import type { Words } from '@toastable/shared';
 import de_setupGuide from '../de/setup/guide.json' with { type: 'json' };
 import fr_setupGuide from '../fr/setup/guide.json' with { type: 'json' };
 

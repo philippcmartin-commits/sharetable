@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { CellView } from '../../fields/CellView.tsx';
 import { Button, IconButton } from '../../parts/Button.tsx';
 import { COPY_BY_HAND, copyText } from '../../parts/copyText.ts';

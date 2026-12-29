@@ -1,4 +1,4 @@
-import type { Step } from '@sharetable/shared';
+import type { Step } from '@toastable/shared';
 import { StepFailure } from './failures.ts';
 import type { Doing, Result } from './steps.ts';
 import { evaluate } from './values.ts';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, ChartGroup, FieldDescription } from '@sharetable/shared';
+import type { BaseDescription, ChartGroup, FieldDescription } from '@toastable/shared';
 import { groupFilter, openField } from '../../src/interfaces/dashboard/groupFilter.ts';
 import type { Chart } from '../../src/interfaces/dashboard/groupFilter.ts';
 

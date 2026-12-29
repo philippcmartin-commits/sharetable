@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Actor, Id, Permission, RightsChange, Scope } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Actor, Id, Permission, RightsChange, Scope } from '@toastable/shared';
 import type { Principal } from '../../data/access/rows.ts';
 import type { AccessStore } from '../../data/access/store.ts';
 import type { Opening } from '../../data/opening.ts';

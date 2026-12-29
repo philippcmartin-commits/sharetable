@@ -1,7 +1,7 @@
 import { mkdirSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { WAITING_HOURS, removeUnusedFiles } from '../../src/data/attachments/cleanUp.ts';
 import { deleteRecords, restoreRecords } from '../../src/data/records/write.ts';
 import { p, tables } from '../records/fixture.ts';

@@ -1,5 +1,5 @@
-import { AppError, GOING_BACK, phrase, SYNC_LIMITS } from '@sharetable/shared';
-import type { Field, FilterGroup, Id, SyncHow, SyncReason } from '@sharetable/shared';
+import { AppError, GOING_BACK, phrase, SYNC_LIMITS } from '@toastable/shared';
+import type { Field, FilterGroup, Id, SyncHow, SyncReason, SyncZoneChoice } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';
@@ -7,6 +7,7 @@ import { rulesOf } from './names/rows.ts';
 import type { NamesRule } from './names/rows.ts';
 
 type SyncId = Id<'sync'>;
+type ZoneChoice = SyncZoneChoice['timeZone'];
 /** The two ends of a sync. */
 export type Side = 'source' | 'copy';
 export interface End { readonly baseId: Id<'base'>; readonly tableId: Id<'table'> }
@@ -14,6 +15,7 @@ export interface SyncField {
   /** Its short name in the fingerprints. */ readonly slot: number; readonly sourceId: Id<'field'>; readonly copyId: Id<'field'>; readonly how: SyncHow;
   /** Changes in the copy go to the source. */ readonly goesBack: boolean;
   /** As it was chosen. It counts as soon as the field can go back, for example when its link becomes one here too. */ readonly wantsBack: boolean;
+  /** The zone somebody chose for times whose source names none, `source` for that of its base. null: nobody has. */ readonly zone: ZoneChoice | null;
   /** Of a select: the options both sides had the last time. */ readonly options: ReadonlySet<string>;
 }
 export interface Sync {
@@ -28,7 +30,7 @@ export interface Sync {
   /** Links of the base of the copy that follow names of the source. */ readonly names: readonly NamesRule[];
 }
 
-const FIELDS = 'SELECT slot, source_field_id, field_id, how, goes_back, options FROM sync_fields WHERE sync_id = ? ORDER BY slot';
+const FIELDS = 'SELECT slot, source_field_id, field_id, how, goes_back, options, time_zone FROM sync_fields WHERE sync_id = ? ORDER BY slot';
 function syncFrom(db: Database, row: Row): Sync {
   const id = row['id'] as SyncId;
   return {
@@ -39,7 +41,7 @@ function syncFrom(db: Database, row: Row): Sync {
     fields: prepared(db, FIELDS).all(id).map((field) => {
       const [how, wantsBack] = [field['how'] as SyncHow, field['goes_back'] === 1];
       return {
-        slot: Number(field['slot']), sourceId: field['source_field_id'] as Id<'field'>, copyId: field['field_id'] as Id<'field'>, how, wantsBack, goesBack: wantsBack && GOING_BACK.has(how),
+        slot: Number(field['slot']), sourceId: field['source_field_id'] as Id<'field'>, copyId: field['field_id'] as Id<'field'>, how, wantsBack, goesBack: wantsBack && GOING_BACK.has(how), zone: field['time_zone'] as ZoneChoice | null,
         options: new Set(field['options'] === null ? [] : JSON.parse(String(field['options'])) as string[]),
       };
     }),
@@ -80,9 +82,9 @@ export function insertSync(db: Database, sync: NewSync): void {
     .run(sync.id, sync.source.baseId, sync.source.tableId, sync.copy.baseId, sync.copy.tableId, sync.keeperId, sync.conditions && JSON.stringify(sync.conditions),
       Number(sync.mayCreate), Number(sync.mayDelete), Number(sync.mayAddOptions), newestEvent(db), sync.now);
 }
-export function insertSyncField(db: Database, id: SyncId, field: { sourceId: Id<'field'>; copyId: Id<'field'>; how: SyncHow; wantsBack: boolean }): void {
+export function insertSyncField(db: Database, id: SyncId, field: { sourceId: Id<'field'>; copyId: Id<'field'>; how: SyncHow; wantsBack: boolean; zone: ZoneChoice | null }): void {
   const slot = Number(prepared(db, 'UPDATE syncs SET next_slot = next_slot + 1 WHERE id = ? RETURNING next_slot').get(id)?.['next_slot']) - 1;
-  prepared(db, 'INSERT INTO sync_fields (sync_id, slot, source_field_id, field_id, how, goes_back) VALUES (?, ?, ?, ?, ?, ?)').run(id, slot, field.sourceId, field.copyId, field.how, Number(field.wantsBack));
+  prepared(db, 'INSERT INTO sync_fields (sync_id, slot, source_field_id, field_id, how, goes_back, time_zone) VALUES (?, ?, ?, ?, ?, ?, ?)').run(id, slot, field.sourceId, field.copyId, field.how, Number(field.wantsBack), field.zone);
 }
 export function writeSettings(db: Database, { id, conditions, mayCreate, mayDelete, mayAddOptions }: Pick<Sync, 'id' | 'conditions' | 'mayCreate' | 'mayDelete' | 'mayAddOptions'>): void {
   prepared(db, 'UPDATE syncs SET conditions = ?, may_create = ?, may_delete = ?, may_add_options = ? WHERE id = ?')
@@ -90,6 +92,7 @@ export function writeSettings(db: Database, { id, conditions, mayCreate, mayDele
 }
 export const writeHow = (db: Database, id: SyncId, slot: number, how: SyncHow): void => { prepared(db, 'UPDATE sync_fields SET how = ? WHERE sync_id = ? AND slot = ?').run(how, id, slot); };
 export const writeWantsBack = (db: Database, id: SyncId, slot: number, wantsBack: boolean): void => { prepared(db, 'UPDATE sync_fields SET goes_back = ? WHERE sync_id = ? AND slot = ?').run(Number(wantsBack), id, slot); };
+export const writeZone = (db: Database, id: SyncId, slot: number, zone: ZoneChoice): void => { prepared(db, 'UPDATE sync_fields SET time_zone = ? WHERE sync_id = ? AND slot = ?').run(zone, id, slot); };
 export function writeOptions(db: Database, id: SyncId, slot: number, field: Field): void {
   if (field.type === 'singleSelect' || field.type === 'multiSelect') prepared(db, 'UPDATE sync_fields SET options = ? WHERE sync_id = ? AND slot = ?').run(JSON.stringify(field.options.options.map((option) => option.id)), id, slot);
 }

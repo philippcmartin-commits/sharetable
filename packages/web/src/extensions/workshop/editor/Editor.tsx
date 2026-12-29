@@ -1,9 +1,9 @@
-import type { Id, WorkspaceSummary } from '@sharetable/shared';
+import type { Id, WorkspaceSummary } from '@toastable/shared';
 import { call } from '../../../api/call.ts';
 import { Failed, Loading } from '../../../parts/Loading.tsx';
 import { useLoad } from '../../../parts/useLoad.ts';
 import { useState } from 'react';
-import type { ExtensionDraft } from '@sharetable/shared';
+import type { ExtensionDraft } from '@toastable/shared';
 import { Desk } from './Desk.tsx';
 
 /** An extension that is written. What was loaded first begins the draft; everything newer comes through it. */

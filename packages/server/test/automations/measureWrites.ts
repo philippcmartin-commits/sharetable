@@ -5,12 +5,12 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { start } from '../../src/app/start.ts';
 import { createRecords, updateRecords } from '../../src/data/records/write.ts';
 
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-measure-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-measure-'));
 const running = await start({ data: folder, port: 0 });
 const { store, accounts } = running.parts;
 const { db } = store;

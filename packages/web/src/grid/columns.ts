@@ -1,4 +1,4 @@
-import type { FieldDescription, TableDescription, ViewConfig } from '@sharetable/shared';
+import type { FieldDescription, TableDescription, ViewConfig } from '@toastable/shared';
 
 export type GridConfig = Extract<ViewConfig, { type: 'grid' }>;
 export interface Column { field: FieldDescription; width: number; /** From the left edge of the first field. */ left: number; isPrimary: boolean }

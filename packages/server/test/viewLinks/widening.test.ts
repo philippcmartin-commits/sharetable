@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { meant } from '../pages/meant.ts';
 import { list, source, when } from '../pages/studio.ts';
 import { HIDDEN, shop } from './shop.ts';

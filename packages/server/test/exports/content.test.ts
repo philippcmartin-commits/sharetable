@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ENGLISH, speakAs } from '@sharetable/shared';
-import type { ApiRecord, Field, Id, StoredCell } from '@sharetable/shared';
+import { ENGLISH, speakAs } from '@toastable/shared';
+import type { ApiRecord, Field, Id, StoredCell } from '@toastable/shared';
 import { plainNumber } from '../../src/data/cells/fullText.ts';
 import { shownText } from '../../src/data/exports/shown.ts';
 import { exportText } from '../../src/data/exports/values.ts';

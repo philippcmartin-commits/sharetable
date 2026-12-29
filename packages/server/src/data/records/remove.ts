@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';
 import { openRequest } from './request.ts';

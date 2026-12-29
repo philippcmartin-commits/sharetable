@@ -1,4 +1,4 @@
-import type { Id, LiveDoor, LiveRequest } from '@sharetable/shared';
+import type { Id, LiveDoor, LiveRequest } from '@toastable/shared';
 import { doorQuery } from '../data/gate.ts';
 import type { Gate } from '../data/gate.ts';
 import type { Linking } from '../data/memory/stage.ts';

@@ -1,4 +1,5 @@
-import type { BaseDescription, FieldDescription, FilterGroup } from '@sharetable/shared';
+import { workedAs } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, FilterGroup } from '@toastable/shared';
 import { conditionsIn } from '../../table/viewConfig.ts';
 import { fieldsUsedIn } from '../../table/viewFields.ts';
 import { namesInFormula } from './formulaNames.ts';
@@ -21,8 +22,9 @@ export function dependentsOf(base: Pick<BaseDescription, 'tables'>, field: Field
     other: other ? { id: other.one.id, name: other.one.name, table: other.table } : null,
   };
 }
-function uses(user: FieldDescription, { id, name, tableId }: FieldDescription): boolean {
+function uses(one: FieldDescription, { id, name, tableId }: FieldDescription): boolean {
   const inFilter = (filter: FilterGroup | null): boolean => conditionsIn(filter).some(({ fieldId }) => fieldId === id);
+  const user = workedAs(one);
   switch (user.type) {
     // Upper and lower case don't differ in formulas.
     case 'formula': return user.tableId === tableId && [...namesInFormula(user.options.formula)].some((one) => one.toLowerCase() === name.toLowerCase());

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BackupsAnswer } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BackupsAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { sizeText } from '../files/fileKinds.ts';
 import { Button } from '../parts/Button.tsx';

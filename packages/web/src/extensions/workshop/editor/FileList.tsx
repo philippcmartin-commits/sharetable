@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import type { CodeProblem, ExtensionFiles } from '@sharetable/shared';
-import { EXTENSION_LIMITS, MANIFEST_FILE, t } from '@sharetable/shared';
+import type { CodeProblem, ExtensionFiles } from '@toastable/shared';
+import { EXTENSION_LIMITS, MANIFEST_FILE, t } from '@toastable/shared';
 import { names } from '../../../look/names.ts';
 import { Button } from '../../../parts/Button.tsx';
 import { Dialog } from '../../../parts/Dialog.tsx';

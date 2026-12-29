@@ -1,5 +1,5 @@
-import { PARCEL_LIMITS, phrase } from '@sharetable/shared';
-import type { LeftOut } from '@sharetable/shared';
+import { PARCEL_LIMITS, phrase } from '@toastable/shared';
+import type { LeftOut } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 
 /** The list for the parcel. If something had no place in it any more, its last place says so. */

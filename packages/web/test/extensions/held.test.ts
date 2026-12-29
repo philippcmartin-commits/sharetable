@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PageView } from '@sharetable/shared';
+import type { PageView } from '@toastable/shared';
 import { doorIn } from '../../src/api/door.ts';
 import { heldInBase, heldOnPage, shapeOf, surroundingsOf } from '../../src/extensions/frame/held.ts';
 import { onlyReading, previewUse } from '../../src/extensions/workshop/preview/previewUse.ts';

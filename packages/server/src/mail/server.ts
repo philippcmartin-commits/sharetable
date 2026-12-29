@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { MailLogPage, MailServer, MailServerAnswer, MailServerInput } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { MailLogPage, MailServer, MailServerAnswer, MailServerInput } from '@toastable/shared';
 import { callerId } from '../accounts/context.ts';
 import type { Accounts, Caller } from '../accounts/context.ts';
 import { decrypt, encrypt } from '../accounts/encryption.ts';

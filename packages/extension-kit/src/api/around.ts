@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { FrameField, FramePerson, FrameSurroundings, FrameTable, SettingValue } from '@sharetable/shared';
+import type { FrameField, FramePerson, FrameSurroundings, FrameTable, SettingValue } from '@toastable/shared';
 import { onSurroundings, surroundings } from '../frame/port.ts';
 
 type Change = 'create' | 'update' | 'delete';

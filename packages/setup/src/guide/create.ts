@@ -43,9 +43,9 @@ function dataPage(context: Context, folder = context.wanted.data, wrong?: string
       h('input', { type: 'text', id: 'folder', name: 'folder', value: folder, required: true, spellcheck: 'false', autocomplete: 'off',
         'aria-describedby': wrong === undefined ? 'about' : 'wrong about', 'aria-invalid': wrong === undefined ? null : 'true' }),
       h('p', { class: 'soft', id: 'about' }, t('This folder is a good place. If you want another one, write its whole name. It has to be on this computer, and not in OneDrive, Dropbox or another cloud.')),
-      hasTables(wanted.data) && folder === wanted.data ? note('plain', say(t('There are tables from before in this folder. ShareTable copies them first, then it goes on with them.'))) : null,
+      hasTables(wanted.data) && folder === wanted.data ? note('plain', say(t('There are tables from before in this folder. Toastable copies them first, then it goes on with them.'))) : null,
       ...wishes(context),
-      say(t('ShareTable now installs itself. You need no administrator for it.')),
+      say(t('Toastable now installs itself. You need no administrator for it.')),
       buttons(button(t('Install'), { isMain: true }), goTo('computer', t('Back')))),
   ].filter((part) => part !== null) };
 }
@@ -63,13 +63,13 @@ async function create(context: Context, data: string): Promise<News> {
   await install(jobOf(context), { data, port: await freePort(wanted.port), name: wanted.name }, { autostart, addToMenu: () => showItself(context) });
   return troubles.size > 0 ? { to: '/not-all' } : firewallNext(context) ?? openHere(context, true);
 }
-/** Where it goes on. null: ShareTable can be opened now. */
+/** Where it goes on. null: Toastable can be opened now. */
 const firewallNext = ({ computer, use }: Context): { to: string } | null => (use === 'me' || use === 'public' || computer.firewall === 'none' ? null : { to: computer.firewall === 'asks' ? '/firewall' : '/firewall-closed' });
 
-const notAllPage = ({ troubles }: Context): Page => ({ title: t('ShareTable is installed, but not everything worked'), body: [
-  troubles.has('autostart') ? say(t('It doesn’t start by itself when you sign in to this computer, because the computer doesn’t allow that. Open ShareTable yourself each time, or ask whoever looks after this computer.')) : null,
+const notAllPage = ({ troubles }: Context): Page => ({ title: t('Toastable is installed, but not everything worked'), body: [
+  troubles.has('autostart') ? say(t('It doesn’t start by itself when you sign in to this computer, because the computer doesn’t allow that. Open Toastable yourself each time, or ask whoever looks after this computer.')) : null,
   troubles.has('readable')
-    ? say(t('Other people with an account on this computer may be able to read its folders: this disk has no rights for single accounts. If that matters, remove ShareTable and install it again with a folder on another disk.'))
+    ? say(t('Other people with an account on this computer may be able to read its folders: this disk has no rights for single accounts. If that matters, remove Toastable and install it again with a folder on another disk.'))
     : null,
   troubles.has('menu') ? say(t('It isn’t in the menu of this computer. To open it later, open the setup file again.')) : null,
   troubles.has('desktop') ? say(t('It isn’t on the desktop, because the computer didn’t allow that. You find it in the menu.')) : null,
@@ -79,7 +79,7 @@ const notAllPage = ({ troubles }: Context): Page => ({ title: t('ShareTable is i
 /** One of our rules is enough. If the port is another one now, the old one closes a way that only another program could use. */
 const oldPort = ({ place }: Context, port: number): number | undefined => (place.settings.openPort === port ? undefined : place.settings.openPort);
 const firewallPage = (context: Context, port: number): Page => ({ title: t('Let others through the firewall'), body: [
-  say(t('ShareTable is installed. So that other computers can reach it, the firewall of this one has to let them through, at one single place and only in private networks.')),
+  say(t('Toastable is installed. So that other computers can reach it, the firewall of this one has to let them through, at one single place and only in private networks.')),
   say(t('Windows now asks for an administrator. If you are one, choose “Yes”. The question names a program of Windows itself, “Network Command Shell”.')),
   oldPort(context, port) === undefined ? null : say(t('It asks twice, because the place has changed: the old one is closed first.')),
   note('warning', say(t('Does this computer belong to a company? Then ask whoever looks after the computers there whether you may do this.'))),
@@ -96,15 +96,15 @@ async function firewallByHandPage(context: Context, port: number): Promise<Page>
   const { name, open } = await computer.firewallByHand(port);
   if (name === null) {
     return { title: t('Look at the firewall'), body: [
-      say(t('No firewall was found that is switched on. ShareTable knows ufw and firewalld. If this computer has another one, it has to let others in at port {port}.', { port: String(port) })),
+      say(t('No firewall was found that is switched on. Toastable knows ufw and firewalld. If this computer has another one, it has to let others in at port {port}.', { port: String(port) })),
       // Then the first page doesn't go on asking for it.
       form('firewall', buttons(button(t('Go on|to the next question'), { isMain: true, name: 'do', value: 'done' }))),
     ] };
   }
   const lines = [...(old === undefined ? [] : [(await computer.firewallByHand(old)).close]), open];
   return { title: t('The firewall is still closed'), body: [
-    say(t('That does no harm: you can use ShareTable on this computer now. Others can join once somebody has opened the firewall.')),
-    say(t('Send this to whoever looks after this computer. It opens one single place, which ShareTable needs:')),
+    say(t('That does no harm: you can use Toastable on this computer now. Others can join once somebody has opened the firewall.')),
+    say(t('Send this to whoever looks after this computer. It opens one single place, which Toastable needs:')),
     toCopy('command', t('For an administrator'), lines.join('\n')),
     form('finish', buttons(button(t('Go on|to the next question'), { isMain: true }), computer.firewall === 'asks' ? goTo('firewall', t('Try again')) : null)),
     computer.firewall === 'asks' ? null : form('firewall', buttons(button(t('It is open now'), { name: 'do', value: 'done' }))),
@@ -130,8 +130,8 @@ export const createRoutes: Routes = {
       try { needGoodFolders(context.place, { data: typed, name: context.wanted.name }); } catch (error) { const { what, next } = reasonFor(error); return dataPage(context, typed, `${what} ${next}`); }
       const data = resolve(typed);
       try { needNoDamage(context.place, data); } catch { return dataPage(context, typed, damagedHere()); }
-      if (context.place.beginsIn !== data && hasOtherThings(data)) return dataPage(context, typed, t('This folder has other things in it. Choose one that doesn’t exist yet: ShareTable makes it.'));
-      context.work.start(phrase('Installing ShareTable'), phrase('This takes about a minute. Your virus scanner may look at the program first.'), () => create(context, data));
+      if (context.place.beginsIn !== data && hasOtherThings(data)) return dataPage(context, typed, t('This folder has other things in it. Choose one that doesn’t exist yet: Toastable makes it.'));
+      context.work.start(phrase('Installing Toastable'), phrase('This takes about a minute. Your virus scanner may look at the program first.'), () => create(context, data));
       return { to: '/working' };
     },
   },
@@ -173,6 +173,6 @@ export const createRoutes: Routes = {
   '/finish': { post: (context) => (context.mode === 'app' ? { to: '/' } : finish(context)) },
 };
 function finish(context: Context): { to: string } {
-  context.work.start(phrase('Opening ShareTable'), phrase('This takes a moment.'), () => openHere(context, context.repaired === null));
+  context.work.start(phrase('Opening Toastable'), phrase('This takes a moment.'), () => openHere(context, context.repaired === null));
   return { to: '/working' };
 }

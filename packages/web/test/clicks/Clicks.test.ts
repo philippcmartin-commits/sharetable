@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ClickState, Id } from '@sharetable/shared';
+import type { ClickState, Id } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { Clicks, STAYS_MS } from '../../src/clicks/Clicks.ts';
 

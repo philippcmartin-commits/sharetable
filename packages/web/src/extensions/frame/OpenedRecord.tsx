@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
-import type { BaseDescription, Id, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, Id, TableDescription } from '@toastable/shared';
 import { useRecordStore } from '../../interfaces/detail/useRecordStore.ts';
 import type { GridConfig } from '../../grid/columns.ts';
 

@@ -1,4 +1,4 @@
-import { LOOKED_AT_BYTES, spoken, t, whyNoCsv, ZIP_FILE } from '@sharetable/shared';
+import { LOOKED_AT_BYTES, spoken, t, whyNoCsv, ZIP_FILE } from '@toastable/shared';
 
 /** What a ZIP file begins with, an empty one too. The server looks at the same. */
 const isZip = ([a, b, c, d]: Uint8Array): boolean => a === 0x50 && b === 0x4b && ((c === 3 && d === 4) || (c === 5 && d === 6));
@@ -10,5 +10,5 @@ export async function kindProblem(file: Pick<File, 'slice' | 'size' | 'name'>, w
   if (file.size === 0) return t('This file is empty.');
   if (wanted === 'zip') return isZip(begins) ? null : t('This is not a ZIP file. For CSV files go back and choose “CSV files”.');
   const why = whyNoCsv(begins, file.name);
-  return why && `${spoken(why)}${why === ZIP_FILE ? ` ${t('For a ZIP file of ShareTable go back and choose that.')}` : ''}`;
+  return why && `${spoken(why)}${why === ZIP_FILE ? ` ${t('For a ZIP file of Toastable go back and choose that.')}` : ''}`;
 }

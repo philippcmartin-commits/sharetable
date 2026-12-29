@@ -9,10 +9,10 @@ const LOOK_MS = 400;
 /** The last page still gets its style and its script. */
 const LAST_PAGE_MS = 1500;
 const LONGEST_LINK = 16_384;
-/** What `ShareTable-Setup.exe` waits for before it takes its own small window away. */
+/** What `Toastable-Setup.exe` waits for before it takes its own small window away. */
 const SHOWN = 'The window is open';
 
-/** `wasSeen` false: no browser ever showed it. `leaves`: the person wants ShareTable to be removed, and everything they had to be asked is done. */
+/** `wasSeen` false: no browser ever showed it. `leaves`: the person wants Toastable to be removed, and everything they had to be asked is done. */
 interface Ended { wasSeen: boolean; leaves: boolean }
 /** Opens a window with the pages and waits until it is closed. */
 export async function openWindow(setting: Setting, { link = '', say = () => {} }: { link?: string; say?: (line: string) => void } = {}): Promise<Ended> {
@@ -37,7 +37,7 @@ export async function openWindow(setting: Setting, { link = '', say = () => {} }
   return { wasSeen: server.wasSeen, leaves: guide.context.leaving !== null };
 }
 
-/** "ShareTable" in the menu. There is one app at a time: a second start only brings the first one back. */
+/** "Toastable" in the menu. There is one app at a time: a second start only brings the first one back. */
 export async function openApp(setting: Setting, link: string, say: (line: string) => void): Promise<boolean> {
   const { place, system } = setting;
   let lock = place.lockWindow();

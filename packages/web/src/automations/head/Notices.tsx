@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { messageOf } from '../../api/ApiError.ts';
 import { Button } from '../../parts/Button.tsx';
 import { refusedKind } from '../draft/guarded.ts';

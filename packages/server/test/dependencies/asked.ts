@@ -1,4 +1,4 @@
-import type { DependencyItem, DependencySide, FieldDependencies, Id } from '@sharetable/shared';
+import type { DependencyItem, DependencySide, FieldDependencies, Id } from '@toastable/shared';
 
 type FieldId = Id<'field'>;
 type Must = (who: string, method: string, path: string, body?: unknown) => Promise<any>;

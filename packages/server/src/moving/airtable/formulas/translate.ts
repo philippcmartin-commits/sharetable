@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Said } from '@toastable/shared';
 import { dateUnitOf } from '../../../formula/functions/dateMath.ts';
 import { joinsTexts, kindOf } from './kinds.ts';
 import type { Kind } from './kinds.ts';

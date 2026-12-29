@@ -1,6 +1,6 @@
 import { join } from 'node:path';
-import { AppError } from '@sharetable/shared';
-import type { Id, StartImport } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, StartImport } from '@toastable/shared';
 import type { Moving } from '../../data/moving/moving.ts';
 import { MoveEnded } from '../../data/moving/progress.ts';
 import { planTables } from '../csv/plan.ts';

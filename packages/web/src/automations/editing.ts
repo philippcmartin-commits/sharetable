@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo } from 'react';
-import { t } from '@sharetable/shared';
-import type { AutomationDraft, AutomationProblem, BaseDescription, DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationDraft, AutomationProblem, BaseDescription, DraftStep } from '@toastable/shared';
 import type { OpenAutomation, OpenState } from './draft/OpenAutomation.ts';
 import { changeStep } from './draft/tree.ts';
 import type { StepId } from './draft/tree.ts';

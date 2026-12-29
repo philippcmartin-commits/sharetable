@@ -1,6 +1,6 @@
 # api
 
-`@sharetable/extension`: what the code of an extension can import. `index.ts` has all of it. What people and AIs read about it is `../typings/extension.d.ts` and `docs/extensions.md`; `../../typesMatch.ts` fails to compile when the types there are no longer those of this folder.
+`@toastable/extension`: what the code of an extension can import. `index.ts` has all of it. What people and AIs read about it is `../typings/extension.d.ts` and `docs/extensions.md`; `../../typesMatch.ts` fails to compile when the types there are no longer those of this folder.
 
 | File | Content |
 |---|---|

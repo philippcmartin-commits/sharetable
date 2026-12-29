@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id, PageSource } from '@sharetable/shared';
+import type { Id, PageSource } from '@toastable/shared';
 import { movedBefore, withShown } from '../../../src/interfaces/build/settings/fieldList.ts';
 import { source, when } from './invented.ts';
 

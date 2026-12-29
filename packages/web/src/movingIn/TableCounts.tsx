@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { locale, t, tCount } from '@sharetable/shared';
+import { locale, t, tCount } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import styles from './MovingIn.module.css';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { automationDefinitionSchema, findStructureProblems, newId, stepSchema, triggerSchema } from '@sharetable/shared';
-import type { Step } from '@sharetable/shared';
+import { automationDefinitionSchema, findStructureProblems, newId, stepSchema, triggerSchema } from '@toastable/shared';
+import type { Step } from '@toastable/shared';
 
 const tableId = newId('table');
 const hours = newId('field');

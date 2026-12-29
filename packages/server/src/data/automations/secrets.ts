@@ -1,4 +1,4 @@
-import type { Id, SecretSharing } from '@sharetable/shared';
+import type { Id, SecretSharing } from '@toastable/shared';
 import { inTransactionWithoutTraces } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';

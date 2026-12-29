@@ -1,6 +1,6 @@
 import { once } from 'node:events';
-import { AppError } from '@sharetable/shared';
-import type { ExportState, Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { ExportState, Id } from '@toastable/shared';
 import type { OpenFile } from '../attachments/read.ts';
 import type { FileFolder } from '../files/folder.ts';
 import { doorQuery } from '../gate.ts';

@@ -31,15 +31,15 @@ const macScript = ({ command }: Pick<Place, 'command'>): string => `#!/bin/sh\ne
 const macInfo = (): string => `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleIdentifier</key><string>local.sharetable.app</string>
-  <key>CFBundleName</key><string>ShareTable</string>
-  <key>CFBundleExecutable</key><string>ShareTable</string>
+  <key>CFBundleIdentifier</key><string>local.toastable.app</string>
+  <key>CFBundleName</key><string>Toastable</string>
+  <key>CFBundleExecutable</key><string>Toastable</string>
   <key>CFBundlePackageType</key><string>APPL</string>
 </dict></plist>
 `;
 export const macComputer = (run: Run = runProgram, home = homedir()): Computer => {
-  const macApp = join(home, 'Applications', 'ShareTable.app');
-  const macStart = join(macApp, 'Contents', 'MacOS', 'ShareTable');
+  const macApp = join(home, 'Applications', 'Toastable.app');
+  const macStart = join(macApp, 'Contents', 'MacOS', 'Toastable');
   return {
     // The Mac asks by itself when a program first listens, if its firewall is on.
     firewall: 'none', hasOpened: () => Promise.resolve(null), openFirewall: () => Promise.resolve('done'), closeFirewall: () => Promise.resolve('done'),
@@ -67,11 +67,11 @@ export const macComputer = (run: Run = runProgram, home = homedir()): Computer =
 /** Such a file has two layers of rules, first those of a text, then those of a command. `%u` is the link, if there is one. */
 export const desktopFile = ({ command }: Pick<Place, 'command'>): string => `[Desktop Entry]
 Type=Application
-Name=ShareTable
+Name=Toastable
 Exec="${command.replace(/[\\"`$]/g, '\\$&').replaceAll('\\', '\\\\').replaceAll('%', '%%')}" open %u
 Terminal=false
 Categories=Office;
-MimeType=x-scheme-handler/sharetable;
+MimeType=x-scheme-handler/toastable;
 `;
 
 /** What has to be typed for the two firewalls that most have. Only looked at: changing them needs an administrator. */
@@ -90,12 +90,12 @@ async function firewallOn(run: Run, etc: string): Promise<keyof typeof LINUX_FIR
 }
 /** `etc`: tests have one of their own. */
 export const linuxComputer = (run: Run = runProgram, home = homedir(), etc = '/etc'): Computer => {
-  const menuFile = join(home, '.local', 'share', 'applications', 'sharetable.desktop');
+  const menuFile = join(home, '.local', 'share', 'applications', 'toastable.desktop');
   /** People may have it in their own language, or none at all: then the answer is the home folder. */
   async function desktopIcon(): Promise<string | null> {
     const { code, said } = await run('xdg-user-dir', ['DESKTOP']);
     const folder = code === 0 && isAbsolute(said) ? said : join(home, 'Desktop');
-    return resolve(folder) !== resolve(home) && existsSync(folder) ? join(folder, 'sharetable.desktop') : null;
+    return resolve(folder) !== resolve(home) && existsSync(folder) ? join(folder, 'toastable.desktop') : null;
   }
   return {
     // There is a different one on every Linux, and often none.
@@ -105,7 +105,7 @@ export const linuxComputer = (run: Run = runProgram, home = homedir(), etc = '/e
     trust: () => Promise.resolve('byHand'), distrust: () => Promise.resolve('byHand'), distrustByHand: () => '',
     async addToMenu(place) {
       put(menuFile, desktopFile(place));
-      await run('xdg-mime', ['default', 'sharetable.desktop', 'x-scheme-handler/sharetable']);
+      await run('xdg-mime', ['default', 'toastable.desktop', 'x-scheme-handler/toastable']);
     },
     removeFromMenu(place) { if (isSame(menuFile, desktopFile(place))) rmSync(menuFile, { force: true }); return Promise.resolve(); },
     desktop: 'icon', hasDesktopIcon: async (place) => { const icon = await desktopIcon(); return icon !== null && isSame(icon, desktopFile(place)); },

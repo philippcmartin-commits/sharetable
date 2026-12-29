@@ -13,7 +13,7 @@ async function installed(more: Parameters<typeof freshSetting>[0] = {}) {
   const zoe = await new Visitor(world.setting).send('/computer', { use: 'me' });
   await zoe.send('/data', { folder: world.data, autostart: 'yes' });
   await stop(world.place);
-  rmSync(join(world.data, 'sharetable.db'));
+  rmSync(join(world.data, 'toastable.db'));
   makeTables(world.data, 'the tables');
   const computer = world.setting.computer as ReturnType<typeof madeUpComputer>;
   computer.asked.length = 0;
@@ -41,10 +41,10 @@ it('repairs, and says in the end what it did', async () => {
   for (const file of [program('manage.js'), place.command, join(place.folder, 'current')]) rmSync(file);
   const zoe = await open(setting);
   await zoe.go('/repair');
-  expect([zoe.title, zoe.page.includes('name="folder"'), zoe.page.includes('name="autostart"'), zoe.text.includes('nothing in them is changed')]).toEqual(['Repair ShareTable', false, false, true]);
+  expect([zoe.title, zoe.page.includes('name="folder"'), zoe.page.includes('name="autostart"'), zoe.text.includes('nothing in them is changed')]).toEqual(['Repair Toastable', false, false, true]);
   await zoe.send('/repair');
-  expect([zoe.path, zoe.title]).toEqual(['/repaired', 'ShareTable is repaired']);
-  for (const one of ['The program files were missing or damaged', 'What starts ShareTable was missing', 'knows again which version runs', 'is in the menu', 'It starts by itself when', 'Your tables were copied', `http://localhost:${place.settings.port}`, data, 'before-update']) expect(zoe.text).toContain(one);
+  expect([zoe.path, zoe.title]).toEqual(['/repaired', 'Toastable is repaired']);
+  for (const one of ['The program files were missing or damaged', 'What starts Toastable was missing', 'knows again which version runs', 'is in the menu', 'It starts by itself when', 'Your tables were copied', `http://localhost:${place.settings.port}`, data, 'before-update']) expect(zoe.text).toContain(one);
   expect(zoe.text).not.toContain('firewall');
   expect([computer.asked, system.registered, tables()]).toEqual([['menu'], ['Test'], 'the tables']);
   await zoe.send('/repaired');
@@ -71,7 +71,7 @@ it.each(['1.0.0', '1.1.0'])('asks where the tables are if the settings are lost,
   expect([zoe.path, zoe.title, zoe.page.includes(version === '1.0.0' ? '>Repair<' : 'Update to version 1.1.0')]).toEqual(['/repair', 'Where are your tables?', true]);
   mkdirSync(join(here, 'Letters'));
   writeFileSync(join(here, 'Letters', 'letter.txt'), 'mine');
-  for (const [typed, says] of [['', 'Write all of it'], ['tables', 'Write all of it'], [join(here, 'Letters'), 'no tables of ShareTable in this folder'], [join(place.folder, 'x'), 'folder of its own']] as const) {
+  for (const [typed, says] of [['', 'Write all of it'], ['tables', 'Write all of it'], [join(here, 'Letters'), 'no tables of Toastable in this folder'], [join(place.folder, 'x'), 'folder of its own']] as const) {
     await zoe.send('/repair', { folder: typed, empty: 'yes' });
     expect([zoe.path, zoe.text.includes(says), zoe.page.includes('role="alert"')], `${typed}: ${zoe.text}`).toEqual(['/repair', true, true]);
   }
@@ -99,7 +99,7 @@ it('the app says that the tables are gone, starts nothing without them, and is t
   const app = await open(setting, { mode: 'app' });
   expect([app.text.includes('It can’t start'), app.text.includes('a disk that isn’t plugged in'), app.page.includes('href="repair"'), app.text.includes('choose “Repair”')]).toEqual([true, true, true, false]);
   await app.send('/go-on');
-  expect([app.path, app.title, existsSync(data)]).toEqual(['/problem', 'ShareTable doesn’t find your tables', false]);
+  expect([app.path, app.title, existsSync(data)]).toEqual(['/problem', 'Toastable doesn’t find your tables', false]);
   await app.go('/repair');
   expect([app.title, app.page.includes('href="backup"'), app.page.includes('Go on with this folder'), app.page.includes('autostart')]).toEqual(['Where are your tables?', true, true, false]);
   expect((await app.send('/repair', { folder: moved })).gone).toBe(`http://localhost:${place.settings.port}/`);
@@ -111,7 +111,7 @@ it('tables that are damaged are said to be, a copy is no answer, and nothing is 
   await (await open(setting)).send('/repair');
   await stop(place);
   const [copy = ''] = readdirSync(join(data, 'before-update'));
-  writeFileSync(join(data, 'sharetable.db'), '');
+  writeFileSync(join(data, 'toastable.db'), '');
   const zoe = await open(setting);
   expect(zoe.text).toContain('damaged or empty');
   await zoe.go('/repair');
@@ -137,14 +137,14 @@ it('says why it still does not start, and where the tables are', async () => {
   const { setting, data, tables } = await installed();
   const zoe = await open(setting, { release: release('1.0.0', 'dead') });
   await zoe.send('/repair');
-  expect([zoe.path, zoe.title, tables()]).toEqual(['/problem', 'ShareTable still doesn’t start', 'the tables']);
+  expect([zoe.path, zoe.title, tables()]).toEqual(['/problem', 'Toastable still doesn’t start', 'the tables']);
   for (const one of ['it can not start', data, 'Restart the computer']) expect(zoe.text).toContain(one);
   // The folder stands on the page for the person, never in the report.
   const manifest = join(zoe.guide.context.release, 'package.json');
   writeFileSync(manifest, JSON.stringify({ ...JSON.parse(readFileSync(manifest, 'utf8')) as object, bugs: { email: 'reports@example.org' } }));
   expect((await zoe.go('/problem')).page).toContain('href="report"');
   await zoe.go('/report');
-  expect([zoe.text.includes('Where: setup, Repairing ShareTable'), zoe.text.includes('stillBroken'), zoe.text.includes(data), zoe.text.includes(basename(data))]).toEqual([true, true, false, false]);
+  expect([zoe.text.includes('Where: setup, Repairing Toastable'), zoe.text.includes('stillBroken'), zoe.text.includes(data), zoe.text.includes(basename(data))]).toEqual([true, true, false, false]);
 });
 it('only looks at the firewall, and leads to the page that opens it', async () => {
   for (const [answers, says] of [[{ hasOpened: true }, ''], [{ hasOpened: false }, 'may still keep others out'], [{ kind: 'byHand' }, 'can’t look into the firewall'], [{ kind: 'none' }, 'may ask again']] as const) {

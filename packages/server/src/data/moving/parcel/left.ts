@@ -1,5 +1,5 @@
-import { ENGLISH, PARCEL_LIMITS, spoken } from '@sharetable/shared';
-import type { LeftOut, Said } from '@sharetable/shared';
+import { ENGLISH, PARCEL_LIMITS, spoken } from '@toastable/shared';
+import type { LeftOut, Said } from '@toastable/shared';
 
 /** Characters of all entries together. An original can be a whole script. */
 const MOST_TEXT = 20_000_000;

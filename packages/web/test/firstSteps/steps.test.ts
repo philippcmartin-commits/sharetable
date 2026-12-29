@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BackupFolder } from '@sharetable/shared';
+import type { BackupFolder } from '@toastable/shared';
 import { stateOf, stepAfter, stepAt, stepBefore, stepsFor } from '../../src/firstSteps/steps.ts';
 import type { Facts } from '../../src/firstSteps/steps.ts';
 

@@ -13,7 +13,7 @@ let db: Database;
 let mover: { stop(): Promise<void> } | undefined;
 const errors: unknown[] = [];
 beforeEach(() => {
-  folder = mkdtempSync(join(tmpdir(), 'sharetable-log-'));
+  folder = mkdtempSync(join(tmpdir(), 'toastable-log-'));
   file = join(folder, 'one.db');
   db = openDatabase(file);
   db.exec('CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT)');

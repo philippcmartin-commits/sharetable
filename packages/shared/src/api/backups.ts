@@ -6,7 +6,7 @@ import { phrase } from '../language/speech.ts';
 
 const folder = z.string().trim().min(1).max(1000).regex(/^\P{Cc}*$/u, phrase('No control characters'));
 /**
- * Only what is sent is changed. `folders`: paths on the computer that ShareTable runs on, in the order in which they are shown.
+ * Only what is sent is changed. `folders`: paths on the computer that Toastable runs on, in the order in which they are shown.
  * `password` null: copies are not encrypted any more. With another password, copies from before still open with the one from before.
  */
 export const updateBackupsSchema = z.strictObject({
@@ -20,7 +20,7 @@ export type BackupsInput = z.infer<typeof updateBackupsSchema>;
 /**
  * Why there is no new copy. `folderMissing`: for example a stick that was taken out; it is looked for again every few minutes. `notReadBack`: what was
  * written came back different. `databaseDamaged`: the running database didn't pass its check, so the older copies are the good ones.
- * `noSpaceHere`: not enough space beside the data for the work. `inUse`: another ShareTable is writing to the same place.
+ * `noSpaceHere`: not enough space beside the data for the work. `inUse`: another Toastable is writing to the same place.
  */
 const BACKUP_PROBLEMS = ['folderMissing', 'insideData', 'notWritable', 'noSpace', 'noSpaceHere', 'inUse', 'notReadBack', 'databaseDamaged', 'stopped', 'failed'] as const;
 export type BackupProblem = (typeof BACKUP_PROBLEMS)[number];

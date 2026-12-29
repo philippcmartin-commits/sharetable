@@ -1,4 +1,4 @@
-import type { ArrivalReport, CsvFile, ImportView, MoveState, ParcelFileView } from '@sharetable/shared';
+import type { ArrivalReport, CsvFile, ImportView, MoveState, ParcelFileView } from '@toastable/shared';
 import type { Browser } from '../../app/client.ts';
 
 export type Sent = string | Buffer;

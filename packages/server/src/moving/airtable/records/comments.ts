@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Id, ParcelComment, Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Id, ParcelComment, Said } from '@toastable/shared';
 import { idFor } from '../ids.ts';
 import { at, isLoose, textAt } from '../loose.ts';
 import { instantOf } from './cells.ts';

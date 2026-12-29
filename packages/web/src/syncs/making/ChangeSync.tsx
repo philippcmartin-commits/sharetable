@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { SyncPlace, SyncView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SyncPlace, SyncView } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { FilterFormContext, useFilterForm } from '../../filter/filterForm.ts';
 import { Button } from '../../parts/Button.tsx';
@@ -50,7 +50,7 @@ function Form({ baseId, sync, from, onChanged, onClose }: Props & { from: Source
   return (
     <Dialog title={t('Change the sync')} size="l" onClose={onClose} onSubmit={submit}
       actions={<><Button onClick={onClose}>{t('Cancel')}</Button><Button look="main" type="submit" busy={busy}>{goesOn ? t('Save and let it go on') : t('Save')}</Button></>}>
-      <FieldsChoice table={from.table} fields={fields} draft={draft} onChange={change} />
+      <FieldsChoice table={from.table} fields={fields} zones={from.offer.zones} draft={draft} onChange={change} />
       <p>{t('A field that you take out stays in the copy with its values, as an ordinary one.')}</p>
       <FilterFormContext value={form}><RecordsChoice base={from.base} table={from.table} fields={fields} draft={draft} onChange={change} /></FilterFormContext>
       <WaysChoice fields={fields} missingFor={from.offer.missingFor} draft={draft} onChange={change} />

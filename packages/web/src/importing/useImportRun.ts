@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ColumnChanges, t, tCount } from '@sharetable/shared';
-import type { BodyInput, Id } from '@sharetable/shared';
+import { ColumnChanges, t, tCount } from '@toastable/shared';
+import type { BodyInput, Id } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { messageOf } from '../api/ApiError.ts';
 import { newKey } from '../api/newKey.ts';

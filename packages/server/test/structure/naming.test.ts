@@ -1,5 +1,5 @@
-import { FIELD_TYPES, NAMING_TYPES } from '@sharetable/shared';
-import type { FieldType, Id, RecordEvent } from '@sharetable/shared';
+import { FIELD_TYPES, NAMING_TYPES } from '@toastable/shared';
+import type { FieldType, Id, RecordEvent } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { inLanguage } from '../../src/language/inLanguage.ts';
 import * as structure from '../../src/data/structure/index.ts';

@@ -1,4 +1,4 @@
-import type { Id, OutputRecord, ReadCell, StoredRecord } from '@sharetable/shared';
+import type { Id, OutputRecord, ReadCell, StoredRecord } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { Reading } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';

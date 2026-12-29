@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import type { ExtensionDraft, ExtensionFiles, Id, SavedExtension } from '@sharetable/shared';
-import { EXTENSION_LIMITS, t } from '@sharetable/shared';
+import type { ExtensionDraft, ExtensionFiles, Id, SavedExtension } from '@toastable/shared';
+import { EXTENSION_LIMITS, t } from '@toastable/shared';
 import { call } from '../../../api/call.ts';
 import kinds from '../../../interfaces/build/new/New.module.css';
 import { Button } from '../../../parts/Button.tsx';
@@ -19,15 +19,15 @@ const KINDS: readonly (readonly [Kind, string, string])[] = [
   ['empty', t('Empty'), t('One file with a greeting, for something of your own.')], ['due', t('Example: Due soon'), t('Tasks of the next days, to tick off and to add.')],
   ['cards', t('Example: Cards by state'), t('A column for each state, and cards that move.')], ['numbers', t('Example: Numbers by group'), t('Adds up a number for each group, with bars.')],
   ['client', t('Example: Client dashboard'), t('Progress, files, things to approve and a form for wishes, for people from outside.')],
-  ['file', t('From a file'), t('An extension that was saved in ShareTable.')], ['answer', t('What an AI wrote'), t('Paste its answer with all files.')],
+  ['file', t('From a file'), t('An extension that was saved in Toastable.')], ['answer', t('What an AI wrote'), t('Paste its answer with all files.')],
 ];
 /** Only what a file has to have so that the server can judge the rest. */
 async function savedIn(file: File): Promise<{ name: string; description: string; files: ExtensionFiles }> {
-  const wrong = new Error(t('This file is no extension that was saved in ShareTable.'));
+  const wrong = new Error(t('This file is no extension that was saved in Toastable.'));
   if (file.size > EXTENSION_LIMITS.bytes * 3) throw wrong;
   let said: Partial<SavedExtension> | null;
   try { said = JSON.parse(await file.text()) as typeof said; } catch { throw wrong; }
-  if (said?.format !== 'sharetable-extension' || !said.name || !Array.isArray(said.files)) throw wrong;
+  if ((said?.format !== 'toastable-extension' && said?.format !== 'sharetable-extension') || !said.name || !Array.isArray(said.files)) throw wrong;
   return { name: said.name, description: said.description ?? '', files: said.files };
 }
 /** Always a draft: nobody can use it before somebody publishes it. */
@@ -43,7 +43,7 @@ export function NewExtension({ workspaceId, onMade, onClose }: { workspaceId: Id
   const { busy, submit, error } = useSubmit(async () => {
     if (!isReady) return;
     const params = { workspaceId };
-    const add = (body: { name: string; description: string; files: ExtensionFiles }): Promise<ExtensionDraft> => call('addExtensionFile', { params, body: { ...body, format: 'sharetable-extension', version: 1 } });
+    const add = (body: { name: string; description: string; files: ExtensionFiles }): Promise<ExtensionDraft> => call('addExtensionFile', { params, body: { ...body, format: 'toastable-extension', version: 1 } });
     if (kind === 'file' && file) { const saved = await savedIn(file); onMade(await add({ ...saved, name: name.trim() || saved.name })); return; }
     const wanted = name.trim() || suggested || t('New extension');
     if (example) { onMade(await add({ name: wanted, description: '', files: example })); return; }

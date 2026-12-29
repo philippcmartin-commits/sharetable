@@ -1,5 +1,5 @@
 import { compileFunction } from 'node:vm';
-import type { ExtensionFile } from '@sharetable/shared';
+import type { ExtensionFile } from '@toastable/shared';
 import { transform } from 'sucrase';
 import type { Transform } from 'sucrase';
 import { Mistake } from './problems.ts';

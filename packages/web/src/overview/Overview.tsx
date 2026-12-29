@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { Id, OverviewAnswer } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { Id, OverviewAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';
 import { Say } from '../parts/Say.tsx';
@@ -68,7 +68,7 @@ function Counted({ answer: { countedAt, isCounting } }: { answer: OverviewAnswer
   return (
     <p className={styles['small']}>
       <span role="status">{isFirst && isCounting ? t('Still counting. Numbers appear as soon as they are known.') : ''}</span>
-      {isFirst && !isCounting && t('Not everything could be counted. ShareTable tries again soon.')}
+      {isFirst && !isCounting && t('Not everything could be counted. Toastable tries again soon.')}
       {countedAt.content !== null && !isFirst && <Say text="Counted {when}" when={<When at={countedAt.content} />} />}
     </p>
   );

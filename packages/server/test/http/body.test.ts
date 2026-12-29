@@ -1,8 +1,8 @@
 import { request } from 'node:http';
 import { Readable } from 'node:stream';
 import { describe, expect, it } from 'vitest';
-import { BODY_LIMITS, routeList } from '@sharetable/shared';
-import type { RouteName } from '@sharetable/shared';
+import { BODY_LIMITS, routeList } from '@toastable/shared';
+import type { RouteName } from '@toastable/shared';
 import { baseId, p, tables } from '../records/fixture.ts';
 import { contentSite } from '../handlers/contentSite.ts';
 import type { ContentSite, Member } from '../handlers/contentSite.ts';
@@ -62,11 +62,11 @@ describe('the body', () => {
       bulk: ['addExtensionFile', 'createRecords', 'updateExtension', 'updateRecords', 'upsertRecords'],
       large: ['changeSync', 'createAutomation', 'createExtensionPlace', 'createField', 'createPage', 'createSync', 'createTable', 'createToken', 'createView',
         'linkNewRecords', 'listRecords', 'planSharing', 'previewSharing', 'queryRecords', 'sendForm', 'setRecordRule', 'shareInterface', 'startImport', 'submitForm', 'updateAutomation', 'updateExtensionPlace', 'updateField', 'updateGroup', 'updatePage', 'updateToken', 'updateView'],
-      file: ['addImportFile', 'uploadAttachment', 'uploadForForm', 'uploadToForm'],
+      file: ['addImportFile', 'uploadAttachment', 'uploadForForm', 'uploadPicture', 'uploadToForm'],
     });
-    // From strangers only what fills in a form, and what a list with many fields and conditions needs. The handler looks at the link before it takes a file.
-    expect(routeList.filter((route) => route.takes && route.guard.kind === 'public').map(({ name }) => name).sort()).toEqual(['sendForm', 'uploadToForm', 'viewRecords']);
-    expect(named('usual')).toEqual(['viewRecords']);
+    // From strangers only what fills in a form or one record, and what a list with many fields and conditions needs. The handler looks at the link before it takes a file.
+    expect(routeList.filter((route) => route.takes && route.guard.kind === 'public').map(({ name }) => name).sort()).toEqual(['sendForm', 'uploadToForm', 'viewChange', 'viewCreate', 'viewRecords']);
+    expect(named('usual').sort()).toEqual(['viewChange', 'viewCreate', 'viewRecords']);
   });
 });
 

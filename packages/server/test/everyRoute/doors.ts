@@ -1,5 +1,5 @@
-import { newId, pageConfigSchema } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId, pageConfigSchema } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { source } from '../access/world.ts';
 import { MARK } from './cast.ts';
 import type { Send, Site, Things } from './cast.ts';

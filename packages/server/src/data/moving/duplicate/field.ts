@@ -1,5 +1,5 @@
-import { AppError, READ_ONLY_TYPES, newId } from '@sharetable/shared';
-import type { Field, FieldDefault, Id, SavedField, StoredCell } from '@sharetable/shared';
+import { AppError, READ_ONLY_TYPES, newId } from '@toastable/shared';
+import type { Field, FieldDefault, Id, SavedField, StoredCell } from '@toastable/shared';
 import { inPassingTransaction, inTransaction, passingToDisk } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import { savedAlone } from '../../../db/together.ts';

@@ -1,4 +1,4 @@
-import type { Cause, Id, RunSettings } from '@sharetable/shared';
+import type { Cause, Id, RunSettings } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';
@@ -11,7 +11,7 @@ const iso = (ms: number): string => new Date(ms).toISOString();
 /** The limit that something would go beyond. */
 export interface Over { limit: number; per: 'hour' | 'day'; /** Of what strangers set off. */ byStranger?: true }
 /** `count`: receivers. */
-interface Sending { kind: Kind; automationId: Id<'automation'>; recordId: Id<'record'> | null; count: number; /** Set off by an answer to a form with a link. */ byStranger?: boolean }
+interface Sending { kind: Kind; automationId: Id<'automation'>; recordId: Id<'record'> | null; count: number; /** Set off by somebody without an account: an answer to a form, or a change with a link. */ byStranger?: boolean }
 /** Strangers must not be able to use up what all other automations need, so half of the emails of a day are out of their reach. */
 const strangersShare = (mailsPerDay: number): number => Math.ceil(mailsPerDay / 2);
 /**
@@ -31,7 +31,10 @@ export function countSending(db: Database, nowMs: number, limits: Limits, { kind
   prepared(db, 'INSERT INTO automation_sent (kind, automation_id, record_id, count, at, by_stranger) VALUES (?, ?, ?, ?, ?, ?)').run(kind, automationId, recordId, count, iso(nowMs), Number(byStranger));
   return null;
 }
-/** Whether it began with an answer to a form by somebody without an account. Whatever an automation or a sync does because of one says so itself. Older changes don't: for them the runs are asked, as long as they are kept. */
+/**
+ * Whether it began with somebody without an account: an answer to a form, or a change with a link. Whatever an automation or a sync does because of one says so
+ * itself. Older changes don't: for them the runs are asked, as long as they are kept.
+ */
 export function isByStranger(db: Database, cause: Cause): boolean {
   let now: Cause | null = cause;
   for (let links = 0; now && links < 100; links += 1) {

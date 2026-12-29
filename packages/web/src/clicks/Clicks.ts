@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ClickState, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ClickState, Id } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { isPassing } from '../api/patiently.ts';
 import { createStore } from '../state/store.ts';

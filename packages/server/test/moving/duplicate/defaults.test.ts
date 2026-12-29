@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { studio } from '../../pages/studio.ts';
 import type { Studio } from '../../pages/studio.ts';

@@ -1,4 +1,4 @@
-import type { AutomationDefinition, Cause, Id, RunStatus, TriggerData } from '@sharetable/shared';
+import type { AutomationDefinition, Cause, Id, RunStatus, TriggerData } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { savedAlone } from '../../db/together.ts';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { SessionInfo, TiesAnswer } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SessionInfo, TiesAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { useLoad } from '../parts/useLoad.ts';
 import { signedInAs, useSession } from '../state/session.ts';

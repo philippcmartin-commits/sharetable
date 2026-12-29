@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AutomationDefinition, DraftStep, RunStep, RunView } from '@sharetable/shared';
+import type { AutomationDefinition, DraftStep, RunStep, RunView } from '@toastable/shared';
 import { NO_NAMES } from '../../src/automations/readable/cells.ts';
 import { againWords } from '../../src/automations/history/againWords.ts';
 import { startRecord } from '../../src/automations/history/startRecord.ts';

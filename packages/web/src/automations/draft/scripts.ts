@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationDraft, DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationDraft, DraftStep } from '@toastable/shared';
 import { NO_RIGHT, guardedIn, isStepRefused } from './guarded.ts';
 import type { Guarded } from './guarded.ts';
 import { changeStep, everyStep } from './tree.ts';

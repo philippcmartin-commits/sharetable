@@ -1,4 +1,4 @@
-import type { ReadAttachment, ReadCell } from '@sharetable/shared';
+import type { ReadAttachment, ReadCell } from '@toastable/shared';
 import type { HostRecord } from './given.ts';
 
 /** All files in a cell, also those that a lookup found. */

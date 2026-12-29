@@ -1,4 +1,4 @@
-import type { Expression } from '@sharetable/shared';
+import type { Expression } from '@toastable/shared';
 import { isPill, joined } from './pieces.ts';
 import type { Piece } from './pieces.ts';
 import type { PillName } from './pillNames.ts';

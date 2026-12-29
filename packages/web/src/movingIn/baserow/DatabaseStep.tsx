@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaserowLook } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaserowLook } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { ChoiceList } from '../../parts/ChoiceList.tsx';
 import { FormError } from '../../parts/FormError.tsx';
@@ -38,7 +38,7 @@ export function DatabaseStep({ workspaceId, isShown, entered, databases, databas
         </p>
         : (
           <>
-            <p className={styles['text']}>{t('One database becomes one base. ShareTable first looks at it, which changes nothing here or there.')}</p>
+            <p className={styles['text']}>{t('One database becomes one base. Toastable first looks at it, which changes nothing here or there.')}</p>
             <Setting label={t('Database')} plain>
               <ChoiceList label={t('Database')} many={false} chosen={databaseId === null ? [] : [String(databaseId)]} choices={databases.map((one) => ({ id: String(one.id), name: databaseText(one) }))}
                 onChange={([id]) => { if (id !== undefined) onDatabase(Number(id)); }} />

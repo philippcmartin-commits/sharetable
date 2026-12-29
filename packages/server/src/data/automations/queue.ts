@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Cause, Id, RunSettings, TriggerData } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Cause, Id, RunSettings, TriggerData } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import { reason } from './reasons.ts';

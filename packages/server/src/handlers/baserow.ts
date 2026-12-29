@@ -1,5 +1,5 @@
-import { AppError, phrase } from '@sharetable/shared';
-import type { AccessService, AllowedAddresses, BaserowRouteName, Id } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { AccessService, AllowedAddresses, BaserowRouteName, Id } from '@toastable/shared';
 import { knownInWorkspace } from '../access/people.ts';
 import { importAddresses, setImportAddresses } from '../accounts/importAddresses.ts';
 import type { Accounts } from '../accounts/index.ts';

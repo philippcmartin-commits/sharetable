@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, SnapshotSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, SnapshotSummary } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { Button } from '../../parts/Button.tsx';
 import { giveFocusBack } from '../../parts/focusBack.ts';

@@ -1,11 +1,11 @@
 # setup
 
-Installs ShareTable, keeps it running, updates it and takes it away again, with commands or in a window. `tools/build/program.ts` makes one file of it, `manage.js`, that lies beside `server.js` in every version. How it is meant: decisions 018 and 030.
+Installs Toastable, keeps it running, updates it and takes it away again, with commands or in a window. `tools/build/program.ts` makes one file of it, `manage.js`, that lies beside `server.js` in every version. How it is meant: decisions 018 and 030.
 
 | File | Job |
 |---|---|
 | `src/main.ts` | The commands |
-| `src/install.ts` | `install`, `update`, `stop`, `remove`, and whether there is a ShareTable in another folder |
+| `src/install.ts` | `install`, `update`, `stop`, `remove`, and whether there is a Toastable in another folder |
 | `src/repair.ts` | `repair`: puts back everything that an installation makes, without touching the tables |
 | `src/found.ts` | What is left of an installation: which version, whether it can run, whether somebody has to say where the tables are |
 | `src/programFiles.ts` | Compares the files of a version, and exchanges them by renaming |
@@ -22,21 +22,22 @@ Installs ShareTable, keeps it running, updates it and takes it away again, with 
 | `src/guide` | The questions of the setup, and the pages of the app |
 | `src/window` | The little server for these pages, and the window |
 | `src/join` | What stands behind a link to join, and whether its certificate may be trusted |
+| `src/server` | A rented server with Linux, prepared by one command |
 | `src/tunnel` | An address on the internet, through a tunnel of Cloudflare |
-| `src/app` | "ShareTable" in the menu, and what it remembers |
-| `windows` | Two small programs in C#: `ShareTable.exe` and `ShareTable-Setup.exe` |
+| `src/app` | "Toastable" in the menu, and what it remembers |
+| `windows` | Two small programs in C#: `Toastable.exe` and `Toastable-Setup.exe` |
 
 The folder of the program:
 
 ```
-ShareTable.cmd    what the system or a person starts; never changes with a version
-ShareTable.exe    the same for the menu, without a black window. Windows only
+Toastable.cmd    what the system or a person starts; never changes with a version
+Toastable.exe    the same for the menu, without a black window. Windows only
 current           the version that runs
 versions/0.2.0    server.js, manage.js, its own Node, the app, the runner of scripts
 settings.json     where the data is, the port, the name of the task
 untried           installed, but it never ran: everything may still be chosen anew
 begin             the folder where new, empty tables may be made. Written when somebody wants them, gone once they have run
-state.json        what is going on, how others get in, and when ShareTable last started in a browser here, as the server says it; trial.json: an update that isn't decided yet; outcome.json: how the last one ended;
+state.json        what is going on, how others get in, and when Toastable last started in a browser here, as the server says it; trial.json: an update that isn't decided yet; outcome.json: how the last one ended;
                   swap.json: a restored backup is just taking the place of the data
 way.json          the address on the internet and its tunnel; tunnel.json: its key; tunnel.yml: what the program of Cloudflare is told
 copies.json       the last backups and snapshots, as the server says it: names of bases and folders, never what is in them
@@ -50,13 +51,13 @@ work              held by a command that changes something; it also marks the fo
 - Everything is decided from files that are written whole or not at all, so a power cut at any moment is only another start.
 - New folders are closed to other accounts of the computer. The code for the first admin lies in `state.json`.
 - To stop it, a file `stop` is written. Windows has no signal for that.
-- **A ShareTable that is damaged is never taken for a new computer** (`hasLostRecords` in `src/place.ts`). Then `install` refuses, and only a repair or an update goes on, after somebody has said where the tables are.
+- **A Toastable that is damaged is never taken for a new computer** (`hasLostRecords` in `src/place.ts`). Then `install` refuses, and only a repair or an update goes on, after somebody has said where the tables are.
 - **The server is never started without the tables it had** (`lackOf` in `src/tables.ts`), because it would make new ones. Only the file `begin` allows that, and only for its folder. 0.3.0 didn't write one, so without it nothing is made anew.
 - If the folder of the tables isn't there, `run` waits five minutes for its disk, then ends and says so in `state.json` (`lack`). It never makes that folder.
 - Windows refuses to exchange a file that somebody is reading. That is tried again for a second; if `state.json` still can't be written, the server goes on and the next round writes it.
 - `versions/0.2.0.arriving` and `.before` are left by a repair that was cut off. The next one takes them away.
 - An update copies the database, not the uploaded files: those never change.
 - The only things taken from the server's code are its lock and the types of its messages. How others get in (port and link) comes that way too, so the server answers nothing new to anybody.
-- On a computer that only uses the ShareTable of somebody else, `settings.json`, `state.json` and `lock` are missing.
+- On a computer that only uses the Toastable of somebody else, `settings.json`, `state.json` and `lock` are missing.
 
 Tests use a small made-up server in place of the real one and never register a task or service.

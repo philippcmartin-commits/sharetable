@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { PageDraft } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { PageDraft } from '@toastable/shared';
 import { FormEditor } from '../../forms/build/FormEditor.tsx';
 import { Empty } from '../../parts/Loading.tsx';
 import { goTo, interfacePlace, pathOf } from '../../state/place.ts';
@@ -43,7 +43,7 @@ export function Stage({ page, isDrawn, arranging, isPreview }: { page: PageDraft
     return (
       <div className={styles['stage']}>
         <PageHead name={page.name} description={config.description} />
-        {table ? <FormEditor base={base} table={table} config={config} onChange={(changes) => { open.edit((now) => ({ ...now, ...changes }) as typeof now, t('the change of the form'), formTopic(config,
+        {table ? <FormEditor base={base} table={table} place={interfaceId} config={config} onChange={(changes) => { open.edit((now) => ({ ...now, ...changes }) as typeof now, t('the change of the form'), formTopic(config,
           changes)); }} />
           : <Empty title={t('No table')}><p>{t('The table of this form was deleted, or you can\'t open it. Choose another one in the settings.')}</p></Empty>}
       </div>

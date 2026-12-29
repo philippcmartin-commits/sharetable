@@ -5,8 +5,8 @@
 import { mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { LOG_THREAD } from '../../src/app/program.ts';
 import { recalculate } from '../../src/data/calculation/recalculate.ts';
 import { calculateAll } from '../../src/data/calculation/slices.ts';
@@ -20,7 +20,7 @@ import { moveLogInThread } from '../../src/db/log.ts';
 import { inTransaction, openDatabase } from '../../src/db/open.ts';
 
 const RECORDS = Number(process.argv[2] ?? 50_000), CLIENTS = 1000, at = '2026-12-01T00:00:00.000Z';
-const root = mkdtempSync(join(tmpdir(), 'sharetable-measure-'));
+const root = mkdtempSync(join(tmpdir(), 'toastable-measure-'));
 const db = openDatabase(join(root, 'data.db'));
 const [ada, base, workspace, big, clients] = [newId('user'), newId('base'), newId('workspace'), newId('table'), newId('table')];
 const many = (length: number): Id<'field'>[] => Array.from({ length }, () => newId('field'));

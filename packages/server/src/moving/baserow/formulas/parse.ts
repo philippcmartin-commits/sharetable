@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Said } from '@toastable/shared';
 import { SaidError } from '../../../language/said.ts';
 /** A formula of Baserow that can't be read or has no counterpart here. The message is for people. */
 export class Untranslatable extends SaidError {

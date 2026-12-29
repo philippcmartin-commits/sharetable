@@ -9,7 +9,7 @@ Afterwards a report says what is different or missing, and compares results that
 - **Airtable:** with a token that you make there. The page says how, and which rights it needs. Comments take long and can be left out. Automations arrive switched off; interfaces and forms stay behind.
 - **Baserow:** with your sign-in there, or with a database token, which reads less. A server in your own network has to be allowed once in the settings.
 - **CSV files:** up to 50 at once, each becomes a table. You can correct the guessed types before you start. You are asked about days like 01/02/2026 and numbers like 52.520 if the file doesn't say what they mean. If a column holds the names of records in another file, a link is offered.
-- **ZIP file of ShareTable:** a whole base from this or another installation.
+- **ZIP file of Toastable:** a whole base from this or another installation.
 
 A token or password stays in memory while the import runs and is never saved. Delete the token in the other program afterwards.
 

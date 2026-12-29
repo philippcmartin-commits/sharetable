@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CodeProblem, ExtensionDraft } from '@sharetable/shared';
+import type { CodeProblem, ExtensionDraft } from '@toastable/shared';
 import { call } from '../../../api/call.ts';
 import { sameContent } from '../../../drafts/sameContent.ts';
 import type { Runnable } from '../../frame/Frame.tsx';

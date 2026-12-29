@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { routeList } from '@sharetable/shared';
+import { routeList } from '@toastable/shared';
 import { prepareSetup } from '../../src/accounts/index.ts';
 import { accountHandlers, accountPorts } from '../../src/handlers/accounts.ts';
 import type { LogEntry } from '../../src/http/ports.ts';

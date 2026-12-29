@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, SyncLogEntry, SyncLogPage } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, SyncLogEntry, SyncLogPage } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { Failed, Loading } from '../parts/Loading.tsx';

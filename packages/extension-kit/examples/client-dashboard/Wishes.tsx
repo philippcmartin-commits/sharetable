@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Button, CellValue, Input, may, useCreate, useField, useRecords } from '@sharetable/extension';
+import { Button, CellValue, Input, may, useCreate, useField, useRecords } from '@toastable/extension';
 import { of, Problem, Section, TextArea } from './parts';
 
 export function Wishes({ client }: { client: string }) {

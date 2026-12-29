@@ -1,5 +1,5 @@
-import type { BaseDescription, DraftStep, DraftTrigger, Expression, Id, TableDescription } from '@sharetable/shared';
-import { leavesOf, t, tCount } from '@sharetable/shared';
+import type { BaseDescription, DraftStep, DraftTrigger, Expression, Id, TableDescription } from '@toastable/shared';
+import { leavesOf, t, tCount } from '@toastable/shared';
 import { scheduleText } from '../settings/schedule/scheduleDraft.ts';
 import { isPill, piecesOf } from '../values/pieces.ts';
 import { pillName, pillText, recordName } from '../values/pillNames.ts';

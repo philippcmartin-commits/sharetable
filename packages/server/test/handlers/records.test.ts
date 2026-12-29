@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
-import { newId, routeList } from '@sharetable/shared';
-import type { Actor, Id } from '@sharetable/shared';
+import { newId, routeList } from '@toastable/shared';
+import type { Actor, Id } from '@toastable/shared';
 import { createAccessService } from '../../src/access/service.ts';
 import { createAccessStore } from '../../src/data/access/store.ts';
 import { StorageUse } from '../../src/data/files/storage.ts';

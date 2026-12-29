@@ -1,5 +1,5 @@
-import { AppError, NAMING_TYPES, phrase } from '@sharetable/shared';
-import type { CsvColumn, ImportTable } from '@sharetable/shared';
+import { AppError, NAMING_TYPES, phrase } from '@toastable/shared';
+import type { CsvColumn, ImportTable } from '@toastable/shared';
 import type { CsvLook } from './look.ts';
 
 export interface CsvSource { file: number; filename: string; path: string; look: CsvLook }

@@ -1,5 +1,5 @@
-import { EXTENSION_PATH, MANIFEST_FILE } from '@sharetable/shared';
-import type { ExtensionFile, ExtensionFiles } from '@sharetable/shared';
+import { EXTENSION_PATH, MANIFEST_FILE } from '@toastable/shared';
+import type { ExtensionFile, ExtensionFiles } from '@toastable/shared';
 
 export interface Answer {
   files: ExtensionFiles; /** Blocks of code of which nobody can tell which file they are. */ unnamed: number;

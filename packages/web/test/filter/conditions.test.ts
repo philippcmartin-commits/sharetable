@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, FieldDescription, FilterGroup } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, FilterGroup } from '@toastable/shared';
 import { complete, firstProblem, newCondition, operatorName, operatorsOf, problemOf, valueKind, withOperator } from '../../src/filter/conditions.ts';
 
 const field = (id: string, type: string, options: object = {}) => ({ id, type, name: id, tableId: 'tblA', access: 'editable', options }) as unknown as FieldDescription;

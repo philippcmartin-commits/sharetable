@@ -10,7 +10,7 @@ import { messagesOf } from '../../../src/moving/web/events.ts';
 import { waitAskedFor } from '../../../src/moving/web/trouble.ts';
 import { clientFor, quickClock, sendJson } from './client.ts';
 
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-web-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-web-'));
 afterAll(() => { rmSync(folder, { recursive: true, force: true }); });
 const SECRET = 'patSecret.0123456789';
 const login = (port: number) => ({ hosts: [`127.0.0.1:${port}`], headers: () => ({ authorization: `Bearer ${SECRET}` }) });

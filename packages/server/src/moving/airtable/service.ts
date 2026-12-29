@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { AppError } from '@sharetable/shared';
-import type { AirtableBases, AirtableLook, Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AirtableBases, AirtableLook, Id } from '@toastable/shared';
 import type { Moving } from '../../data/moving/moving.ts';
 import type { Room, WorkPlace } from '../files/place.ts';
 import { AIRTABLE, AirtableApi, AirtableTrouble, troubleIn } from './api.ts';

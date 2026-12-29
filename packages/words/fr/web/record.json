@@ -23,7 +23,7 @@
   "After:": "Après :",
   "Copy the link": "Copier le lien",
   "Close": "Fermer",
-  "The browser didn't let ShareTable copy it. The link is selected, so you can copy it with Ctrl+C.": "Le navigateur n’a pas autorisé ShareTable à copier. Le lien est sélectionné : vous pouvez le copier avec Ctrl+C.",
+  "The browser didn't let Toastable copy it. The link is selected, so you can copy it with Ctrl+C.": "Le navigateur n’a pas autorisé Toastable à copier. Le lien est sélectionné : vous pouvez le copier avec Ctrl+C.",
   "Link to this record": "Lien vers cet enregistrement",
   "{count} fields hidden in this view": {
     "one": "{count} champ masqué dans cette vue",
@@ -68,6 +68,7 @@
   "An import": "Un import",
   "An automation": "Une automatisation",
   "A sync": "Une synchronisation",
+  "Somebody with the link “{link}”": "Une personne ayant le lien « {link} »",
   "{done} {how}": "{done}, {how}",
   "{what} (token “{token}”)": "{what} (jeton « {token} »)"
 }

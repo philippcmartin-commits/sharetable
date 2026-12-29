@@ -14,7 +14,8 @@ rights of that table, and what somebody forgets asks for a base that doesn't exi
 - `records/` lists. `detail/` one record, beside a list or as a page of its own. `dashboard/` numbers, charts and lists beside each other.
 - `Overview.tsx` text and tiles, `PageLink.tsx` a link to another page, `pageIcons.ts` a picture for each type.
 - `build/` building pages, loaded only for those who may. `ForBuilders.tsx` the way there from a page. `askPage.ts` which dialog about interfaces is open.
-- `InterfaceTiles.tsx` interfaces to choose from. `InterfaceMark.tsx` the picture of one.
+- `InterfaceTiles.tsx` interfaces to choose from. `InterfaceMark.tsx` the logo or picture of one, `iconNames.ts` what the pictures are called.
+- `PageTabs.tsx` the pages of an interface on top or at the side, in the app and by link.
 - `OutsideHead.tsx` picture and name above the page, for people from outside when the sidebar is closed.
 - `link/` an interface for whoever has the link, without the app around it. `share/` the window "Share": people first, then these links.
 - `ownFilter.ts` what a reader has narrowed a page down to, as it stands in the address. `filterWords.ts` a condition in a few words.

@@ -1,4 +1,4 @@
-import type { Expression, FieldDescription, FieldWrite, Id } from '@sharetable/shared';
+import type { Expression, FieldDescription, FieldWrite, Id } from '@toastable/shared';
 import { takesMany } from '../values/fitting.ts';
 
 export type Writes = Readonly<Record<string, FieldWrite>>;

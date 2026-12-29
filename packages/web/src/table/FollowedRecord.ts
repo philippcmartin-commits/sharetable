@@ -1,4 +1,4 @@
-import type { ApiRecord, Id } from '@sharetable/shared';
+import type { ApiRecord, Id } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { live } from '../state/live.ts';

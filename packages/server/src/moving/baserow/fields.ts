@@ -1,8 +1,9 @@
-import type { Field, FieldDefault, ParcelField, Said, SelectOption } from '@sharetable/shared';
-import { phrase, phraseCount, takesDefault, timeZoneSchema } from '@sharetable/shared';
+import type { Field, FieldDefault, ParcelField, Said, SelectOption } from '@toastable/shared';
+import { phrase, phraseCount, takesDefault, timeZoneSchema } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import { FreeNames } from '../../data/moving/unpack/names.ts';
 import { quoted, sentences } from '../../language/said.ts';
+import { ONE_ZONE } from '../zoneNote.ts';
 import { COLORS, DAY_FORMATS, DURATIONS } from './assumptions.ts';
 import type { BaserowField } from './assumptions.ts';
 import { fieldId, optionId, tableId } from './ids.ts';
@@ -49,7 +50,7 @@ export function storedContent(there: BaserowField, tables: ReadonlySet<number>):
     case 'number': { const { type, options, note } = numberLook(there); return cell(type, type === 'number' ? { ...options, allowNegative: there.number_negative ?? true } : options, note); }
     case 'rating': return cell('rating', { max: Math.min(10, Math.max(1, there.max_value ?? 5)) });
     case 'boolean': return cell('checkbox');
-    case 'date': { const { withTime, ...look } = dateLook(there); return withTime ? cell('dateTime', look) : cell('date', { format: look.format }); }
+    case 'date': { const { withTime, ...look } = dateLook(there); return withTime ? cell('dateTime', look, look.timeZone === null ? ONE_ZONE : undefined) : cell('date', { format: look.format }); }
     case 'duration': {
       const format = durationLook(there);
       return cell('duration', { format }, there.duration_format === format || /^h:mm:ss\.s$/.test(there.duration_format ?? '') ? undefined : phrase('Durations look like {format} here', { format }));
@@ -60,8 +61,8 @@ export function storedContent(there: BaserowField, tables: ReadonlySet<number>):
     case 'file': return cell('attachment');
     case 'uuid': return cell('text', {}, phrase('It keeps its values, but new records don’t get one by themselves'));
     case 'autonumber': return { type: 'autonumber', options: {}, goes: 'record' };
-    case 'created_on': return { type: 'createdTime', options: { withTime: there.date_include_time ?? false }, goes: 'record' };
-    case 'last_modified': return { type: 'modifiedTime', options: { withTime: there.date_include_time ?? false, watchedFieldIds: null }, goes: 'record' };
+    case 'created_on': return moment(there, 'createdTime', {});
+    case 'last_modified': return moment(there, 'modifiedTime', { watchedFieldIds: null });
     case 'created_by': return { type: 'createdBy', options: {}, goes: 'record' };
     case 'last_modified_by': return { type: 'modifiedBy', options: { watchedFieldIds: null }, goes: 'record' };
     case 'link_row': return link(there, tables);
@@ -71,6 +72,10 @@ export function storedContent(there: BaserowField, tables: ReadonlySet<number>):
     case 'formula': case 'lookup': case 'rollup': case 'count': return null;
     default: return asText(phrase('This type of field is not known here, so it holds the last values as text'));
   }
+}
+function moment(there: BaserowField, type: 'createdTime' | 'modifiedTime', more: object): Content {
+  const { withTime, timeZone } = dateLook(there);
+  return { type, options: { withTime, timeZone, ...more }, goes: 'record', ...(withTime && timeZone === null ? { note: ONE_ZONE } : {}) };
 }
 const AI = phrase('It keeps the last answers. No AI writes here by itself');
 const withNote = (content: Content, note: Said): Content => ({ ...content, note: content.note === undefined ? note : sentences(content.note, note) });

@@ -56,14 +56,14 @@ async function inTheApp(stage: Stage): Promise<void> {
   await page.getByRole('button', { name: BUTTON }).click();
   const dialog = page.getByRole('dialog', { name: BUTTON });
   const report = dialog.getByRole('region', { name: 'The whole report' }).locator('pre');
-  await dialog.getByText('ShareTable itself sends nothing').waitFor();
+  await dialog.getByText('Toastable itself sends nothing').waitFor();
   const text = await report.innerText();
-  assert.match(text, /^ShareTable 0\.3\.0\nSystem: (Windows|Mac|Linux)[^]*\nBrowser: (Chrome|Edge) \d+\nWhere: admin, users\nTime: [^]*\nWhat happened:\nError: Minified React error [^]* \(error #31\)\n {2}at files\/[A-Za-z]+-[\w-]{8}\.js:\d+:\d+/);
+  assert.match(text, /^Toastable 0\.3\.0\nSystem: (Windows|Mac|Linux)[^]*\nBrowser: (Chrome|Edge) \d+\nWhere: admin, users\nTime: [^]*\nWhat happened:\nError: Minified React error [^]* \(error #31\)\n {2}at files\/[A-Za-z]+-[\w-]{8}\.js:\d+:\d+/);
   for (const one of [SECRET, new URL(site.url).host, 'ada@example.com']) assert(!text.toLowerCase().includes(one.toLowerCase()), `${one} is in the report`);
   await dialog.getByLabel('What were you doing?').fill('I opened the users.');
   await until(() => report.innerText(), (now) => now.includes('What I say about it:\nI opened the users.'), 'The line is in the report');
   const whole = await report.innerText();
-  assert.equal(await mailAfter(page, () => dialog.getByRole('link', { name: 'Open my mail program' }).click()), `mailto:${TO}?subject=ShareTable: error report&body=${whole}`);
+  assert.equal(await mailAfter(page, () => dialog.getByRole('link', { name: 'Open my mail program' }).click()), `mailto:${TO}?subject=Toastable: error report&body=${whole}`);
   await dialog.getByRole('button', { name: 'Copy the report' }).click();
   await dialog.getByRole('status').getByText('The report is copied.').waitFor();
   assert.equal(await copied(page), whole);
@@ -71,7 +71,7 @@ async function inTheApp(stage: Stage): Promise<void> {
   // Too long for a mail program: it is copied, and the mail says so.
   await dialog.getByLabel('What were you doing?').fill('ä'.repeat(900));
   await until(() => report.innerText(), (now) => now.includes('äää'), 'The long line is in the report');
-  assert.equal(await mailAfter(page, () => dialog.getByRole('link', { name: 'Open my mail program' }).click()), `mailto:${TO}?subject=ShareTable: error report&body=Paste the report here. It is copied already.`);
+  assert.equal(await mailAfter(page, () => dialog.getByRole('link', { name: 'Open my mail program' }).click()), `mailto:${TO}?subject=Toastable: error report&body=Paste the report here. It is copied already.`);
   await dialog.getByRole('status').getByText('Paste it into the mail').waitFor();
   assert((await copied(page)).includes('ä'.repeat(900)));
   await page.setViewportSize({ width: 320, height: 640 });
@@ -135,7 +135,7 @@ async function forGuests(stage: Stage): Promise<void> {
 }
 
 async function inTheSetup(stage: Stage): Promise<void> {
-  const here = mkdtempSync(join(tmpdir(), 'sharetable-report-'));
+  const here = mkdtempSync(join(tmpdir(), 'toastable-report-'));
   const [program, folder] = [join(here, 'program'), join(here, 'try')];
   const { bugs: { email } } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { bugs: { email: string } };
   await buildProgram(program, [thisSystem()], undefined, stage.app);
@@ -159,10 +159,10 @@ async function inTheSetup(stage: Stage): Promise<void> {
     const report = page.getByLabel('The whole report');
     await until(() => report.inputValue(), (now) => now.includes('What I say about it:\nI pasted a link.'), 'The line is in the report');
     const text = await report.inputValue();
-    assert.match(text, /^ShareTable \d[^]*\nSystem: (Windows|Mac|Linux) [^]*\nBrowser: (Chrome|Edge) \d+\nWhere: setup, [A-Za-z ]+\n[^]*What happened:\nError notFound/);
-    for (const one of [nobody, '127.0.0.1', 'an-invite', 'abab', tmpdir(), 'sharetable-report-']) assert(!text.toLowerCase().includes(one.toLowerCase()), `${one} is in the report`);
+    assert.match(text, /^Toastable \d[^]*\nSystem: (Windows|Mac|Linux) [^]*\nBrowser: (Chrome|Edge) \d+\nWhere: setup, [A-Za-z ]+\n[^]*What happened:\nError notFound/);
+    for (const one of [nobody, '127.0.0.1', 'an-invite', 'abab', tmpdir(), 'toastable-report-']) assert(!text.toLowerCase().includes(one.toLowerCase()), `${one} is in the report`);
     const mail = await mailAfter(page, () => page.getByRole('link', { name: 'Open my mail program' }).click());
-    assert(mail.startsWith(`mailto:${email}?subject=ShareTable: error report&body=`), mail);
+    assert(mail.startsWith(`mailto:${email}?subject=Toastable: error report&body=`), mail);
     await page.getByRole('button', { name: 'Copy the report' }).click();
     await page.getByRole('button', { name: 'Copied' }).waitFor();
     await page.setViewportSize({ width: 320, height: 640 });

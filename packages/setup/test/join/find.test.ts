@@ -13,7 +13,7 @@ const nobody = 'https://127.0.0.1:1';
 
 it('finds a server whose certificate is the one of the link, and sends it nothing about the person', async () => {
   const { link, origin, authority, seen } = await door();
-  expect(await find(link)).toEqual({ origin, others: [], authority: { pem: authority, fingerprint: link.fingerprint, name: expect.stringMatching(/^ShareTable on studio-pc/) as string, names: ['studio-pc', 'studio-pc.local', 'localhost'] } });
+  expect(await find(link)).toEqual({ origin, others: [], authority: { pem: authority, fingerprint: link.fingerprint, name: expect.stringMatching(/^Toastable on studio-pc/) as string, names: ['studio-pc', 'studio-pc.local', 'localhost'] } });
   expect(seen.map(({ method, url, body }) => [method, url, body])).toEqual([['GET', '/join/certificate', ''], ['GET', '/api/v1/setup', '']]);
   expect(JSON.stringify(seen)).not.toMatch(/secret-of-the-invite|cookie|authorization|user-agent/i);
 });
@@ -51,18 +51,18 @@ it('is told rubbish, too much, or a way to somewhere else', async () => {
   const target = await door();
   const { authority, link } = target;
   const answering = async (status: number, body: string, headers: Record<string, string> = {}) => find({ ...link, origin: (await door({ answers: (_, response) => { response.writeHead(status, headers).end(body); } })).origin });
-  expect(await answering(200, 'hello')).toBe('noShareTable');
-  expect(await answering(200, '-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----')).toBe('noShareTable');
-  expect(await answering(404, authority)).toBe('noShareTable');
-  expect(await answering(200, `${authority}${'x'.repeat(200_000)}`)).toBe('noShareTable');
-  expect(await answering(302, '', { location: `${target.origin}/join/certificate` })).toBe('noShareTable');
+  expect(await answering(200, 'hello')).toBe('noToastable');
+  expect(await answering(200, '-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----')).toBe('noToastable');
+  expect(await answering(404, authority)).toBe('noToastable');
+  expect(await answering(200, `${authority}${'x'.repeat(200_000)}`)).toBe('noToastable');
+  expect(await answering(302, '', { location: `${target.origin}/join/certificate` })).toBe('noToastable');
   expect(target.seen).toEqual([]);
 });
-it('knows a ShareTable from another server with a good certificate', async () => {
+it('knows a Toastable from another server with a good certificate', async () => {
   const made = makeAuthority(['studio-pc.local', 'localhost'], new Date());
   for (const said of ['{}', 'null', '<html>', '{"needed":"yes"}']) {
     const { link } = await door({ authority: made, answers: ({ url }, response) => { response.end(url === '/join/certificate' ? made.certificate : said); } });
-    expect(await find(link), said).toBe('noShareTable');
+    expect(await find(link), said).toBe('noToastable');
   }
 });
 it('does not wait for ever', async () => {

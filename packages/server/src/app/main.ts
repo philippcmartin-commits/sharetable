@@ -10,7 +10,7 @@ import { terminal } from './screen.ts';
 import { start } from './start.ts';
 import { stackOf, wire } from './wire.ts';
 
-const HELP = `ShareTable
+const HELP = `Toastable
 
   start                          Start the server
   reset-password <email>         Make a code for a new password, valid for one hour
@@ -23,11 +23,11 @@ const HELP = `ShareTable
   close-door                     Let only this computer in
   restore --from <folder>        Bring a backup back, into an empty data folder. Asks which one, and for its password
 
-  --data <folder>                The data folder (or SHARETABLE_DATA)
-  --port <number>                Default 4300 (or SHARETABLE_PORT)
+  --data <folder>                The data folder (or TOASTABLE_DATA)
+  --port <number>                Default 4300 (or TOASTABLE_PORT)
   --version                      Which version this is
 
-SHARETABLE_KEY_FILE can name a file outside of the data folder that holds the key for secrets.
+TOASTABLE_KEY_FILE can name a file outside of the data folder that holds the key for secrets.
 
 Stop the server before you use one of the commands with an email address.`;
 
@@ -38,10 +38,10 @@ async function main(): Promise<void> {
     allowPositionals: true, options: { data: { type: 'string' }, port: { type: 'string' }, help: { type: 'boolean' }, version: { type: 'boolean' }, 'door-port': { type: 'string' }, from: { type: 'string' }, before: { type: 'string' } },
   });
   if (values.help) { console.log(HELP); return; }
-  if (values.version) { console.log(`ShareTable ${VERSION}`); return; }
-  const data = values.data ?? process.env['SHARETABLE_DATA'];
+  if (values.version) { console.log(`Toastable ${VERSION}`); return; }
+  const data = values.data ?? process.env['TOASTABLE_DATA'];
   if (!data) throw new Error('Say where the data folder is: --data <folder>');
-  if (command === 'start') { await serve(data, portFrom(values.port ?? process.env['SHARETABLE_PORT'] ?? '4300')); return; }
+  if (command === 'start') { await serve(data, portFrom(values.port ?? process.env['TOASTABLE_PORT'] ?? '4300')); return; }
   if (command === 'restore') {
     if (!values.from) throw new Error('Say where the backups are: --from <folder>');
     await restore({ from: values.from, data, key: keyOptions(), screen: terminal(), nowMs: Date.now() });
@@ -56,7 +56,7 @@ async function main(): Promise<void> {
 }
 
 function keyOptions(): KeyOptions {
-  const keyFile = process.env['SHARETABLE_KEY_FILE'];
+  const keyFile = process.env['TOASTABLE_KEY_FILE'];
   return keyFile ? { keyFile } : {};
 }
 function portFrom(text: string): number {
@@ -74,7 +74,7 @@ async function serve(data: string, port: number): Promise<void> {
   });
   writeDown = running.crashed;
   const isHeard = tellParent({ type: 'running', url: running.url, setupCode: running.setupCode });
-  console.log(`ShareTable is running at ${running.url}`);
+  console.log(`Toastable is running at ${running.url}`);
   if (!running.hasApp) console.log('The app in the browser is not built, only the API answers. Build it with: pnpm build');
   if (running.setupCode && !isHeard) console.log(`Create the first admin at ${running.url}/setup#${running.setupCode}\nor type this code there: ${running.setupCode}`);
   let stopping = false;

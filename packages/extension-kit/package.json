@@ -1,5 +1,5 @@
 {
-  "name": "@sharetable/extension-kit",
+  "name": "@toastable/extension-kit",
   "version": "0.4.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "./examples/*": "./examples/*"
   },
   "dependencies": {
-    "@sharetable/shared": "workspace:*",
+    "@toastable/shared": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sucrase": "3.35.1",

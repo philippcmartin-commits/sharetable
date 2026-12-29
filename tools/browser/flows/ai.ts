@@ -122,7 +122,7 @@ async function openDoor(stage: Stage, page: Page): Promise<void> {
   const address = `${stage.site.url}/mcp`;
   await until(() => page.evaluate('navigator.clipboard.readText()'), (text) => text === address, 'The address is on the clipboard');
   await page.getByRole('button', { name: 'Copy the command' }).click();
-  await until(() => page.evaluate('navigator.clipboard.readText()'), (text) => text === `claude mcp add --transport http sharetable ${address} --header "Authorization: Bearer YOUR_TOKEN"`, 'The command is on the clipboard');
+  await until(() => page.evaluate('navigator.clipboard.readText()'), (text) => text === `claude mcp add --transport http toastable ${address} --header "Authorization: Bearer YOUR_TOKEN"`, 'The command is on the clipboard');
 }
 
 async function instructionsOfAll(stage: Stage, page: Page): Promise<void> {

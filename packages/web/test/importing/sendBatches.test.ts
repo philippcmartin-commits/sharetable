@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { MAX_BATCH } from '@sharetable/shared';
+import { MAX_BATCH } from '@toastable/shared';
 import type { ImportRow, Target } from '../../src/importing/columns.ts';
 import { importBatches } from '../../src/importing/sendBatches.ts';
 import type { ImportProgress } from '../../src/importing/sendBatches.ts';

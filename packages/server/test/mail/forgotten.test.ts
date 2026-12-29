@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { stepAt, totpCode } from '../../src/accounts/totp.ts';
 import { FORGOTTEN_PER_HOUR, noteForgotten } from '../../src/accounts/forgotten.ts';
@@ -15,7 +15,7 @@ describe('the link', () => {
   it('sets a password once, ends every session, signs nobody in, and a mail says so', async () => {
     const o = await linkOffice();
     await o.forget(` ${BEN.toUpperCase()}`.trim());
-    expect(o.last()).toMatchObject({ to: BEN, subject: 'Set a new password for ShareTable' });
+    expect(o.last()).toMatchObject({ to: BEN, subject: 'Set a new password for Toastable' });
     const secret = secretIn(o.last(), 'reset');
     expect((await o.ben.send('GET', '/session')).status, 'asking alone changes nothing').toBe(200);
     expect((await o.signIn(BEN, PASSWORD)).status).toBe(200);
@@ -27,7 +27,7 @@ describe('the link', () => {
     expect((await o.signIn(BEN, OTHER_PASSWORD)).status).toBe(200);
     expect((await o.setPassword(secret, 'yet another long password')).code, 'a second time').toBe('notFound');
     await o.round();
-    expect(o.last()).toMatchObject({ to: BEN, subject: 'Your password for ShareTable was changed' });
+    expect(o.last()).toMatchObject({ to: BEN, subject: 'Your password for Toastable was changed' });
     expect(o.last()?.text).not.toMatch(/https?:/);
     expect(o.fake.taken).toHaveLength(2);
     expect(o.audit('resetPassword')).toMatchObject([{ result: 'failed' }, { result: 'done', forgotten: true }]);
@@ -94,7 +94,7 @@ describe('who gets none', () => {
     const cleo = await o.person('Cleo');
     await POWERS[what]?.(o, cleo);
     await o.forget('cleo@example.com');
-    expect(o.last()).toMatchObject({ to: 'cleo@example.com', subject: 'A new password for ShareTable' });
+    expect(o.last()).toMatchObject({ to: 'cleo@example.com', subject: 'A new password for Toastable' });
     expect(o.last()?.text).toContain('Ask another admin for a link.');
     expect(o.last()?.text).not.toMatch(/https?:|#/);
     expect(o.stored()).not.toContain('"reset"');
@@ -121,7 +121,7 @@ describe('who gets none', () => {
     const o = await linkOffice();
     const cleo = await o.person('Cleo', '');
     await o.forget('cleo@example.com');
-    expect(o.last()).toMatchObject({ to: 'cleo@example.com', subject: 'How you sign in to ShareTable' });
+    expect(o.last()).toMatchObject({ to: 'cleo@example.com', subject: 'How you sign in to Toastable' });
     expect(o.last()?.text).not.toContain('#');
     expect(o.stored()).not.toContain('"reset"');
     expect(o.audit()).toMatchObject([{ targetId: cleo, way: 'provider' }]);

@@ -5,13 +5,13 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { Id, OverviewAnswer } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, OverviewAnswer } from '@toastable/shared';
 import { start } from '../../src/app/start.ts';
 import { inTransaction } from '../../src/db/open.ts';
 
 const [RECORDS, EVENTS] = [Number(process.argv[2] ?? 200_000), Number(process.argv[3] ?? 500_000)];
-const data = mkdtempSync(join(tmpdir(), 'sharetable-measure-'));
+const data = mkdtempSync(join(tmpdir(), 'toastable-measure-'));
 const open = () => start({ data, port: 0, key: { protection: null } });
 const first = await open();
 const now = Date.now();

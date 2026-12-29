@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationSpot, DependencyItem, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationSpot, DependencyItem, Id } from '@toastable/shared';
 import { STEP_WORDS, TRIGGER_WORDS } from '../automations/steps/stepWords.ts';
 import { FIELD_ICONS } from '../fields/fieldTypes.ts';
 import type { IconName } from '../parts/Icon.tsx';

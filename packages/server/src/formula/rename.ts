@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { FormulaSyntaxError } from './tokens.ts';
 import { fieldPlaces } from './parse.ts';
 

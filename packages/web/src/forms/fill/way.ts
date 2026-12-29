@@ -1,7 +1,7 @@
-import type { FormChoices, FormFile, FormSent, FormView, Id } from '@sharetable/shared';
+import type { FormChoices, FormFile, FormSent, FormView, Id } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 
-export interface Named { id: string; name: string }
+export interface Named { id: string; name: string; /** What the builder shows beside the name of a record. */ beside?: string | undefined }
 /** How a form talks to the server. The rest of this folder doesn't know which of the ways in it is. */
 export interface FormWay {
   read(): Promise<FormView>;

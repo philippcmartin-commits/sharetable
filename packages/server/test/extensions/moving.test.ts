@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Id, MoveState } from '@sharetable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { structureOf } from '../../src/data/moving/snapshots/state.ts';
 import { purgeTrash } from '../../src/data/structure/purge.ts';
 import { wizard } from '../moving/files/importing.ts';

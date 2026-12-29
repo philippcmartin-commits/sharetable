@@ -124,7 +124,7 @@ export class WebClient {
     const { login, allowed = [], resolve, ca } = this.#options;
     const host = hostOf(url);
     const all = {
-      'user-agent': 'ShareTable', accept: isAnswer ? 'application/json, text/event-stream' : 'application/json', ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      'user-agent': 'Toastable', accept: isAnswer ? 'application/json, text/event-stream' : 'application/json', ...(body === undefined ? {} : { 'content-type': 'application/json' }),
       ...headers, ...(login && isListed(url, login.hosts) ? login.headers() : {}),
     };
     let message: IncomingMessage;

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationDraft, DraftStep, ScopedPermission } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationDraft, DraftStep, ScopedPermission } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 import { sameContent } from '../../drafts/sameContent.ts';
 import { changeStep, everyStep, findStep } from './tree.ts';

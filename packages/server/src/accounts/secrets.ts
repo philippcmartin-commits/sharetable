@@ -1,9 +1,9 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 type SecretKind = 'session' | 'device' | 'browser' | 'invite' | 'reset' | 'setup' | 'token' | 'form' | 'view';
-const START = 'sharetable_';
+const START = 'toastable_';
 /** Finds every secret made here in a text, so it can be taken out. */
-export const SECRET_PATTERN = /sharetable_[a-z]+_[\w-]+/g;
+export const SECRET_PATTERN = /(?:toastable|sharetable)_[a-z]+_[\w-]+/g;
 
 /** 256 random bits. The start says what it is, so a leaked one is recognised by people and scanners. */
 export const newSecret = (kind: SecretKind): string => `${START}${kind}_${randomBytes(32).toString('base64url')}`;

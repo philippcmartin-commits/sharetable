@@ -1,12 +1,12 @@
-import { t } from '@sharetable/shared';
-import type { AwakeState, Settings } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AwakeState, Settings } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { say } from '../parts/Toasts.tsx';
 
 const AWAKE: Record<AwakeState, string> = {
-  off: t('Off. The computer goes to sleep as its settings say, and nobody can use ShareTable meanwhile.'),
+  off: t('Off. The computer goes to sleep as its settings say, and nobody can use Toastable meanwhile.'),
   asked: t('Switched on. Waiting for the system to agree.'),
   on: t('On. The computer doesn’t go to sleep by itself. Closing a laptop still sends it to sleep, and its battery empties sooner.'),
   notPossible: t('Switched on, but the system doesn’t allow it. Change its settings for saving energy instead.'),

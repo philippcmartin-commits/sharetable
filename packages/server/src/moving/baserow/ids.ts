@@ -1,5 +1,5 @@
-import { ID_PREFIXES } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { ID_PREFIXES } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 
 /** IDs of a parcel only have to fit together, so they are made of the numbers in Baserow (at most `MOST_ID`). Those count in the whole server, except for rows. */
 const idFor = <K extends 'table' | 'field' | 'option' | 'user' | 'view'>(kind: K) => (number: number): Id<K> => `${ID_PREFIXES[kind]}${String(number).padStart(14, '0')}` as Id<K>;

@@ -18,7 +18,7 @@ was were when where which while whole why window with without work worker works 
 const CAPITAL = `A An Another Array Assignment Attempt Callback Cannot Class Component Could Did Duplicate Expected Failed Function Identifier Invalid Illegal It Maximum Minified Missing More No Not Nothing
 Object Objects Port Promise Reduce Rendered String The There This Too Unexpected Unknown Unsupported Version`;
 /** What a program calls things, and codes of the system. */
-const NAMES = `API App CHECK FOREIGN I/O IPC JSON KEY Map NOT NULL Node PRIMARY React Set ShareTable Symbol UNIQUE URI URL WebSocket Windows EOF NaN`;
+const NAMES = `API App CHECK FOREIGN I/O IPC JSON KEY Map NOT NULL Node PRIMARY React Set Toastable Symbol UNIQUE URI URL WebSocket Windows EOF NaN`;
 export const CODES: ReadonlySet<string> = new Set(`EACCES EADDRINUSE EADDRNOTAVAIL EAGAIN EAI_AGAIN EBADF EBUSY ECANCELED ECONNABORTED ECONNREFUSED ECONNRESET EEXIST EFAULT EINVAL EIO EISDIR ELOOP EMFILE ENAMETOOLONG ENETUNREACH ENFILE
 ENOENT ENOEXEC ENOMEM ENOSPC ENOSYS ENOTCONN ENOTDIR ENOTEMPTY ENOTFOUND ENOTSUP EPERM EPIPE EPROTO EROFS ETIMEDOUT ETXTBSY EXDEV ERR_DLOPEN_FAILED ERR_INVALID_ARG_TYPE ERR_INVALID_ARG_VALUE
 ERR_INVALID_STATE ERR_IPC_CHANNEL_CLOSED ERR_MODULE_NOT_FOUND ERR_OUT_OF_RANGE ERR_SERVER_ALREADY_LISTEN ERR_SERVER_NOT_RUNNING ERR_SOCKET_BAD_PORT ERR_SQLITE_ERROR ERR_STREAM_DESTROYED

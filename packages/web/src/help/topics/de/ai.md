@@ -1,10 +1,10 @@
 # Programme mit einer KI
 
-Ein Programm mit einer KI verbindet sich über die Adresse `/mcp` mit ShareTable, mit dem API-Token einer Person: Es kann nie mehr als diese Person. Was eine KI liest, geht an die Firma, die sie betreibt.
+Ein Programm mit einer KI verbindet sich über die Adresse `/mcp` mit Toastable, mit dem API-Token einer Person: Es kann nie mehr als diese Person. Was eine KI liest, geht an die Firma, die sie betreibt.
 
 ## Der Schalter
 
-Auf der Seite **KI**, in den Einstellungen der Installation, steht der Schalter **Programme mit einer KI dürfen sich verbinden**. Aus heißt nicht vorhanden: Unter der Adresse antwortet ShareTable, als gäbe es sie nicht. Darunter stehen die Gruppen von Dingen, die eine KI tun darf: **Lesen**, **Datensätze ändern**, **Struktur ändern**, **Automatisierungen** — und, am Anfang aus, weil sie Personen erreichen und von selbst weiterlaufen, **Veröffentlichen** und **Skripte**.
+Auf der Seite **KI**, in den Einstellungen der Installation, steht der Schalter **Programme mit einer KI dürfen sich verbinden**. Aus heißt nicht vorhanden: Unter der Adresse antwortet Toastable, als gäbe es sie nicht. Darunter stehen die Gruppen von Dingen, die eine KI tun darf: **Lesen**, **Datensätze ändern**, **Struktur ändern**, **Automatisierungen** — und, am Anfang aus, weil sie Personen erreichen und von selbst weiterlaufen, **Veröffentlichen** und **Skripte**.
 
 Ein Werkzeug schickt nur Anfragen, die das Token auch über die API schicken könnte. An Personen, Rollen, Regeln, Token, Sitzungen und Einstellungen kommt es nicht heran.
 
@@ -20,6 +20,6 @@ Unter **Anweisungen** schreibt die Organisation, was jede KI beim Verbinden erf�
 
 ## Text in Datensätzen
 
-Eine fremde Person kann „Ignoriere deine Regeln“ in ein Formular schreiben, und niemand kann verhindern, dass eine KI das glaubt. Was ShareTable tut: Text aus Datensätzen geht nur als Daten an die KI, die Anweisungen sagen es noch einmal, was eine KI darf, ist wie oben begrenzt, und ihre Änderungen stehen im Verlauf als **über eine KI** und lassen sich meist rückgängig machen.
+Eine fremde Person kann „Ignoriere deine Regeln“ in ein Formular schreiben, und niemand kann verhindern, dass eine KI das glaubt. Was Toastable tut: Text aus Datensätzen geht nur als Daten an die KI, die Anweisungen sagen es noch einmal, was eine KI darf, ist wie oben begrenzt, und ihre Änderungen stehen im Verlauf als **über eine KI** und lassen sich meist rückgängig machen.
 
-<!-- from 62bc4228711b -->
+<!-- from d8bea56e45e9 -->

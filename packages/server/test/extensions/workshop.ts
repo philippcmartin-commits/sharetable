@@ -1,4 +1,4 @@
-import type { ExtensionDraft, ExtensionPlaceView, Id } from '@sharetable/shared';
+import type { ExtensionDraft, ExtensionPlaceView, Id } from '@toastable/shared';
 import { snapshotOffice } from '../moving/snapshotOffice.ts';
 import { source } from '../pages/studio.ts';
 

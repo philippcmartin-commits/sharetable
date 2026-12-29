@@ -1,4 +1,4 @@
-import { SCRIPT_CUT } from '@sharetable/shared';
+import { SCRIPT_CUT } from '@toastable/shared';
 import { Search } from './search.ts';
 
 /**

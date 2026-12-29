@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { FormField } from '@sharetable/shared';
+import type { FormField } from '@toastable/shared';
 import { ask, house, when } from './house.ts';
 import type { House, Kind } from './house.ts';
 

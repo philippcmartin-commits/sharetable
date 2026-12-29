@@ -1,6 +1,6 @@
 import { memo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { RecordButton } from '../clicks/RecordButton.tsx';
 import { CellView } from '../fields/CellView.tsx';
 import { isWritable } from '../fields/fieldTypes.ts';
@@ -36,7 +36,7 @@ export const GridRow = memo(function GridRow({ record, place, row, top, height, 
         className={names(styles['cell'], isNumeric(look) && styles['right'], index >= from && index <= to && styles['selected'], index === active && styles['active'], index === 0 && comments > 0 && styles['noted'],
           record && pending.has(pendingKey(record.id, field.id)) && styles['pending'])}
         style={column.isPrimary ? { width } : { width, left }}>
-        <div className={styles['value']}>{record ? look.as === 'button' ? <RecordButton field={field} recordId={record.id} look={look} tabIndex={-1} />
+        <div className={styles['value']}>{record ? look.as === 'button' ? <RecordButton field={field} record={record} look={look} tabIndex={-1} />
           : <CellView value={record.fields[field.id] as never} look={look} size={size} /> : record === undefined && index === first ? <span className={styles['blank']} /> : null}</div>
         {index === 0 && comments > 0 && <button type="button" tabIndex={-1} data-comments="" className={styles['comments']} title={tCount(comments, '{count} comment', '{count} comments')}
           aria-label={tCount(comments, '{count} comment', '{count} comments')}><Icon name="comment" size={12} />{comments > 99 ? '99+' : comments}</button>}

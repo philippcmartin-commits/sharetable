@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, PageSource, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, PageSource, TableDescription } from '@toastable/shared';
 import { call } from '../../../api/call.ts';
 import { Button } from '../../../parts/Button.tsx';
 import { Select } from '../../../parts/Select.tsx';
@@ -27,15 +27,19 @@ export function OpenGroup({ part, table, change }: { part: OpenPart['part']; tab
     </Group>
   );
 }
+/** The pages for one record of this table. Which table a page shows isn't in the list of pages. */
+export function useRecordPages(tableId: Id<'table'>): { data: { id: Id<'page'>; name: string }[] | null } {
+  const { base, interfaceId, pages } = useBuilding();
+  const records = pages.filter(({ type }) => type === 'record');
+  return useLoad(`${tableId} ${records.map(({ id }) => id).join()}`, async () => {
+    const read = await Promise.all(records.map(({ id }) => call('readPageDraft', { params: { baseId: base.id, interfaceId, pageId: id } }).catch(() => null)));
+    return read.flatMap((page) => (page?.config.type === 'record' && page.config.source.tableId === tableId ? [{ id: page.id, name: page.name }] : []));
+  });
+}
 /** The choice of a page for records of this table, and a way to make one. */
 export function OpenedOn({ table, source, onChange: choose }: { table: TableDescription; source: PageSource; onChange: (detailPageId: Id<'page'> | null) => void }) {
   const { base, interfaceId, pages } = useBuilding();
-  const records = pages.filter(({ type }) => type === 'record');
-  // Which table a page shows isn't in the list of pages.
-  const fitting = useLoad(`${table.id} ${records.map(({ id }) => id).join()}`, async () => {
-    const read = await Promise.all(records.map(({ id }) => call('readPageDraft', { params: { baseId: base.id, interfaceId, pageId: id } }).catch(() => null)));
-    return read.flatMap((page) => (page?.config.type === 'record' && page.config.source.tableId === table.id ? [{ id: page.id, name: page.name }] : []));
-  });
+  const fitting = useRecordPages(table.id);
   const { busy, submit, error } = useSubmit(async () => {
     const name = freeName(t('One of {table}', { table: table.name }), pages.map((page) => page.name));
     const shown = source.fields.filter((field) => field.shown).map(({ fieldId }) => fieldId);

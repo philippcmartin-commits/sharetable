@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { DEFAULT_SETTINGS } from '@sharetable/shared';
+import { DEFAULT_SETTINGS } from '@toastable/shared';
 import { settingChanges } from '../../src/admin/settingChanges.ts';
 
 const current = { ...DEFAULT_SETTINGS, tokenRecordsPerHour: 5000, sessionIdleMinutes: 720, requireSecondFactor: false };

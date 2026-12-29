@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { DependencySide, Id } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { DependencySide, Id } from '@toastable/shared';
 import { names } from '../look/names.ts';
 import { Icon } from '../parts/Icon.tsx';
 import { Failed, Loading } from '../parts/Loading.tsx';

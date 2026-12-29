@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { SsoOffer } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SsoOffer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { FormError } from '../parts/FormError.tsx';

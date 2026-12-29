@@ -1,5 +1,5 @@
-import { isId, SCOPED_PERMISSIONS, sourcesIn, spoken, t } from '@sharetable/shared';
-import type { Door, Id, InterfaceSummary, PageConfig, PageDraft, PagePart, PageProblem, PageSummary, PageView } from '@sharetable/shared';
+import { isId, SCOPED_PERMISSIONS, sourcesIn, spoken, t } from '@toastable/shared';
+import type { Door, Id, InterfaceSummary, PageConfig, PageDraft, PagePart, PageProblem, PageSummary, PageView } from '@toastable/shared';
 import type { Unsaid } from '../../language/said.ts';
 import { saidNow } from '../../language/said.ts';
 import { buttonState } from '../automations/clicks.ts';
@@ -9,6 +9,7 @@ import type { Gate } from '../gate.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import { describeContent, opensBase, seenBy } from '../structure/describe.ts';
 import { missing } from '../structure/request.ts';
+import { addressProblem, shownAddresses } from './addresses.ts';
 import { lookOfAll, lookThrough, schemaOf } from './building.ts';
 import type { PageRequest } from './building.ts';
 import { cutForBuilder, cutForReader } from './cut.ts';
@@ -28,7 +29,7 @@ export function listInterfaces(request: PageRequest): InterfaceSummary[] {
   return open.map((one) => summaryOf(request, one));
 }
 
-function summaryOf({ store: { db }, baseId, may, mayGive }: PageRequest, { id, name, description, picture }: StoredInterface): InterfaceSummary {
+function summaryOf({ store: { db }, baseId, may, mayGive }: PageRequest, { id, name, description, picture, look, navigation }: StoredInterface): InterfaceSummary {
   const permissions = SCOPED_PERMISSIONS.filter((permission) => may(permission, { level: 'interface', id }));
   const builds = permissions.includes('interface.edit');
   const pages = storedPages(db, id).flatMap((page): PageSummary[] => {
@@ -36,7 +37,7 @@ function summaryOf({ store: { db }, baseId, may, mayGive }: PageRequest, { id, n
     return page.published === null ? [] : [{ id: page.id, name: page.name, type: typeIn(page.published) }];
   });
   const canShare = mayGive !== undefined && mayGive({ level: 'base', id: baseId }) && mayGive({ level: 'interface', id });
-  return { id, name, description, picture, canShare, baseId, permissions, pages };
+  return { id, name, description, picture, ...(look ? { look } : {}), ...(navigation ? { navigation } : {}), canShare, baseId, permissions, pages };
 }
 const stateOf = ({ draft, published }: StoredPage): { isPublished: boolean; hasChanges: boolean } => ({ isPublished: published !== null, hasChanges: draft !== published });
 
@@ -73,7 +74,7 @@ export function readPage(request: PageRequest, { interfaceId, pageId }: PagePlac
   const published = new Set(storedPages(db, interfaceId).flatMap((one) => (one.published === null ? [] : [one.id])));
   const config = cutForReader(page, {
     access: (item, tableId) => (gates.get(item) ?? request.gate).table(tableId), field: (id) => schema.fields.get(id), isPublished: (id) => published.has(id),
-    works: (tableId, automationId) => buttonState(db, baseId, tableId, automationId) === 'works',
+    works: (on, { automationId, address }) => (automationId ? buttonState(db, baseId, on.source.tableId, automationId) === 'works' : address !== undefined && addressProblem(on, address.formula, (id) => schema.fields.get(id)) === null),
   });
   const shown = parts.filter(({ item }) => config.type !== 'dashboard' || item === null || config.items[item]?.kind !== 'text');
   return {
@@ -105,7 +106,7 @@ export function readPageDraft(request: PageRequest, { interfaceId, pageId }: Pag
   const stored = storedPage(db, interfaceId, pageId);
   const schema = schemaOf(request);
   const page = readConfig(stored.draft);
-  const cut = (config: PageConfig): PageConfig => cutForBuilder(config, (id) => isId('field', id) && mayTell(request, id));
+  const cut = (config: PageConfig): PageConfig => shownAddresses(cutForBuilder(config, (id) => isId('field', id) && mayTell(request, id)), lookThrough(gate, schema).seen);
   const published = readConfig(stored.published);
   const about = {
     ...headOf(stored, request, schema), revision: String(stored.revision), ...stateOf(stored), publishedAt: stored.publishedAt,

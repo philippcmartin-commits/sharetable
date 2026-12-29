@@ -1,4 +1,4 @@
-import type { Id, SsoFinished, SsoRouteName } from '@sharetable/shared';
+import type { Id, SsoFinished, SsoRouteName } from '@toastable/shared';
 import type { Accounts, Own } from '../accounts/index.ts';
 import { signInNeeded } from '../accounts/index.ts';
 import { LeavingAnswer, PageAnswer, SessionAnswer } from '../http/answers.ts';

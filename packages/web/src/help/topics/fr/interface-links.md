@@ -1,6 +1,6 @@
 # Interfaces par lien
 
-Avec **Partager**, vous pouvez créer un lien avec lequel tout le monde consulte l’interface, sans compte. Il convient à un client qui veut seulement voir où en sont les choses. Avec lui, on peut utiliser les filtres et la recherche d’une page et ouvrir des enregistrements et des fichiers, mais rien modifier.
+Avec **Partager**, vous pouvez créer un lien avec lequel tout le monde consulte l’interface, sans compte. Il convient à un client qui veut seulement voir où en sont les choses. Avec lui, on peut utiliser les filtres et la recherche d’une page et ouvrir des enregistrements et des fichiers. Modifier quelque chose demande votre accord, voir *Modifier quelque chose par lien*.
 
 D’abord, une personne qui gère les paramètres autorise ces liens sous **Interfaces par lien**. En créer un est un droit à part, que seuls les propriétaires ont au début, et il faut tous les droits nécessaires pour publier les pages.
 
@@ -10,6 +10,6 @@ D’abord, une personne qui gère les paramètres autorise ces liens sous **Inte
 - Le lien montre toujours la page telle qu’elle est publiée, avec les enregistrements du moment. Si une personne qui n’a pas le droit de la partager modifie la page, ou la façon dont un champ y est calculé, la page est retirée jusqu’à ce que vous l’ayez regardée et confirmée. L’application la prévient avant qu’elle modifie un tel champ. Cela peut aussi arriver après une restauration depuis la corbeille.
 - Il ne reste ouvert que tant que la personne qui le garde ouvert pourrait le créer. Si elle part ou perd ce droit, il se ferme, et quelqu’un d’autre peut l’activer à nouveau.
 - **Désactiver**, un nouveau mot de passe ou la fin le ferme dans la minute, aussi là où il est ouvert. Ce que quelqu’un a déjà lu, copié ou enregistré lui reste.
-- Il ne s’ouvre que là où le navigateur du visiteur peut atteindre ce ShareTable. La fenêtre le dit si personne ne peut encore venir d’un autre ordinateur ; voir *Le réseau*.
+- Il ne s’ouvre que là où le navigateur du visiteur peut atteindre ce Toastable. La fenêtre le dit si personne ne peut encore venir d’un autre ordinateur ; voir *Le réseau*.
 
-<!-- from b27975df44f8 -->
+<!-- from 312d58b03b9c -->

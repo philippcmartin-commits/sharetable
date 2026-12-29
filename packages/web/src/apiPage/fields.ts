@@ -1,5 +1,5 @@
-import { READ_ONLY_TYPES } from '@sharetable/shared';
-import type { FieldDescription, FieldType } from '@sharetable/shared';
+import { READ_ONLY_TYPES } from '@toastable/shared';
+import type { FieldDescription, FieldType } from '@toastable/shared';
 import { FIELD_NAMES } from '../fields/fieldTypes.ts';
 
 const USER = { id: 'usr0123456789abcd', name: 'Example' }; // no text
@@ -48,7 +48,7 @@ export function looksLike(field: FieldDescription): unknown {
     case 'link': return [{ id: RECORD, name: 'Example' }]; // no text
     case 'lookup': return [{ linkedRecordId: RECORD, value: 'Example' }]; // no text
     case 'formula': return { text: 'Example', number: 0, checkbox: true, date: DAY, dateTime: AT, list: ['Example'] }[field.options.result]; // no text
-    case 'button': return null;
+    case 'button': return field.options.address ? 'https://example.com' : null;
   }
 }
 

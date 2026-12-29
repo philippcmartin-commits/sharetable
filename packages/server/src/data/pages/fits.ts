@@ -1,5 +1,5 @@
-import { phrase, summariesOf } from '@sharetable/shared';
-import type { DashboardItem, Field, FieldType, Id, PageConfig, PageProblem, Said, SummaryShape } from '@sharetable/shared';
+import { phrase, summariesOf } from '@toastable/shared';
+import type { DashboardItem, Field, FieldType, Id, PageConfig, PageProblem, Said, SummaryShape } from '@toastable/shared';
 import type { Unsaid } from '../../language/said.ts';
 import { behaviourOf, shownField } from '../cells/context.ts';
 

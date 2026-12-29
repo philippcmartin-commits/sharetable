@@ -14,7 +14,7 @@ export const interfaceReader: Flow = {
     await page.getByRole('heading', { name: 'Good to have you here' }).waitFor();
     assert.equal(new URL(page.url()).pathname, `/i/${baseId}/${interfaceId}/${pages.welcome}`, 'The address says which page it is');
     // The one notification says who gave the access.
-    await until(() => page.title(), (now) => now === '(1) Welcome · Production desk · ShareTable', 'The name of the tab');
+    await until(() => page.title(), (now) => now === '(1) Welcome · Production desk · Toastable', 'The name of the tab');
     for (const name of ['Automations', 'Access', 'API', 'Trash', 'Clients']) assert.equal(await page.getByRole('link', { name, exact: true }).count(), 0, `"${name}" is not mentioned`);
 
     // The list, narrowed down. The address knows it, so "back" and a new start of the page do as well.

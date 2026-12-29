@@ -1,5 +1,5 @@
-import { sourcesIn } from '@sharetable/shared';
-import type { Door, FilterGroup, Id, PageConfig, PageSource as StoredSource } from '@sharetable/shared';
+import { sourcesIn } from '@toastable/shared';
+import type { Door, FilterGroup, Id, PageConfig, PageSource as StoredSource, TableAccess } from '@toastable/shared';
 import { rightsAt } from './decide.ts';
 import type { Rights } from './decide.ts';
 import type { Reader } from './reader.ts';
@@ -13,8 +13,10 @@ interface PageSource {
   fields: ReadonlyMap<Id<'field'>, { shown: boolean; editable: boolean; /** Records a link field offers. null: none. Missing: whoever saves decides, as in a form. */ choices?: FilterGroup | null }>;
   filter: FilterGroup | null; sort: StoredSource['sort'];
   read: boolean; create: boolean; delete: boolean; comment: boolean;
+  /** Conditions for showing a field. */ showing: { fieldId: Id<'field'>; filter: FilterGroup }[];
+  /** That open an address. */ buttons: NonNullable<TableAccess['doorButtons']>;
 }
-export interface OpenPage { baseId: Id<'base'>; rights: Rights; draft: boolean; sources: readonly PageSource[] }
+export interface OpenPage { baseId: Id<'base'>; rights: Rights; draft: boolean; sources: readonly PageSource[]; /** For strangers with a link. Its code is made for people with a role. */ isExtension: boolean }
 
 /** null: the page is out of reach. That includes a page nobody published and a configuration that can't be read. */
 export function openPage(reader: Reader, who: Who, door: PageDoor): OpenPage | null {
@@ -26,7 +28,7 @@ export function openPage(reader: Reader, who: Who, door: PageDoor): OpenPage | n
   if (!baseId || !rights?.has('record.read') || (door.draft && !rights.has('interface.edit'))) return null;
   const config = reader.config(door.pageId, door.draft);
   if (config && who.link && !who.link.opens(door.pageId, config.type)) return null;
-  return config && { baseId, rights, draft: door.draft, sources: sourcesOf(config, door.item) };
+  return config && { baseId, rights, draft: door.draft, sources: sourcesOf(config, door.item), isExtension: config.type === 'extension' };
 }
 
 /** What all published pages of an interface use, or this one of them, whoever asks. */
@@ -38,18 +40,19 @@ function sourcesOf(config: PageConfig, item: number | undefined): PageSource[] {
     return sourcesIn(config).filter((one) => item === undefined || one.item === item).map(({ source }) => ofRecords(source));
   }
   if (item !== undefined) return [];
-  if (config.type === 'list' || config.type === 'record') return [ofRecords(config.source)];
+  if (config.type === 'list' || config.type === 'record') return [{ ...ofRecords(config.source), buttons: config.buttons.flatMap(({ id, address }) => (address ? [{ id, ...address }] : [])) }];
   if (config.type === 'form') {
     // A form takes a new record in. It never shows an existing one.
     const fields = new Map(config.fields.map((field) => [field.fieldId, { shown: field.asked, editable: field.asked }] as const));
-    return [{ tableId: config.tableId, fields, filter: null, sort: [], read: false, create: true, delete: false, comment: false }];
+    return [{ tableId: config.tableId, fields, filter: null, sort: [], read: false, create: true, delete: false, comment: false, showing: [], buttons: [] }];
   }
   return [];
 }
 
 function ofRecords(source: StoredSource): PageSource {
   return {
-    tableId: source.tableId, filter: source.filter, sort: source.sort, read: true, create: source.allowCreate, delete: source.allowDelete, comment: source.allowComments,
+    tableId: source.tableId, filter: source.filter, sort: source.sort, read: true, create: source.allowCreate, delete: source.allowDelete, comment: source.allowComments, buttons: [],
+    showing: source.fields.flatMap(({ fieldId, shown, showIf }) => (showIf && shown ? [{ fieldId, filter: showIf }] : [])),
     fields: new Map(source.fields.map((field) => [field.fieldId, { shown: field.shown, editable: field.editable, choices: field.linkChoices }] as const)),
   };
 }
@@ -74,7 +77,9 @@ export function combined(sources: readonly PageSource[]): PageSource | null {
   return {
     tableId: first.tableId, fields, filter: filters.length > 1 ? { match: 'all', items: filters } : filters[0] ?? null,
     // Each part has an order of its own, and there is none that all of them share.
-    sort: [],
+    sort: [], buttons: [],
+    // What one part hides must not come through the door of all of them.
+    showing: sources.flatMap((source) => source.showing),
     read: every((source) => source.read), create: every((source) => source.create), delete: every((source) => source.delete), comment: every((source) => source.comment),
   };
 }

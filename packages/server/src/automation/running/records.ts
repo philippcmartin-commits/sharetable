@@ -1,5 +1,5 @@
-import { AppError, isId } from '@sharetable/shared';
-import type { Expression, FieldWrite, Id, OutputRecord, Step } from '@sharetable/shared';
+import { AppError, isId } from '@toastable/shared';
+import type { Expression, FieldWrite, Id, OutputRecord, Step } from '@toastable/shared';
 import { outputRecords, placeOf } from '../../data/automations/outputs.ts';
 import type { Gate } from '../../data/gate.ts';
 import type { Stage } from '../../data/memory/stage.ts';

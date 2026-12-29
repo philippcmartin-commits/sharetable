@@ -1,5 +1,5 @@
-import { fixed, locale, percentOf, speech } from '@sharetable/shared';
-import type { Field, StoredCell } from '@sharetable/shared';
+import { fixed, locale, percentOf, speech } from '@toastable/shared';
+import type { Field, StoredCell } from '@toastable/shared';
 import { isCellError, itemsOf, lookOf } from '../cells/context.ts';
 import type { CellContext } from '../cells/context.ts';
 import { cellText } from '../cells/text.ts';

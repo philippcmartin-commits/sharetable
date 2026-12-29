@@ -1,5 +1,5 @@
-import { DEFAULT_LEVEL } from '@sharetable/shared';
-import type { BaseNotifications, EmailChoice, GeneralLevel, Id, NotificationLevel, NotificationSettings, RecordLevel, RecordNotifications } from '@sharetable/shared';
+import { DEFAULT_LEVEL } from '@toastable/shared';
+import type { BaseNotifications, EmailChoice, GeneralLevel, Id, NotificationLevel, NotificationSettings, RecordLevel, RecordNotifications } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { nextAtHour } from '../../time/zones.ts';

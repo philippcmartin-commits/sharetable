@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { MoveState } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { MoveState } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { onlyOnce } from '../../src/movingIn/starting.ts';
 

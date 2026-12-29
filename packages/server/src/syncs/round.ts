@@ -1,5 +1,5 @@
-import { AppError, SYNC_LIMITS } from '@sharetable/shared';
-import type { Cause, Id } from '@sharetable/shared';
+import { AppError, SYNC_LIMITS } from '@toastable/shared';
+import type { Cause, Id } from '@toastable/shared';
 import { restorePause } from '../data/backups/installation.ts';
 import { Pace } from '../data/moving/pace.ts';
 import type { RecordStore } from '../data/records/store.ts';

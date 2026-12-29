@@ -63,7 +63,7 @@ async function invite(stage: Stage): Promise<void> {
   await made.getByText(`is on its way to ${NORA.email}`).waitFor();
   assert.match(await made.getByRole('textbox').inputValue(), /\/invite#/);
   const first = await mail(1);
-  assert.equal(first.subject, `${ADA.name} invites you to ShareTable`);
+  assert.equal(first.subject, `${ADA.name} invites you to Toastable`);
   await made.getByRole('button', { name: 'Close' }).last().click();
   const open = page.getByRole('region', { name: 'Open invites' }).getByRole('listitem').filter({ hasText: NORA.email });
   await open.getByText('Sent by email').waitFor();
@@ -112,8 +112,8 @@ async function forget(stage: Stage): Promise<void> {
   await page.goto(link);
   await page.getByLabel('New password').fill(NEW);
   await page.getByRole('button', { name: 'Save password' }).click();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
-  assert.equal((await mail(4)).subject, 'Your password for ShareTable was changed');
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
+  assert.equal((await mail(4)).subject, 'Your password for Toastable was changed');
   // It hears of it by itself.
   await old.getByRole('heading', { name: /^Sign in/ }).first().waitFor();
   const signIn = async (password: string): Promise<void> => {

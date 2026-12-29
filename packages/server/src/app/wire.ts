@@ -1,5 +1,5 @@
-import { DEFAULT_SCRIPT_LIMITS, newId } from '@sharetable/shared';
-import type { Id, ScriptLimits, Settings } from '@sharetable/shared';
+import { DEFAULT_SCRIPT_LIMITS, newId } from '@toastable/shared';
+import type { Id, ScriptLimits, Settings } from '@toastable/shared';
 import { runnerCommand } from '../../../script-runner/src/index.ts';
 import type { ChangeParts } from '../access/changes/check.ts';
 import { createAccessChanges } from '../access/changes/index.ts';
@@ -220,7 +220,7 @@ export function wire({ folder, clock, log, passwords = passwordHasher(), address
         { check: () => { live.check(); }, accessChanged: () => { live.accessChanged(); } }, () => {}),
       ...accessHandlers({ accounts, store: accessStore, changes, accessChanged: () => { backups.accessChanged(); live.accessChanged(); } }),
       ...sharingHandlers({ accounts, joinLink, byLink: (place) => tablesByLink(store, place), mailsWait: () => { post.hurry(); }, accessChanged: () => { backups.accessChanged(); live.accessChanged(); } }),
-      ...structureHandlers({ ...building, automations: automations.port }),
+      ...structureHandlers({ ...building, uploads, automations: automations.port }),
       ...openApiHandlers(content),
       ...recordHandlers({ ...content, copies: { files, use, storageBytes } }),
       ...commentHandlers(content),
@@ -240,7 +240,7 @@ export function wire({ folder, clock, log, passwords = passwordHasher(), address
       ...backupHandlers({ backups, accounts }),
       ...attachmentHandlers({ ...content, ...uploads }),
       ...formHandlers({ ...uploads, store, access, budget, accounts, log }),
-      ...viewLinkHandlers({ ...content, files, accounts, reach: () => reachOf(network.answer()) }),
+      ...viewLinkHandlers({ ...content, files, accounts, reach: () => reachOf(network.answer()), interfacesChanged: (baseId) => { live.interfacesChanged(baseId); } }),
       ...exportHandlers({ ...content, exports, exportFiles }),
       ...movingHandlers({ ...content, moving }),
       ...duplicateHandlers({ ...content, moving }),

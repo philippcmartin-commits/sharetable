@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
-import { t } from '@sharetable/shared';
-import type { DraftStep, DraftTrigger } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DraftStep, DraftTrigger } from '@toastable/shared';
 import { IconButton } from '../../parts/Button.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { Icon } from '../../parts/Icon.tsx';

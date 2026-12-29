@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { BaseDescription, PlanAnswer, SharingAnswer } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaseDescription, PlanAnswer, SharingAnswer } from '@toastable/shared';
 import { Select } from '../../parts/Select.tsx';
 import { TextField } from '../../parts/TextField.tsx';
 import { Setting } from '../../structure/settings/Setting.tsx';

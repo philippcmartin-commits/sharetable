@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, UsableExtension } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, UsableExtension } from '@toastable/shared';
 import { Failed, Loading } from '../../parts/Loading.tsx';
 import { Select } from '../../parts/Select.tsx';
 import { Say } from '../../parts/Say.tsx';

@@ -1,4 +1,4 @@
-import type { Field, StoredCell } from '@sharetable/shared';
+import type { Field, StoredCell } from '@toastable/shared';
 import { behaviourOf, isCellError, itemsOf, shownField } from './context.ts';
 import type { CellContext } from './context.ts';
 import { cellText } from './text.ts';

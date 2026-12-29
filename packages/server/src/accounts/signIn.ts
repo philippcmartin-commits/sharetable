@@ -1,4 +1,4 @@
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 import type { UserRow } from '../data/accounts/users.ts';
 import { addressKey } from './addresses.ts';
 import { writeAudit } from './audit.ts';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { COMMENTS_PER_PAGE, MAX_REACTIONS, REACTION_NAMES, newId } from '@sharetable/shared';
-import type { Actor, Id, Permission } from '@sharetable/shared';
+import { COMMENTS_PER_PAGE, MAX_REACTIONS, REACTION_NAMES, newId } from '@toastable/shared';
+import type { Actor, Id, Permission } from '@toastable/shared';
 import { forgetRemovedComments } from '../../src/data/comments/cleanUp.ts';
 import { listComments } from '../../src/data/comments/read.ts';
 import { createComment, removeComment, setReaction } from '../../src/data/comments/write.ts';

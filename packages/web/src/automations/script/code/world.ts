@@ -1,4 +1,4 @@
-import type { BaseDescription, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, TableDescription } from '@toastable/shared';
 import type { ScriptStep } from '../../draft/scripts.ts';
 
 export type Table = TableDescription;

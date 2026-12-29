@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { DraftStep, Expression, Id, Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { DraftStep, Expression, Id, Said } from '@toastable/shared';
 import { at, listAt, textAt } from '../loose.ts';
 import { firstOf } from './triggers.ts';
 import { expressionOf } from './values.ts';

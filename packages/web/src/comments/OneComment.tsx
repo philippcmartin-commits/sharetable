@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { ReadComment } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ReadComment } from '@toastable/shared';
 import { Sure } from '../parts/Sure.tsx';
 import { call } from '../api/call.ts';
 import { MenuButton } from '../parts/Menu.tsx';

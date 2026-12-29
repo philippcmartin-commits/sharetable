@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { list, t } from '@sharetable/shared';
-import type { BaseDescription, Id, InterfaceSummary, PeopleAnswer, RoleSummary, SharingAnswer } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { BaseDescription, Id, InterfaceSummary, PeopleAnswer, RoleSummary, SharingAnswer } from '@toastable/shared';
 import { grantPrincipalFromOption, grantPrincipalOptions, concernedBy, roleOptions } from '../../access/principals.ts';
 import { ByMail } from '../../admin/ByMail.tsx';
 import { ClosedNote } from '../../admin/ClosedNote.tsx';

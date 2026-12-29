@@ -1,4 +1,4 @@
-import type { FilterGroup, Id, Trigger, TriggerType } from '@sharetable/shared';
+import type { FilterGroup, Id, Trigger, TriggerType } from '@toastable/shared';
 import type { WaitingEvent } from '../../data/automations/waiting.ts';
 
 /** What a trigger can ask about the record of an event. */

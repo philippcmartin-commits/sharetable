@@ -17,7 +17,7 @@ export interface Lies {
   /** The finished token. */ token?: (token: string) => unknown; /** The whole answer with the token. */ answer?: (data: Data) => unknown;
   /** Instead of any answer to this path. True: it has answered, or never will. */ instead?: (path: string, response: ServerResponse) => boolean;
 }
-export const CLIENT = { id: 'sharetable-test', secret: 'k3y & more:than+one%sign' };
+export const CLIENT = { id: 'toastable-test', secret: 'k3y & more:than+one%sign' };
 
 export function newKey(alg: SignedWith, kid = randomBytes(4).toString('hex'), bits = 2048): Key {
   const pair = alg === 'ES256' ? generateKeyPairSync('ec', { namedCurve: 'P-256' }) : alg === 'EdDSA' ? generateKeyPairSync('ed25519') : generateKeyPairSync('rsa', { modulusLength: bits });

@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id, Permission } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id, Permission } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { TableSchema } from '../memory/schema.ts';
 import type { Stage } from '../memory/stage.ts';

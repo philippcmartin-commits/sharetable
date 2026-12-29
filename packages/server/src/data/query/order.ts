@@ -1,5 +1,5 @@
-import { finderFor } from '@sharetable/shared';
-import type { Field, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import { finderFor } from '@toastable/shared';
+import type { Field, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import { behaviourOf, isEmptyCell } from '../cells/context.ts';
 import { compareKeys, sortKey } from '../cells/compare.ts';
 import type { SortKey } from '../cells/compare.ts';

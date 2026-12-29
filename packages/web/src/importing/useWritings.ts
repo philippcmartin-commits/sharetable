@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { Separator, Writing } from '@sharetable/shared';
+import type { Separator, Writing } from '@toastable/shared';
 import { readingsOf } from './columns.ts';
 import type { ImportRow } from './columns.ts';
 

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, Id } from '@toastable/shared';
 import { lookOf, shownBy } from '../../fields/look.ts';
 
 /** What kind of value something is, as far as the editor can know it before a run. */

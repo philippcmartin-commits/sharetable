@@ -1,5 +1,5 @@
-import { DECIMAL_TYPES, decimalOfOthers, IMPORT_TYPES, NAMING_TYPES, precisionOf, readable, settled, suggestType, t, tCount, WritingFinder } from '@sharetable/shared';
-import type { BodyInput, FieldDescription, FieldType, Id, ImportType, Separator, Writing } from '@sharetable/shared';
+import { DECIMAL_TYPES, decimalOfOthers, IMPORT_TYPES, NAMING_TYPES, precisionOf, readable, settled, suggestType, t, tCount, WritingFinder } from '@toastable/shared';
+import type { BodyInput, FieldDescription, FieldType, Id, ImportType, Separator, Writing } from '@toastable/shared';
 import { isWritable } from '../fields/fieldTypes.ts';
 
 export const NAMING_IMPORT_TYPES: readonly ImportType[] = IMPORT_TYPES.filter((type) => NAMING_TYPES.has(type));

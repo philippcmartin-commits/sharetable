@@ -1,4 +1,4 @@
-import type { Actor, Cause, Door, FilterGroup, Id, TableAccess } from '@sharetable/shared';
+import type { Actor, Cause, Door, FilterGroup, Id, TableAccess } from '@toastable/shared';
 
 /**
  * What the data layer gets instead of a user: the finished result of all access rules for one request.

@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { isShown } from '../../src/sso/ConfirmWith.tsx';
 import { placeOf } from '../../src/sso/offer.ts';

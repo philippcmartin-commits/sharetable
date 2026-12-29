@@ -1,8 +1,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type { SessionInfo } from '@sharetable/shared';
-import { isBelow } from '@sharetable/shared';
+import type { SessionInfo } from '@toastable/shared';
+import { isBelow } from '@toastable/shared';
 import { RichText } from '../../src/parts/RichText.tsx';
 import { hasNews, isNewTo, sawNews } from '../../src/whatsNew/seen.ts';
 

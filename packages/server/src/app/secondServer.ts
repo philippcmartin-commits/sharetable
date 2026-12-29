@@ -1,5 +1,5 @@
 import type { Server as HttpsServer } from 'node:https';
-import { framePage } from '@sharetable/extension-kit';
+import { framePage } from '@toastable/extension-kit';
 import { buildServer } from '../http/server.ts';
 import type { AppFiles } from '../http/appFiles.ts';
 import { aiDoor } from '../mcp/door.ts';

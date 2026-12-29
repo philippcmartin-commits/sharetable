@@ -1,5 +1,5 @@
-import { compareVersions, cutShort, isSameLine } from '@sharetable/shared';
-import type { NewerVersion } from '@sharetable/shared';
+import { compareVersions, cutShort, isSameLine } from '@toastable/shared';
+import type { NewerVersion } from '@toastable/shared';
 import { isTrueAt, textAt } from '../moving/airtable/loose.ts';
 import { pageOf } from './project.ts';
 import type { Project } from './project.ts';

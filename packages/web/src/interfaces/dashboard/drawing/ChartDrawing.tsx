@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { ChartGroup, TableDescription } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { ChartGroup, TableDescription } from '@toastable/shared';
 import { IconButton } from '../../../parts/Button.tsx';
 import { chartOf } from './data/chart.ts';
 import type { Chart } from './data/chart.ts';

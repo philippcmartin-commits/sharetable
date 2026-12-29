@@ -1,4 +1,4 @@
-import type { ChartGroup, DashboardItem, FieldDescription, TableDescription } from '@sharetable/shared';
+import type { ChartGroup, DashboardItem, FieldDescription, TableDescription } from '@toastable/shared';
 import type { ChartAnswer, ChartItem } from '../../src/interfaces/dashboard/drawing/data/groups.ts';
 import { chartOf } from '../../src/interfaces/dashboard/drawing/data/chart.ts';
 import { measureOf } from '../../src/interfaces/dashboard/drawing/data/measure.ts';

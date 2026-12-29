@@ -2,8 +2,8 @@ import { connect, isIP } from 'node:net';
 import type { Socket } from 'node:net';
 import { connect as connectTls } from 'node:tls';
 import type { TLSSocket } from 'node:tls';
-import { isMailAddress, THIS_COMPUTER } from '@sharetable/shared';
-import type { MailEncryption, MailProblem } from '@sharetable/shared';
+import { isMailAddress, THIS_COMPUTER } from '@toastable/shared';
+import type { MailEncryption, MailProblem } from '@toastable/shared';
 import { SmtpError, SmtpTalk } from './smtpTalk.ts';
 import type { SmtpReply } from './smtpTalk.ts';
 

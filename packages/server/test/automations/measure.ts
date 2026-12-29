@@ -5,15 +5,15 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { Id, Trigger } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, Trigger } from '@toastable/shared';
 import { createRecords } from '../../src/data/records/write.ts';
 import { inTransaction } from '../../src/db/open.ts';
 import { options, p, t, tables } from '../records/fixture.ts';
 import { all, DAY, day, matchingWorld, more } from './matching.ts';
 
 const { projects, tasks } = tables;
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-measure-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-measure-'));
 const w = matchingWorld({ file: join(folder, 'measure.db') });
 inTransaction(w.db, () => {
   const add = w.db.prepare("INSERT INTO records (id, table_id, number, cells, created_at, modified_at) VALUES (?, ?, ?, ?, '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z')");

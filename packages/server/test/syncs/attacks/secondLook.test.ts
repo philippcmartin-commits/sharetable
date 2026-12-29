@@ -1,4 +1,4 @@
-import type { Cause, Id } from '@sharetable/shared';
+import type { Cause, Id } from '@toastable/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { emptyRecord } from '../../../src/data/records/create.ts';
 import { setLinks } from '../../../src/data/records/links.ts';

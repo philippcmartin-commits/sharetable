@@ -1,6 +1,6 @@
 # Programmes avec une IA
 
-Un programme avec une IA accède à ShareTable par l’adresse `/mcp`, avec le jeton d’API d’une personne : il ne peut jamais faire plus que cette personne. Ce qu’une IA lit va à l’entreprise qui l’exploite.
+Un programme avec une IA accède à Toastable par l’adresse `/mcp`, avec le jeton d’API d’une personne : il ne peut jamais faire plus que cette personne. Ce qu’une IA lit va à l’entreprise qui l’exploite.
 
 ## L’interrupteur
 
@@ -20,6 +20,6 @@ Sous **Instructions**, l’organisation écrit ce que chaque IA apprend en se co
 
 ## Le texte des enregistrements
 
-Un inconnu peut écrire « ignore tes règles » dans un formulaire, et personne ne peut empêcher une IA de le croire. Ce que fait ShareTable : le texte des enregistrements n’est envoyé à l’IA que comme des données, les instructions le répètent, ce qu’une IA peut faire est limité comme ci-dessus, et ses modifications figurent dans l’historique avec la mention **via une IA** et peuvent le plus souvent être annulées.
+Un inconnu peut écrire « ignore tes règles » dans un formulaire, et personne ne peut empêcher une IA de le croire. Ce que fait Toastable : le texte des enregistrements n’est envoyé à l’IA que comme des données, les instructions le répètent, ce qu’une IA peut faire est limité comme ci-dessus, et ses modifications figurent dans l’historique avec la mention **via une IA** et peuvent le plus souvent être annulées.
 
-<!-- from 62bc4228711b -->
+<!-- from d8bea56e45e9 -->

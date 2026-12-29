@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Icon } from '../../../parts/Icon.tsx';
 import { useBuilding } from '../building.ts';
 import { isProblemAt } from '../draft/places.ts';

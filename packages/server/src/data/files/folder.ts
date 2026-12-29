@@ -4,7 +4,7 @@ import { link, mkdir, readdir, rename, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 import { SNIFF_BYTES, cleanFilename, detectType } from './detect.ts';
 
 export interface SavedFile { storageName: string; filename: string; mediaType: string; size: number; sha256: string }

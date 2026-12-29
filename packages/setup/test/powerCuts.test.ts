@@ -23,7 +23,7 @@ vi.mock('node:fs', async (original) => {
 });
 
 /** Whether the new version runs at all is tried in `install.test.ts`. */
-vi.mock('node:child_process', async (original) => ({ ...await original<typeof import('node:child_process')>(), spawnSync: () => ({ status: 0, stdout: 'ShareTable 1.0.0' }) }));
+vi.mock('node:child_process', async (original) => ({ ...await original<typeof import('node:child_process')>(), spawnSync: () => ({ status: 0, stdout: 'Toastable 1.0.0' }) }));
 
 const read = (path: string): string | null => (existsSync(path) ? readFileSync(path, 'utf8') : null);
 function world(): ReturnType<typeof newPlace> & { files: () => (string | null)[] } {
@@ -32,10 +32,10 @@ function world(): ReturnType<typeof newPlace> & { files: () => (string | null)[]
   mkdirSync(place.folder);
   place.settings = settings;
   place.current = '1.0.0';
-  writeFileSync(join(data, 'sharetable.db'), 'old');
-  writeFileSync(join(data, 'sharetable.db-wal'), 'old wal');
+  writeFileSync(join(data, 'toastable.db'), 'old');
+  writeFileSync(join(data, 'toastable.db-wal'), 'old wal');
   writeFileSync(join(data, 'encryption.key'), 'old key');
-  return { ...made, files: () => ['sharetable.db', 'sharetable.db-wal', 'encryption.key'].map((name) => read(join(data, name))) };
+  return { ...made, files: () => ['toastable.db', 'toastable.db-wal', 'encryption.key'].map((name) => read(join(data, name))) };
 }
 /** Runs `work` with the power going off after 0, 1, 2 … steps, until it comes through. Returns how often it was cut. */
 function cutEverywhere(prepare: () => { work: () => void; check: () => void }): number {
@@ -57,7 +57,7 @@ test('going back can be cut off at any step, and the next start ends it', () => 
     const copy = copyBeforeUpdate(data, '1.0.0');
     place.trial = { from: '1.0.0', to: '2.0.0', copy, step: 'trying' };
     place.current = '2.0.0';
-    for (const [name, text] of [['sharetable.db', 'new'], ['sharetable.db-wal', 'new wal'], ['sharetable.db-shm', 'new shm'], ['encryption.key', 'new key']] as const) writeFileSync(join(data, name), text);
+    for (const [name, text] of [['toastable.db', 'new'], ['toastable.db-wal', 'new wal'], ['toastable.db-shm', 'new shm'], ['encryption.key', 'new key']] as const) writeFileSync(join(data, name), text);
     return {
       work: () => { new Trials(place).back('it failed'); },
       check: () => {
@@ -66,7 +66,7 @@ test('going back can be cut off at any step, and the next start ends it', () => 
         // Cut before the first word of it was written: then the new version simply gets another chance.
         if (isUndecided) { expect(place.current).toBe('2.0.0'); return; }
         expect([place.current, place.trial, ...files()]).toEqual(['1.0.0', null, 'old', 'old wal', 'old key']);
-        expect(existsSync(join(data, 'sharetable.db-shm'))).toBe(false);
+        expect(existsSync(join(data, 'toastable.db-shm'))).toBe(false);
       },
     };
   });
@@ -102,7 +102,7 @@ test('an update that has passed is never undone, also if the power goes off whil
     const { place, data } = world();
     place.trial = { from: '1.0.0', to: '2.0.0', copy: copyBeforeUpdate(data, '1.0.0'), step: 'trying' };
     place.current = '2.0.0';
-    writeFileSync(join(data, 'sharetable.db'), 'new');
+    writeFileSync(join(data, 'toastable.db'), 'new');
     return {
       work: () => { new Trials(place).passed(); },
       check: () => {
@@ -111,7 +111,7 @@ test('an update that has passed is never undone, also if the power goes off whil
         next.resume();
         if (!hasPassed) return;
         next.failed('one'); next.failed('two');
-        expect([place.current, place.trial, read(join(data, 'sharetable.db'))]).toEqual(['2.0.0', null, 'new']);
+        expect([place.current, place.trial, read(join(data, 'toastable.db'))]).toEqual(['2.0.0', null, 'new']);
       },
     };
   });

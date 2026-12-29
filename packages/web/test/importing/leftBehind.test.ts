@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { tellLeftBehind } from '../../src/importing/leftBehind.ts';
 

@@ -3,7 +3,7 @@ import type { Completion, CompletionContext, CompletionResult } from '@codemirro
 import { jsxLanguage, localCompletionSource, tsxLanguage, typescriptLanguage } from '@codemirror/lang-javascript';
 import { lintGutter } from '@codemirror/lint';
 import type { Extension } from '@codemirror/state';
-import type { ExtensionManifest } from '@sharetable/shared';
+import type { ExtensionManifest } from '@toastable/shared';
 import { kitOffers, offersFor } from './offers.ts';
 import type { Offer } from './offers.ts';
 

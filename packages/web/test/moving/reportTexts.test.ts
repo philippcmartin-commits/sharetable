@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ComparedField, LeftOut } from '@sharetable/shared';
+import type { ComparedField, LeftOut } from '@toastable/shared';
 import { differenceText, findLeft, groupLeft, kindText, sortCompared, summaryText, writtenText } from '../../src/moving/arrival/reportTexts.ts';
 
 const left = (more: Partial<LeftOut>): LeftOut => ({ where: 'Tasks / Name', what: 'value', how: 'missing', why: 'It does not fit', count: 1, ...more });

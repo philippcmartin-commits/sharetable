@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Scope, WorkspaceAccessAnswer } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Scope, WorkspaceAccessAnswer } from '@toastable/shared';
 import { apartBelow, basesBelow, grantLine, isDifferent } from '../../src/access/workspace/baseRows.ts';
 
 const [ada, team, workspace] = [newId('user'), newId('group'), newId('workspace')];

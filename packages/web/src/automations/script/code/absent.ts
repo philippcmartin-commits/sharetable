@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 interface Absent { names: readonly string[]; /** A whole sentence: what to use instead. */ instead: string }
 /** What scripts from elsewhere use and what isn't here, by the kind it would belong to. '' are globals. The runner says the same when such a line runs. */
 export const ABSENT: Readonly<Record<string, readonly Absent[]>> = {

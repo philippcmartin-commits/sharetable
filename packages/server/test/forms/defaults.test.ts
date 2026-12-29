@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { FormQuestion, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FormQuestion, Id } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ask, house, when } from './house.ts';
 import type { House } from './house.ts';

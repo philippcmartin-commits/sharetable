@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { Base, count, formula, ids, link, lookup, number, rollup, user } from './base.ts';
 
 /** Invented: clients have projects, projects have tasks, tasks can wait for other tasks. Computed fields reach over all three. */

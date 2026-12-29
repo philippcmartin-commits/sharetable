@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { AirtableBases, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AirtableBases, Id } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { FormError } from '../../parts/FormError.tsx';
 import { TextField } from '../../parts/TextField.tsx';
@@ -31,7 +31,7 @@ export function TokenStep({ workspaceId, isShown, token, refused, onToken, onBas
       <TokenHelp />
       <div className={styles['narrow']}>
         <TextField label={t('Token')} type="password" value={token} onChange={(next) => { onToken(next); setProblem(null); }} autoComplete="off" spellCheck={false} error={problem ?? refused ?? errorAt('token')}
-          hint={t('It stays in this window until you start. ShareTable keeps it in memory while it reads, and never saves it.')} />
+          hint={t('It stays in this window until you start. Toastable keeps it in memory while it reads, and never saves it.')} />
       </div>
       <FormError>{error}</FormError>
     </Step>

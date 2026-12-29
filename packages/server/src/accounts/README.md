@@ -32,6 +32,8 @@ Who someone is and whether they may come in: sign-in, sessions, second factor, i
 | `limits.ts` | Growing waits for guessing, and counting by the hour |
 | `formLinks.ts` | Forms by link: the signed moment of opening, and how much may come in per hour |
 | `viewLinks.ts` | Links to look at an interface: the password and what somebody gets for it, and signed addresses of files |
+| `lookPictures.ts` | Signed addresses of the pictures of a look, for strangers with a link |
+| `moments.ts` | How long a signed address is good |
 | `addresses.ts` | One key per address and per IPv6 network, for everything that counts |
 | `settings.ts` | Settings of the installation |
 | `audit.ts` | Write and read the audit log |

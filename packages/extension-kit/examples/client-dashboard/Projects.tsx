@@ -1,5 +1,5 @@
-import { CellValue, textOf, useField, useRecords } from '@sharetable/extension';
-import type { RecordItem } from '@sharetable/extension';
+import { CellValue, textOf, useField, useRecords } from '@toastable/extension';
+import type { RecordItem } from '@toastable/extension';
 import { Files, of, Section } from './parts';
 
 export function Projects({ client }: { client: string }) {

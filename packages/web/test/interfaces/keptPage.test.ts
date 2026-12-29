@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PageView } from '@sharetable/shared';
+import type { PageView } from '@toastable/shared';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { isWorthAWord, noPage, withError, withPage } from '../../src/interfaces/keptPage.ts';
 

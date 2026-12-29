@@ -1,4 +1,4 @@
-import type { AiRouteName } from '@sharetable/shared';
+import type { AiRouteName } from '@toastable/shared';
 import { everyRoute, inBase, installation } from './matrix.ts';
 import type { Case } from './matrix.ts';
 

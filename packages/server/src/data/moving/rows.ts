@@ -1,4 +1,4 @@
-import type { Id, MoveKind, MoveProblem, MoveState, MoveStatus } from '@sharetable/shared';
+import type { Id, MoveKind, MoveProblem, MoveState, MoveStatus } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

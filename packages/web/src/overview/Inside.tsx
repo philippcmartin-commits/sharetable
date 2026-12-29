@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { OverviewAnswer, OverviewBase } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { OverviewAnswer, OverviewBase } from '@toastable/shared';
 import { sizeText } from '../files/fileKinds.ts';
 import { Go } from '../shell/Go.tsx';
 import { basePlace } from '../state/place.ts';

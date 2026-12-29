@@ -1,4 +1,4 @@
-import type { AccessNews, Actor, Cause, Id, RecordEvent } from '@sharetable/shared';
+import type { AccessNews, Actor, Cause, Id, RecordEvent } from '@toastable/shared';
 import { inPassingTransaction, inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { Memory } from '../memory/memory.ts';

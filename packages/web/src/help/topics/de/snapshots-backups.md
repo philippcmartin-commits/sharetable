@@ -14,6 +14,6 @@ Die Seite **Snapshots** einer Base listet sie auf. **Snapshot machen** fragt nac
 
 Mit einem Passwort ist jede Kopie verschlüsselt. Das Passwort ist nirgends gespeichert, also schreib es woanders auf: Ohne es kann niemand eine Kopie öffnen. Ohne Passwort kann alles lesen, wer an den Ordner kommt, und die Geheimnisse der Installation fehlen in der Kopie, müssen nach dem Wiederherstellen also neu eingegeben werden. **Jetzt sichern** macht sofort eine Kopie. **Aufbewahrung in Tagen** und die Uhrzeit stehen auf derselben Seite. Ist der Computer dann aus, entsteht die Kopie, sobald er wieder an ist.
 
-Zurückgeholt wird eine Sicherung an dem Computer, auf dem ShareTable läuft, mit dem Befehl `restore --from` und dem Ordner, nie im Browser. Was vorher da war, bleibt daneben. Alle müssen sich neu anmelden, und nichts startet von selbst, bis jemand sagt, dass es mit dieser Kopie weitergeht. Probiere es einmal auf einem anderen Computer aus, damit du weißt, dass es klappt.
+Zurückgeholt wird eine Sicherung an dem Computer, auf dem Toastable läuft, mit dem Befehl `restore --from` und dem Ordner, nie im Browser. Was vorher da war, bleibt daneben. Alle müssen sich neu anmelden, und nichts startet von selbst, bis jemand sagt, dass es mit dieser Kopie weitergeht. Probiere es einmal auf einem anderen Computer aus, damit du weißt, dass es klappt.
 
-<!-- from 1857f5b59a5f -->
+<!-- from 394c870c0df8 -->

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, SyncPlace, SyncView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, SyncPlace, SyncView } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { Say } from '../parts/Say.tsx';
@@ -9,6 +9,7 @@ import { useLoad } from '../parts/useLoad.ts';
 import { call } from '../api/call.ts';
 import { Go } from '../shell/Go.tsx';
 import { basePlace } from '../state/place.ts';
+import { loadBase } from '../state/places.ts';
 import { Filling } from './Filling.tsx';
 import { lastCompared } from './logTexts.ts';
 import { pauseOf } from './pauses.ts';
@@ -16,6 +17,7 @@ import { SyncActions } from './SyncActions.tsx';
 import { SyncContents } from './SyncContents.tsx';
 import { SyncLog } from './SyncLog.tsx';
 import { waysText } from './words.ts';
+import { ZonesNotice } from './ZonesNotice.tsx';
 import styles from './Syncs.module.css';
 
 /** One sync, seen from the open base. `all`: those of this base, because some belong together. */
@@ -44,6 +46,7 @@ export function SyncCard({ base, sync, all, onChanged }: { base: BaseDescription
         <dt>{t('Works with the rights of')}</dt><dd>{isMine ? t('You|rights') : keeper?.name ?? t('Another person|rights')}</dd>
         {compared && <><dt>{t('All records compared')}</dt><dd><When at={compared} /></dd></>}
       </dl>
+      <ZonesNotice base={base} sync={sync} onChanged={() => { onChanged(); void loadBase(); }} />
       <SyncActions base={base} sync={sync} all={all} onChanged={onChanged} />
       <div className={styles['parts']}>{section('contents', t('Fields and records'))}{section('log', t('What happened'))}</div>
       {open === 'contents' && <SyncContents base={base} sync={sync} onChanged={onChanged} />}

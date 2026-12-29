@@ -1,5 +1,5 @@
-import { fieldsInFilter } from '@sharetable/shared';
-import type { ApiRecord, Door, Field, Id, LiveDoor, LiveMessage, StoredRecord, TableAccess } from '@sharetable/shared';
+import { fieldsInFilter } from '@toastable/shared';
+import type { ApiRecord, Door, Field, Id, LiveDoor, LiveMessage, StoredRecord, TableAccess } from '@toastable/shared';
 import type { Gate } from '../data/gate.ts';
 import { Before } from '../data/memory/before.ts';
 import type { Linking } from '../data/memory/stage.ts';

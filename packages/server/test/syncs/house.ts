@@ -1,4 +1,4 @@
-import type { CreatedSync, Id, SyncLogEntry, SyncView } from '@sharetable/shared';
+import type { CreatedSync, Id, SyncLogEntry, SyncView } from '@toastable/shared';
 import { office } from '../automationApi/office.ts';
 import type { StartOptions } from '../../src/app/start.ts';
 

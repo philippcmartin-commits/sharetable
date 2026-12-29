@@ -1,4 +1,4 @@
-import type { Id, TableDescription } from '@sharetable/shared';
+import type { Id, TableDescription } from '@toastable/shared';
 import { movedFields, orderedFields } from '../../grid/columns.ts';
 import type { GridConfig } from '../../grid/columns.ts';
 

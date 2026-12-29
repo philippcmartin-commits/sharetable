@@ -1,5 +1,5 @@
-import { AppError, phrase, SYNC_LIMITS, t } from '@sharetable/shared';
-import type { Id, LinkedSyncNames, LinkSyncNames } from '@sharetable/shared';
+import { AppError, phrase, SYNC_LIMITS, t } from '@toastable/shared';
+import type { Id, LinkedSyncNames, LinkSyncNames } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import type { Gate } from '../../gate.ts';
 import type { BaseSchema } from '../../memory/schema.ts';

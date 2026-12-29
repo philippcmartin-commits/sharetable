@@ -1,5 +1,5 @@
-import { fieldsInFilter, tCount } from '@sharetable/shared';
-import type { ExtensionUse, Id, Permission, Scope } from '@sharetable/shared';
+import { fieldsInFilter, tCount } from '@toastable/shared';
+import type { ExtensionUse, Id, Permission, Scope } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { quoted } from '../../language/said.ts';
 import { storedPlaces, useIn } from './places.ts';

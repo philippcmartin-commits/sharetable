@@ -2,7 +2,7 @@
 
 # Database
 
-93 tables after migration 22. Why a column is there stands as a comment in `packages/server/src/db/migrations`. How it is used: [data](../data.md).
+94 tables after migration 25. Why a column is there stands as a comment in `packages/server/src/db/migrations`. How it is used: [data](../data.md).
 
 | Table | Since | Columns |
 | --- | --- | --- |
@@ -28,7 +28,7 @@
 | `backup_sets` | 0008-backups | id, key_sealed, key_file, made_at, is_current |
 | `backup_settings` | 0008-backups | id, keep, hour |
 | `base_ai_instructions` | 0007-ai | base_id, text |
-| `bases` | 0002-content | id, workspace_id, name, time_zone, position, created_at, deleted_at, arriving |
+| `bases` | 0002-content | id, workspace_id, name, time_zone, position, created_at, deleted_at, arriving, look |
 | `comment_versions` | 0004-notifications | comment_id, number, text, written_at |
 | `comments` | 0002-content | id, record_id, reply_to, author_id, text, created_at, deleted_at, resolved_at, resolved_by, edited_at, removed_by, brought_by |
 | `custom_roles` | 0001-accounts | id, name, rank, permissions |
@@ -46,7 +46,7 @@
 | `groups` | 0001-accounts | id, name, created_at |
 | `idempotency_keys` | 0001-accounts | owner_id, key, request_hash, answer, created_at |
 | `installation` | 0008-backups | id, name, restored_at, copy_from, released_at |
-| `interfaces` | 0002-content | id, base_id, name, description, position, created_at, deleted_at, icon, color |
+| `interfaces` | 0002-content | id, base_id, name, description, position, created_at, deleted_at, icon, color, look, navigation |
 | `key_check` | 0005-scripts | id, sealed |
 | `known_devices` | 0001-accounts | secret_hash, user_id, created_at, last_used_at |
 | `links` | 0002-content | link_field_id, from_record_id, to_record_id, from_position, to_position |
@@ -56,8 +56,9 @@
 | `moves` | 0009-moving | seq, id, kind, workspace_id, user_id, name, status, problem, base_id, snapshot_id, table_id, started_at, finished_at |
 | `network` | 0006-network | id, door, authority, authority_key_encrypted, names |
 | `notification_levels` | 0004-notifications | user_id, base_id, record_id, level |
-| `notifications` | 0004-notifications | seq, id, user_id, base_id, table_id, record_id, reason, actor_id, comment_id, field_id, at, read_at, mail_id |
+| `notifications` | 0004-notifications | seq, id, user_id, base_id, table_id, record_id, reason, actor_id, comment_id, field_id, at, read_at, mail_id, view_link_id |
 | `pages` | 0002-content | id, interface_id, name, position, draft, revision, published, published_at, published_by, created_at, deleted_at |
+| `pictures` | 0023-looks | id, base_id, storage_name, media_type, size, sha256, uploaded_by, uploaded_at, unused_since, was_used |
 | `rate_limits` | 0001-accounts | bucket, count, window_started_at, blocked_until |
 | `reactions` | 0002-content | comment_id, user_id, emoji, created_at |
 | `record_rules` | 0001-accounts | id, principal_type, principal_id, table_id, records |
@@ -81,7 +82,7 @@
 | `sso_starts` | 0016-sso | state_hash, browser_hash, provider_id, provider_revision, kind, user_id, session_id, invite_id, name, started_at, expires_at, returned_at, proven, problem |
 | `sso_ties` | 0016-sso | id, provider_id, subject, user_id, email, via, created_at, last_used_at |
 | `step_mails` | 0018-automationMail | id, run_id, path, automation_id, base_id, by_user, receivers, content, purpose, at |
-| `sync_fields` | 0011-syncs | sync_id, slot, source_field_id, field_id, how, goes_back, options |
+| `sync_fields` | 0011-syncs | sync_id, slot, source_field_id, field_id, how, goes_back, options, time_zone |
 | `sync_files` | 0011-syncs | storage_name, from_name |
 | `sync_log` | 0011-syncs | seq, sync_id, at, kind, user_id, reason, source_record_id, record_id, source_field_id, field_id |
 | `sync_looks` | 0011-syncs | seq, sync_id, side, record_id, cause |
@@ -96,6 +97,6 @@
 | `tables` | 0002-content | id, base_id, name, description, primary_field_id, next_number, position, created_at, deleted_at, unsettled |
 | `users` | 0001-accounts | id, email, name, password_hash, totp_secret_encrypted, totp_last_step, status, created_at, came_with, language, language_seen |
 | `view_link_pages` | 0021-viewLinks | link_id, page_id, extension, approved, approved_whole |
-| `view_links` | 0021-viewLinks | id, interface_id, name, secret_hash, password_hash, expires_at, is_on, is_trial, opened, kept_by, created_at |
+| `view_links` | 0021-viewLinks | id, interface_id, name, secret_hash, password_hash, expires_at, is_on, is_trial, opened, kept_by, created_at, may_change, may_delete |
 | `views` | 0002-content | id, table_id, name, type, config, owner_id, locked, position, created_at, deleted_at |
 | `workspaces` | 0002-content | id, name, position, created_at, deleted_at |

@@ -1,5 +1,5 @@
-import { fieldsInFilter } from '@sharetable/shared';
-import type { DependencyItem, Id, SyncRole } from '@sharetable/shared';
+import { fieldsInFilter } from '@toastable/shared';
+import type { DependencyItem, Id, SyncRole } from '@toastable/shared';
 import { placeFor } from '../syncs/places.ts';
 import { readSync } from '../syncs/rows.ts';
 import { syncUsesOf } from '../syncs/uses.ts';

@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import type { Reply } from '../app/client.ts';
 import { meant } from '../pages/meant.ts';
@@ -7,6 +7,8 @@ import { list, source, studio, when } from '../pages/studio.ts';
 
 export type Shop = Awaited<ReturnType<typeof shop>>;
 type Answer = Reply & { text: string };
+type Rights = { mayChange?: boolean; mayDelete?: boolean };
+const rightsIn = ({ mayChange, mayDelete }: Rights): Rights => ({ ...(mayChange === undefined ? {} : { mayChange }), ...(mayDelete === undefined ? {} : { mayDelete }) });
 type Page = string | { pageId: string; extension: boolean };
 /** In every name and value that nobody may learn by link. */
 export const HIDDEN = 'Backroom';
@@ -53,14 +55,14 @@ export async function shop(more: Parameters<typeof studio>[0] = {}) {
   };
   const confirm = (who = 'ada') => s.must(who, 'POST', '/session/confirm', { password: PASSWORD });
   /** With what the window sends back after somebody has looked at these pages. A page that can't be looked at gets a version all the same, so that the server has to refuse it. */
-  const seen = async (pages: Page[], who = 'ada') => {
+  const seen = async (pages: Page[], who = 'ada', rights: Rights = {}) => {
     const wanted = pages.map((one) => (typeof one === 'string' ? { pageId: one } : one));
-    const { body } = await s.send(who, 'POST', `${linksAt}/preview`, { pages: wanted });
+    const { body } = await s.send(who, 'POST', `${linksAt}/preview`, { pages: wanted, ...rights });
     return wanted.map((one) => ({ ...one, version: body?.versions?.find(({ pageId }: { pageId: string }) => pageId === one.pageId)?.version ?? 'none' }));
   };
   const make = async (pages: Page[] = [page], more: object = {}, who = 'ada') => {
     await confirm(who);
-    return s.send(who, 'POST', linksAt, { name: `${HIDDEN} name of the link`, expiresAt: null, pages: await seen(pages, who), ...more });
+    return s.send(who, 'POST', linksAt, { name: `${HIDDEN} name of the link`, expiresAt: null, pages: await seen(pages, who, rightsIn(more)), ...more });
   };
   return {
     ...s, setting, clients, client, budget, stage, owner, files, secretFiles, price, total, harbour, tower, roof, door, other, plan, secretPlan, otherPlan, options, jobs, jobsPage: page, shown, linksAt, post, confirm, make, seen, upload,

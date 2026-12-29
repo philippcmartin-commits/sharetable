@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ApiRecord, FieldDescription } from '@sharetable/shared';
+import type { ApiRecord, FieldDescription } from '@toastable/shared';
 import { dayOf } from '../../src/boards/dates/days.ts';
 import { rangeOf, withoutDate } from '../../src/boards/dates/range.ts';
 import { datedBy } from '../../src/boards/dates/spans.ts';

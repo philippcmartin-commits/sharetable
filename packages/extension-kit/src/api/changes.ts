@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { FRAME_LIMITS } from '@sharetable/shared';
+import { FRAME_LIMITS } from '@toastable/shared';
 import { ask, say } from '../frame/port.ts';
 import { fieldNamed, tableNamed } from './around.ts';
 

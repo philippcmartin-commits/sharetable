@@ -19,6 +19,9 @@ describe('entryText', () => {
     expect(entryText({ kind: 'recordUpdated', by: { id: 'usr1', name: 'Ada' }, via: 'ai', tokenName: 'Helper' })).toEqual({ who: 'Ada', what: 'changed through an AI (token “Helper”)' });
     expect(entryText({ kind: 'recordUpdated', by: { id: 'usr1', name: 'Ada' }, via: 'ai', tokenName: 'Helper' }, 'Status').what).toBe('changed Status through an AI (token “Helper”)');
     expect(entryText({ kind: 'recordUpdated', by: null, via: 'automation' })).toEqual({ who: 'An automation', what: 'changed' });
+    expect(entryText({ kind: 'recordUpdated', by: null, via: 'link', viewLink: 'For Harbour' }, 'Status')).toEqual({ who: 'Somebody with the link “For Harbour”', what: 'changed Status' });
+    // Whoever isn't in the base doesn't hear which link it was.
+    expect(entryText({ kind: 'recordCreated', by: null, via: 'link' })).toEqual({ who: 'Someone', what: 'created this record' });
   });
 });
 describe('cameAndWent', () => {

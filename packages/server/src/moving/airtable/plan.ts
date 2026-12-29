@@ -1,5 +1,5 @@
-import { PARCEL_LIMITS, phrase } from '@sharetable/shared';
-import type { Id, Parcel, ParcelTable } from '@sharetable/shared';
+import { PARCEL_LIMITS, phrase } from '@toastable/shared';
+import type { Id, Parcel, ParcelTable } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import { fieldKinds } from './fields/kinds.ts';
 import { planFields } from './fields/plan.ts';
@@ -50,6 +50,6 @@ export function describedTable({ there, id, fields, views }: PlannedTable, recor
   };
 }
 export const describedBase = (from: { id: string; name: string; readAt: string }, rest: Pick<Parcel, 'people' | 'tables' | 'automations' | 'left' | 'counted'> & { timeZone: string }): Parcel => ({
-  format: 'sharetable-parcel', version: 1, from: { program: 'Airtable', id: from.id, readAt: from.readAt }, base: { name: from.name, timeZone: rest.timeZone }, // no text
+  format: 'toastable-parcel', version: 1, from: { program: 'Airtable', id: from.id, readAt: from.readAt }, base: { name: from.name, timeZone: rest.timeZone }, // no text
   people: rest.people, tables: rest.tables, automations: rest.automations, interfaces: [], left: rest.left, counted: rest.counted,
 });

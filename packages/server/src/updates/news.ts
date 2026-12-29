@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { speech } from '@sharetable/shared';
-import type { InstalledVersion, Language, NewsAnswer, NewsVersion } from '@sharetable/shared';
+import { speech } from '@toastable/shared';
+import type { InstalledVersion, Language, NewsAnswer, NewsVersion } from '@toastable/shared';
 import { readChangelog } from './changelog.ts';
 
 interface NewsOptions {

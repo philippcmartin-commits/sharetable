@@ -1,6 +1,6 @@
 # Commencer ici
 
-ShareTable range vos données dans des **bases**. Une base est un ensemble cohérent, par exemple « Planning » ou « Clients ». Les bases se trouvent dans des **espaces de travail** ; un espace de travail contient les bases d’une équipe ou d’un sujet. Vous les voyez toutes sur la première page, **Espaces de travail**, et vous passez de l’une à l’autre dans la liste à gauche.
+Toastable range vos données dans des **bases**. Une base est un ensemble cohérent, par exemple « Planning » ou « Clients ». Les bases se trouvent dans des **espaces de travail** ; un espace de travail contient les bases d’une équipe ou d’un sujet. Vous les voyez toutes sur la première page, **Espaces de travail**, et vous passez de l’une à l’autre dans la liste à gauche. Avec **Couleur et logo**, dans le menu d’une base, vous lui donnez une couleur, un dessin ou un logo, pour qu’on la trouve vite.
 
 Dans une base, il y a des **tables**. Une table contient une seule sorte de choses : des personnes, des factures, des tâches. Chaque ligne d’une table est un **enregistrement**, c’est-à-dire une personne ou une facture. Chaque colonne est un **champ**, c’est-à-dire une information précise, comme une adresse e-mail ou un statut.
 
@@ -14,4 +14,4 @@ Ce que vous modifiez est enregistré aussitôt, champ par champ. Si quelqu’un 
 
 Pour savoir ce qui se passe quand deux personnes écrivent en même temps, voir *Modifier des cellules*. Pour les mots et les boutons de chaque partie, continuez la lecture : la liste à gauche va de l’usage quotidien à la construction, puis à l’administration.
 
-<!-- from 33fab86925fb -->
+<!-- from 156e64ab170b -->

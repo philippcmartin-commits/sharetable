@@ -26,7 +26,7 @@ const LOOK_MS = 250;
 /** The program with its own Node, and some room for data. */
 const LEAST_FREE = 1_000_000_000;
 export const USUAL_PORT = 4300;
-export const USUAL_NAME = 'ShareTable';
+export const USUAL_NAME = 'Toastable';
 
 export interface Job {
   place: Place; system: System; /** The folder `program` of what was downloaded or built. */ release: string; /** What is being done. */ say: (line: string) => void;
@@ -42,17 +42,17 @@ export const versionOf = (program: string): string => {
 /** One command at a time may change something here. */
 export async function alone<T>(place: Place, work: () => Promise<T>): Promise<T> {
   const lock = place.lockWork();
-  if (!lock) throw new Refusal('busy', 'Another command for ShareTable is still working. Try again when it is done.');
+  if (!lock) throw new Refusal('busy', 'Another command for Toastable is still working. Try again when it is done.');
   try { return await work(); } finally { lock.release(); }
 }
 
-/** The ShareTable that the system starts under this name, if it lies in another folder. One whose program is gone counts for nothing. */
+/** The Toastable that the system starts under this name, if it lies in another folder. One whose program is gone counts for nothing. */
 export function installedElsewhere({ place, system }: Pick<Job, 'place' | 'system'>, name: string): string | null {
   const command = system.registeredAt(name);
   return command === null || isSameCommand(command, place.command) || !isStillThere(command) ? null : dirname(command);
 }
 
-/** Where the setup goes on: at the ShareTable that is here already, wherever its folder is, or else at the usual place. */
+/** Where the setup goes on: at the Toastable that is here already, wherever its folder is, or else at the usual place. */
 export function placeToUse(system: System, name: string): Place {
   const usual = new Place(system.usual.program);
   const elsewhere = usual.isThere ? null : installedElsewhere({ place: usual, system }, name);
@@ -64,11 +64,11 @@ interface InstallOptions { autostart: boolean; /** Before the first start: whoev
 /** The first time on this computer, or once more if it has never run: then the folder may be another one. */
 export async function install(job: Job, settings: Settings, options: InstallOptions): Promise<State> {
   versionOf(job.release);
-  if (job.place.hasLostRecords) throw new Refusal('tablesUnknown', `A ShareTable in ${job.place.folder} is damaged. Repair it, so that nothing is made anew beside its tables`);
+  if (job.place.hasLostRecords) throw new Refusal('tablesUnknown', `A Toastable in ${job.place.folder} is damaged. Repair it, so that nothing is made anew beside its tables`);
   needGoodFolders(job.place, settings);
   needNoDamage(job.place, settings.data);
   const elsewhere = installedElsewhere(job, settings.name);
-  if (elsewhere !== null) throw new Refusal('elsewhere', `A ShareTable is installed in ${elsewhere} already. To update it, use --to with this folder. For a second one, give it a name of its own with --name`);
+  if (elsewhere !== null) throw new Refusal('elsewhere', `A Toastable is installed in ${elsewhere} already. To update it, use --to with this folder. For a second one, give it a name of its own with --name`);
   if (!(await isFree(settings.port))) throw new Refusal('portUsed', `Port ${settings.port} is used by another program. Choose another one with --port ${settings.port + 1}`);
   const { place } = job;
   makeOwn(place.folder, job, place.isLeftOver);
@@ -85,7 +85,7 @@ export async function install(job: Job, settings: Settings, options: InstallOpti
 /** The file is there, but no tables in it: new ones in its place would look as if everything was gone. Only a first start that was cut off leaves such a file. */
 export function needNoDamage(place: Place, data: string): void {
   const now = lookAtTables(data);
-  if (now === 'damaged' || (now === 'empty' && place.beginsIn !== data)) throw new Refusal('tablesDamaged', `There are tables of a ShareTable in ${data}, but they are damaged. Choose another folder with --data. Nothing was changed.`);
+  if (now === 'damaged' || (now === 'empty' && place.beginsIn !== data)) throw new Refusal('tablesDamaged', `There are tables of a Toastable in ${data}, but they are damaged. Choose another folder with --data. Nothing was changed.`);
 }
 /** What never ran is no installation yet. The app stays, because it may be what is running this. */
 async function takeBack({ place, system }: Job): Promise<void> {
@@ -116,7 +116,7 @@ export const update = (job: Job, answer?: Answer): Promise<State> => alone(job.p
   const found = lookAt(job, asked.name);
   if (!found?.version) throw new Error('There is nothing to update');
   // As long as it runs, it decides that itself in a moment. If it can't run, this one takes its place.
-  if (place.trial && place.isRunning) throw new Refusal('notDecided', 'The last update isn\'t decided yet. Wait a moment until ShareTable runs, and try again.');
+  if (place.trial && place.isRunning) throw new Refusal('notDecided', 'The last update isn\'t decided yet. Wait a moment until Toastable runs, and try again.');
   keepRecords(job, settingsFor(place, found, asked), found.version);
   const trials = new Trials(place);
   trials.resume();
@@ -135,10 +135,10 @@ async function exchange({ place, system, release, say, signOfLifeMs }: Job): Pro
   await closeWindow(place);
   bring(place, release, to);
   const wasRunning = place.isRunning;
-  if (wasRunning) { say('Stopping ShareTable'); await stop(place); }
+  if (wasRunning) { say('Stopping Toastable'); await stop(place); }
   // Held until the new one is chosen, so that nothing starts in between.
   const lock = place.lock();
-  if (!lock) throw new Error('ShareTable was started again meanwhile. Nothing was changed.');
+  if (!lock) throw new Error('Toastable was started again meanwhile. Nothing was changed.');
   try {
     say('Copying the database');
     const copy = undecided?.copy ?? copyBeforeUpdate(data, from);
@@ -184,10 +184,10 @@ export async function startAndWait({ place, system, signOfLifeMs = SIGN_OF_LIFE_
     hasLived ||= isNew;
     if (isNew && state.lack !== undefined) throw lostTables(data, state.lack);
     if (!place.trial && isNew && state.phase === 'running') return state;
-    if (!place.trial && isNew && state.phase === 'waiting') throw new Refusal('doesNotStart', `ShareTable doesn't start: ${state.problem ?? ''}\nMore stands in ${place.log}`);
+    if (!place.trial && isNew && state.phase === 'waiting') throw new Refusal('doesNotStart', `Toastable doesn't start: ${state.problem ?? ''}\nMore stands in ${place.log}`);
     const waited = Date.now() - asked;
     if ((hasLived || waited <= signOfLifeMs) && waited <= LONGEST_START_MS) continue;
-    if (!place.trial) throw new Refusal('doesNotStart', `ShareTable did not start. More stands in ${place.log}`);
+    if (!place.trial) throw new Refusal('doesNotStart', `Toastable did not start. More stands in ${place.log}`);
     // The new version doesn't even come as far as to judge itself.
     await stop(place);
     new Trials(place).back('The new version gave no sign of life');
@@ -199,12 +199,12 @@ export async function stop(place: Place): Promise<void> {
   if (!place.isRunning) return;
   place.askToStop();
   for (const until = Date.now() + LONGEST_STOP_MS; place.isRunning;) {
-    if (Date.now() > until) throw new Error('ShareTable did not stop. Try again, or restart the computer.');
+    if (Date.now() > until) throw new Error('Toastable did not stop. Try again, or restart the computer.');
     await pause(LOOK_MS);
   }
 }
 
-/** Only the app, on a computer that uses the ShareTable of another one. A newer one takes the place of an older one. */
+/** Only the app, on a computer that uses the Toastable of another one. A newer one takes the place of an older one. */
 export async function installApp(job: Job): Promise<void> {
   const { place, system, release } = job;
   if (place.isThere) return;
@@ -254,7 +254,7 @@ export function writeCommand(place: Place, system: System, version: string): boo
   // Windows reads such a file while it runs, so it is only touched if it has to be.
   const isCommandRight = existsSync(place.command) && readFileSync(place.command, 'utf8') === text && mayRun(place.command);
   if (!isCommandRight) { writeFileSync(place.command, text, { mode: 0o755 }); if (process.platform !== 'win32') chmodSync(place.command, 0o755); }
-  const launcher = join(place.version(version), 'ShareTable.exe');
+  const launcher = join(place.version(version), 'Toastable.exe');
   if (!existsSync(launcher) || (existsSync(place.launcher) && readFileSync(launcher).equals(readFileSync(place.launcher)))) return !isCommandRight;
   // It only runs for a moment. If this is the moment, the one from before does the same.
   try { copyFileSync(launcher, place.launcher); } catch (error) { if (!existsSync(place.launcher)) throw error; }

@@ -1,7 +1,7 @@
 import { memo, useCallback, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { SelectOption } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { SelectOption } from '@toastable/shared';
 import { HUES } from '../../look/hues.ts';
 import { names } from '../../look/names.ts';
 import { focusSoon } from '../../parts/focusBack.ts';

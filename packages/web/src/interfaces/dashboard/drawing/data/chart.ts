@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ChartGroup, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ChartGroup, TableDescription } from '@toastable/shared';
 import { groupsOf, restName } from './groups.ts';
 import type { ChartAnswer, ChartItem, Groups, Row } from './groups.ts';
 import { valueText } from './measure.ts';

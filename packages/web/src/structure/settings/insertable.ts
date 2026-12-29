@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import { FIELD_NAMES } from '../../fields/fieldTypes.ts';
 import { inBraces } from '../field/formulaNames.ts';
 import { FUNCTION_TOPICS } from './functionList.ts';

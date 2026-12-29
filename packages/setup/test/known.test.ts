@@ -35,6 +35,6 @@ it('takes nothing from its file that it would not have written', () => {
 });
 it('lies in a folder of its own, not in that of the program or of the tables', () => {
   const env = { LOCALAPPDATA: 'L' };
-  expect(usualAppFolder('win32', env)).toBe(join('L', 'ShareTable app'));
+  expect(usualAppFolder('win32', env)).toBe(join('L', 'Toastable app'));
   expect(existsSync(usualAppFolder('win32', { LOCALAPPDATA: join(folder(), 'x') }))).toBe(false);
 });

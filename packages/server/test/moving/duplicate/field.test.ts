@@ -1,5 +1,5 @@
-import type { Id } from '@sharetable/shared';
-import { READ_ONLY_TYPES } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
+import { READ_ONLY_TYPES } from '@toastable/shared';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { updateRecords } from '../../../src/data/records/write.ts';
 import { savedAlone } from '../../../src/db/together.ts';

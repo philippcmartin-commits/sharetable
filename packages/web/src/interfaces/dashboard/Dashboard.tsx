@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { PageConfig, PageView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { PageConfig, PageView } from '@toastable/shared';
 import { Empty } from '../../parts/Loading.tsx';
 import { PageHead } from '../PageHead.tsx';
 import pages from '../Pages.module.css';

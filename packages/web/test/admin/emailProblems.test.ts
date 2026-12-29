@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAIL_PROBLEMS } from '@sharetable/shared';
+import { MAIL_PROBLEMS } from '@toastable/shared';
 import { MAIL_PROBLEM_TEXTS, mailProblemText } from '../../src/admin/EmailProblems.ts';
 
 describe('mail problem sentences', () => {

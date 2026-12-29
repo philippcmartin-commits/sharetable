@@ -1,6 +1,6 @@
 # Writing extensions
 
-An extension is a screen of your own inside ShareTable: React components in TypeScript or JavaScript, styled with Tailwind. It can be a page of an interface or stand in a base beside the tables. This page has everything needed to write one. You can hand it to an AI together with what you want to have; the exact types are in `packages/extension-kit/src/typings/extension.d.ts`.
+An extension is a screen of your own inside Toastable: React components in TypeScript or JavaScript, styled with Tailwind. It can be a page of an interface or stand in a base beside the tables. This page has everything needed to write one. You can hand it to an AI together with what you want to have; the exact types are in `packages/extension-kit/src/typings/extension.d.ts`.
 
 **Only people you trust should write extensions.** The code runs closed off from the network and from the rest of the app, but it reads and changes what was chosen for it with the rights of whoever opens it. Read what an AI has written before you publish it.
 
@@ -12,7 +12,7 @@ At most 100 files and 2 MB together, ending with .tsx, .ts, .jsx, .js, .css, .js
 - `App.tsx` (or .jsx, .ts, .js): exports as default the component that people see.
 - Any other files. Import them by path: `import { Task } from './Task'`. An `.svg` gives an address for `<img src>`, a `.json` its content. All `.css` files are used by themselves, in the order of their paths, without an import.
 
-Imports reach your own files, `react` and `@sharetable/extension`. Another library can be put in as a `.js` file that is bundled already and needs nothing else. `react-dom` is not there.
+Imports reach your own files, `react` and `@toastable/extension`. Another library can be put in as a `.js` file that is bundled already and needs nothing else. `react-dom` is not there.
 
 ## What it needs: `extension.json`
 
@@ -27,7 +27,7 @@ The code never names a real table or field. It names keys, and whoever adds the 
 
 Keys begin with a small letter and have only letters and digits. Types of fields: text, longText, number, currency, percent, duration, rating, checkbox, singleSelect, multiSelect, date, dateTime, singleUser, multiUser, attachment, url, email, phone, link, lookup, rollup, count, formula, autonumber, createdTime, modifiedTime, createdBy, modifiedBy.
 
-## What it can use: `@sharetable/extension`
+## What it can use: `@toastable/extension`
 
 | Name | What it does |
 |---|---|
@@ -145,7 +145,7 @@ Open tasks of the next days: tick one off, open it, or add a new one.
 
 ```tsx
 import { useState } from 'react';
-import { Button, may, useRecords, useSettings } from '@sharetable/extension';
+import { Button, may, useRecords, useSettings } from '@toastable/extension';
 import { NewTask } from './NewTask';
 import { Task } from './Task';
 
@@ -178,8 +178,8 @@ export default function App() {
 
 ```tsx
 import { useState } from 'react';
-import { CellValue, may, openRecord, useFields, useUpdate } from '@sharetable/extension';
-import type { RecordItem } from '@sharetable/extension';
+import { CellValue, may, openRecord, useFields, useUpdate } from '@toastable/extension';
+import type { RecordItem } from '@toastable/extension';
 
 export function Task({ task }: { task: RecordItem }) {
   const update = useUpdate('tasks');
@@ -210,7 +210,7 @@ export function Task({ task }: { task: RecordItem }) {
 ```tsx
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Dialog, Input, useCreate } from '@sharetable/extension';
+import { Button, Dialog, Input, useCreate } from '@toastable/extension';
 
 export function NewTask({ onClose }: { onClose: () => void }) {
   const create = useCreate('tasks');

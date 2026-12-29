@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { InterfaceSummary, PageSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { InterfaceSummary, PageSummary } from '@toastable/shared';
 import { names } from '../../../look/names.ts';
 import { Icon } from '../../../parts/Icon.tsx';
 import { MenuButton } from '../../../parts/Menu.tsx';
@@ -24,7 +24,7 @@ const signOf = ({ building }: PageSummary): keyof typeof SIGNS | null => (!build
 export default function PageTree({ inside, place }: { inside: InterfaceSummary; place: InterfacePlace }) {
   const { baseId } = place;
   const drag = useDragOrder(inside.pages.map(({ id }) => id), (id, before) => { tell(movePage(baseId, inside.id, id, before)); });
-  const ask = (kind: 'newPage' | 'about' | 'share' | 'lookAs') => () => { askPage({ kind, baseId, inside }); };
+  const ask = (kind: 'newPage' | 'about' | 'look' | 'share' | 'lookAs') => () => { askPage({ kind, baseId, inside }); };
   const entry = names(styles['entry'], own['new']);
   return (
     <div className={own['places']}>
@@ -48,6 +48,7 @@ export default function PageTree({ inside, place }: { inside: InterfaceSummary; 
         {mayShare(inside) && <li><button type="button" className={styles['entry']} onClick={ask('share')}><Icon name="people" /><span>{t('Share')}</span></button></li>}
         <li><button type="button" className={styles['entry']} onClick={ask('lookAs')}><Icon name="eye" /><span>{t('Look at it as somebody')}</span></button></li>
         <li><button type="button" className={styles['entry']} onClick={ask('about')}><Icon name="gear" /><span>{t('Name, picture and description')}</span></button></li>
+        <li><button type="button" className={styles['entry']} onClick={ask('look')}><Icon name="palette" /><span>{t('Look and navigation')}</span></button></li>
       </ul>
     </div>
   );

@@ -10,5 +10,7 @@
   "This button does nothing yet. Choose an automation in the settings of the field.": "Ce bouton ne fait encore rien. Choisissez une automatisation dans les paramètres du champ.",
   "Buttons work when the page is published.": "Les boutons fonctionnent une fois la page publiée.",
   "This button can't be used on this page.": "Ce bouton ne peut pas être utilisé sur cette page.",
-  "You need the right to change records to use this button.": "Pour utiliser ce bouton, il vous faut le droit de modifier des enregistrements."
+  "You need the right to change records to use this button.": "Pour utiliser ce bouton, il vous faut le droit de modifier des enregistrements.",
+  "There is nothing to open in this record.": "Il n’y a rien à ouvrir dans cet enregistrement.",
+  "This address can't be opened.": "Cette adresse ne peut pas être ouverte."
 }

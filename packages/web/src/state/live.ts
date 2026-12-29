@@ -1,5 +1,5 @@
-import { LIVE_CLOSE, LIVE_LIMITS, LIVE_PATH } from '@sharetable/shared';
-import type { Id, LiveMessage, LiveRequest } from '@sharetable/shared';
+import { LIVE_CLOSE, LIVE_LIMITS, LIVE_PATH } from '@toastable/shared';
+import type { Id, LiveMessage, LiveRequest } from '@toastable/shared';
 import { doorFor, realBase } from '../api/door.ts';
 import { isByLink } from '../api/linkDoor.ts';
 import { loadSession, session } from './session.ts';

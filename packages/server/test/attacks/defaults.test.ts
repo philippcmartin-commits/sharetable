@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { beforeAll, expect, it } from 'vitest';
 import { create, from, say } from '../automations/running.ts';
 import type { ContentSite } from '../handlers/contentSite.ts';

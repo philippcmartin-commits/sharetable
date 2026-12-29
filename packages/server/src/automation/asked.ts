@@ -1,5 +1,5 @@
-import { AppError, newId, phrase, startsFrom } from '@sharetable/shared';
-import type { AutomationDraft, AutomationProblem, BodyOf, DraftStep, Id, RunSettings, Said, Trigger, TriggerData } from '@sharetable/shared';
+import { AppError, newId, phrase, startsFrom } from '@toastable/shared';
+import type { AutomationDraft, AutomationProblem, BodyOf, DraftStep, Id, RunSettings, Said, Trigger, TriggerData } from '@toastable/shared';
 import { definitionOf, filledIn } from '../data/automations/checks.ts';
 import { problemsFor } from '../data/automations/definitions.ts';
 import type { Building } from '../data/automations/definitions.ts';

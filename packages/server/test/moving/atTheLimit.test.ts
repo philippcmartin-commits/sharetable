@@ -1,4 +1,4 @@
-import { BASE_LIMITS, newId } from '@sharetable/shared';
+import { BASE_LIMITS, newId } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { hourly } from '../../src/app/jobs.ts';
 import { wizard } from './files/importing.ts';
@@ -41,7 +41,7 @@ it('a base that came in with as many fields as allowed can be used, and a snapsh
     const fields = Array.from({ length: BASE_LIMITS.fields / 1000 }, (_field, nr) => ({ id: newId('field'), name: `N${nr}`, type: 'checkbox', options: {} }));
     return { id: newId('table'), name: `T${at}`, primaryFieldId: fields[0]?.id, fields, views: [], records: 0 };
   });
-  const parcel = { format: 'sharetable-parcel', version: 1, from: { program: 'x', id: null, readAt: '2026-12-01T10:00:00.000Z' }, base: { name: 'B', timeZone: 'UTC' }, people: [], tables, automations: [], interfaces: [], left: [] };
+  const parcel = { format: 'toastable-parcel', version: 1, from: { program: 'x', id: null, readAt: '2026-12-01T10:00:00.000Z' }, base: { name: 'B', timeZone: 'UTC' }, people: [], tables, automations: [], interfaces: [], left: [] };
   const { path } = await w.begin({ 'x.zip': craft([{ name: 'parcel.json', text: JSON.stringify(parcel) }]) });
   const { baseId } = await w.start(path);
   const base = await w.must('GET', `/bases/${baseId}`);

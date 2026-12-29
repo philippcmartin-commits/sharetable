@@ -1,4 +1,5 @@
-import type { BaseDescription, CellError, Field, FieldDescription, Id, ReadCell, ReadLookup, ResultFormat, Scalar, ReadSelect, ReadUser, ReadLink, ReadAttachment } from '@sharetable/shared';
+import { zoneOf } from '@toastable/shared';
+import type { BaseDescription, CellError, Field, FieldDescription, Id, ReadCell, ReadLookup, ResultFormat, Scalar, ReadSelect, ReadUser, ReadLink, ReadAttachment } from '@toastable/shared';
 
 type DateFormat = Extract<Field, { type: 'date' }>['options']['format'];
 /** How one value is drawn, whatever field it comes from. A lookup looks like the field it looks at, a formula like its result. */
@@ -44,10 +45,10 @@ export function lookOf(field: Field & Pick<FieldDescription, 'shows'>, base: Pic
     case 'rating': return { as: 'rating', ...field.options };
     case 'count': case 'autonumber': return { as: 'number', precision: 0 };
     case 'date': return { as: 'date', ...field.options };
-    case 'dateTime': return { as: 'dateTime', ...field.options, timeZone: field.options.timeZone ?? base.timeZone };
+    case 'dateTime': return { as: 'dateTime', ...field.options, timeZone: zoneOf(field, base) };
     case 'createdTime': case 'modifiedTime':
       // Without the time it is still a moment, and the day depends on the time zone.
-      return field.options.withTime ? { as: 'dateTime', format: 'local', hour12: false, timeZone: base.timeZone } : { as: 'date', format: 'local', timeZone: base.timeZone };
+      return { ...(field.options.withTime ? { as: 'dateTime', hour12: false } : { as: 'date' }), format: 'local', timeZone: zoneOf(field, base) };
     case 'singleSelect': case 'multiSelect': return { as: 'option' };
     case 'singleUser': case 'multiUser': case 'createdBy': case 'modifiedBy': return { as: 'user' };
     case 'attachment': return { as: 'file' };

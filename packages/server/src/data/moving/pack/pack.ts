@@ -1,5 +1,5 @@
-import { snapshotSchema } from '@sharetable/shared';
-import type { Id, Parcel } from '@sharetable/shared';
+import { snapshotSchema } from '@toastable/shared';
+import type { Id, Parcel } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import { prepared } from '../../memory/statements.ts';
 import { Leftovers } from '../parcel/left.ts';
@@ -34,12 +34,13 @@ export async function packBase({ db, baseId, target, progress, nowMs, fromTrash 
       const counted = (count: number): void => { records.set(table.id, (records.get(table.id) ?? 0) + count); };
       await target.records(table.id, recordLines(still, table, { comparable: own, named, left, progress, counted }));
     }
-    for (const file of named.files.values()) { progress.check(); await target.file(file, file.path); }
     const parcel = describeBase(still, { readAt: new Date(nowMs).toISOString(), comparable, records, withRecords, people: named.people, left });
     // Better no snapshot than one that can't be restored, for example of a table with more fields than a parcel can have.
     const checked = snapshotSchema.safeParse(parcel);
     // no text
     if (!checked.success) throw new BrokenParcel(`This base does not fit into a parcel: ${checked.error.issues[0]?.path.join('.') ?? ''} ${checked.error.issues[0]?.message ?? ''}`);
+    for (const { file } of parcel.pictures ?? []) named.files.set(file.path, file);
+    for (const file of named.files.values()) { progress.check(); await target.file(file, file.path); }
     await target.describe(parcel);
     return { parcel, records: [...records.values()].reduce((sum, one) => sum + one, 0), files: named.files };
   } finally { still.close(); }

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { MoveState } from '@sharetable/shared';
+import type { MoveState } from '@toastable/shared';
 import { snapshotOffice } from '../moving/snapshotOffice.ts';
 import type { SnapshotOffice } from '../moving/snapshotOffice.ts';
 

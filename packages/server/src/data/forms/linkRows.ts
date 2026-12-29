@@ -1,4 +1,4 @@
-import type { Id, NamedUser } from '@sharetable/shared';
+import type { Id, NamedUser } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';
@@ -29,6 +29,10 @@ export function linkIn(db: Database, baseId: Id<'base'>, formId: FormId, id: Id<
 }
 export function linkBySecret(db: Database, secretHash: string): StoredLink | null {
   const row = prepared(db, `${LINK} WHERE l.secret_hash = ?`).get(secretHash);
+  return row ? linkFrom(row) : null;
+}
+export function linkById(db: Database, id: Id<'formLink'>): StoredLink | null {
+  const row = prepared(db, `${LINK} WHERE l.id = ?`).get(id);
   return row ? linkFrom(row) : null;
 }
 /** Whose it is, also while it is in the trash. null: not in this base. */

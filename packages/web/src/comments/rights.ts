@@ -1,4 +1,4 @@
-import type { BaseDescription, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, TableDescription } from '@toastable/shared';
 import { isBehindPage } from '../api/door.ts';
 
 /** On a page without the right to write them, nobody hears that there are comments. */

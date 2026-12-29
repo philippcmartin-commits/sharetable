@@ -6,7 +6,7 @@ import { highlightSelectionMatches, search, searchKeymap } from '@codemirror/sea
 import { EditorState, Prec, Transaction } from '@codemirror/state';
 import type { Extension } from '@codemirror/state';
 import { EditorView, drawSelection, dropCursor, highlightActiveLine, highlightActiveLineGutter, highlightSpecialChars, keymap, lineNumbers } from '@codemirror/view';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { look } from './look.ts';
 import { lookedAgain, markWrong, offsetOf } from './marks.ts';
 import type { CodePlace } from './marks.ts';

@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { BaseDescription, PublishClient, PublishPlan } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaseDescription, PublishClient, PublishPlan } from '@toastable/shared';
 import { Check } from '../../../structure/settings/Setting.tsx';
 import { TableLimit } from '../../share/TableLimit.tsx';
 import shared from '../../share/Share.module.css';

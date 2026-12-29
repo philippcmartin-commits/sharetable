@@ -23,11 +23,11 @@ it('has one button for each trouble, and says before what it does to others', as
   await app.go('/troubles');
   expect([app.page.includes('action="restart"'), app.text.includes('It isn’t running')]).toEqual([false, true]);
 });
-it.each([['missing', 'ShareTable doesn’t find your tables'], ['damaged', 'Your tables are damaged']] as const)('says first of all if the tables are %s, and offers what helps instead of a start', async (lack, title) => {
+it.each([['missing', 'Toastable doesn’t find your tables'], ['damaged', 'Your tables are damaged']] as const)('says first of all if the tables are %s, and offers what helps instead of a start', async (lack, title) => {
   const { app, place, data } = await withApp();
   place.copies = COPIES;
   await stop(place);
-  if (lack === 'missing') rmSync(data, { recursive: true }); else writeFileSync(join(data, 'sharetable.db'), '');
+  if (lack === 'missing') rmSync(data, { recursive: true }); else writeFileSync(join(data, 'toastable.db'), '');
   await app.go('/home');
   expect([app.text.includes('It can’t start'), app.page.includes('href="repair"'), app.page.includes('href="backup"')]).toEqual([true, true, true]);
   await app.go('/troubles');
@@ -38,7 +38,7 @@ it.each([['missing', 'ShareTable doesn’t find your tables'], ['damaged', 'Your
   expect((await app.go('/backup')).page).toContain('restore --from &#34;E:\\Backups&#34;');
   // It needs the server, and that would make new tables.
   await app.send('/password', { email: 'zoe@example.org' });
-  expect([app.path, app.title, place.isRunning, existsSync(join(data, 'sharetable.db'))]).toEqual(['/problem', title, false, lack === 'damaged']);
+  expect([app.path, app.title, place.isRunning, existsSync(join(data, 'toastable.db'))]).toEqual(['/problem', title, false, lack === 'damaged']);
 });
 it('restarts the server, also one that isn’t running', async () => {
   const { app, place } = await withApp();
@@ -64,7 +64,7 @@ it('says why others can’t get in, one thing after the other', async () => {
   expect((await app.go('/kept-out')).text).toContain('only open for this computer');
   opened(place, { port: 4344, link: null });
   await app.go('/kept-out');
-  expect(app.text).toContain('page “Network” in ShareTable says why');
+  expect(app.text).toContain('page “Network” in Toastable says why');
   await app.send('/open-page', { page: 'network' });
   expect(app.gone).toBe(`${url}/admin/network`);
   opened(place, { port: 4344, link: 'https://studio-pc:4344/join#1.ab..' });

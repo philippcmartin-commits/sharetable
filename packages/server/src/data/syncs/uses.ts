@@ -1,5 +1,5 @@
-import { fieldsInFilter, isId, phrase, t } from '@sharetable/shared';
-import type { Id, Said, SyncHow } from '@sharetable/shared';
+import { fieldsInFilter, isId, phrase, t } from '@toastable/shared';
+import type { Id, Said, SyncHow } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import { prepared } from '../memory/statements.ts';

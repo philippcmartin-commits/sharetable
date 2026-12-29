@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, PublishPlan } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, PublishPlan } from '@toastable/shared';
 import { messageOf } from '../../../api/ApiError.ts';
 import { call } from '../../../api/call.ts';
 import { FilterFormContext, useFilterForm } from '../../../filter/filterForm.ts';

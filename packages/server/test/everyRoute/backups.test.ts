@@ -1,4 +1,4 @@
-import type { BackupRouteName } from '@sharetable/shared';
+import type { BackupRouteName } from '@toastable/shared';
 import { everyRoute, installation } from './matrix.ts';
 import type { Case } from './matrix.ts';
 

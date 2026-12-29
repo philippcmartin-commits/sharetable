@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FieldType } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldType } from '@toastable/shared';
 import { Select } from '../parts/Select.tsx';
 import type { DayOrders } from './useWritings.ts';
 import styles from './NewColumns.module.css';

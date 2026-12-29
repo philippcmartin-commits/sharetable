@@ -1,4 +1,4 @@
-import type { Door, Field, FieldType, Id } from '@sharetable/shared';
+import type { Door, Field, FieldType, Id } from '@toastable/shared';
 import type { LinkSight } from '../data/gate.ts';
 import type { AccessField } from '../data/access/rows.ts';
 import { openPage } from './page.ts';

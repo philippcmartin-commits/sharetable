@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { RoleSummary, ScopedPermission } from '@sharetable/shared';
-import { locale, SCOPED_PERMISSIONS, t } from '@sharetable/shared';
+import type { RoleSummary, ScopedPermission } from '@toastable/shared';
+import { locale, SCOPED_PERMISSIONS, t } from '@toastable/shared';
 import { FormError } from '../parts/FormError.tsx';
 import { nameOfRole } from '../access/principals.ts';
 import { call } from '../api/call.ts';

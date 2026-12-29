@@ -1,5 +1,5 @@
-import { LIST_LIMITS } from '@sharetable/shared';
-import type { BodyOf, Id, ListAnswer, ListHead, StoredRecord, SummaryValue } from '@sharetable/shared';
+import { LIST_LIMITS } from '@toastable/shared';
+import type { BodyOf, Id, ListAnswer, ListHead, StoredRecord, SummaryValue } from '@toastable/shared';
 import { readCell } from '../cells/read.ts';
 import { compileFilter } from '../filter/compile.ts';
 import type { Gate } from '../gate.ts';

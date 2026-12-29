@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Id, NamedUser, ReadComment, WorkspaceSummary } from '@sharetable/shared';
+import type { Id, NamedUser, ReadComment, WorkspaceSummary } from '@toastable/shared';
 import { list, source, studio } from './studio.ts';
 import type { Studio } from './studio.ts';
 

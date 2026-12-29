@@ -1,5 +1,5 @@
-import { EMPTY_DRAFT } from '@sharetable/shared';
-import type { AutomationRouteName } from '@sharetable/shared';
+import { EMPTY_DRAFT } from '@toastable/shared';
+import type { AutomationRouteName } from '@toastable/shared';
 import { MARK } from './cast.ts';
 import type { Things } from './cast.ts';
 import { everyRoute, inBase, inTable, installation } from './matrix.ts';

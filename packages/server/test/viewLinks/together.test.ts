@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { PageDraft } from '@sharetable/shared';
+import type { PageDraft } from '@toastable/shared';
 import type { Reply } from '../app/client.ts';
 import { meant } from '../pages/meant.ts';
 import { list, source, when } from '../pages/studio.ts';

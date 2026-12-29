@@ -1,5 +1,5 @@
-import { operatorsFor, t } from '@sharetable/shared';
-import type { TableDescription } from '@sharetable/shared';
+import { operatorsFor, t } from '@toastable/shared';
+import type { TableDescription } from '@toastable/shared';
 import { jsonText, pythonLiteral, shellSingle } from './escape.ts';
 import { looksLike, writableInExamples, writeValue } from './fields.ts';
 

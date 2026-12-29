@@ -1,5 +1,5 @@
-import { AppError, cutShort, phrase } from '@sharetable/shared';
-import type { Field, Id, Permission, Said, Scope, TableAccess } from '@sharetable/shared';
+import { AppError, cutShort, phrase } from '@toastable/shared';
+import type { Field, Id, Permission, Said, Scope, TableAccess } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import type { BaseSchema, TableSchema } from '../memory/schema.ts';

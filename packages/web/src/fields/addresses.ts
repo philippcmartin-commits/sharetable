@@ -1,4 +1,4 @@
-import type { ReadCell } from '@sharetable/shared';
+import type { ReadCell } from '@toastable/shared';
 import { itemsOf } from './look.ts';
 import type { Look } from './look.ts';
 

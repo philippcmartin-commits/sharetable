@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { ArrivalReport, LeftOut } from '@sharetable/shared';
+import type { ArrivalReport, LeftOut } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { sendJson } from '../web/client.ts';
 import { id, inventedBase, T } from './base.ts';

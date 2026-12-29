@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { ReadAttachment } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { ReadAttachment } from '@toastable/shared';
 
 /** The only types that the server sends as a picture. */
 const PICTURES: ReadonlySet<string> = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/avif']);

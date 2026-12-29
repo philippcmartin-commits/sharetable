@@ -1,6 +1,6 @@
 import { setImmediate } from 'node:timers/promises';
-import { AppError, fieldsInFilter, newId, speech } from '@sharetable/shared';
-import type { ExportProblem, ExportStarted, ExportWishes, Id } from '@sharetable/shared';
+import { AppError, fieldsInFilter, newId, speech } from '@toastable/shared';
+import type { ExportProblem, ExportStarted, ExportWishes, Id } from '@toastable/shared';
 import { dayOf } from '../../time/zones.ts';
 import { inTransaction } from '../../db/open.ts';
 import { inLanguage } from '../../language/inLanguage.ts';

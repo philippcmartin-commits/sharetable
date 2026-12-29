@@ -14,12 +14,12 @@ const [given] = process.argv.slice(2);
 if (given === undefined) throw new Error('Say which folder: node tools/build/tryRepair.ts <folder>');
 
 const isMac = process.platform === 'darwin';
-const NAME = 'ShareTableTry';
-const here = mkdtempSync(join(tmpdir(), 'sharetable-repair-'));
+const NAME = 'ToastableTry';
+const here = mkdtempSync(join(tmpdir(), 'toastable-repair-'));
 const [place, data] = [join(here, 'program'), join(here, 'data')];
 const units = join(homedir(), '.config', 'systemd', 'user');
 const entry = isMac ? join(homedir(), 'Library', 'LaunchAgents', `local.${NAME.toLowerCase()}.plist`) : join(units, `${NAME.toLowerCase()}.service`);
-const menu = isMac ? join(homedir(), 'Applications', 'ShareTable.app', 'Contents', 'MacOS', 'ShareTable') : join(homedir(), '.local', 'share', 'applications', 'sharetable.desktop');
+const menu = isMac ? join(homedir(), 'Applications', 'Toastable.app', 'Contents', 'MacOS', 'Toastable') : join(homedir(), '.local', 'share', 'applications', 'toastable.desktop');
 const port = await freePort();
 
 const run = (program: string, ...args: string[]): string => {
@@ -38,7 +38,7 @@ if (!isMac) {
 try {
   manage('install', '--data', data, '--port', String(port));
   assert(existsSync(entry), 'It starts by itself');
-  const command = join(place, 'sharetable');
+  const command = join(place, 'toastable');
   run(command, 'stop');
 
   const [version = ''] = readdirSync(join(place, 'versions'));
@@ -56,5 +56,5 @@ try {
   assert.match(manage('repair'), /doesn't start by itself/);
   assert.equal((await fetch(`http://localhost:${port}/api/v1/setup`)).status, 200);
   run(command, 'remove');
-  assert(existsSync(join(data, 'sharetable.db')), 'The tables stay');
+  assert(existsSync(join(data, 'toastable.db')), 'The tables stay');
 } finally { rmSync(here, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 }); }

@@ -1,5 +1,5 @@
-import { AppError, GOING_BACK, phrase, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { Cause, Field, Id, Said, SyncHow } from '@sharetable/shared';
+import { AppError, GOING_BACK, phrase, READ_ONLY_TYPES } from '@toastable/shared';
+import type { Cause, Field, Id, Said, SyncHow } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import type { RecordChange, Stage } from '../memory/stage.ts';

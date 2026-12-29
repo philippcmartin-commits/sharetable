@@ -1,10 +1,10 @@
 {
-  "name": "sharetable",
-  "version": "0.5.0",
+  "name": "toastable",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "repository": "github:philippcmartin-commits/sharetable",
+  "repository": "github:philippcmartin-commits/toastable",
   "bugs": {
     "email": "philipp@philippchristoph.fyi"
   },
@@ -23,6 +23,7 @@
     "try-setup": "node tools/build/trySetup.ts",
     "try-repair": "node tools/build/tryRepair.ts",
     "try-desktop": "node tools/build/tryDesktop.ts",
+    "try-server": "node tools/build/tryServer.ts",
     "icons": "node tools/look/icons.ts",
     "load": "node tools/load/ten.ts",
     "doctor": "node tools/doctor.mjs",

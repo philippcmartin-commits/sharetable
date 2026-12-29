@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { BaseDescription, TableDescription, ViewDescription } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { BaseDescription, TableDescription, ViewDescription } from '@toastable/shared';
 import { columnsOf } from '../../grid/columns.ts';
 import { IconButton } from '../../parts/Button.tsx';
 import { createStore, useStore } from '../../state/store.ts';

@@ -1,4 +1,4 @@
-import type { CreateSync, Id } from '@sharetable/shared';
+import type { CreateSync, Id } from '@toastable/shared';
 import type { Source } from '../otherBase.ts';
 import { newDraft, offeredFields, problemAt, wishFrom } from './draft.ts';
 import type { Offered, SyncDraft } from './draft.ts';

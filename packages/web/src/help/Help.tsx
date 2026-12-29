@@ -1,5 +1,5 @@
 import { use, useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { RichText } from '../parts/RichText.tsx';
 import { TextField } from '../parts/TextField.tsx';
 import { Go } from '../shell/Go.tsx';
@@ -40,7 +40,7 @@ export default function Help({ hasNews }: { /** The person may read what each ve
             </section>
           );
         })}
-        {hasNews && search === '' && <Go to={{ page: 'whatsNew' }} className={styles['entry']}>{t('What’s new in ShareTable')}</Go>}
+        {hasNews && search === '' && <Go to={{ page: 'whatsNew' }} className={styles['entry']}>{t('What’s new in Toastable')}</Go>}
         {shown.length === 0 && <p className={styles['note']}>{t('No page matches. Try another word.')}</p>}
       </nav>
       {topic && (

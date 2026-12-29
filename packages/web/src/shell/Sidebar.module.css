@@ -1,11 +1,12 @@
 .sidebar { display: flex; flex-direction: column; min-height: 0; background: var(--ground); border-inline-end: 1px solid var(--line); }
 .sidebar:focus { outline: none; }
 .sidebar > header { display: flex; align-items: center; gap: var(--s1); height: 3rem; padding: 0 var(--s2) 0 var(--s3); }
+.sidebar > header[data-tinted] { background: var(--accent-soft); }
 .mark { flex: none; }
 .name { flex: 1; padding: 0 var(--s1); }
 .switcher { display: flex; flex: 1; align-items: center; gap: var(--s1); min-width: 0; min-height: var(--control); padding: 0 var(--s2); border-radius: var(--round); font-weight: 600; }
 .switcher:hover, .switcher[aria-expanded='true'] { background: var(--hover); }
-.switcher span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.switcher > span:not([data-mark], [data-hue]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .middle { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: var(--s5); min-height: 0; padding: var(--s2); overflow: auto; }
 .list { display: grid; gap: 1px; }
 .list h2 { padding: var(--s3) var(--s2) var(--s1); color: var(--ink-soft); font-size: var(--text-s); }
@@ -16,8 +17,9 @@ a.above:hover { color: var(--ink); text-decoration: underline; }
   border-radius: var(--round); color: var(--ink); text-align: start; text-decoration: none;
 }
 .entry svg { flex: none; color: var(--ink-soft); }
-.entry > span[data-hue] { flex: none; }
-.entry > span:not([data-hue]) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry > span:is([data-hue], [data-mark]) { flex: none; }
+.entry [data-mark] svg { color: var(--accent-ink); }
+.entry > span:not([data-hue], [data-mark]) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .entry:hover { background: var(--hover); }
 .entry[aria-current] { font-weight: 600; }
 .entry:focus-visible { outline-offset: -2px; }

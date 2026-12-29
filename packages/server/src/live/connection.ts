@@ -1,5 +1,5 @@
-import { LIVE_CLOSE, liveRequestSchema } from '@sharetable/shared';
-import type { Id, LiveMessage, LiveRequest } from '@sharetable/shared';
+import { LIVE_CLOSE, liveRequestSchema } from '@toastable/shared';
+import type { Id, LiveMessage, LiveRequest } from '@toastable/shared';
 import type { AutomationNews } from './automations.ts';
 import type { LiveOptions } from './limits.ts';
 import type { Rights } from './rights.ts';

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { changedFields, columnsOf, movedFields } from '../../grid/columns.ts';
 import type { GridConfig } from '../../grid/columns.ts';
 import { Grid } from '../../grid/Grid.tsx';

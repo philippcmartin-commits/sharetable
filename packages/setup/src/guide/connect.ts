@@ -13,13 +13,13 @@ import { button, buttons, form, goTo, note, problemNote, say, soft } from './par
 import { NotConnected } from './reasons.ts';
 
 /** How a website hands a link over (`inApp` in `packages/shared/src/api/joinLink.ts`). */
-const SCHEME = /^\s*sharetable:/i;
+const SCHEME = /^\s*toastable:/i;
 const LONGEST_SHOWN = 2000;
 
 function connectPage({ link }: Context, typed = link.replace(SCHEME, '').slice(0, LONGEST_SHOWN), wrong?: string): Page {
-  return { title: t('Connect to a ShareTable'), body: [
+  return { title: t('Connect to a Toastable'), body: [
     wrong === undefined ? null : problemNote(wrong),
-    say(t('Whoever runs the ShareTable gives you a link. They find it where they invite people. Copy all of it and paste it here.')),
+    say(t('Whoever runs the Toastable gives you a link. They find it where they invite people. Copy all of it and paste it here.')),
     form('connect',
       h('label', { class: 'field', for: 'link' }, t('The link')),
       h('textarea', { id: 'link', name: 'link', class: 'code', required: true, spellcheck: 'false', autocomplete: 'off', placeholder: 'https://…/join#1.…', 'aria-describedby': wrong === undefined ? null : 'wrong' }, typed),
@@ -28,9 +28,9 @@ function connectPage({ link }: Context, typed = link.replace(SCHEME, '').slice(0
 }
 /** Why it can't be read, as far as that can be seen. */
 function whyNot(text: string): string {
-  if (/\/invite#/.test(text)) return t('This link is for a browser on the computer where ShareTable runs. Ask for the link with “/join” in it.');
+  if (/\/invite#/.test(text)) return t('This link is for a browser on the computer where Toastable runs. Ask for the link with “/join” in it.');
   if (/\/join\b/.test(text)) return t('A part of the link is missing. Copy all of it, up to the last letter.');
-  return t('This is no link to a ShareTable. It begins with “https://” and has “/join#” in it. Ask the person who invited you for it.');
+  return t('This is no link to a Toastable. It begins with “https://” and has “/join#” in it. Ask the person who invited you for it.');
 }
 
 /** What the person agrees to, before anything on this computer changes. */
@@ -39,9 +39,9 @@ function trustPage({ found }: Context): Page | { to: string } {
   const { origin, authority } = found.server;
   return { title: t('Is this the right one?'), body: [
     h('dl', {}, h('dt', {}, t('Address')), h('dd', {}, h('strong', {}, new URL(origin).host)), ...(authority ? [h('dt', {}, t('Certificate')), h('dd', {}, authority.name)] : [])),
-    note('warning', say(t('Go on only if you know who gave you this link. Whoever runs this ShareTable can read everything you write into it.'))),
+    note('warning', say(t('Go on only if you know who gave you this link. Whoever runs this Toastable can read everything you write into it.'))),
     ...(authority ? [
-      say(t('So that your browser can be sure to talk to the right computer, ShareTable installs its certificate for your account on this computer. The one in your link was compared, and it is the same.')),
+      say(t('So that your browser can be sure to talk to the right computer, Toastable installs its certificate for your account on this computer. The one in your link was compared, and it is the same.')),
       say(process.platform === 'win32' ? t('Windows now shows a warning and asks whether you want to install it. Choose “Yes”.') : t('Your computer may ask for the password of your account.')),
       soft(t('The certificate counts only for this one computer and for addresses in private networks, never for websites.')),
     ] : []),
@@ -49,7 +49,7 @@ function trustPage({ found }: Context): Page | { to: string } {
   ] };
 }
 /** For systems where every browser has a list of its own. */
-const certificateFile = ({ wanted }: Context): string => join(wanted.downloads, 'ShareTable certificate.crt');
+const certificateFile = ({ wanted }: Context): string => join(wanted.downloads, 'Toastable certificate.crt');
 function byHandPage(context: Context): Page | { to: string } {
   if (!context.found) return { to: '/connect' };
   return { title: t('One step by hand'), body: [
@@ -101,7 +101,7 @@ export const connectRoutes: Routes = {
       if (!link) return connectPage(context, typed, whyNot(typed));
       context.link = '';
       context.found = null;
-      context.work.start(phrase('Looking for this ShareTable'), phrase('This takes a moment.'), async () => {
+      context.work.start(phrase('Looking for this Toastable'), phrase('This takes a moment.'), async () => {
         const server = await findServer(link, context.find);
         if (typeof server === 'string') throw new NotConnected(server);
         context.found = { server, invite: link.invite };
@@ -127,7 +127,7 @@ export const connectRoutes: Routes = {
   '/open-found': { post: (context) => {
     const { found, work } = context;
     if (!found) return { to: '/connect' };
-    work.start(phrase('Opening ShareTable'), phrase('This takes a moment.'), () => connected(context, found));
+    work.start(phrase('Opening Toastable'), phrase('This takes a moment.'), () => connected(context, found));
     return { to: '/working' };
   } },
 };

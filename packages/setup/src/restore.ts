@@ -16,7 +16,7 @@ const BETWEEN_MS = 250;
  * The data from before is never deleted here. `bring` restores into the folder it gets and says whether that worked.
  */
 export const restoreBackup = ({ place, system, say, warn, signOfLifeMs }: Omit<Job, 'release'>, bring: (folder: string) => boolean, now = new Date()): Promise<{ before: string; state: State } | null> => alone(place, async () => {
-  if (place.trial) throw new Error('The last update isn\'t decided yet. Start ShareTable, wait until it runs, and try again.');
+  if (place.trial) throw new Error('The last update isn\'t decided yet. Start Toastable, wait until it runs, and try again.');
   finishSwap(place);
   const { data, name } = place.settings;
   const moment = now.toISOString().slice(0, 19).replace(/[:T]/g, '-');
@@ -27,10 +27,10 @@ export const restoreBackup = ({ place, system, say, warn, signOfLifeMs }: Omit<J
   try { isWhole = bring(restored); } finally { if (!isWhole) rmSync(restored, { recursive: true, force: true, maxRetries: 5 }); }
   if (!isWhole) return null;
   const wasRunning = place.isRunning;
-  if (wasRunning) { say('Stopping ShareTable'); await stop(place); }
+  if (wasRunning) { say('Stopping Toastable'); await stop(place); }
   // So that nothing starts in between.
   const lock = place.lock();
-  if (!lock) throw new Error(`ShareTable was started again meanwhile. Nothing was changed. The restored data is in ${restored}`);
+  if (!lock) throw new Error(`Toastable was started again meanwhile. Nothing was changed. The restored data is in ${restored}`);
   try {
     place.swap = { restored, before };
     for (let left = TRIES; ; left -= 1) {

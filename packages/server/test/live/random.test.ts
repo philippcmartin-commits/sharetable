@@ -1,7 +1,7 @@
 import { Agent, request } from 'node:http';
 import { afterAll, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { ApiRecord, FilterGroup, Id, LiveMessage } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { ApiRecord, FilterGroup, Id, LiveMessage } from '@toastable/shared';
 import { recalculate } from '../../src/data/calculation/recalculate.ts';
 import { createRecords, deleteRecords, restoreRecords, updateRecords } from '../../src/data/records/write.ts';
 import { contentSite } from '../handlers/contentSite.ts';

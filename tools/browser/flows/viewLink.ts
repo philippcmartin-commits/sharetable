@@ -54,9 +54,9 @@ export const viewLink: Flow = {
 async function alone({ site: { ada, workspaceId } }: Stage): Promise<object> {
   const files = [
     { path: 'extension.json', text: JSON.stringify({ name: 'Alone', needs: { tables: [], settings: [] } }) },
-    { path: 'App.jsx', text: "import { usePerson } from '@sharetable/extension';\nexport default function App() { const { id, name } = usePerson(); return <p>Alone with \"{id}\" \"{name}\"</p>; }\n" },
+    { path: 'App.jsx', text: "import { usePerson } from '@toastable/extension';\nexport default function App() { const { id, name } = usePerson(); return <p>Alone with \"{id}\" \"{name}\"</p>; }\n" },
   ];
-  const made = await ada.send<{ id: string; revision: string }>('POST', `/workspaces/${workspaceId}/extensions/file`, { format: 'sharetable-extension', version: 1, name: 'Alone', description: '', files });
+  const made = await ada.send<{ id: string; revision: string }>('POST', `/workspaces/${workspaceId}/extensions/file`, { format: 'toastable-extension', version: 1, name: 'Alone', description: '', files });
   await ada.send('POST', `/workspaces/${workspaceId}/extensions/${made.id}/publish`, { ifRevision: made.revision });
   return { type: 'extension', description: '', extensionId: made.id, version: 1, settings: {}, sources: [] };
 }
@@ -65,7 +65,7 @@ async function extension({ site, fieldId }: Stage, source: object): Promise<obje
   const field = (key: string, types: string[]): object => ({ key, label: key, types });
   const manifest = { name: 'Reach', needs: { tables: [{ key: 'jobs', label: 'Jobs', may: ['update'], fields: [field('title', ['text']), field('state', ['singleSelect']), field('budget', ['currency'])] }], settings: [] } };
   const files = [{ path: 'extension.json', text: JSON.stringify(manifest) }, { path: 'App.jsx', text: readProject('tools/browser/extension/stranger.jsx.txt') }];
-  const made = await ada.send<{ id: string; revision: string }>('POST', `/workspaces/${workspaceId}/extensions/file`, { format: 'sharetable-extension', version: 1, name: 'Reach', description: '', files });
+  const made = await ada.send<{ id: string; revision: string }>('POST', `/workspaces/${workspaceId}/extensions/file`, { format: 'toastable-extension', version: 1, name: 'Reach', description: '', files });
   await ada.send('POST', `/workspaces/${workspaceId}/extensions/${made.id}/publish`, { ifRevision: made.revision });
   const id = (name: string): string => site.fields.get(name) ?? fieldId(name);
   return { extensionId: made.id, version: 1, settings: {}, sources: [{ key: 'jobs', source, fields: { title: [id('Title')], state: [id('Status')], budget: [id('Budget')] } }] };

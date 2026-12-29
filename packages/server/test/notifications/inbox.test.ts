@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { INBOX_ENTRIES, INBOX_PAGE, INBOX_TEXT } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { INBOX_ENTRIES, INBOX_PAGE, INBOX_TEXT } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { markRead } from '../../src/data/notifications/inbox.ts';
 import { removeOldNotifications } from '../../src/data/notifications/cleanUp.ts';
 import { KEPT_PER_PERSON } from '../../src/data/notifications/notices.ts';

@@ -41,7 +41,7 @@ describe('an email goes out once', () => {
     delete s.fake.answers['end'];
     // A stop in order still writes down how it ended. After a crash the row is as it was in this moment.
     await s.office.restart(() => {
-      const db = new DatabaseSync(join(s.office.folder, 'sharetable.db'));
+      const db = new DatabaseSync(join(s.office.folder, 'toastable.db'));
       db.prepare("UPDATE mails SET state = ?, handed_at = ?, next_try_at = ?, tries = ?, ended_at = ?, problem = ? WHERE kind = 'step'")
         .run(...(['state', 'handed_at', 'next_try_at', 'tries', 'ended_at', 'problem'] as const).map((name) => crashed?.[name] ?? null));
       db.close();

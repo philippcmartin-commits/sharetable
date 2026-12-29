@@ -1,7 +1,7 @@
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
-import { timeOfCopy } from '@sharetable/shared';
-import type { BackupList, BackupListFile } from '@sharetable/shared';
+import { timeOfCopy } from '@toastable/shared';
+import type { BackupList, BackupListFile } from '@toastable/shared';
 import { newestVersion } from '../../data/backups/snapshot.ts';
 import { opens } from '../care.ts';
 import { DamagedKeyFile, openKeyFile } from '../keyFile.ts';
@@ -32,7 +32,7 @@ export async function openCopy(copy: CopyInFolder, password: string | null): Pro
   try {
     const keys = password === null ? null : await openKeyFile(readFileSync(copyOn(shelf, name, KEY), 'utf8'), password);
     const list = readList(copyOn(shelf, name, LIST), { copy: name, installation: shelf.installation, setKey: keys?.setKey ?? null });
-    if (list.version > newestVersion()) throw new RestoreProblem('This copy is from a newer version of ShareTable. Install that one and try again.');
+    if (list.version > newestVersion()) throw new RestoreProblem('This copy is from a newer version of Toastable. Install that one and try again.');
     return { ...copy, list, installationKey: keys?.installationKey ?? null };
   } catch (error) {
     if (error instanceof DamagedKeyFile || error instanceof DamagedList) throw new RestoreProblem(`${error.message}. Choose another copy.`);

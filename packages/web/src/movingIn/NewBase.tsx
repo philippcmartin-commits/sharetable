@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { TextField } from '../parts/TextField.tsx';
 import { Setting } from '../structure/settings/Setting.tsx';
 import { TimeZonePicker } from '../structure/settings/TimeZonePicker.tsx';

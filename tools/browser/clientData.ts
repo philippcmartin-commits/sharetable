@@ -124,7 +124,7 @@ export async function addClientWork(site: Site) {
   });
   /** Publishes an extension and a page with it, whose tables are those of the example. */
   const page = async (name: string, own: { path: string; text: string }[], only?: { id: string; name: string }): Promise<string> => {
-    const made = await ada.send<{ id: string; revision: string }>('POST', `/workspaces/${workspaceId}/extensions/file`, { format: 'sharetable-extension', version: 1, name, description: '', files: own });
+    const made = await ada.send<{ id: string; revision: string }>('POST', `/workspaces/${workspaceId}/extensions/file`, { format: 'toastable-extension', version: 1, name, description: '', files: own });
     await ada.send('POST', `/workspaces/${workspaceId}/extensions/${made.id}/publish`, { ifRevision: made.revision });
     const inside = `${inBase}/interfaces/${interfaceId}/pages`;
     const draft = await ada.send<{ id: string; revision: string }>('POST', inside, { name, draft: { type: 'extension', description: '', extensionId: made.id, version: 1, settings: {}, sources: only ? onlyFor(only) : sources } });

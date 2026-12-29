@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ChartGroup, Field, StoredCell } from '@sharetable/shared';
+import { t, zoneOf } from '@toastable/shared';
+import type { ChartGroup, Field, StoredCell } from '@toastable/shared';
 import { dayFinder, firstDayOf } from '../../time/intervals.ts';
 import type { Interval } from '../../time/intervals.ts';
 import { behaviourOf, itemsOf, lookOf, shownField } from '../cells/context.ts';
@@ -16,7 +16,7 @@ const LONGEST = 200;
 /** The groups a cell is in. Several values: one group for each. None: the empty group, `null`. */
 export function groupsOf(field: Field, context: CellContext, interval: Interval | null): (cell: StoredCell) => ReadonlySet<Item | null> {
   const behaviour = behaviourOf(field, context);
-  const dayIn = dayFinder(context.timeZone);
+  const dayIn = dayFinder(zoneOf(shownField(field, context) ?? field, context));
   const starts = new Map<string, string>();
   const startOf = (day: string): string => {
     let start = starts.get(day);

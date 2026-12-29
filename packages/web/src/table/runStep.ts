@@ -1,6 +1,7 @@
-import type { ApiRecord, Id, ReadAt } from '@sharetable/shared';
+import type { ApiRecord, Id, ReadAt } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
+import { mostAtOnce } from '../api/linkDoor.ts';
 import { patiently } from '../api/patiently.ts';
 import { batchesOf, isSameValue } from './steps.ts';
 import type { Step, Write } from './steps.ts';
@@ -11,17 +12,17 @@ type RecordId = Id<'record'>;
  * for example because somebody else has changed the cell since. Those never stop the others.
  */
 export interface Outcome { back: Step[]; rest: Step[]; left: { id: string; error: unknown }[]; error: unknown }
-const BATCH = 50;
 
-/** Carries out one step of undo or redo, up to 50 records with each request. */
+/** Carries out one step of undo or redo, as many records with each request as it can take. */
 export async function runStep(place: { baseId: Id<'base'>; tableId: Id<'table'> }, step: Step, onAnswer: (answer: ReadAt & { records: ApiRecord[] }) => void): Promise<Outcome> {
   const left: Outcome['left'] = [];
+  const most = mostAtOnce(place.baseId);
   if (step.kind === 'edit') {
     const done: Write[] = [];
     const add = (write: Write, record: ApiRecord | undefined): void => {
       if (record) done.push({ id: write.id, fields: write.found, found: Object.fromEntries(Object.keys(write.fields).map((id) => [id, record.fields[id] ?? null])), ifRevision: record.revision });
     };
-    const { rest, error } = await inBatches(step.writes, async (batch) => {
+    const { rest, error } = await inBatches(step.writes, most, async (batch) => {
       const answer = await call('updateRecords', { params: place, body: { records: batch.map(({ id, fields, ifRevision }) => ({ id: id as RecordId, fields, ifRevision })) } });
       onAnswer(answer);
       const records = new Map(answer.records.map((record) => [record.id, record]));
@@ -39,7 +40,7 @@ export async function runStep(place: { baseId: Id<'base'>; tableId: Id<'table'> 
   }
   const done: string[] = [];
   const elsewhere = step.tableId === undefined ? {} : { tableId: step.tableId };
-  const { rest, error } = await inBatches(step.ids, async (ids) => {
+  const { rest, error } = await inBatches(step.ids, most, async (ids) => {
     if (step.kind === 'remove') await call('deleteRecords', { params: { ...place, ...elsewhere }, body: { ids: ids as RecordId[] } });
     else await call('restore', { params: { baseId: place.baseId }, body: { ids: ids as RecordId[] } });
     done.push(...ids);
@@ -49,8 +50,8 @@ export async function runStep(place: { baseId: Id<'base'>; tableId: Id<'table'> 
 }
 
 /** One batch after the other. If the server names one record as the problem, the others of its batch are sent without it. Any other error ends it. */
-async function inBatches<T>(all: readonly T[], send: (batch: readonly T[]) => Promise<void>, onLeft: (one: T, error: ApiError) => void | Promise<void>, idOf?: (one: T) => string): Promise<{ rest: T[]; error: unknown }> {
-  const waiting = batchesOf(all, BATCH, idOf);
+async function inBatches<T>(all: readonly T[], most: number, send: (batch: readonly T[]) => Promise<void>, onLeft: (one: T, error: ApiError) => void | Promise<void>, idOf?: (one: T) => string): Promise<{ rest: T[]; error: unknown }> {
+  const waiting = batchesOf(all, most, idOf);
   while (waiting[0]) {
     let [batch] = waiting;
     try {

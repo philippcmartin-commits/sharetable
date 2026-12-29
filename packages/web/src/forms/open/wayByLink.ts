@@ -1,4 +1,4 @@
-import type { FormView } from '@sharetable/shared';
+import type { FormView } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
 import { bodyOf } from '../fill/way.ts';

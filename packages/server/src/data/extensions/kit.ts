@@ -1,5 +1,5 @@
-import { translate as translateNow } from '@sharetable/extension-kit/translate';
-import type { ExtensionFiles, ExtensionPreview, Id } from '@sharetable/shared';
+import { translate as translateNow } from '@toastable/extension-kit/translate';
+import type { ExtensionFiles, ExtensionPreview, Id } from '@toastable/shared';
 import { Turns } from './turns.ts';
 
 /** Translating ends after this. Nothing of the code runs meanwhile. */

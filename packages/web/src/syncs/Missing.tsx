@@ -1,4 +1,4 @@
-import type { SyncLack } from '@sharetable/shared';
+import type { SyncLack } from '@toastable/shared';
 import { eachOnce, RIGHTS, whoHelps } from './words.ts';
 import styles from './Syncs.module.css';
 

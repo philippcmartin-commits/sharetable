@@ -1,5 +1,5 @@
-import { JOIN_CERTIFICATE, inApp, readJoinLink, t } from '@sharetable/shared';
-import type { JoinLink } from '@sharetable/shared';
+import { JOIN_CERTIFICATE, inApp, readJoinLink, t } from '@toastable/shared';
+import type { JoinLink } from '@toastable/shared';
 import { Front } from '../account/Front.tsx';
 import { Button } from '../parts/Button.tsx';
 import { goTo } from '../state/place.ts';
@@ -20,19 +20,19 @@ export default function Join({ secret }: { secret: string }) {
     );
   }
   const app = <App link={text} isMain={link.fingerprint !== null} />;
-  const title = link.invite === null ? t('Open this ShareTable') : t('You are invited to ShareTable');
+  const title = link.invite === null ? t('Open this Toastable') : t('You are invited to Toastable');
   if (link.fingerprint === null) return <Front title={title}><GoOn link={link} isMain />{app}</Front>;
   return (
     <Front title={title}>
-      <p>{t('The easiest way is the ShareTable app. It checks this link and sets up this computer.')}</p>
+      <p>{t('The easiest way is the Toastable app. It checks this link and sets up this computer.')}</p>
       {app}
       <details className={styles['byHand']}>
         <summary>{t('Without the app, for example on a phone')}</summary>
-        <p>{t('Did your browser warn you before this page? Then this device doesn’t know the certificate of this ShareTable yet. Don’t enter a password before it is installed.')}</p>
+        <p>{t('Did your browser warn you before this page? Then this device doesn’t know the certificate of this Toastable yet. Don’t enter a password before it is installed.')}</p>
         <ol className={styles['steps']}>
           <li>
             {t('Get the certificate. Best is the file from the person who sent you the link. You can also download it here, if you do the third step carefully.')}
-            {' '}<a href={JOIN_CERTIFICATE} download="sharetable.crt">{t('Download the certificate')}</a>
+            {' '}<a href={JOIN_CERTIFICATE} download="toastable.crt">{t('Download the certificate')}</a>
           </li>
           <li>{t('Install it as a trusted root certificate:')}<InstallByHand /></li>
           <li>
@@ -53,10 +53,10 @@ const isMac = /Macintosh/.test(navigator.userAgent);
 function App({ link, isMain }: { link: string; isMain: boolean }) {
   return (
     <div className={styles['app']}>
-      {!isMac && <a className={isMain ? styles['main'] : styles['plain']} href={inApp(link)}>{t('Open the ShareTable app')}</a>}
+      {!isMac && <a className={isMain ? styles['main'] : styles['plain']} href={inApp(link)}>{t('Open the Toastable app')}</a>}
       <p className={styles['small']}>
         {isMac
-          ? t('On a Mac, copy this link, open the ShareTable app, choose to connect, and paste it there. If you don’t have the app, ask the person who sent you the link for it.')
+          ? t('On a Mac, copy this link, open the Toastable app, choose to connect, and paste it there. If you don’t have the app, ask the person who sent you the link for it.')
           : t('It has to be installed on this computer, with Windows, Mac or Linux. If nothing happens, it isn’t: ask the person who sent you the link for it. You can also copy the link and paste it in the app.')}
       </p>
       <CopyLink link={link} name={t('Link to join')} />

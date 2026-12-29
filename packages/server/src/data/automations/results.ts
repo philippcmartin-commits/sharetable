@@ -1,4 +1,4 @@
-import type { Id, RunStep, StepStatus } from '@sharetable/shared';
+import type { Id, RunStep, StepStatus } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { mailsOfRun } from '../mail/stepMails.ts';
 import { prepared } from '../memory/statements.ts';

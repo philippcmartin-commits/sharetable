@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldDescription, Id, ListHead, ViewConfig } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, Id, ListHead, ViewConfig } from '@toastable/shared';
 import { isWritable } from '../../fields/fieldTypes.ts';
 import { guess } from '../../fields/guess.ts';
 import { Menu } from '../../parts/Menu.tsx';

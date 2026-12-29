@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { CellLook, FrameField, ReadCell } from '@sharetable/shared';
+import type { CellLook, FrameField, ReadCell } from '@toastable/shared';
 import { useTable } from './around.ts';
 import type { RecordItem } from './useRecords.ts';
 import { isCellError, itemText, itemsOf } from './values.ts';

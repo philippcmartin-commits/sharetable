@@ -1,5 +1,5 @@
-import { AppError, BASE_LIMITS, COMPUTED_TYPES, TOO_MANY_FIELDS } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { AppError, BASE_LIMITS, isWorkedOut, TOO_MANY_FIELDS } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 import { FormulaSyntaxError } from '../../formula/tokens.ts';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
@@ -62,7 +62,7 @@ const tablesOf = (schema: BaseSchema, fields: Iterable<Id<'field'>>): Id<'table'
 
 /** A base that has too many already may still be changed, as long as it doesn't get more. */
 function needRoom(before: BaseSchema | null, after: BaseSchema | null): void {
-  const count = (schema: BaseSchema | null): [number, number] => { const all = [...schema?.fields.values() ?? []]; return [all.length, all.filter(({ type }) => COMPUTED_TYPES.has(type)).length]; };
+  const count = (schema: BaseSchema | null): [number, number] => { const all = [...schema?.fields.values() ?? []]; return [all.length, all.filter(isWorkedOut).length]; };
   const [[fieldsBefore, computedBefore], [fields, computed]] = [count(before), count(after)];
   if ((fields > BASE_LIMITS.fields && fields > fieldsBefore) || (computed > BASE_LIMITS.computed && computed > computedBefore)) throw new AppError('conflict', TOO_MANY_FIELDS);
 }

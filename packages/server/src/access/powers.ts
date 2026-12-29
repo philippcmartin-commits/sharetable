@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { AccessStore } from '../data/access/store.ts';
 import { createReader } from './reader.ts';
 

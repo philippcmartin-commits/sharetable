@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import type { ApiRecord, BaseDescription, ExtensionUse } from '@sharetable/shared';
+import type { ApiRecord, BaseDescription, ExtensionUse } from '@toastable/shared';
 
 type Leaf = { field: string; operator: string; value?: unknown };
 type Group = { match: 'all' | 'any'; items: (Leaf | Group)[] };

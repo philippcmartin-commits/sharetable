@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
-import { t } from '@sharetable/shared';
-import type { DraftStep, FilterGroup } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DraftStep, FilterGroup } from '@toastable/shared';
 import { FilterEditor } from '../../filter/FilterEditor.tsx';
 import { ChoiceList } from '../../parts/ChoiceList.tsx';
 import { Select } from '../../parts/Select.tsx';

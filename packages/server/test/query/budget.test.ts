@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Actor } from '@sharetable/shared';
-import { newId } from '@sharetable/shared';
+import type { Actor } from '@toastable/shared';
+import { newId } from '@toastable/shared';
 import { recordHistory } from '../../src/data/query/history.ts';
 import { readRecord, readWritten } from '../../src/data/query/read.ts';
 import { p, refusal, tables, users } from '../records/fixture.ts';

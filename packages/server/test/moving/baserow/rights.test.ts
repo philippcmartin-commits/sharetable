@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import type { Id, MoveState } from '@sharetable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { office } from '../../automationApi/office.ts';
 import type { Office } from '../../automationApi/office.ts';
 import { wizard } from '../files/importing.ts';

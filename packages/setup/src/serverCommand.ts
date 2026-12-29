@@ -5,7 +5,7 @@ import type { Job } from './install.ts';
 import type { Place } from './place.ts';
 import { lackOf, lostTables } from './tables.ts';
 
-/** Some commands of the server need the data folder for themselves. Whoever works with ShareTable is disconnected meanwhile. */
+/** Some commands of the server need the data folder for themselves. Whoever works with Toastable is disconnected meanwhile. */
 export const whileStopped = <T>({ place, system }: Pick<Job, 'place' | 'system'>, work: () => T | Promise<T>): Promise<T> => alone(place, async () => {
   // Such a command would make new tables where there are none.
   const lack = lackOf(place);
@@ -22,7 +22,7 @@ function ask(place: Place, ...words: string[]): Promise<{ code: number | null; s
   const { data, keyFile } = place.settings;
   return new Promise((done, failed) => {
     const child = spawn(place.node(version), ['--disable-warning=ExperimentalWarning', join(place.version(version), 'server.js'), ...words, '--data', data], {
-      cwd: place.folder, env: { ...process.env, ...(keyFile ? { SHARETABLE_KEY_FILE: keyFile } : {}) }, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
+      cwd: place.folder, env: { ...process.env, ...(keyFile ? { TOASTABLE_KEY_FILE: keyFile } : {}) }, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
     });
     let [said, problem] = ['', ''];
     child.stdout.on('data', (part: Buffer) => { said += String(part); });
@@ -33,7 +33,7 @@ function ask(place: Place, ...words: string[]): Promise<{ code: number | null; s
 }
 /** What the server says if somebody who manages it signs in with a password alone. */
 const NO_SECOND_FACTOR = 'No second factor'; // no text
-/** Only while the server is stopped. null: first everybody who manages this ShareTable needs a second factor. */
+/** Only while the server is stopped. null: first everybody who manages this Toastable needs a second factor. */
 async function asked(place: Place, ...words: string[]): Promise<string | null> {
   const { code, said, problem } = await ask(place, ...words);
   if (code !== 0 && !problem.includes(NO_SECOND_FACTOR)) throw new Error(problem === '' ? `The command ended with ${code}` : problem); // no text
@@ -43,7 +43,7 @@ export const isReadyForInternet = async (place: Place): Promise<boolean> => awai
 export const openToInternet = async (place: Place, host: string, port: number): Promise<boolean> => await asked(place, 'open-to-internet', `https://${host}`, '--door-port', String(port)) !== null;
 /** As it was before. true: devices in the own network get in again. */
 export const closeToInternet = async (place: Place): Promise<boolean> => (await asked(place, 'leave-internet'))?.includes('own network is back') ?? false; // no text
-/** Takes ShareTable off the internet. What is left at Cloudflare is for the person to delete. null: it wasn't there. */
+/** Takes Toastable off the internet. What is left at Cloudflare is for the person to delete. null: it wasn't there. */
 export async function leaveInternet(job: Pick<Job, 'place' | 'system'>): Promise<{ name: string; host: string; isNetworkBack: boolean } | null> {
   const { way } = job.place;
   if (way === null) return null;

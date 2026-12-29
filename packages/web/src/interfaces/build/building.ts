@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { BaseDescription, Id, InterfaceSummary, PageConfig, PageSummary, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, Id, InterfaceSummary, PageConfig, PageSummary, TableDescription } from '@toastable/shared';
 import type { OpenPageDraft, OpenState } from './draft/OpenPageDraft.ts';
 import type { BuildPlace, Section } from './draft/places.ts';
 import { partAt, withPart } from './draft/used.ts';

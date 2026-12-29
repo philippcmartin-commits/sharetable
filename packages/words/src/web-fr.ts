@@ -1,5 +1,5 @@
 // Written by `node tools/build/words.ts`.
-import type { Words } from '@sharetable/shared';
+import type { Words } from '@toastable/shared';
 import sharedApi from '../fr/shared/api.json' with { type: 'json' };
 import sharedAutomation from '../fr/shared/automation.json' with { type: 'json' };
 import sharedCsv from '../fr/shared/csv.json' with { type: 'json' };
@@ -29,6 +29,7 @@ import webInbox from '../fr/web/inbox.json' with { type: 'json' };
 import webInterfaces from '../fr/web/interfaces.json' with { type: 'json' };
 import webJoin from '../fr/web/join.json' with { type: 'json' };
 import webLook from '../fr/web/look.json' with { type: 'json' };
+import webLooks from '../fr/web/looks.json' with { type: 'json' };
 import webMain from '../fr/web/main.json' with { type: 'json' };
 import webMoving from '../fr/web/moving.json' with { type: 'json' };
 import webMovingIn from '../fr/web/movingIn.json' with { type: 'json' };
@@ -76,6 +77,7 @@ const words: Words = {
   ...webInterfaces,
   ...webJoin,
   ...webLook,
+  ...webLooks,
   ...webMain,
   ...webMoving,
   ...webMovingIn,

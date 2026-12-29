@@ -1,7 +1,8 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { inPassingTransaction, inTransaction, passingToDisk } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import type { FileFolder } from '../../files/folder.ts';
+import { picturesOf } from '../../looks/rows.ts';
 import { prepared } from '../../memory/statements.ts';
 import { Pace } from '../pace.ts';
 
@@ -34,6 +35,7 @@ export async function removeArriving(db: Database, files: FileFolder, baseId: Id
     for (const row of some) await files.remove(String(row['storage_name']));
     inTransaction(db, () => { for (const row of some) prepared(db, 'DELETE FROM attachments WHERE id = ?').run(row['id'] as string); });
   }
+  for (const { storageName } of picturesOf(db, baseId)) await files.remove(storageName);
   for (const sql of MANY) {
     const pace = new Pace(500, 5000, 500);
     for (let isMore = true; isMore;) isMore = await pace.piece((size) => inPassingTransaction(db, () => Number(prepared(db, sql).run(baseId, size).changes) > 0));

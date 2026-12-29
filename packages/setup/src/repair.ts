@@ -31,7 +31,7 @@ export interface Repaired {
 
 /** The version of the setup file can repair the same version only: an older program could damage newer tables, and a newer one is an update. */
 function needSameVersion(found: Found | null, version: string, folder: string): asserts found is Found {
-  if (!found) throw new Error(`There is no ShareTable in ${folder} that could be repaired. Say its folder with --to`);
+  if (!found) throw new Error(`There is no Toastable in ${folder} that could be repaired. Say its folder with --to`);
   if (found.version !== null && found.version !== version) throw new Error(`Version ${found.version} is installed, and this is ${version}. Only the same version can repair it`);
 }
 
@@ -42,7 +42,7 @@ function needSameVersion(found: Found | null, version: string, folder: string): 
 export async function repair(job: Job, wish: Wish): Promise<Repaired> {
   const { place, release } = job;
   const version = versionOf(release);
-  if (resolve(release) === resolve(place.version(version))) throw new Error('An installed ShareTable can\'t put back its own files. Open the setup file and choose "Repair", or use this command out of the folder you downloaded');
+  if (resolve(release) === resolve(place.version(version))) throw new Error('An installed Toastable can\'t put back its own files. Open the setup file and choose "Repair", or use this command out of the folder you downloaded');
   // Before a lock leaves our mark in a folder of somebody else.
   needSameVersion(lookAt(job, wish.name), version, place.folder);
   if (!existsSync(place.folder)) makeOwn(place.folder, job);
@@ -60,10 +60,10 @@ async function putBack(job: Job, wish: Wish, version: string): Promise<Repaired>
   if (!isWhole) { say('Copying the program'); bringBeside(place, release, version); }
   await closeWindow(place);
   const [wasRunning, didAnswer] = [place.isRunning, place.isRunning && place.state?.phase === 'running'];
-  if (wasRunning) { say('Stopping ShareTable'); await stop(place); }
+  if (wasRunning) { say('Stopping Toastable'); await stop(place); }
   // So that nothing starts in between.
   const lock = place.lock();
-  if (!lock) throw new Error('ShareTable was started again meanwhile. Nothing was changed.');
+  if (!lock) throw new Error('Toastable was started again meanwhile. Nothing was changed.');
   const done = { data: settings.data, files: !isWhole, command: false, current: place.current === null, settings: found.asksForTables };
   let [hasBefore, copy]: [boolean, string | null] = [false, null];
   try {
@@ -109,22 +109,22 @@ function startByItself(job: Job, name: string, isWished: boolean): Repaired['aut
   if (now !== 'damaged' && !isWished) return 'off';
   try {
     const other = installedElsewhere(job, name);
-    if (other !== null) throw new Error(`Under this name the ShareTable in ${other} is started`);
+    if (other !== null) throw new Error(`Under this name the Toastable in ${other} is started`);
     system.register(name, place.command);
     return now === 'damaged' ? 'back' : 'on';
   } catch (error) { warn('autostart', `It doesn't start by itself. ${messageOf(error)}`); return 'refused'; }
 }
 
-/** Only says where the tables are, or that somebody wants new ones. The installed ShareTable can do that itself, because none of its files change. */
+/** Only says where the tables are, or that somebody wants new ones. The installed Toastable can do that itself, because none of its files change. */
 export const goOnWith = (job: Omit<Job, 'release'>, answer: Answer): Promise<State> => alone(job.place, async () => {
   const { place, say } = job;
   const found = lookAt(job, answer.name);
-  if (!found) throw new Error(`There is no ShareTable in ${place.folder}`);
+  if (!found) throw new Error(`There is no Toastable in ${place.folder}`);
   const settings = settingsFor(place, found, answer);
   if (!found.asksForTables && place.isRunning && place.state) return place.state;
   await stop(place);
   const lock = place.lock();
-  if (!lock) throw new Error('ShareTable was started again meanwhile. Nothing was changed.');
+  if (!lock) throw new Error('Toastable was started again meanwhile. Nothing was changed.');
   try {
     keepRecords(job, settings, found.version);
     if (found.asksForTables && hasTables(settings.data)) { say('Copying the tables'); copyBeforeRepair(settings.data); }
@@ -141,7 +141,7 @@ async function needAnswer({ url = '' }: State, longestMs = ANSWER_MS): Promise<v
       await answer.text();
       if (answer.ok) return;
     } catch { /* Not yet, or never. */ }
-    if (Date.now() > until) throw new Error(`ShareTable runs, but it doesn't answer at ${url}`);
+    if (Date.now() > until) throw new Error(`Toastable runs, but it doesn't answer at ${url}`);
     await pause(LOOK_MS);
   }
 }

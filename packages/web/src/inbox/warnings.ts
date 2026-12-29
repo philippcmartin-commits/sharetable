@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { InboxWarning, ServerWarning } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { InboxWarning, ServerWarning } from '@toastable/shared';
 
 const WARNINGS: Record<ServerWarning['kind'], string> = {
   noCopy: t('No good backup for more than 3 days'),

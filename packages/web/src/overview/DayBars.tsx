@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { OverviewActivity } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { OverviewActivity } from '@toastable/shared';
 import { changesText, dayText, daysText, daysUntil, numberText } from './figures.ts';
 import styles from './DayBars.module.css';
 

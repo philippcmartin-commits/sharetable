@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 
 const LONGEST = 255;
 /** "Status copy", "Status copy 2" and so on, in the language of whoever makes the copy. The server doesn't take a name twice, whether in capitals or not. */

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { useLoad } from '../parts/useLoad.ts';
 import { readUses } from './actions.ts';
 import { Notices } from './field/LossReview.tsx';

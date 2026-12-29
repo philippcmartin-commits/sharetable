@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AutomationAlert } from '@sharetable/shared';
+import type { AutomationAlert } from '@toastable/shared';
 import { alertText, aroundRecords, withAlertRead } from '../../src/inbox/alerts.ts';
 
 const alert = (id: string, unread: boolean, count = 1): AutomationAlert => ({ automationId: id, name: id, unread, count }) as unknown as AutomationAlert;

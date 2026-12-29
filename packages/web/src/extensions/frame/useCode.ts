@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ExtensionCode } from '@sharetable/shared';
+import type { ExtensionCode } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 
 interface Kept { of: string; code: ExtensionCode | null; error: unknown }

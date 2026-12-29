@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { sizeText } from '../../files/fileKinds.ts';
 import type { Upload } from './importDraft.ts';

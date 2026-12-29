@@ -13,11 +13,11 @@ using System.Threading;
 using System.Windows.Forms;
 
 /// <summary>
-/// `ShareTable-Setup.exe`: unpacks the program that it carries into a new folder, runs `manage.js guide` there, and takes the folder away again.
+/// `Toastable-Setup.exe`: unpacks the program that it carries into a new folder, runs `manage.js guide` there, and takes the folder away again.
 ///   --rehearse FOLDER [--port NUMBER]     as in `../src/main.ts`: shows nothing and changes nothing outside of that folder
 /// </summary>
 static class Setup {
-  const string Prefix = "ShareTable-Setup-", InUse = "in-use", Program = "program";
+  const string Prefix = "Toastable-Setup-", InUse = "in-use", Program = "program";
   const int FullDisk = unchecked((int)0x80070070), FullHandle = unchecked((int)0x80070027);
 
   [STAThread]
@@ -29,7 +29,7 @@ static class Setup {
     bool quiet = rehearsal != null;
     bool isFirst;
     // One for each account that is signed in, and one for each folder of a rehearsal.
-    using (new Mutex(true, "Local\\ShareTable-Setup" + (quiet ? "-" + Named(rehearsal) : ""), out isFirst)) {
+    using (new Mutex(true, "Local\\Toastable-Setup" + (quiet ? "-" + Named(rehearsal) : ""), out isFirst)) {
       if (!isFirst) { Said.Aloud(Said.OpenAlready, null, quiet); return 1; }
       if (quiet) return Work(arguments, true, null);
       Application.EnableVisualStyles();
@@ -121,7 +121,7 @@ static class Setup {
 /// <summary>What is seen until the browser has opened the real window.</summary>
 class Waiting : Form {
   public Waiting() {
-    Text = "ShareTable";
+    Text = "Toastable";
     Icon = Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
     AutoScaleMode = AutoScaleMode.Font;
     Font = SystemFonts.MessageBoxFont;

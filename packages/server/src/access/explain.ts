@@ -1,5 +1,5 @@
-import { AppError, phrase, SCOPED_PERMISSIONS, spoken, t } from '@sharetable/shared';
-import type { Actor, Decision, Explanation, FieldAccess, FilterGroup, Id, Reason, Scope, ScopedPermission } from '@sharetable/shared';
+import { AppError, phrase, SCOPED_PERMISSIONS, spoken, t } from '@toastable/shared';
+import type { Actor, Decision, Explanation, FieldAccess, FilterGroup, Id, Reason, Scope, ScopedPermission } from '@toastable/shared';
 import { rightsAt } from './decide.ts';
 import type { Rights } from './decide.ts';
 import { usersInMyGroups } from './gate.ts';

@@ -1,4 +1,4 @@
-import type { DashboardItem, FieldDescription, Id, TableAccess } from '@sharetable/shared';
+import type { DashboardItem, FieldDescription, Id, TableAccess } from '@toastable/shared';
 import { revisionOfShown } from '../structure/describe.ts';
 import { shownAs } from '../structure/shownAs.ts';
 import type { Look } from './fits.ts';

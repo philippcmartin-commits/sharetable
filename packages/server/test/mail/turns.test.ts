@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { MAILS_AT_ONCE } from '../../src/data/mail/outbox.ts';
 import { PASSWORD } from '../accounts/world.ts';
 import { browser } from '../app/client.ts';

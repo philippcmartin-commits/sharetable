@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { EXTENSION_FRAME } from '@sharetable/shared';
+import { EXTENSION_FRAME } from '@toastable/shared';
 
 export interface ExtensionFrame { html: string; headers: Record<string, string> }
 const CSP = 'content-security-policy';

@@ -29,7 +29,7 @@ it('shows the one that runs here, and leads to the account as long as there is n
   await app.send('/stop');
   expect([app.path, place.isRunning, app.text.includes('It is not running'), app.page.includes('action="stop"')]).toEqual(['/home', false, true, false]);
   await app.send('/go-on');
-  expect([place.isRunning, app.gone, app.title]).toEqual([true, `${url}/`, 'ShareTable is running']);
+  expect([place.isRunning, app.gone, app.title]).toEqual([true, `${url}/`, 'Toastable is running']);
   await app.send('/folder');
   expect(computer.asked.at(-1)).toBe('folder');
 });
@@ -78,7 +78,7 @@ it('leaves the firewall alone after somebody has opened it with a command', asyn
   expect([app.path, app.text.includes('may still keep others out'), place.settings.openPort, computer.asked]).toEqual(['/', false, 4344, []]);
 });
 
-it('opens the ShareTables of others at the address where they answer today, and nothing that is not in the list', async () => {
+it('opens the Toastables of others at the address where they answer today, and nothing that is not in the list', async () => {
   const { origin, authority } = await door();
   const { setting, computer, known } = freshSetting({ mode: 'app' });
   known.add({ origin: 'https://127.0.0.1:1', others: [origin], authority });
@@ -105,7 +105,7 @@ it('takes one out of the list together with its certificate, or not at all', asy
   await new Visitor(setting).send('/forget', { origin });
   expect([computer.asked, known.servers]).toEqual([['distrust'], []]);
 });
-it('a computer with only the app can become one with a ShareTable of its own', async () => {
+it('a computer with only the app can become one with a Toastable of its own', async () => {
   const { origin, authority } = await door();
   const { setting, place, known, data } = freshSetting();
   known.add({ origin, others: [], authority });
@@ -113,7 +113,7 @@ it('a computer with only the app can become one with a ShareTable of its own', a
   expect(place.hasAppOnly).toBe(true);
   // Out of the folder of its own version, as the app runs.
   const app = await new Visitor({ ...setting, mode: 'app', release: place.version('1.0.0') }).go('/');
-  expect(app.text).toContain('Create a new ShareTable');
+  expect(app.text).toContain('Create a new Toastable');
   await app.send('/computer', { use: 'me' });
   await app.send('/data', { folder: data, autostart: 'yes' });
   expect([place.isInstalled, place.hasAppOnly, place.state?.phase, known.servers.length]).toEqual([true, false, 'running', 1]);

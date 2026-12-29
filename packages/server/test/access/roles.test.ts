@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Scope, ScopedPermission } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Scope, ScopedPermission } from '@toastable/shared';
 import { createWorld, signedIn, smallOffice, VIEWER } from './world.ts';
 import type { RoleRef } from '../../src/data/access/rows.ts';
 

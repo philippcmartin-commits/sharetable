@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Actor, Cause, CellChange, Door, FieldAccess, FieldType, FilterGroup, Id, Permission, StoredCell, StoredRecord, TableAccess } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, Cause, CellChange, Door, FieldAccess, FieldType, FilterGroup, Id, Permission, StoredCell, StoredRecord, TableAccess } from '@toastable/shared';
 import { openDatabase } from '../../src/db/open.ts';
 import type { Database } from '../../src/db/open.ts';
 import type { Gate, LinkSight } from '../../src/data/gate.ts';

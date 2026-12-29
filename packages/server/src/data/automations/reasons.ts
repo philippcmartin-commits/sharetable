@@ -1,4 +1,4 @@
-import { ENGLISH, phrase, spoken } from '@sharetable/shared';
+import { ENGLISH, phrase, spoken } from '@toastable/shared';
 
 /** Why the server itself switched an automation off, or ended a run. */
 const REASONS = {

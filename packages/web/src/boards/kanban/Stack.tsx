@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import type { Ref } from 'react';
-import { locale, t, tCount } from '@sharetable/shared';
+import { locale, t, tCount } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { IconButton } from '../../parts/Button.tsx';
 import type { TableData } from '../../table/TableData.ts';

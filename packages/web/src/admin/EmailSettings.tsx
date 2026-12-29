@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { MailEncryption, MailServer, TestMailAnswer } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { MailEncryption, MailServer, TestMailAnswer } from '@toastable/shared';
 import { FormError } from '../parts/FormError.tsx';
 import { messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
@@ -96,7 +96,7 @@ export function EmailSettings({ server: first, onLogged }: { server: MailServer 
   return (
     <div className={styles['block']}>
       {server === null && (
-        <p>{t('Nobody gets emails until a mail server is entered, because ShareTable has none of its own.')}</p>
+        <p>{t('Nobody gets emails until a mail server is entered, because Toastable has none of its own.')}</p>
       )}
       <form className={styles['form']} noValidate onSubmit={(event) => { event.preventDefault(); submit(); }}>
         <h3>{t('Mail server')}</h3>

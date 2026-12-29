@@ -1,5 +1,5 @@
-import { ENGLISH, phrase, spoken } from '@sharetable/shared';
-import type { DraftBranch, DraftStep, Expression, FieldWrite, Id, Said, SimpleStep } from '@sharetable/shared';
+import { ENGLISH, phrase, spoken } from '@toastable/shared';
+import type { DraftBranch, DraftStep, Expression, FieldWrite, Id, Said, SimpleStep } from '@toastable/shared';
 import { asValue } from '../../../language/said.ts';
 import { at, isLoose, listAt, numberAt, textAt } from '../loose.ts';
 import { branchingOf, findingOf } from './conditions.ts';

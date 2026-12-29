@@ -18,7 +18,8 @@
 }
 .workspace > ul > li > button:first-child:last-child, .workspace > ul > .more > a { color: var(--ink-soft); }
 .workspace > ul > li svg { flex: none; color: var(--accent); }
-.workspace > ul > li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace > ul > li [data-mark] svg { color: var(--accent-ink); }
+.workspace > ul > li span:not([data-mark]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .interfaces { display: grid; gap: var(--s2); }
 .interfaces + .interfaces, .workspace > ul + .interfaces { margin-top: var(--s4); }
 .interfaces h3 { font-size: var(--text-l); }

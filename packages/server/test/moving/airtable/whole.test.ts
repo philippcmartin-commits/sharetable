@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ArrivalReport } from '@sharetable/shared';
+import type { ArrivalReport } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { bytes, inventedBase, LOST, people, T } from './base.ts';
 import { TOKEN } from './fake.ts';

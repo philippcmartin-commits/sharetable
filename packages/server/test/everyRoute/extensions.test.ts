@@ -1,4 +1,4 @@
-import type { ExtensionRouteName } from '@sharetable/shared';
+import type { ExtensionRouteName } from '@toastable/shared';
 import { MARK } from './cast.ts';
 import type { Things } from './cast.ts';
 import { everyRoute, inBase, inWorkspace } from './matrix.ts';
@@ -18,7 +18,7 @@ const readers = inWorkspace({ reads: true });
 const cases: Record<ExtensionRouteName, Case> = {
   listExtensions: { expected: readers, request: (t) => [all(t)] },
   createExtension: { expected: writers, request: (t) => [all(t), { name: `${MARK} New` }] },
-  addExtensionFile: { expected: writers, request: (t) => [`${all(t)}/file`, { format: 'sharetable-extension', version: 1, name: `${MARK} Sent`, files }] },
+  addExtensionFile: { expected: writers, request: (t) => [`${all(t)}/file`, { format: 'toastable-extension', version: 1, name: `${MARK} Sent`, files }] },
   readExtension: { expected: readers, request: (t) => [one(t)] },
   updateExtension: { expected: writers, request: (t) => [one(t), { name: 'Renamed', files, ifRevision: '1' }] },
   previewExtension: { expected: writers, request: (t) => [`${one(t)}/preview`] },

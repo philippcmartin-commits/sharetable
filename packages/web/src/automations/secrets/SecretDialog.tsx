@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { t } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { messageOf } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
 import { Button } from '../../parts/Button.tsx';

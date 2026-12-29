@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { Go } from '../../shell/Go.tsx';
 import { basePlace } from '../../state/place.ts';
 import { linesOf } from '../readable/lines.ts';

@@ -1,4 +1,4 @@
-import type { Id, UsableExtension, UsableVersions } from '@sharetable/shared';
+import type { Id, UsableExtension, UsableVersions } from '@toastable/shared';
 import { prepared } from '../memory/statements.ts';
 import { storedInterfaces } from '../pages/stored.ts';
 import { opensBase } from '../structure/describe.ts';

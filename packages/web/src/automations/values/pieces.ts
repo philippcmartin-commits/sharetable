@@ -1,4 +1,4 @@
-import type { Expression } from '@sharetable/shared';
+import type { Expression } from '@toastable/shared';
 
 /** What stands in a value field: text, and pills that stand for a value from the automation. */
 export type Piece = string | Expression;

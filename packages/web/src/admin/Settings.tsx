@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { locale, t } from '@sharetable/shared';
-import type { Settings } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { Settings } from '@toastable/shared';
 import { FormError } from '../parts/FormError.tsx';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';

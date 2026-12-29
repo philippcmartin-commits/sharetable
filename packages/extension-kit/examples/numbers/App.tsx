@@ -1,4 +1,4 @@
-import { textOf, useField, useRecords, useSettings } from '@sharetable/extension';
+import { textOf, useField, useRecords, useSettings } from '@toastable/extension';
 
 const format = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 

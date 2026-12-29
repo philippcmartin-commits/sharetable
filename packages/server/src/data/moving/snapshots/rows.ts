@@ -1,4 +1,4 @@
-import type { Id, SnapshotReason, SnapshotSummary } from '@sharetable/shared';
+import type { Id, SnapshotReason, SnapshotSummary } from '@toastable/shared';
 import { inTransaction } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import { prepared } from '../../memory/statements.ts';
@@ -12,7 +12,8 @@ interface StoredSnapshot {
 export function addSnapshot(db: Database, one: StoredSnapshot, files: Iterable<string>): void {
   prepared(db, 'INSERT INTO snapshots (id, base_id, name, reason, taken_by, taken_at, size, table_count, record_count, events_seq, structure) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .run(one.id, one.baseId, one.name, one.reason, one.takenBy, one.takenAt, one.size, one.tables, one.records, one.eventsSeq, one.structure);
-  prepared(db, 'INSERT INTO snapshot_files (snapshot_id, storage_name, size) SELECT ?, value, coalesce((SELECT size FROM attachments WHERE storage_name = value), 0) FROM json_each(?)').run(one.id, JSON.stringify([...files]));
+  prepared(db, `INSERT INTO snapshot_files (snapshot_id, storage_name, size) SELECT ?, value,
+    coalesce((SELECT size FROM attachments WHERE storage_name = value), (SELECT size FROM pictures WHERE storage_name = value), 0) FROM json_each(?)`).run(one.id, JSON.stringify([...files]));
 }
 export const snapshotsOf = (db: Database, baseId: Id<'base'>): SnapshotSummary[] =>
   prepared(db, `SELECT s.*, u.name AS person, (SELECT count(*) FROM snapshot_files f WHERE f.snapshot_id = s.id) AS files

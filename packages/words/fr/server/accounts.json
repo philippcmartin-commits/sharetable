@@ -4,6 +4,7 @@
   "Not found.": "Introuvable.",
   "Sign in to continue.": "Connectez-vous pour continuer.",
   "Open the form again": "Ouvrez de nouveau le formulaire",
+  "Too many changes with this link. Try again later.": "Trop de modifications avec ce lien. Réessayez plus tard.",
   "Too much at once for this form. Try again later.": "Trop d’envois à la fois pour ce formulaire. Réessayez plus tard.",
   "Somebody else changed this group in the meantime.": "Quelqu’un d’autre a modifié ce groupe entre-temps.",
   "There is already a group with this name.": "Il y a déjà un groupe portant ce nom.",
@@ -22,6 +23,7 @@
   "Start the setup of the authenticator app again.": "Recommencez la configuration de l’application d’authentification.",
   "The code is not right. Check the clock of your phone and try the next one.": "Le code n’est pas correct. Vérifiez l’heure de votre téléphone et essayez le suivant.",
   "A second factor is required for everyone here.": "Un second facteur est obligatoire ici pour tout le monde.",
+  "This Toastable is on the internet, so whoever manages it needs a second factor.": "Ce Toastable est accessible sur Internet. Les personnes qui le gèrent ont donc besoin d’un second facteur.",
   "someone else": "quelqu’un d’autre",
   "A setting has a value that is not possible.": "Un paramètre a une valeur qui n’est pas possible.",
   "The code is not right. It is shown where the server was started.": "Le code n’est pas correct. Il est affiché là où le serveur a été démarré.",
@@ -44,6 +46,5 @@
   "You are not allowed to create tokens for this base.": "Vous n’avez pas le droit de créer des jetons pour cette base.",
   "Please enter your password again": "Veuillez saisir à nouveau votre mot de passe",
   "The end date is in the past.": "La date de fin est dans le passé.",
-  "Links can’t be sent by mail here. An admin has to enter a mail server and the address of the app.": "Les liens ne peuvent pas être envoyés par e-mail ici. Un admin doit indiquer un serveur de messagerie et l’adresse de l’application.",
-  "This ShareTable is on the internet, so whoever manages it needs a second factor.": "Ce ShareTable est accessible sur Internet. Les personnes qui le gèrent ont donc besoin d’un second facteur."
+  "Links can’t be sent by mail here. An admin has to enter a mail server and the address of the app.": "Les liens ne peuvent pas être envoyés par e-mail ici. Un admin doit indiquer un serveur de messagerie et l’adresse de l’application."
 }

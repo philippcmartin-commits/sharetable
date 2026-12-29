@@ -1,5 +1,5 @@
-import { goThrough, isEmptyCell, t } from '@sharetable/shared';
-import type { AnswerCells, Field, FormQuestion, FormView } from '@sharetable/shared';
+import { goThrough, isEmptyCell, t } from '@toastable/shared';
+import type { AnswerCells, Field, FormQuestion, FormView } from '@toastable/shared';
 import { blankAnswer, readAnswer } from './answers.ts';
 import type { Answer, Answers } from './answers.ts';
 

@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type { InstalledVersion } from '@sharetable/shared';
+import type { InstalledVersion } from '@toastable/shared';
 import { SECRETS, secretsIn } from '../../../shared/test/reports/secrets.ts';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { ReportButton } from '../../src/reports/ReportButton.tsx';
@@ -37,7 +37,7 @@ describe('the report of the app', () => {
     expect(written({ ...given, error: new ApiError('conflict', 'There is no table') })).toMatch(/What happened:\nApiError conflict(\n {2}at |$)/);
   });
   it('without a fault has only what the person says', () => {
-    expect(written({ ...given, error: null, doing: 'The list is empty.' })).toMatch(/^ShareTable 0\.3\.0\nSystem: .*\nBrowser: .*\nWhere: help\nTime: 2026-12-28 10:20 UTC\n\nWhat I say about it:\nThe list is empty\.$/);
+    expect(written({ ...given, error: null, doing: 'The list is empty.' })).toMatch(/^Toastable 0\.3\.0\nSystem: .*\nBrowser: .*\nWhere: help\nTime: 2026-12-28 10:20 UTC\n\nWhat I say about it:\nThe list is empty\.$/);
   });
 });
 

@@ -1,16 +1,17 @@
-import { fieldsInFilter, isLeftOver, leavesOf, phrase, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { FilterGroup, Id, PageConfig, PageProblem, Said } from '@sharetable/shared';
+import { fieldsInFilter, isLeftOver, leavesOf, phrase, READ_ONLY_TYPES } from '@toastable/shared';
+import type { FilterGroup, Id, PageConfig, PageProblem, Said } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Unsaid } from '../../language/said.ts';
 import { buttonState } from '../automations/clicks.ts';
 import { compareNeeds, NONE_CHOSEN } from '../extensions/needs.ts';
 import { usedVersion } from '../extensions/stored.ts';
-import { checkedCell } from '../forms/index.ts';
+import { canStandBeside, checkedCell } from '../forms/index.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import { filterProblem } from '../structure/settle.ts';
+import { addressProblem } from './addresses.ts';
 import { chartProblems, colorFits, layoutProblems, measureProblem } from './fits.ts';
 import type { Look } from './fits.ts';
-import { buttonsOf, pagesNamed, partsOf } from './parts.ts';
+import { pagesNamed, partsOf } from './parts.ts';
 import type { Part } from './parts.ts';
 import { readConfig, storedPages } from './stored.ts';
 
@@ -76,18 +77,22 @@ function leadsTo(page: PageConfig, { db, interfaceId }: Around): Unsaid<PageProb
     if (!other) return [{ path, message: phrase('This page was deleted') }];
     if (page.type === 'overview') return [];
     const opened = readConfig(other.draft);
-    return opened?.type === 'record' && opened.source.tableId === tables.get(path.slice(0, -1).join()) ? [] : [{ path, message: phrase('This page does not show a record of the same table') }];
+    // A button leads to a page of any kind, and to one for records with its own record.
+    if (path[0] === 'buttons' && opened?.type !== 'record') return [];
+    return opened?.type === 'record' && opened.source.tableId === tables.get(path[0] === 'buttons' ? 'source' : path.slice(0, -1).join()) ? [] : [{ path, message: phrase('This page does not show a record of the same table') }];
   });
 }
 
-function buttons(page: PageConfig, { db, schema }: Around): Unsaid<PageProblem>[] {
-  const tableId = partsOf(page)[0]?.tableId;
+function buttons(page: PageConfig, { db, schema, look }: Around): Unsaid<PageProblem>[] {
+  if (page.type !== 'list' && page.type !== 'record') return [];
+  const { tableId } = page.source;
   const seen = new Set<string>();
-  return buttonsOf(page).flatMap(({ id, automationId }, index): Unsaid<PageProblem>[] => {
+  return page.buttons.flatMap(({ id, automationId, address }, index): Unsaid<PageProblem>[] => {
     const isTwice = seen.has(id);
     seen.add(id);
     if (isTwice) return [{ path: ['buttons', index, 'id'], message: phrase('Two buttons have the same ID') }];
-    return tableId && buttonState(db, schema.id, tableId, automationId) !== 'none' ? []
+    if (address) { const wrong = addressProblem(page, address.formula, look.seen); return wrong ? [{ ...wrong, path: ['buttons', index, 'address', 'formula', ...wrong.path] }] : []; }
+    return !automationId || buttonState(db, schema.id, tableId, automationId) !== 'none' ? []
       : [{ path: ['buttons', index, 'automationId'], message: phrase('This automation was deleted, or its published version does not begin with a button in this table') }];
   });
 }
@@ -96,12 +101,15 @@ function buttons(page: PageConfig, { db, schema }: Around): Unsaid<PageProblem>[
 function questions(page: PageConfig, { look }: Around): Unsaid<PageProblem>[] {
   if (page.type !== 'form') return [];
   if (!page.fields.some((field) => field.asked)) return [{ path: ['fields'], message: phrase('The form asks nothing') }];
-  return page.fields.flatMap(({ fieldId, asked, linkChoices, defaultValue }, index): Unsaid<PageProblem>[] => {
+  return page.fields.flatMap(({ fieldId, asked, linkChoices, linkShows, defaultValue }, index): Unsaid<PageProblem>[] => {
     const field = look.seen(fieldId);
     if (field?.tableId !== page.tableId) return [];
     const say = (message: Said): Unsaid<PageProblem>[] => [{ path: ['fields', index], message }];
     if (READ_ONLY_TYPES.has(field.type)) return say(phrase('Nobody can fill in this field, because it is worked out'));
     if (!asked) return field.type === 'attachment' || checkedCell(field, defaultValue) === undefined ? say(phrase('The value that the form fills in does not fit the field')) : [];
-    return field.type === 'link' && !linkChoices ? say(phrase('A condition has to say which records can be chosen')) : [];
+    if (field.type !== 'link') return [];
+    if (!linkChoices) return say(phrase('Say which records can be chosen'));
+    const shows = linkShows && look.seen(linkShows);
+    return linkShows && (!shows || shows.tableId !== field.options.tableId || !canStandBeside(shows)) ? say(phrase('The field beside the name was deleted, or it can\'t stand there. Choose another one')) : [];
   });
 }

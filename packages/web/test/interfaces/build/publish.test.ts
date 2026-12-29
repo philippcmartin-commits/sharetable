@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PageConfig, PageSummary } from '@sharetable/shared';
+import type { PageConfig, PageSummary } from '@toastable/shared';
 import { changesFor } from '../../../src/interfaces/build/publish/changes.ts';
 import { givenBy, givenWords, givesChanges, overviewWords } from '../../../src/interfaces/build/publish/given.ts';
 import { base, chart, dashboard, listPage, number, source, text, when } from './invented.ts';
@@ -14,7 +14,7 @@ describe('what a page hands out', () => {
       allowComments: true })))).toEqual([
       'They see Title, State and Client of the records that fit the conditions.',
       'Hours isn\'t shown, but it is used for the conditions. Somebody could find out something about it from that.',
-      'They can change State and Client.', 'They see the names of linked records in Clients.', 'They can find and choose the records of Clients that fit the conditions set for it.',
+      'They can change State and Client.', 'They see the names of linked records in Clients.', 'They can find and choose the records of Clients that this page offers.',
       'They can add records and read and write comments.',
     ]);
   });

@@ -12,7 +12,7 @@ import { folder } from './shelves.ts';
 const MAIN = join(import.meta.dirname, '../../src/app/main.ts');
 /** The real command. Its answers come from another program, one in each line. */
 async function command(args: string[], answers: string[]): Promise<{ text: string; code: number | null }> {
-  const { SHARETABLE_KEY_FILE: _, ...env } = process.env;
+  const { TOASTABLE_KEY_FILE: _, ...env } = process.env;
   const child = spawn(process.execPath, [MAIN, ...args], { stdio: ['pipe', 'pipe', 'pipe'], env });
   let text = '';
   for (const stream of [child.stdout, child.stderr]) stream.on('data', (part: Buffer) => { text += part.toString(); });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { inTransaction } from '../../src/db/open.ts';
 import { createRecords, deleteRecords, updateRecords } from '../../src/data/records/write.ts';
 import { baseId, everything, fromDatabase, p, t, tables, world } from './fixture.ts';

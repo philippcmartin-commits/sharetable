@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { listRecordsSchema, newId } from '@sharetable/shared';
-import type { Actor, Id, ListAnswer } from '@sharetable/shared';
+import { listRecordsSchema, newId } from '@toastable/shared';
+import type { Actor, Id, ListAnswer } from '@toastable/shared';
 import { createComment, removeComment } from '../../src/data/comments/write.ts';
 import { deleteRecords, updateRecords } from '../../src/data/records/write.ts';
 import { listRecords } from '../../src/data/query/list.ts';

@@ -1,6 +1,6 @@
 import type { IncomingMessage } from 'node:http';
-import { SCRIPT_MOST } from '@sharetable/shared';
-import type { ScriptCalls, ScriptLimits } from '@sharetable/shared';
+import { SCRIPT_MOST } from '@toastable/shared';
+import type { ScriptCalls, ScriptLimits } from '@toastable/shared';
 import { addressIn, destinationOf, hostOf } from '../../../outgoing/destination.ts';
 import type { Looking } from '../../../outgoing/destination.ts';
 import { OutgoingFailure } from '../../../outgoing/failure.ts';

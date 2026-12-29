@@ -1,5 +1,5 @@
-import { AppError, BASE_LIMITS, COMPUTED_TYPES, newId, phrase, TOO_MANY_FIELDS } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { AppError, BASE_LIMITS, isWorkedOut, newId, phrase, TOO_MANY_FIELDS } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import { createAccessStore } from '../../access/store.ts';
 import type { AccessStore } from '../../access/store.ts';
@@ -38,7 +38,7 @@ export function needTableCopy(context: StructureContext, builder: Builder, { bas
     if (field.type === 'link' && field.options.tableId !== tableId) needLinkedTable(gate, schema, field);
   }
   // Asked here, because otherwise a large copy would fail only when it is complete.
-  const [all, computed] = [[...schema.fields.values()], (fields: readonly Field[]) => fields.filter(({ type }) => COMPUTED_TYPES.has(type)).length];
+  const [all, computed] = [[...schema.fields.values()], (fields: readonly Field[]) => fields.filter(isWorkedOut).length];
   const reverse = table.fields.filter((field) => field.type === 'link' && field.options.tableId !== tableId && field.options.reverseFieldId !== null).length;
   if (all.length + table.fields.length + reverse > BASE_LIMITS.fields || (computed(table.fields) > 0 && computed(all) + computed(table.fields) > BASE_LIMITS.computed)) throw new AppError('conflict', TOO_MANY_FIELDS);
   return open;

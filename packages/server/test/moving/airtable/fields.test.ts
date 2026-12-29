@@ -1,4 +1,4 @@
-import { FIELD_OPTIONS, FIELD_TYPES } from '@sharetable/shared';
+import { FIELD_OPTIONS, FIELD_TYPES } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { Leftovers } from '../../../src/data/moving/parcel/left.ts';
 import { choicesOf } from '../../../src/moving/airtable/fields/choices.ts';
@@ -37,10 +37,16 @@ describe('types', () => {
     ['date', { dateFormat: { name: 'us' } }, { format: 'us' }], ['date', { dateFormat: { name: 'friendly' } }, { format: 'friendly' }], ['date', { dateFormat: { name: 'local' } }, { format: 'local' }],
     ['dateTime', { dateFormat: { name: 'iso' }, timeFormat: { name: '12hour' }, timeZone: 'utc' }, { format: 'iso', hour12: true, timeZone: 'UTC' }], ['dateTime', { timeZone: 'client' }, { timeZone: null }],
     ['createdTime', { result: { type: 'date' } }, { withTime: false }], ['createdTime', { result: { type: 'dateTime' } }, { withTime: true }],
+    ['createdTime', { result: { type: 'dateTime', options: { timeZone: 'Asia/Kolkata' } } }, { withTime: true, timeZone: 'Asia/Kolkata' }], ['lastModifiedTime', { result: { type: 'dateTime', options: { timeZone: 'client' } } }, { withTime: true, timeZone: null }],
   ])('%s with %j', (type, there, here) => {
     const { options, field } = one(type, there);
     expect(options).toMatchObject(here);
     expect(FIELD_OPTIONS[field!.type].safeParse(options).success).toBe(true);
+  });
+  it.each([['dateTime', { timeZone: 'client' }], ['createdTime', { result: { type: 'dateTime', options: { timeZone: 'client' } } }], ['lastModifiedTime', { result: { type: 'dateTime', options: { timeZone: 'client' } } }]])('%s that showed everybody their own time is named', (type, there) => {
+    const said = (options: object) => one(type, options).left.filter(({ where }) => where === 'P / One').map(({ how, why }) => [how, why]);
+    expect(said(there)).toEqual([['changed', expect.stringContaining('the time zone that was chosen for the base')]]);
+    expect(said(JSON.parse(JSON.stringify(there).replace('client', 'Europe/Berlin')))).toEqual([]);
   });
   it('a second count of records is a number, and the first one gives the numbers', () => {
     const { fields } = planned([{ id: id('fld', 'One'), name: 'A', type: 'autoNumber' }, { id: id('fld', 'Two'), name: 'B', type: 'autoNumber' }]);

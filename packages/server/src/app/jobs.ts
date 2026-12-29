@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { cleanUp, currentSettings } from '../accounts/index.ts';
 import { removeUnusedFiles } from '../data/attachments/cleanUp.ts';
 import { recalculateByClock, recalculatePeople } from '../data/calculation/clock.ts';

@@ -1,5 +1,5 @@
-import { fieldInputSchema, phrase, saidIn } from '@sharetable/shared';
-import type { Field, FieldInput, FieldType, Said } from '@sharetable/shared';
+import { fieldInputSchema, phrase, saidIn } from '@toastable/shared';
+import type { Field, FieldInput, FieldType, Said } from '@toastable/shared';
 import { asValue } from '../../../language/said.ts';
 
 /** What a request may say about these types. The rest of the stored options is worked out by the server. */

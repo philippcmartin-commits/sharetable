@@ -1,4 +1,4 @@
-import type { Actor, Expression, Id, Step } from '@sharetable/shared';
+import type { Actor, Expression, Id, Step } from '@toastable/shared';
 import type { Ending, StartedRun } from '../../data/automations/progress.ts';
 import { before, outputOf, saveConsole, saveStep } from '../../data/automations/results.ts';
 import type { StepResult } from '../../data/automations/results.ts';

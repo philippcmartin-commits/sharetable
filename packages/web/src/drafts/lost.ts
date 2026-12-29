@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { say } from '../parts/Toasts.tsx';
 
 /** What is asked of something open here: `insist` saves the own version, also over another one. */

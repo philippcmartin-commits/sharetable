@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { Step } from '@sharetable/shared';
+import type { Step } from '@toastable/shared';
 import { create, from, text } from '../automations/running.ts';
 import { ask, house } from './house.ts';
 import type { House, Kind } from './house.ts';

@@ -1,5 +1,5 @@
-import { AppError, isId } from '@sharetable/shared';
-import type { FieldDescription, SelectOption } from '@sharetable/shared';
+import { AppError, isId } from '@toastable/shared';
+import type { FieldDescription, SelectOption } from '@toastable/shared';
 import type { Ask } from '../ask.ts';
 import { isObject } from '../messages.ts';
 import type { Arguments } from '../tool.ts';

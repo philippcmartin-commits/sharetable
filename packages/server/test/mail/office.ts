@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { ADMIN, browser, dataFolder, firstAdmin, startIn } from '../app/client.ts';
 import type { Browser } from '../app/client.ts';
 import type { StartOptions } from '../../src/app/start.ts';

@@ -1,5 +1,5 @@
-import { COMPUTED_TYPES } from '@sharetable/shared';
-import type { Field, Id } from '@sharetable/shared';
+import { isWorkedOut } from '@toastable/shared';
+import type { Field, Id } from '@toastable/shared';
 import { planOf } from '../../calculation/plan.ts';
 import type { BaseSchema } from '../../memory/schema.ts';
 
@@ -23,5 +23,5 @@ export function ownResults(schema: BaseSchema, tableId: Id<'table'>): ReadonlySe
     }
     return false;
   };
-  return new Set((schema.tables.get(tableId)?.fields ?? []).filter((field: Field) => COMPUTED_TYPES.has(field.type) && !comesBack(field.id)).map(({ id }) => id));
+  return new Set((schema.tables.get(tableId)?.fields ?? []).filter((field: Field) => isWorkedOut(field) && !comesBack(field.id)).map(({ id }) => id));
 }

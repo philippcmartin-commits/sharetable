@@ -1,8 +1,9 @@
-import { t } from '@sharetable/shared';
-import type { ApiRecord, Id, ReadAt } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ApiRecord, Id, ReadAt } from '@toastable/shared';
 import { ApiError, messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { isBehindPage } from '../api/door.ts';
+import { isByLink, mostAtOnce } from '../api/linkDoor.ts';
 import { isPassing, patiently } from '../api/patiently.ts';
 import { holdPage } from '../state/leaving.ts';
 import { describedAs } from '../state/homes.ts';
@@ -27,12 +28,12 @@ export type Send = (edit: Edit) => Promise<ReadAt & { records: ApiRecord[]; also
 /** A change that the server refused, with the cell it was about. What came before it is saved. */
 export class Refused extends Error {
   readonly recordId: string | null; readonly fieldId: string | null; readonly saved: number; readonly total: number;
-  constructor(error: unknown, ids: readonly string[], saved: number, total = ids.length) {
+  constructor(error: unknown, ids: readonly string[], saved: number, { total = ids.length, atOnce = 1 }: { total?: number; /** How many records each request had. */ atOnce?: number } = {}) {
     super(messageOf(error), { cause: error });
     const path = error instanceof ApiError ? error.path : [];
     const isCell = path[0] === 'records' && typeof path[1] === 'number';
     // The path counts within the batch, and batches before it are saved.
-    this.recordId = isCell ? ids[Math.floor(saved / BATCH) * BATCH + Number(path[1])] ?? null : null;
+    this.recordId = isCell ? ids[Math.floor(saved / atOnce) * atOnce + Number(path[1])] ?? null : null;
     this.fieldId = isCell ? path.find((part) => typeof part === 'string' && part.startsWith('fld')) as string | undefined ?? null : null;
     this.saved = saved; this.total = total;
   }
@@ -40,7 +41,6 @@ export class Refused extends Error {
 /** What shows the records and wants to hear at once what became of a change. */
 type Shown = Pick<TableData, 'take' | 'pretend' | 'confirmed' | 'reopen'>;
 interface Here { baseId: string; tableId: string; base: ReturnType<typeof describedAs> }
-const BATCH = 50;
 const MOST_ENTRIES = 100;
 export const pendingKey = (recordId: string, fieldId: string): string => `${recordId} ${fieldId}`;
 
@@ -54,7 +54,8 @@ export class Changes {
   /** How many changes of a cell are on their way. */ readonly #waiting = new Map<string, number>();
   #last: Promise<unknown> = Promise.resolve();
   /** Deleted records come back with undo. Not through a page of an interface: the server restores only for those who can open the table. */ readonly canBringBack: boolean;
-  constructor(place: { baseId: Id<'base'>; tableId: Id<'table'> }) { this.#place = place; this.canBringBack = !isBehindPage(place.baseId); }
+  readonly #atOnce: number;
+  constructor(place: { baseId: Id<'base'>; tableId: Id<'table'> }) { this.#place = place; this.canBringBack = !isBehindPage(place.baseId); this.#atOnce = mostAtOnce(place.baseId); }
   /** Shows changes in these records until the answer is called. */
   attach(data: Shown): () => void { this.#shown.add(data); return () => { this.#shown.delete(data); }; }
   /** Nothing is remembered or asked any more. What is on its way still gets there. */
@@ -87,7 +88,7 @@ export class Changes {
           if (record) done.push({ id, fields: before.get(id) ?? {}, found: valuesOf(record.fields, fields), ifRevision: record.revision });
         }
       };
-      for (const batch of batchesOf(edits, BATCH)) {
+      for (const batch of batchesOf(edits, this.#atOnce)) {
         try {
           const [first] = batch;
           const answer: Awaited<ReturnType<Send>> = await patiently(() => (send && first ? send(first)
@@ -112,18 +113,18 @@ export class Changes {
       if (!this.#isClosed) addUnsaved({ ...here, key: pendingKey(only.id, fieldId), edit: only, fieldId, label, error, again: () => this.edit(edits, options) });
       return false;
     }
-    throw new Refused(error, edits.map(({ id }) => id), saved.size);
+    throw new Refused(error, edits.map(({ id }) => id), saved.size, { atOnce: this.#atOnce });
   }
   /** Answers with the new records in the order asked for. */
   async create(wanted: readonly Record<string, unknown>[], { label = t('New record|change'), convertText = false, part }: { label?: string; convertText?: boolean; part?: symbol } = {}): Promise<ApiRecord[]> {
     const created: ApiRecord[] = [];
     await this.#inTurn(async () => {
       try {
-        for (const batch of batchesOf(wanted, BATCH)) {
+        for (const batch of batchesOf(wanted, this.#atOnce)) {
           const answer = await patiently(() => call('createRecords', { params: this.#place, body: { records: batch.map((fields) => ({ fields })), convertText } }));
           created.push(...answer.records);
         }
-      } catch (error) { throw new Refused(error, [], created.length, wanted.length); } finally { this.#remember(label, { kind: 'remove', ids: created.map(({ id }) => id) }, part); }
+      } catch (error) { throw new Refused(error, [], created.length, { total: wanted.length }); } finally { this.#remember(label, { kind: 'remove', ids: created.map(({ id }) => id) }, part); }
     });
     return created;
   }
@@ -132,12 +133,12 @@ export class Changes {
     const [records, leftOut] = [[] as ApiRecord[], new Set<string>()];
     await this.#inTurn(async () => {
       try {
-        for (const batch of batchesOf(ids, BATCH)) {
+        for (const batch of batchesOf(ids, this.#atOnce)) {
           const answer = await patiently(() => call('duplicateRecords', { params: this.#place, body: { ids: batch as Id<'record'>[] } }));
           records.push(...answer.records);
           for (const id of answer.leftOut) leftOut.add(id);
         }
-      } catch (error) { throw new Refused(error, [], records.length, ids.length); } finally { this.#remember(label, { kind: 'remove', ids: records.map(({ id }) => id) }); }
+      } catch (error) { throw new Refused(error, [], records.length, { total: ids.length }); } finally { this.#remember(label, { kind: 'remove', ids: records.map(({ id }) => id) }); }
     });
     return { records, leftOut: [...leftOut] };
   }
@@ -147,7 +148,7 @@ export class Changes {
     await this.#inTurn(async () => {
       const { back, error } = await this.#run([{ kind: 'remove', ids }]);
       for (const step of back) this.#remember(label, step);
-      if (error !== null) throw new Refused(error, [], countOf(back), ids.length);
+      if (error !== null) throw new Refused(error, [], countOf(back), { total: ids.length });
     });
     return true;
   }
@@ -235,7 +236,11 @@ export class Changes {
     this.#last = next;
     return next;
   }
-  #canRepeat(step: Step): boolean { return step.kind !== 'restore' || this.canBringBack; }
+  #canRepeat(step: Step): boolean {
+    if (step.kind === 'restore') return this.canBringBack;
+    // Whoever may only add something with a link can't take that back.
+    return step.kind !== 'remove' || !isByLink(this.#place.baseId) || describedAs(this.#place.baseId)?.tables.some(({ id, permissions }) => id === this.#place.tableId && permissions.includes('record.delete')) === true;
+  }
   #remember(label: string, back: Step, part: symbol = Symbol(label)): void {
     if (this.#isClosed || isEmpty(back) || !this.#canRepeat(back)) return;
     this.state.set((state) => {

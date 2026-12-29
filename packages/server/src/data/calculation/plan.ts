@@ -1,5 +1,5 @@
-import { leavesOf, phrase } from '@sharetable/shared';
-import type { Field, FilterGroup, Id } from '@sharetable/shared';
+import { leavesOf, phrase, workedAs } from '@toastable/shared';
+import type { Field, FilterGroup, Id } from '@toastable/shared';
 import { compileFormula } from '../../formula/compile.ts';
 import type { CompiledFormula } from '../../formula/compile.ts';
 import { FUNCTIONS } from '../../formula/functions/index.ts';
@@ -51,7 +51,8 @@ function makePlan(schema: BaseSchema): Plan {
   const onEdit = new Map<Id<'table'>, Id<'field'>[]>();
   const timed = new Set<Id<'field'>>();
   const needs = new Map<Id<'field'>, readonly Need[]>();
-  for (const field of schema.fields.values()) {
+  for (const one of schema.fields.values()) {
+    const field = workedAs(one);
     const formula = field.type === 'formula' || field.type === 'rollup' ? compiled(field, schema) : null;
     if (formula !== null) formulas.set(field.id, formula);
     const known = formula !== null && typeof formula !== 'string' ? formula : null;
@@ -63,7 +64,7 @@ function makePlan(schema: BaseSchema): Plan {
   const graph = buildGraph(needs);
   const order = graph.circular.size === 0 ? graph.order : buildGraph(new Map([...needs].map(([id, list]) => [id, graph.circular.has(id) ? [] : list]))).order;
   const plan = { graph, order, formulas, onEdit, timed };
-  return { ...plan, clock: new Map([...schema.fields.values()].flatMap((field) => { const need = clockNeedOf(field, plan); return need ? [[field.id, need] as const] : []; })) };
+  return { ...plan, clock: new Map([...schema.fields.values()].flatMap((field) => { const need = clockNeedOf(workedAs(field), plan); return need ? [[field.id, need] as const] : []; })) };
 }
 function compiled(field: Formula | Rollup, schema: BaseSchema): CompiledFormula | string {
   try { return compileField(field, (id) => schema.fields.get(id)); } catch (error) {

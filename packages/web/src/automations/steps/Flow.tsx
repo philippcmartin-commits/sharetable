@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DraftStep } from '@toastable/shared';
 import { Icon } from '../../parts/Icon.tsx';
 import { isGroupStep, TOP } from '../draft/tree.ts';
 import type { Level, StepId } from '../draft/tree.ts';

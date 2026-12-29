@@ -1,6 +1,6 @@
 import { Fragment, memo } from 'react';
-import { blocksOf, isBelow, t } from '@sharetable/shared';
-import type { Block, Inline } from '@sharetable/shared';
+import { blocksOf, isBelow, t } from '@toastable/shared';
+import type { Block, Inline } from '@toastable/shared';
 import styles from './RichText.module.css';
 
 type NameOf = (id: string) => string | null;

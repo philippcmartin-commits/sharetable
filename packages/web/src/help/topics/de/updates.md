@@ -8,7 +8,7 @@
 
 ## Gibt es eine neuere Version?
 
-Klick auf der Seite **Dieser Server**, unter **Neuere Versionen**, auf **Nach neueren Versionen sehen**. Von da an fragt ShareTable einmal am Tag bei der Seite des Projekts auf GitHub nach, und **Jetzt nachsehen** fragt sofort. Am Anfang ist das aus. Fehlt dieser Teil, weiß deine Kopie nicht, wo das Projekt liegt.
+Klick auf der Seite **Dieser Server**, unter **Neuere Versionen**, auf **Nach neueren Versionen sehen**. Von da an fragt Toastable einmal am Tag bei der Seite des Projekts auf GitHub nach, und **Jetzt nachsehen** fragt sofort. Am Anfang ist das aus. Fehlt dieser Teil, weiß deine Kopie nicht, wo das Projekt liegt.
 
 Die Anfrage sagt nichts über dich, deine Daten oder deine Installation, aber GitHub sieht die Internetadresse, von der sie kommt. Antwortet niemand, passiert nichts; die Seite sagt, wann es zuletzt geklappt hat. Eine Version, die eine Sicherheitslücke schließt, ist markiert, und du solltest sie bald nehmen.
 
@@ -18,4 +18,4 @@ Von selbst wird nichts heruntergeladen oder installiert. Öffne die Seite der Ve
 
 Der erste Start einer neuen Version kann die Datenbank ändern. Danach führt kein Weg zurück zu einer älteren Version, außer mit der Kopie oder einer Sicherung von vorher, siehe *Snapshots und Sicherungen*.
 
-<!-- from 86d118d14b16 -->
+<!-- from 1c2b7420957b -->

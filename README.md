@@ -1,8 +1,13 @@
-# ShareTable
+# Toastable
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/wordmark-dark.png">
+  <img src="brand/wordmark.png" alt="A table with a slice of toast and a free chair, and the name Toastable" width="420">
+</picture>
 
 A database for teams that runs on your own computer: tables, views, forms, pages, automations and scripts, with rights down to the single field. One program and one folder with the data. No cloud, no account with anybody, no fee per person.
 
-> This is a young project. Read [what is not there or not tried](#what-is-not-there-or-not-tried) before you put important data into it, and set up backups first.
+> Until 0.5.0 it was called ShareTable. This is a young project. Read [what is not there or not tried](#what-is-not-there-or-not-tried) before you put important data into it, and set up backups first.
 
 ## What it does
 
@@ -23,7 +28,7 @@ A database for teams that runs on your own computer: tables, views, forms, pages
 
 **Never set up a server before?** [Start here](START-HERE.md): ten minutes, step by step, without technical words.
 
-Windows 10 or 11, Linux, or a Mac with Apple's own chip. Everybody else only needs a browser. The steps are in [Installing ShareTable](docs/guides/installing.md).
+Windows 10 or 11, Linux, or a Mac with Apple's own chip. Everybody else only needs a browser. The steps are in [Installing Toastable](docs/guides/installing.md).
 
 At first only the computer it runs on can reach it. For people anywhere, see [An address on the internet](docs/guides/public-address.md). [Letting other devices in](docs/guides/other-devices.md) explains how to open it to your network, and [on a server](docs/guides/on-a-server.md) how to run it on a rented one, also with Docker. People from outside see only what is theirs: [Giving clients their own interface](docs/guides/client-access.md) says how to share one with them, and [A dashboard for your clients](docs/guides/client-dashboard.md) has an example to start from.
 
@@ -39,7 +44,7 @@ node packages/server/src/app/main.ts start --data ./data
 
 It prints an address with a code in it. Open that to create the first admin. To look around with invented data instead, run `node tools/browser/demo.ts`; everything is deleted when it stops.
 
-**Let your AI do it:** open this folder in a coding agent and say "Set up ShareTable, follow docs/developers/setup-for-ai.md". It asks before it installs anything, and the password of the admin stays yours.
+**Let your AI do it:** open this folder in a coding agent and say "Set up Toastable, follow docs/developers/setup-for-ai.md". It asks before it installs anything, and the password of the admin stays yours.
 
 ## Changing it, also with an AI
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { RestoreAnswer } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { RestoreAnswer } from '@toastable/shared';
 import { restoreMessages } from '../../src/trash/restoreMessages.ts';
 
 const answer = (more: Partial<RestoreAnswer> = {}): RestoreAnswer => ({

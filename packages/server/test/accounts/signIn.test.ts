@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { AppError } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
 import { cleanUp, confirmPassword, createResetLink, resetPassword, resolveSession, signIn, updateUser } from '../../src/accounts/index.ts';
 import { addressKey } from '../../src/accounts/addresses.ts';
 import { DAY, HOME, MINUTE, OTHER_PASSWORD, PASSWORD, SECOND, add, auditOf, codeOf, tryAs, withAdmin, world } from './world.ts';
@@ -183,7 +183,7 @@ describe('slow-down of sign-in', () => {
     expect(w.db.prepare('SELECT count(*) AS n FROM rate_limits').get()).toEqual({ n: 0 });
   });
   it('survives a restart', async () => {
-    const folder = mkdtempSync(join(tmpdir(), 'sharetable-'));
+    const folder = mkdtempSync(join(tmpdir(), 'toastable-'));
     try {
       const file = join(folder, 'test.db');
       const before = await withAdmin(world(file));

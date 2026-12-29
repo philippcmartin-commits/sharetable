@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { EMPTY_DRAFT, newId } from '@sharetable/shared';
-import type { AutomationSummary } from '@sharetable/shared';
+import { EMPTY_DRAFT, newId } from '@toastable/shared';
+import type { AutomationSummary } from '@toastable/shared';
 import { create, from, say } from '../automations/running.ts';
 import { office, refused } from './office.ts';
 

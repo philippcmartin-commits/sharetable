@@ -1,5 +1,5 @@
-import { scheduleSchema } from '@sharetable/shared';
-import type { Schedule } from '@sharetable/shared';
+import { scheduleSchema } from '@toastable/shared';
+import type { Schedule } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { lastTime, nextTime, nextTimes } from '../../src/automation/schedule/times.ts';
 

@@ -11,7 +11,7 @@ import { copiesRoutes } from './copies.ts';
 import { createRoutes } from './create.ts';
 import { framed } from './frame.ts';
 import { homeRoutes } from './home.ts';
-import { pageRoutes } from './inShareTable.ts';
+import { pageRoutes } from './inToastable.ts';
 import { keptOutRoutes } from './keptOut.ts';
 import { lostRoutes } from './lost.ts';
 import { openedRoutes } from './opened.ts';
@@ -20,6 +20,7 @@ import { soft } from './parts.ts';
 import { problemPage } from './reasons.ts';
 import { publicRoutes } from './public.ts';
 import { removalRoutes } from './removal.ts';
+import { rentedRoutes } from './rented.ts';
 import { repairRoutes } from './repair.ts';
 import { offerReport, reportRoutes } from './report.ts';
 import { startRoutes } from './start.ts';
@@ -29,7 +30,7 @@ import { Work } from './work.ts';
 
 const ROUTES: Routes = {
   ...startRoutes, ...createRoutes, ...connectRoutes, ...homeRoutes, ...copiesRoutes, ...switchRoutes, ...troubleRoutes, ...keptOutRoutes, ...pageRoutes, ...publicRoutes,
-  ...openedRoutes, ...repairRoutes, ...lostRoutes, ...removalRoutes, ...reportRoutes,
+  ...openedRoutes, ...repairRoutes, ...lostRoutes, ...removalRoutes, ...reportRoutes, ...rentedRoutes,
   '/working': { get: ({ work }) => (!work.isBusy && !work.news ? { to: '/' } : {
     title: spoken(work.title), hears: 'waiting',
     body: [h('div', { class: 'bar', 'aria-hidden': 'true' }), h('p', { id: 'status', role: 'status' }, spoken(work.line)), soft(t('Please leave this window open.'))],

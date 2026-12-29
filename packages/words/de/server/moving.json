@@ -287,7 +287,7 @@
   "Line breaks became spaces, because this kind of field has one line here": "Aus Zeilenumbrüchen wurden Leerzeichen, weil diese Art von Feld hier nur eine Zeile hat",
   "It is long text here, because some of its values have more than one line": "Es ist hier ein langer Text, weil einige seiner Werte mehr als eine Zeile haben",
   "This is not a ZIP file, or a part of it is missing": "Das ist keine ZIP-Datei, oder ein Teil davon fehlt",
-  "This ZIP file is larger than ShareTable reads: at most 4 GB and 65,534 entries": "Diese ZIP-Datei ist größer, als ShareTable liest: höchstens 4 GB und 65.534 Einträge",
+  "This ZIP file is larger than Toastable reads: at most 4 GB and 65,534 entries": "Diese ZIP-Datei ist größer, als Toastable liest: höchstens 4 GB und 65.534 Einträge",
   "The ZIP file has two entries with the same name": "Die ZIP-Datei hat zwei Einträge mit demselben Namen",
   "The directory of the ZIP file does not fit its number of entries": "Das Verzeichnis der ZIP-Datei passt nicht zur Zahl ihrer Einträge",
   "The ZIP file has a second directory in its comment": "Die ZIP-Datei hat ein zweites Verzeichnis in ihrem Kommentar",
@@ -295,7 +295,7 @@
   "The directory of the ZIP file is not where it should be. A part is missing, or something was put in front": "Das Verzeichnis der ZIP-Datei ist nicht dort, wo es sein sollte. Ein Teil fehlt, oder etwas wurde davorgesetzt",
   "The directory of the ZIP file is damaged": "Das Verzeichnis der ZIP-Datei ist beschädigt",
   "This ZIP file is protected with a password. Make one without": "Diese ZIP-Datei ist mit einem Passwort geschützt. Mach eine ohne",
-  "This ZIP file is packed in a way that ShareTable does not read. Make a usual one (“Deflate”)": "Diese ZIP-Datei ist auf eine Weise gepackt, die ShareTable nicht liest. Mach eine übliche („Deflate“)",
+  "This ZIP file is packed in a way that Toastable does not read. Make a usual one (“Deflate”)": "Diese ZIP-Datei ist auf eine Weise gepackt, die Toastable nicht liest. Mach eine übliche („Deflate“)",
   "The ZIP file has a link in it, and a link could lead anywhere": "Die ZIP-Datei enthält einen Link, und ein Link könnte überallhin führen",
   "Something in the ZIP file becomes far larger than it is when it is unpacked": "Etwas in der ZIP-Datei wird beim Entpacken weit größer, als es ist",
   "An entry of the ZIP file is not what its directory says": "Ein Eintrag der ZIP-Datei ist nicht das, was ihr Verzeichnis sagt",
@@ -316,5 +316,6 @@
   "There is no parcel.json in this ZIP file": "In dieser ZIP-Datei ist keine parcel.json",
   "There are several parcels in this ZIP file. Send one after the other": "In dieser ZIP-Datei sind mehrere Pakete. Sende eines nach dem anderen",
   "The file parcel.json is too long": "Die Datei parcel.json ist zu lang",
-  "Something in the ZIP file is damaged: it does not fit its size or its checksum": "Etwas in der ZIP-Datei ist beschädigt: Es passt nicht zu seiner Größe oder seiner Prüfsumme"
+  "Something in the ZIP file is damaged: it does not fit its size or its checksum": "Etwas in der ZIP-Datei ist beschädigt: Es passt nicht zu seiner Größe oder seiner Prüfsumme",
+  "It showed everybody the time where they are. Here all see it in the time zone that was chosen for the base": "Es zeigte allen die Uhrzeit dort, wo sie sind. Hier sehen es alle in der Zeitzone, die für die Base gewählt wurde"
 }

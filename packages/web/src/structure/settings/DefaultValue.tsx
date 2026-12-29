@@ -1,6 +1,6 @@
 import { use, useEffect, useRef, useState } from 'react';
-import { t, takesDefault, takesMaker, takesNow } from '@sharetable/shared';
-import type { BaseDescription, FieldDefault, FieldDescription } from '@sharetable/shared';
+import { t, takesDefault, takesMaker, takesNow } from '@toastable/shared';
+import type { BaseDescription, FieldDefault, FieldDescription } from '@toastable/shared';
 import { FilterFormContext } from '../../filter/filterForm.ts';
 import { ValueChoice } from '../../forms/build/ValueChoice.tsx';
 import { Button } from '../../parts/Button.tsx';

@@ -28,11 +28,11 @@ function world() {
 it('Windows: the small program says where the desktop is and makes the icon; only the one that leads here counts as ours', async () => {
   const { desktop, place } = world();
   writeFileSync(place.launcher, '');
-  const { run, ran } = computerWith({ 'ShareTable.exe desktop': desktop });
+  const { run, ran } = computerWith({ 'Toastable.exe desktop': desktop });
   const computer = windowsComputer(run);
-  const icon = join(desktop, 'ShareTable.lnk');
+  const icon = join(desktop, 'Toastable.lnk');
   await computer.addToDesktop(place);
-  expect(ran).toEqual([['ShareTable.exe', 'desktop'], ['ShareTable.exe', 'link', icon]]);
+  expect(ran).toEqual([['Toastable.exe', 'desktop'], ['Toastable.exe', 'link', icon]]);
   expect([computer.desktop, await computer.hasDesktopIcon(place)]).toEqual(['icon', false]);
   const leadingTo = (path: string): void => { writeFileSync(icon, Buffer.concat([Buffer.from([76, 0, 0, path.length, 0]), Buffer.from(path, 'utf16le'), Buffer.from([0])])); };
   leadingTo(`${place.folder} 2`);
@@ -49,7 +49,7 @@ it('Windows: without an answer about the desktop nothing is written anywhere', a
   expect([await windowsComputer(without.run).hasDesktopIcon(place), without.ran]).toEqual([false, []]);
   writeFileSync(place.launcher, '');
   for (const answer of [1, '', 'Desktop']) {
-    const { run, ran } = computerWith({ 'ShareTable.exe desktop': answer });
+    const { run, ran } = computerWith({ 'Toastable.exe desktop': answer });
     await expect(windowsComputer(run).addToDesktop(place)).rejects.toThrow('where the desktop is');
     await windowsComputer(run).removeFromDesktop(place);
     expect(ran.every(([, what]) => what === 'desktop')).toBe(true);
@@ -59,7 +59,7 @@ it('Linux: the icon goes where the system says the desktop is, with the mark tha
   const { desktop, home, place, other } = world();
   const { run, ran } = computerWith({ 'xdg-user-dir': desktop });
   const computer = linuxComputer(run, home);
-  const icon = join(desktop, 'sharetable.desktop');
+  const icon = join(desktop, 'toastable.desktop');
   await computer.addToDesktop(place);
   expect([readFileSync(icon, 'utf8'), ran.at(-1)]).toEqual([desktopFile(place), ['gio', 'set', icon, 'metadata::trusted', 'true']]);
   expect([computer.desktop, await computer.hasDesktopIcon(place), await computer.hasDesktopIcon(other)]).toEqual(['icon', true, false]);
@@ -76,10 +76,10 @@ it('Linux: takes the usual folder if the system doesn’t know, and says so if t
   mkdirSync(join(home, 'Desktop'));
   // Also without `gio`: other desktops don't need the mark.
   await silent.addToDesktop(place);
-  expect(existsSync(join(home, 'Desktop', 'sharetable.desktop'))).toBe(true);
+  expect(existsSync(join(home, 'Desktop', 'toastable.desktop'))).toBe(true);
   // Whoever has switched the desktop off gets their home folder as an answer. Nothing of us belongs there.
   await expect(linuxComputer(computerWith({ 'xdg-user-dir': home }).run, home).addToDesktop(place)).rejects.toThrow('no folder for a desktop');
-  expect(existsSync(join(home, 'sharetable.desktop'))).toBe(false);
+  expect(existsSync(join(home, 'toastable.desktop'))).toBe(false);
 });
 it('Mac: has the Dock, where only the person can put something', async () => {
   const { home, place } = world();

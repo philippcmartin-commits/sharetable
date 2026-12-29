@@ -1,4 +1,4 @@
-import type { BodyInput, FieldDescription, FieldUpdate, Id } from '@sharetable/shared';
+import type { BodyInput, FieldDescription, FieldUpdate, Id } from '@toastable/shared';
 import { ApiError } from '../../api/ApiError.ts';
 import { call } from '../../api/call.ts';
 import { askBeforeOpening } from '../../state/openQuestion.ts';

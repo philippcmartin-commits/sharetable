@@ -1,5 +1,5 @@
-import { DECIMAL_TYPES, t } from '@sharetable/shared';
-import type { FieldType } from '@sharetable/shared';
+import { DECIMAL_TYPES, t } from '@toastable/shared';
+import type { FieldType } from '@toastable/shared';
 import { Select } from '../parts/Select.tsx';
 import { numberMeanings } from './numberMeanings.ts';
 import type { DecimalSigns } from './useWritings.ts';

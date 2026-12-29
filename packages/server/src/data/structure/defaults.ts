@@ -1,5 +1,5 @@
-import { AppError, phrase, t, takesDefault, takesMaker, takesNow } from '@sharetable/shared';
-import type { Field, FieldDefault, Id, Said } from '@sharetable/shared';
+import { AppError, phrase, t, takesDefault, takesMaker, takesNow } from '@toastable/shared';
+import type { Field, FieldDefault, Id, Said } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { recast } from '../cells/recast.ts';
 import { validateCell } from '../cells/validate.ts';

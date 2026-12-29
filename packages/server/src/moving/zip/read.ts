@@ -1,7 +1,7 @@
 import { createReadStream } from 'node:fs';
 import { crc32, createInflateRaw } from 'node:zlib';
 import { pipeline } from 'node:stream';
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import { BrokenZip, DEFLATED } from './format.ts';
 import type { ZipEntry } from './directory.ts';
 

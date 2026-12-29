@@ -1,4 +1,4 @@
-import type { BaseDescription, ReadCell, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, ReadCell, TableDescription } from '@toastable/shared';
 import { textOf, timeText } from '../../fields/format.ts';
 import { itemsOf } from '../../fields/look.ts';
 import { recordColor } from '../../table/recordColor.ts';

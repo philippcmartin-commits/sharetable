@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { MailEncryption } from '@sharetable/shared';
+import type { MailEncryption } from '@toastable/shared';
 import { composeMail } from '../../src/mail/message.ts';
 import { sendSmtp } from '../../src/mail/smtp.ts';
 import type { SmtpOptions, SmtpServer } from '../../src/mail/smtp.ts';

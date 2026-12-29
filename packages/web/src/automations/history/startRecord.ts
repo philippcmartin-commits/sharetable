@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, RunView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, RunView } from '@toastable/shared';
 import { nameOfCells, tableOfCells } from '../readable/cells.ts';
 import type { Base } from '../readable/cells.ts';
 import { tableOfTrigger } from '../values/scope.ts';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { FieldDescription, FieldUpdate, Id } from '@sharetable/shared';
+import { isTime, t, zoneOf } from '@toastable/shared';
+import type { FieldDescription, FieldUpdate, Id } from '@toastable/shared';
 import { DependenciesDialog } from '../../dependencies/DependenciesDialog.tsx';
 import { FormError } from '../../parts/FormError.tsx';
 import { call } from '../../api/call.ts';
@@ -102,7 +102,7 @@ export function FieldDialog({ base, table, field: asked, onSaved, onClose }: Aro
       actions={<><Button onClick={onClose}>{t('Cancel')}</Button><Button look="main" type="submit" busy={busy}>{field ? t('Save') : t('Create field')}</Button></>}>
       {newer && <NewerNotice newer={newer} busy={switching.busy} onSwitch={switching.submit} />}
       <TextField label={t('Name')} value={draft.name} required autoFocus maxLength={255} autoComplete="off" error={nameError} onChange={(name) => { change({ ...draft, name }); }} />
-      {field && whyKept(table, field.id) ? <FixedType type={draft.type} takesOptions={takesOptions(table, field.id)} />
+      {field && whyKept(table, field.id) ? <FixedType type={draft.type} zone={isTime(field) ? zoneOf(field, base) : null} takesOptions={takesOptions(table, field.id)} />
         : <TypePicker type={draft.type} offered={offeredTypes(field, table)} onChange={(type) => { change(withType(draft, type, field, { base, table })); }} />}
       <FilterFormContext value={form}>
         {(!field || !whyKept(table, field.id) || takesOptions(table, field.id)) && <FieldSettings key={`${draft.type} ${round}`} base={base} table={table} saved={field} draft={draft} wrong={wrong} many={many} onMany={setMany}

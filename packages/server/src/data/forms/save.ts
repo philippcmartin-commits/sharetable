@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { waitsFor } from '../attachments/waiting.ts';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, TokenView, WorkspaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, TokenView, WorkspaceSummary } from '@toastable/shared';
 import { TokenTables } from './TokenTables.tsx';
 import { withBase } from './tokenDraft.ts';
 import type { TokenDraft } from './tokenDraft.ts';

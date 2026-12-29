@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { OverviewServer } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { OverviewServer } from '@toastable/shared';
 import { sizeText } from '../files/fileKinds.ts';
 import { When } from '../parts/When.tsx';
 import { Go } from '../shell/Go.tsx';

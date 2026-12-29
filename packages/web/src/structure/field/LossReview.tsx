@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, CellProblem, FieldDescription, FieldUpdate, ReadCell, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, CellProblem, FieldDescription, FieldUpdate, ReadCell, TableDescription } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { CellView } from '../../fields/CellView.tsx';
 import { textOf } from '../../fields/format.ts';

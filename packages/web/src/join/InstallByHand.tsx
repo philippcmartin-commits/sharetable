@@ -1,10 +1,10 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import styles from './Join.module.css';
 
 const INSTALLING: readonly (readonly [device: string, ...how: string[]])[] = [
   ['Windows', // no text
     t('Double-click the file, “Install certificate”, “Current user”, “Place all certificates in the following store”, “Trusted root certification authorities”.'),
-    t('Its fingerprint is shown by the command “certutil -dump sharetable.crt”, in the last line with “(sha256)”.')],
+    t('Its fingerprint is shown by the command “certutil -dump toastable.crt”, in the last line with “(sha256)”.')],
   ['Mac', // no text
     t('Double-click it and choose the keychain “login”. Open it there, and under “Trust” choose “Always trust”.')],
   ['iPhone, iPad', t('Open the file. In Settings, install the downloaded profile. Then General, About, “Certificate trust settings”: switch it on.')],

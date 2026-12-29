@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { SCRIPT_REFERENCE } from '@sharetable/script-runner/reference';
-import { t } from '@sharetable/shared';
+import { SCRIPT_REFERENCE } from '@toastable/script-runner/reference';
+import { t } from '@toastable/shared';
 import { Button } from '../../../parts/Button.tsx';
 import { TextField } from '../../../parts/TextField.tsx';
 import { signatureOf } from '../code/kinds.ts';

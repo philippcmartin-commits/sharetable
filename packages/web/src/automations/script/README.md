@@ -9,6 +9,6 @@ The window in which somebody writes the code of a script step, with completion, 
 - `code` what a script means, without the editor and without a page. `editor` the editor itself. `help` the texts and examples.
 
 Rules
-- What a script can use stands only in the reference of the script runner (`@sharetable/script-runner/reference`). Nothing else of the runner may be imported here.
+- What a script can use stands only in the reference of the script runner (`@toastable/script-runner/reference`). Nothing else of the runner may be imported here.
 - Names are only offered if they exist, and nothing here keeps anybody from saving.
 - Where it isn't clear which table something belongs to, all fields are offered and only a name that no table has is a problem.

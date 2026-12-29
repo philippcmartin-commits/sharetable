@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId, SCOPED_PERMISSIONS } from '@sharetable/shared';
-import type { FilterGroup, Id } from '@sharetable/shared';
+import { newId, SCOPED_PERMISSIONS } from '@toastable/shared';
+import type { FilterGroup, Id } from '@toastable/shared';
 import { createWorld, everyone, is, signedIn, smallOffice } from './world.ts';
 
 function setUp() {

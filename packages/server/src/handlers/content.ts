@@ -1,4 +1,4 @@
-import type { Actor, Door, Id, IdKind } from '@sharetable/shared';
+import type { Actor, Door, Id, IdKind } from '@toastable/shared';
 import type { Gate } from '../data/gate.ts';
 import type { RecordStore } from '../data/records/store.ts';
 import type { HandlerInput } from '../http/server.ts';

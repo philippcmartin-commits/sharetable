@@ -1,5 +1,5 @@
-import { READ_LIMITS } from '@sharetable/shared';
-import type { Id, QueryAnswer, RecordAnswer, StoredRecord, WriteAnswer } from '@sharetable/shared';
+import { READ_LIMITS } from '@toastable/shared';
+import type { Id, QueryAnswer, RecordAnswer, StoredRecord, WriteAnswer } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { RecordStore } from '../records/store.ts';
 import { unknownTable } from '../records/request.ts';

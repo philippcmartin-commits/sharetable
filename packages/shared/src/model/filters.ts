@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { idSchema } from './ids.ts';
 import type { Id } from './ids.ts';
 import { dateOperandSchema, dateRangeSchema } from './dates.ts';
-import { MAX_CONDITIONS, MAX_FILTER_DEPTH, hasEmptySubgroup, leavesOf } from './filterGroups.ts';
+import { MAX_CONDITIONS, MAX_FILTER_DEPTH, areFewConditions, hasEmptySubgroup, leavesOf } from './filterGroups.ts';
 import type { Group } from './filterGroups.ts';
 import { OPERATORS, isActorOperand, operandProblem } from './operators.ts';
 import type { Operator } from './operators.ts';
@@ -60,5 +60,7 @@ export const storedFilterSchema = checked(group, { actor: false, empty: true });
 /** Triggers and forms: no user, and an empty filter would be a mistake. */
 export const strictFilterSchema = checked(group, { actor: false, empty: false });
 
+/** "Show only if" of fields in a list. */
+export const areFewShowing = (fields: readonly { showIf?: FilterGroup | undefined }[]): boolean => areFewConditions(fields.flatMap(({ showIf }) => showIf ?? []));
 /** Every field a filter reads. The access layer uses this to refuse filters on fields the user can't see. */
 export const fieldsInFilter = (filter: FilterGroup): Set<Id<'field'>> => new Set(leavesOf(filter).map((condition) => condition.fieldId));

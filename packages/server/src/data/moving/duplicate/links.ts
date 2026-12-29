@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { inPassingTransaction } from '../../../db/open.ts';
 import type { Database } from '../../../db/open.ts';
 import type { LinkField } from '../../memory/schema.ts';

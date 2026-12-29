@@ -1,4 +1,4 @@
-import type { FieldType } from '@sharetable/shared';
+import type { FieldType } from '@toastable/shared';
 import { inQuotes } from '../code/problems.ts';
 import type { World } from '../code/world.ts';
 

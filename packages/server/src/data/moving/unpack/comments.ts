@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Id, ParcelRecord } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Id, ParcelRecord } from '@toastable/shared';
 import { prepared } from '../../memory/statements.ts';
 import type { Unpacking } from './records.ts';
 import type { ArrivingTable } from './structure.ts';

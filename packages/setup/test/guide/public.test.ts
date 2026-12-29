@@ -33,12 +33,12 @@ async function world(options: Parameters<typeof madeUp>[0] & { hasFactor?: boole
 }
 const wish = { name: 'app', domain: 'example.com', yes: 'yes' };
 
-it('puts ShareTable on the internet and takes it off again', async () => {
+it('puts Toastable on the internet and takes it off again', async () => {
   const { zoe, place, asked, certificate, opened } = await world();
   expect(zoe.text).toContain('Anybody on the internet then sees the page where people sign in');
   await zoe.send('/public', wish);
   expect([zoe.path, zoe.title, opened()]).toEqual(['/public', 'On the internet at app.example.com', 'https://app.example.com --door-port 1024']);
-  expect(asked.map((one) => one.replace(place.tunnelKey, 'KEY').replace(/sharetable-\w+/, 'NAME'))).toEqual(['tunnel login', 'tunnel create --credentials-file KEY NAME', `tunnel route dns ${ID} app.example.com`]);
+  expect(asked.map((one) => one.replace(place.tunnelKey, 'KEY').replace(/toastable-\w+/, 'NAME'))).toEqual(['tunnel login', 'tunnel create --credentials-file KEY NAME', `tunnel route dns ${ID} app.example.com`]);
   // The sign-in could change the whole domain, so it doesn't stay.
   expect(existsSync(certificate)).toBe(false);
   expect(readFileSync(place.tunnelSettings, 'utf8')).toBe(`tunnel: ${ID}\ncredentials-file: ${JSON.stringify(place.tunnelKey)}\ningress:\n  - hostname: app.example.com\n    service: http://127.0.0.1:1024\n  - service: http_status:404\n`);
@@ -47,7 +47,7 @@ it('puts ShareTable on the internet and takes it off again', async () => {
   expect((await zoe.go('/home')).text).toContain('On the internet at app.example.com');
   await zoe.send('/public-off');
   expect([zoe.title, opened(), place.way, existsSync(place.tunnelKey), existsSync(place.tunnelSettings), place.isRunning]).toEqual(['It is off the internet', 'closed', null, false, false, true]);
-  expect(zoe.text).toMatch(/the tunnel “sharetable-\w+”, and the entry for app\.example\.com/);
+  expect(zoe.text).toMatch(/the tunnel “toastable-\w+”, and the entry for app\.example\.com/);
   await expect.poll(() => place.state?.tunnel, { timeout: 8000 }).toBeUndefined();
 });
 it('nobody signs in anywhere before everybody who manages it has a second factor', async () => {
@@ -79,7 +79,7 @@ it('a sign-in of the person from before may be for another domain, so it isn’t
 it.each([['none', ''], ['one of the person', 'mine']])('after a try that was cut off, our sign-in goes and there is %s again', async (_, before) => {
   const { zoe, certificate } = await world();
   writeFileSync(certificate, 'ours, which can change the whole domain');
-  writeFileSync(`${certificate}.before-sharetable`, before);
+  writeFileSync(`${certificate}.before-toastable`, before);
   await zoe.send('/public', wish);
   expect([zoe.title, readdirSync(dirname(certificate))]).toEqual(['On the internet at app.example.com', before === '' ? [] : ['cert.pem']]);
 });
@@ -96,7 +96,7 @@ it('the files can’t be written: the door is closed again, and it is said', asy
   const { zoe, asked, place, opened } = await world({ duringSignIn: () => { mkdirSync(join(folderOf(), 'tunnel.yml.new'), { recursive: true }); } });
   function folderOf(): string { return place.folder; }
   await zoe.send('/public', wish);
-  expect(zoe.text).toContain('ShareTable couldn’t be opened for it');
+  expect(zoe.text).toContain('Toastable couldn’t be opened for it');
   expect([place.way, existsSync(place.tunnelKey), opened(), place.isRunning, asked.at(-1)]).toEqual([null, false, 'closed', true, `tunnel delete -f ${ID}`]);
 });
 it('says what becomes of the way in that others use now, and brings it back', async () => {
@@ -107,23 +107,23 @@ it('says what becomes of the way in that others use now, and brings it back', as
   expect((await zoe.go('/public')).text).toContain('Devices in your own network then use the new address too');
   await zoe.send('/public', wish);
   await zoe.send('/public-off');
-  expect(zoe.text).toContain('Devices in your own network open ShareTable as they did before');
+  expect(zoe.text).toContain('Devices in your own network open Toastable as they did before');
 });
-it('without the door of ShareTable behind it nothing runs, and the page says why nobody gets in', async () => {
+it('without the door of Toastable behind it nothing runs, and the page says why nobody gets in', async () => {
   const { zoe, data, place, system } = await world();
   await zoe.send('/public', wish);
   await expect.poll(() => place.state?.tunnel, { timeout: 8000 }).toBe('connected');
   writeFileSync(join(data, 'shut'), '');
   await restart({ place, system });
   await expect.poll(() => place.state?.tunnel, { timeout: 12_000 }).toBe('shut');
-  expect((await zoe.go('/public')).text).toContain('Nobody gets in: ShareTable isn’t open for this address any more');
+  expect((await zoe.go('/public')).text).toContain('Nobody gets in: Toastable isn’t open for this address any more');
 }, 30_000);
-it('who removes ShareTable hears what is left at Cloudflare', async () => {
+it('who removes Toastable hears what is left at Cloudflare', async () => {
   const { zoe, opened, place } = await world();
   await zoe.send('/public', wish);
   expect((await zoe.go('/remove')).text).toContain('Its address on the internet, app.example.com, then leads nowhere.');
   await zoe.send('/remove');
-  expect(zoe.text).toMatch(/the tunnel “sharetable-\w+”, and the entry for app\.example\.com/);
+  expect(zoe.text).toMatch(/the tunnel “toastable-\w+”, and the entry for app\.example\.com/);
   expect([opened(), place.way]).toEqual(['closed', null]);
 });
 it('asks again for what can’t be right, without starting anything', async () => {

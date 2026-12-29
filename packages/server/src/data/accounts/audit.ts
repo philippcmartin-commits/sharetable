@@ -1,4 +1,4 @@
-import type { AuditRow, Id } from '@sharetable/shared';
+import type { AuditRow, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 
 export interface AuditFilter { before?: number | undefined; userId?: Id<'user'> | undefined; action?: string | undefined }

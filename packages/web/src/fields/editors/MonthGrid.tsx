@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { locale, t } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { Button, IconButton } from '../../parts/Button.tsx';
 import { dayAfterKey, weeksOf } from './month.ts';

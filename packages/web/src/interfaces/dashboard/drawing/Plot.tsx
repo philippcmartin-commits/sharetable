@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Hint } from './Hint.tsx';
 import type { HintText } from './Hint.tsx';
 import type { Point } from './shape/paths.ts';

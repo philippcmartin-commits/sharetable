@@ -1,4 +1,4 @@
-import type { CellError, Field, Id, LookupItem, ReadCell, StoredCell } from '@sharetable/shared';
+import type { CellError, Field, Id, LookupItem, ReadCell, StoredCell } from '@toastable/shared';
 import { isCellError, isEmptyCell, shownField } from './context.ts';
 import type { CellContext } from './context.ts';
 import { toldError } from '../../formula/messages.ts';

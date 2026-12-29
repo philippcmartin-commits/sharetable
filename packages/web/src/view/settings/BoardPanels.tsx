@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, Id, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, Id, TableDescription } from '@toastable/shared';
 import { coverFields, dateFields, stackFields } from '../../boards/fits.ts';
 import { Select } from '../../parts/Select.tsx';
 import type { ListConfig } from '../../table/viewConfig.ts';

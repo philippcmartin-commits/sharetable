@@ -49,7 +49,8 @@ export interface RecordNotifications { following: boolean; /** Of this record. *
 export type NotificationReason = 'mention' | 'reply' | 'assigned' | 'comment';
 export interface InboxEntry {
   id: Id<'notification'>; reason: NotificationReason; at: string; read: boolean;
-  /** null: an automation, a form without sign-in or the server itself. */ by: NamedUser | null;
+  /** null: an automation, a form or a link without sign-in, or the server itself. */ by: NamedUser | null;
+  /** Somebody without an account did it, with the link of this name. Only for people of the base. */ link?: string;
   /** For all reasons but `assigned`. `text` as it is now, cut at `INBOX_TEXT` characters; `mentions` are names for it. */
   comment: { id: Id<'comment'>; replyTo: Id<'comment'> | null; text: string; mentions: NamedUser[] } | null;
   /** For `assigned`. */ field: { id: Id<'field'>; name: string } | null;

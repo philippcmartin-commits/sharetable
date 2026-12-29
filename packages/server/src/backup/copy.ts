@@ -1,4 +1,4 @@
-import type { BackupList, BackupListFile } from '@sharetable/shared';
+import type { BackupList, BackupListFile } from '@toastable/shared';
 import { existsSync, lstatSync, mkdirSync, renameSync, statfsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { SnapshotContent } from '../data/backups/snapshot.ts';

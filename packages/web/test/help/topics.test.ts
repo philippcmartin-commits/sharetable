@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_PATH } from '@sharetable/shared';
+import { APP_PATH } from '@toastable/shared';
 import { pathOf, placeFrom } from '../../src/state/place.ts';
 import type { Place } from '../../src/state/place.ts';
 import { bodyOf, GROUPS, loadTexts, searchTopics, TOPICS } from '../../src/help/topics.ts';

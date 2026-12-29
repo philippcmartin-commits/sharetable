@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_PATH, newId, pageAddress } from '@sharetable/shared';
+import { APP_PATH, newId, pageAddress } from '@toastable/shared';
 import { MOVE_SOURCES, basePlace, interfacePlace, pathOf, placeFrom } from '../../src/state/place.ts';
 import type { Place } from '../../src/state/place.ts';
 

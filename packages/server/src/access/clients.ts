@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { RoleRef } from '../data/access/rows.ts';
 import { rightsAt } from './decide.ts';
 import type { Reader } from './reader.ts';

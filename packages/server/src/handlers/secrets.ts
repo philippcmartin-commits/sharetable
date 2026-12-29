@@ -1,4 +1,4 @@
-import type { AccessService, Actor, Id, PeopleAnswer, Permission } from '@sharetable/shared';
+import type { AccessService, Actor, Id, PeopleAnswer, Permission } from '@toastable/shared';
 import { allowSecret, createSecret, removeSecret, replaceSecret, shareSecret, stopSecret } from '../automation/secrets.ts';
 import type { SecretsContext } from '../automation/secrets.ts';
 import { allowedAddresses, setAllowed } from '../data/automations/allowedAddresses.ts';

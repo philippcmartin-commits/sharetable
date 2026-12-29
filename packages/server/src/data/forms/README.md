@@ -10,6 +10,7 @@ Filling in forms and links to them (decision 017). A form is a view of a table o
 | `plan.ts` | `planOf`: which questions there are for this person or link, what is filled in without asking, what is missing |
 | `conditions.ts` | What of the conditions between answers somebody may see |
 | `choices.ts` | Which records a link field offers, and searching them |
+| `beside.ts` | The one more field that stands beside the name of a record to choose, and who gets it |
 | `view.ts` | The form as it is sent to whoever fills it in |
 | `answers.ts` | `readAnswers`: what was asked, what is accepted |
 | `gate.ts` | Gates for writing one answer or one file, and for nothing else |

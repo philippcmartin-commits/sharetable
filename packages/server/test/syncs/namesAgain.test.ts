@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { emptyRecord } from '../../src/data/records/create.ts';
 import { waitingLooks } from '../../src/data/syncs/looks.ts';

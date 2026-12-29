@@ -1,4 +1,4 @@
-import type { Field, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import type { Field, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { linkCells, sideOf } from './linkRows.ts';
 import { linkFieldsOf, loadSchema, shapeOf } from './schema.ts';

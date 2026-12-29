@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, Operand } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, Operand } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { ChoiceList } from '../parts/ChoiceList.tsx';
 import type { Choice } from '../parts/ChoiceList.tsx';

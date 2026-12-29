@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { StatusAnswer } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { StatusAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { sizeText } from '../files/fileKinds.ts';
 import { Failed, Loading } from '../parts/Loading.tsx';

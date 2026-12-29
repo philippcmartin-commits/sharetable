@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import type { ArrivalReport } from '@sharetable/shared';
+import type { ArrivalReport } from '@toastable/shared';
 import { ACCOUNT, TOKEN } from './invented.ts';
 import { BY_TOKEN, SIGNED_IN, place } from './moving.ts';
 import { studio } from './studio.ts';
@@ -55,6 +55,8 @@ it('brings every type of field, with its values', async () => {
   expect(report.compared.map(({ where, different }) => [where, different])).toEqual(expect.arrayContaining([['Projects / Hours', 0], ['Projects / Label', 0], ['Projects / Deadline', 0], ['Tasks / Budget there', 0]]));
   expect(report.compared.filter(({ different }) => different > 0)).toEqual([]);
   expect(whyOf(report, 'Projects / Secret word')).toEqual(['missing: Passwords stay in Baserow. They were not even asked for']);
+  expect(whyOf(report, 'Projects / Made')).toEqual(['changed: It showed everybody the time where they are. Here all see it in the time zone that was chosen for the base']);
+  expect(whyOf(report, 'Projects / Meeting')).toEqual([]);
   expect(whyOf(report, 'Projects / Backwards')[0]).toMatch(/no counterpart for “reverse”/);
   expect(whyOf(report, 'Projects / More than that')[0]).toMatch(/only text here/);
   expect(report.left.find(({ where }) => where === 'Projects / Backwards')?.original).toContain("reverse(field('Name'))");

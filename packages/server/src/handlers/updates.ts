@@ -1,4 +1,4 @@
-import type { AccessService, Id, InstalledVersion, Permission, Scope } from '@sharetable/shared';
+import type { AccessService, Id, InstalledVersion, Permission, Scope } from '@toastable/shared';
 import type { Accounts } from '../accounts/index.ts';
 import { requirePermission } from '../accounts/permissions.ts';
 import { missing } from '../data/structure/request.ts';

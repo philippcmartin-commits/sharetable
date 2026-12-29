@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { TextLookups } from '../cells/convert.ts';
 import type { Gate } from '../gate.ts';
 import { nameOf } from '../memory/names.ts';

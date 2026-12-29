@@ -44,7 +44,7 @@ describe('an invite by mail', () => {
     const o = await linkOffice();
     const { secret } = await invite(o);
     await expect.poll(() => o.fake.taken.length).toBe(1);
-    expect(o.last()).toMatchObject({ to: EVE, subject: 'Ada invites you to ShareTable' });
+    expect(o.last()).toMatchObject({ to: EVE, subject: 'Ada invites you to Toastable' });
     await o.round();
     expect((await listed(o))[0]?.mail).toMatchObject({ state: 'sent', at: new Date(o.clock.ms).toISOString() });
     expect(await o.log()).toMatchObject([{ kind: 'invite', state: 'sent', to: null }]);
@@ -56,7 +56,7 @@ describe('an invite by mail', () => {
   });
   it('says that it opens only on the server itself if that is the entered address', async () => {
     const o = await linkOffice();
-    const only = 'It opens only on the computer that ShareTable runs on.';
+    const only = 'It opens only on the computer that Toastable runs on.';
     await invite(o); await o.round();
     expect(o.last()?.text).not.toContain(only);
     await o.turnOn({ appAddress: 'http://localhost:4310' });
@@ -67,7 +67,7 @@ describe('an invite by mail', () => {
     const o = await linkOffice();
     await o.must(o.ada, 'PUT', '/me/language', { language: 'de' });
     await invite(o); await o.round();
-    expect(o.last()?.subject).toBe('Ada lädt dich zu ShareTable ein');
+    expect(o.last()?.subject).toBe('Ada lädt dich zu Toastable ein');
     const [own, others] = o.last()?.text.split('--\r\n') ?? [];
     expect(own).toContain('Der Link funktioniert einmal');
     expect(others?.trim().split('\r\n')).toEqual([expect.stringContaining('This email invites you'), expect.stringContaining('Cet e-mail vous invite')]);
@@ -144,12 +144,12 @@ describe('a new password by an admin', () => {
     await o.must(o.ben, 'PUT', '/me/language', { language: 'fr' });
     const { secret } = await o.must(o.ada, 'POST', `/users/${o.benId}/reset`, { byMail: true });
     await o.round();
-    expect(o.last()).toMatchObject({ to: 'ben@example.com', subject: 'Définir un nouveau mot de passe pour ShareTable' });
+    expect(o.last()).toMatchObject({ to: 'ben@example.com', subject: 'Définir un nouveau mot de passe pour Toastable' });
     expect(o.last()?.text).toContain('Ada');
     expect((await o.setPassword(secretIn(o.last(), 'reset'), OTHER_PASSWORD)).status).toBe(200);
     expect((await o.setPassword(secret, PASSWORD)).code).toBe('notFound');
     await o.round();
-    expect(o.last()?.subject).toBe('Votre mot de passe pour ShareTable a été modifié');
+    expect(o.last()?.subject).toBe('Votre mot de passe pour Toastable a été modifié');
   });
   it('each try has a secret of its own, only the one that arrived works, and after three more tries it ends', async () => {
     const o = await linkOffice({ fake: { answers: { end: '451 Later' } } });
@@ -175,7 +175,7 @@ it('changing the own password is followed by a mail too, and without a mail serv
   await o.must(o.ben, 'POST', '/session/confirm', { password: PASSWORD });
   await o.must(o.ben, 'PUT', '/me/password', { password: OTHER_PASSWORD });
   await o.round();
-  expect(o.fake.taken.map(({ to, subject }) => [to, subject])).toEqual([['ben@example.com', 'Your password for ShareTable was changed']]);
+  expect(o.fake.taken.map(({ to, subject }) => [to, subject])).toEqual([['ben@example.com', 'Your password for Toastable was changed']]);
   await o.must(o.ada, 'DELETE', '/mail-server');
   await o.must(o.ben, 'POST', '/session/confirm', { password: OTHER_PASSWORD });
   await o.must(o.ben, 'PUT', '/me/password', { password: PASSWORD });
@@ -203,7 +203,7 @@ it('links go before news, and nobody can turn them off', async () => {
   o.pass(2 * MINUTE);
   await o.must(o.ada, 'POST', `/users/${o.benId}/reset`, { byMail: true });
   await o.round();
-  expect(o.fake.taken.map(({ subject }) => subject)).toEqual(['Set a new password for ShareTable', 'Ada mentioned you in a comment']);
+  expect(o.fake.taken.map(({ subject }) => subject)).toEqual(['Set a new password for Toastable', 'Ada mentioned you in a comment']);
   await o.choose({ email: 'off' });
   await o.must(o.ada, 'POST', `/users/${o.benId}/reset`, { byMail: true });
   await o.round();

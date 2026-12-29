@@ -1,4 +1,4 @@
-import type { Block, Inline } from '@sharetable/shared';
+import type { Block, Inline } from '@toastable/shared';
 
 /**
  * The text of an automation's email in its two forms. HTML is only made here, out of the marks: everything that somebody wrote or that comes from a

@@ -60,9 +60,9 @@ export function guide(program: string, folder: string, port: number) {
 }
 
 export const guidedSetup: Flow = {
-  name: 'the setup makes a ShareTable with three questions, connects to one of somebody else, and repairs itself', records: 0,
+  name: 'the setup makes a Toastable with three questions, connects to one of somebody else, and repairs itself', records: 0,
   async run(stage) {
-    const here = mkdtempSync(join(tmpdir(), 'sharetable-guided-'));
+    const here = mkdtempSync(join(tmpdir(), 'toastable-guided-'));
     const program = join(here, 'program');
     const folder = join(here, 'try');
     const asked = (): string => readFileSync(join(folder, 'asked.txt'), 'utf8');
@@ -79,7 +79,7 @@ export const guidedSetup: Flow = {
       await first.open(page);
       const title = (name: string): Promise<void> => page.getByRole('heading', { level: 1, name }).waitFor();
       await title('What do you want to do?');
-      await page.getByRole('link', { name: 'Create a new ShareTable' }).click();
+      await page.getByRole('link', { name: 'Create a new Toastable' }).click();
       await title('What is this computer?');
       // With the keyboard alone.
       await page.getByRole('radio', { name: 'My own, only for me' }).focus();
@@ -91,18 +91,18 @@ export const guidedSetup: Flow = {
       await page.getByRole('alert').getByText('Write all of it').waitFor();
       await page.getByLabel('Folder').fill(join(folder, 'My tables'));
       await page.getByRole('button', { name: 'Install' }).click();
-      await title('Installing ShareTable');
+      await title('Installing Toastable');
       if (process.platform === 'win32') {
         await page.getByRole('button', { name: 'Allow it' }).click({ timeout: 90_000 });
       } else if (process.platform === 'linux') await page.getByRole('button', { name: 'Go on' }).click({ timeout: 90_000 });
-      await page.getByRole('heading', { name: 'Opening ShareTable' }).waitFor({ timeout: 90_000 });
+      await page.getByRole('heading', { name: 'Opening Toastable' }).waitFor({ timeout: 90_000 });
       await page.getByText('It opens in Chrome').waitFor();
-      // ShareTable itself comes in a tab of the browser of the person, with the code of the first admin. The window of the setup stays and hears of it.
+      // Toastable itself comes in a tab of the browser of the person, with the code of the first admin. The window of the setup stays and hears of it.
       const tab = await stage.page();
       await tab.goto(await first.tab());
       await tab.getByLabel('Your name').fill('Cleo Marsh');
       assert.equal(new URL(tab.url()).origin, `http://localhost:${port}`);
-      await title('ShareTable is running');
+      await title('Toastable is running');
       await page.getByText('It has opened in Chrome.').waitFor();
       assert.equal(await page.getByLabel('Its address').inputValue(), `http://localhost:${port}`);
       assert(!(await page.content()).includes('/setup'), 'The code stands in the window');
@@ -114,13 +114,13 @@ export const guidedSetup: Flow = {
       for (const field of await tab.locator('input[type=password]').all()) await field.fill('nine slow trains at dusk');
       await tab.locator('button[type=submit]').click();
       await until(async () => (await fetch(`http://localhost:${port}/api/v1/setup`)).json() as Promise<{ needed: boolean }>, ({ needed }) => !needed, 'There is an admin');
-      assert(existsSync(join(folder, 'My tables', 'sharetable.db')));
+      assert(existsSync(join(folder, 'My tables', 'toastable.db')));
 
       const second = guide(program, folder, port);
       started.push(second);
       const phone = await stage.page({ width: 400, height: 760 }, { ignoreHTTPSErrors: true });
       await second.open(phone);
-      await phone.getByRole('heading', { name: 'ShareTable is on this computer already' }).waitFor();
+      await phone.getByRole('heading', { name: 'Toastable is on this computer already' }).waitFor();
       await fits(phone);
       await phone.getByRole('link', { name: 'Connect to another one' }).click();
       const connect = async (fingerprint: string): Promise<void> => {
@@ -138,7 +138,7 @@ export const guidedSetup: Flow = {
       assert(!asked().includes('trust'));
       assert.deepEqual([...new Set(door.seen)], ['GET /join/certificate', 'GET /api/v1/setup']);
       await phone.getByRole('button', { name: 'Connect' }).click();
-      await phone.getByRole('heading', { name: 'Opening ShareTable' }).waitFor();
+      await phone.getByRole('heading', { name: 'Opening Toastable' }).waitFor();
       const theirs = await stage.page({ width: 400, height: 760 }, { ignoreHTTPSErrors: true });
       await theirs.goto(await second.tab());
       await theirs.waitForURL(`${door.origin}/invite**`);
@@ -156,7 +156,7 @@ export const guidedSetup: Flow = {
       spawnSync(join(manage, NODE), [join(manage, 'manage.js'), 'stop'], { stdio: 'ignore', windowsHide: true });
       rmSync(join(manage, 'server.js'));
       writeFileSync(join(installed, 'settings.json'), 'damaged');
-      const tables = readFileSync(join(folder, 'My tables', 'sharetable.db'));
+      const tables = readFileSync(join(folder, 'My tables', 'toastable.db'));
       const third = guide(program, folder, port);
       started.push(third);
       const again = await stage.page({ width: 400, height: 760 });
@@ -173,18 +173,18 @@ export const guidedSetup: Flow = {
       await again.getByRole('link', { name: 'Back' }).click();
       await again.getByLabel('Folder of your tables').fill(join(folder, 'My tables'));
       await again.getByRole('button', { name: 'Repair' }).click();
-      await again.getByRole('heading', { level: 1, name: 'ShareTable is repaired' }).waitFor({ timeout: 90_000 });
+      await again.getByRole('heading', { level: 1, name: 'Toastable is repaired' }).waitFor({ timeout: 90_000 });
       await fits(again);
-      for (const one of ['The program files were missing or damaged.', 'ShareTable knows again where your tables are.']) await again.getByText(one).waitFor();
+      for (const one of ['The program files were missing or damaged.', 'Toastable knows again where your tables are.']) await again.getByText(one).waitFor();
       const [copy = ''] = readdirSync(join(folder, 'My tables', 'before-update'));
-      assert(readFileSync(join(folder, 'My tables', 'before-update', copy, 'sharetable.db')).equals(tables), 'The copy is not what the tables were');
+      assert(readFileSync(join(folder, 'My tables', 'before-update', copy, 'toastable.db')).equals(tables), 'The copy is not what the tables were');
       assert(!existsSync(join(folder, 'No tables')), 'It made tables that nobody wanted');
-      await again.getByRole('button', { name: 'Open ShareTable' }).click();
+      await again.getByRole('button', { name: 'Open Toastable' }).click();
       const back = await stage.page();
       await back.goto(await third.tab());
       // The account from before is still there, so it asks for it.
       await back.waitForURL(`http://localhost:${port}/**`);
-      await again.getByRole('heading', { level: 1, name: 'ShareTable is running' }).waitFor();
+      await again.getByRole('heading', { level: 1, name: 'Toastable is running' }).waitFor();
       await again.getByRole('button', { name: 'Done' }).click();
       assert.deepEqual(await (await fetch(`http://localhost:${port}/api/v1/setup`)).json(), { needed: false });
       assert.equal(await third.ended(), 0);

@@ -1,5 +1,5 @@
-import { locale, t, tCount } from '@sharetable/shared';
-import type { AiGroup, AiUse } from '@sharetable/shared';
+import { locale, t, tCount } from '@toastable/shared';
+import type { AiGroup, AiUse } from '@toastable/shared';
 
 /** The groups of tools in the order of the screen: what each lets an AI do. For the two that are off at first also why. */
 export const AI_GROUP_TEXTS: Readonly<Record<AiGroup, { label: string; text: string }>> = {
@@ -24,7 +24,7 @@ export const TOKEN_PLACE = 'YOUR_TOKEN';
 /** `origin`: where the app is open now, so it is an address that works from this device. */
 export const doorAddress = (origin: string): string => `${origin}${DOOR_PATH}`;
 /** Never with a real token: what is copied often ends up in a file or a chat. */
-export const claudeCodeCommand = (address: string): string => `claude mcp add --transport http sharetable ${address} --header "Authorization: Bearer ${TOKEN_PLACE}"`; // no text
+export const claudeCodeCommand = (address: string): string => `claude mcp add --transport http toastable ${address} --header "Authorization: Bearer ${TOKEN_PLACE}"`; // no text
 export const isOnlyThisComputer = (hostname: string): boolean => /^(?:localhost|.+\.localhost|127(?:\.\d+){3}|\[::1\])$/.test(hostname);
 
 const number = new Intl.NumberFormat(locale());

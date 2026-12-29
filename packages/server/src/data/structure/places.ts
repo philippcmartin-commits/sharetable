@@ -1,7 +1,8 @@
-import { newId } from '@sharetable/shared';
-import type { Id, Scope, TrashedPlace } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { BodyOf, Id, Scope, TrashedPlace } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
+import { needOwnPictures, storedLook } from '../looks/rows.ts';
 import { storedInterfaces } from '../pages/stored.ts';
 import { refuseReadOnly } from '../records/request.ts';
 import { closeViewLinks } from '../viewLinks/rows.ts';
@@ -54,10 +55,12 @@ export function createBase(context: StructureContext, builder: Builder, workspac
   });
   return { id };
 }
-export function updateBase(context: StructureContext, builder: Builder, id: Id<'base'>, { name, timeZone }: { name?: string | undefined; timeZone?: string | undefined }): void {
+export function updateBase(context: StructureContext, builder: Builder, id: Id<'base'>, { name, timeZone, look }: BodyOf<'updateBase'>): void {
   needPlace(builder, 'base.manage', inBase(id));
   context.store.structure(id, (db) => {
+    needOwnPictures(db, id, look, ['look']);
     prepared(db, 'UPDATE bases SET name = coalesce(?, name), time_zone = coalesce(?, time_zone) WHERE id = ?').run(name ?? null, timeZone ?? null, id);
+    if (look !== undefined) prepared(db, 'UPDATE bases SET look = ? WHERE id = ?').run(storedLook(look), id);
     return { value: undefined };
   }, builder.gate.userId);
 }

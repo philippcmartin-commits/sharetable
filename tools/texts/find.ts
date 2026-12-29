@@ -25,11 +25,14 @@ const EXCEPTION = /(?:\/\/|\/\*).*\bno text\b/;
 
 export const placesIn = (text: string): string[] => [...new Set([...text.matchAll(/\{(\w+)\}|<(\w+)>/g)].map((match) => match[1] ?? `<${match[2]}>`))].sort();
 
+/** The program alone, or in the name of a file. */
+const NAME = /^Toastable(?: [\w.]+)?$/;
+
 /** "A form", "the order": two words are a text if they begin like one. */
 const SHORT = /^(?:A|An|a|an|the|no|not|your) \p{L}{2,}/u;
 function looksLikeText(text: string): boolean {
   const plain = text.trim();
-  if (KEYS.has(plain) || SQL.test(plain) || FILE.test(plain) || FORMULA.test(plain)) return false;
+  if (KEYS.has(plain) || SQL.test(plain) || FILE.test(plain) || FORMULA.test(plain) || NAME.test(plain)) return false;
   return SHORT.test(plain) || /^[“"(]?\p{Lu}[\p{Ll}'’]+(?:[\s,.:;!?…)].*)?$/su.test(plain) || /\p{Ll}[,’']? \p{Ll}+[,’']? \p{Ll}/u.test(plain);
 }
 /** Between two values, also a single word is a text: "{a} and {b}". */

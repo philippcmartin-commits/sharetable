@@ -1,11 +1,11 @@
-import types from '@sharetable/extension-kit/extension.d.ts?raw';
-import type { ExtensionManifest } from '@sharetable/shared';
+import types from '@toastable/extension-kit/extension.d.ts?raw';
+import type { ExtensionManifest } from '@toastable/shared';
 
 type Needs = ExtensionManifest['needs'];
 export interface Offer { label: string; /** Beside the name. */ detail: string; /** Longer, for the one that is chosen. */ info: string; kind: 'function' | 'type' | 'property' }
 
 const plain = (comment: string | undefined): string => (comment ?? '').replace(/^\s*\*\s?/gm, '').replace(/\s+/g, ' ').trim();
-/** What can be imported from `@sharetable/extension`, out of its own types. */
+/** What can be imported from `@toastable/extension`, out of its own types. */
 export const kitOffers = (text: string = types): Offer[] => [...text.matchAll(/(?:\/\*\*((?:(?!\*\/)[^])*)\*\/\s*)?export (function|type|interface) (\w+)([^\n]*)/g)].map(([, comment, kind, label = '', rest = '']) => (
   { label, kind: kind === 'function' ? 'function' : 'type', detail: kind === 'function' ? rest.replace(/;.*$/, '').slice(0, 120) : '', info: plain(comment) }));
 // Names in code, no text.

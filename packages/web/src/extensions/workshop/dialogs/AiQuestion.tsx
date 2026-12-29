@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { ExtensionFiles } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ExtensionFiles } from '@toastable/shared';
 import { Button } from '../../../parts/Button.tsx';
 import { COPY_BY_HAND, copyText } from '../../../parts/copyText.ts';
 import { Dialog } from '../../../parts/Dialog.tsx';
@@ -9,7 +9,7 @@ import { say } from '../../../parts/Toasts.tsx';
 import { textForAi } from '../files/aiText.ts';
 import styles from './Dialogs.module.css';
 
-/** Everything that an AI needs, to copy. ShareTable itself sends nothing anywhere. */
+/** Everything that an AI needs, to copy. Toastable itself sends nothing anywhere. */
 export function AiQuestion({ files, onClose }: { files: ExtensionFiles; onClose: () => void }) {
   const [wish, setWish] = useState('');
   const text = useMemo(() => textForAi(files, wish), [files, wish]);
@@ -21,7 +21,7 @@ export function AiQuestion({ files, onClose }: { files: ExtensionFiles; onClose:
         {(ids) => <textarea {...ids} className={styles['wish']} rows={4} value={wish} onChange={({ target }) => { setWish(target.value); }} />}
       </Labelled>
       <p>{t('Your wish, the guide, the types and the files of this extension are copied. No records are among it, and no names of your tables and fields unless you have written them into the files.')}
-        {' '}{t('ShareTable sends it nowhere: you paste it where you like.')}</p>
+        {' '}{t('Toastable sends it nowhere: you paste it where you like.')}</p>
       <details><summary>{t('See what is copied')}</summary><pre ref={place} tabIndex={0} aria-label={t('What is copied')} className={styles['text']}>{text}</pre></details>
     </Dialog>
   );

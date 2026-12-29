@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Field, StoredCell } from '@sharetable/shared';
+import type { Field, StoredCell } from '@toastable/shared';
 import { validateCell } from '../../src/data/cells/validate.ts';
 import { convertToCell, splitList } from '../../src/data/cells/convert.ts';
 import { recast } from '../../src/data/cells/recast.ts';

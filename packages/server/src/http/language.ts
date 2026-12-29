@@ -1,6 +1,6 @@
 import type { FastifyRequest } from 'fastify';
-import { isLanguage } from '@sharetable/shared';
-import type { Language } from '@sharetable/shared';
+import { isLanguage } from '@toastable/shared';
+import type { Language } from '@toastable/shared';
 
 /** Only the app says one. Programs get English, so that what they read never changes. */
 export function languageOf(request: Pick<FastifyRequest, 'headers'>): Language {

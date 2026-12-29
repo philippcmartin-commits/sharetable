@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { ROUTES } from '@sharetable/shared';
-import type { AccessRouteName, AccountRouteName, AirtableRouteName, AiRouteName, OverviewRouteName, AutomationRouteName, BackupRouteName, BaserowRouteName, ExtensionRouteName, FormRouteName, MovingInRouteName, MovingRouteName, NetworkRouteName, NotificationRouteName, PageRouteName, RecordRouteName, Route, RouteName, StructureRouteName, SyncRouteName, UpdateRouteName } from '@sharetable/shared';
-import type { SharingRouteName, SsoRouteName, ViewLinkRouteName } from '@sharetable/shared';
+import { ROUTES } from '@toastable/shared';
+import type { AccessRouteName, AccountRouteName, AirtableRouteName, AiRouteName, OverviewRouteName, AutomationRouteName, BackupRouteName, BaserowRouteName, ExtensionRouteName, FormRouteName, MovingInRouteName, MovingRouteName, NetworkRouteName, NotificationRouteName, PageRouteName, RecordRouteName, Route, RouteName, StructureRouteName, SyncRouteName, UpdateRouteName } from '@toastable/shared';
+import type { SharingRouteName, SsoRouteName, TableLinkRouteName, ViewLinkRouteName } from '@toastable/shared';
 import { ACTORS, MARK, newSite } from './cast.ts';
 import type { ActorName, Reply, Send, Site, Things } from './cast.ts';
 import { checkConditions, sendWithout } from './conditions.ts';
@@ -64,7 +64,7 @@ const got = (reply: Reply, through: string | undefined): string => (reply.status
 
 /** A new file of routes needs a test file here, or this line does not compile. */
 type Tested = AccountRouteName | AccessRouteName | StructureRouteName | RecordRouteName | NotificationRouteName | AutomationRouteName | PageRouteName | FormRouteName | NetworkRouteName | AiRouteName | BackupRouteName | MovingRouteName | MovingInRouteName | BaserowRouteName | AirtableRouteName
-  | OverviewRouteName | ExtensionRouteName | SyncRouteName | UpdateRouteName | SsoRouteName | SharingRouteName | ViewLinkRouteName;
+  | OverviewRouteName | ExtensionRouteName | SyncRouteName | UpdateRouteName | SsoRouteName | SharingRouteName | ViewLinkRouteName | TableLinkRouteName;
 export const nothingLeftOut: [RouteName] extends [Tested] ? true : never = true;
 
 export function everyRoute(cases: Partial<Record<RouteName, Case>>): void {

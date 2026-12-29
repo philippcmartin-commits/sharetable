@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { PARCEL_LIMITS, phrase } from '@sharetable/shared';
-import type { Parcel } from '@sharetable/shared';
+import { PARCEL_LIMITS, phrase } from '@toastable/shared';
+import type { Parcel } from '@toastable/shared';
 import { Leftovers } from '../../data/moving/parcel/left.ts';
 import { entriesOf } from '../reading/entries.ts';
 import { MoveEnded } from '../../data/moving/progress.ts';

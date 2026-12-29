@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Actor, Id, InvitedTo } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, Id, InvitedTo } from '@toastable/shared';
 import type { RoleRef } from '../../data/access/rows.ts';
 import { rightsAt } from '../decide.ts';
 import { exceeds } from '../exceeds.ts';

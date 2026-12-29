@@ -15,19 +15,19 @@ interface Wanted { out: string; title: string; version: string; sources: string[
 /** What Windows shows under "Properties", "Details". Only numbers fit there, so `0.3.0-beta` loses its end in one of the two. */
 function details({ title, version }: Wanted): string {
   const numbers = `${/^\d+\.\d+\.\d+/.exec(version)?.[0] ?? '0.0.0'}.0`;
-  const lines = { Title: title, Product: 'ShareTable', Description: title, Version: numbers, FileVersion: numbers, InformationalVersion: version };
+  const lines = { Title: title, Product: 'Toastable', Description: title, Version: numbers, FileVersion: numbers, InformationalVersion: version };
   return `using System.Reflection;\n${Object.entries(lines).map(([name, value]) => `[assembly: Assembly${name}(${JSON.stringify(value)})]`).join('\n')}\n`;
 }
 
 function compile(wanted: Wanted): void {
   if (!existsSync(COMPILER)) throw new Error(`The compiler of Windows is not at ${COMPILER}`);
-  const folder = mkdtempSync(join(tmpdir(), 'sharetable-compile-'));
+  const folder = mkdtempSync(join(tmpdir(), 'toastable-compile-'));
   try {
     const about = join(folder, 'About.cs');
     writeFileSync(about, details(wanted));
     execFileSync(COMPILER, [
       '/nologo', '/noconfig', '/target:winexe', '/platform:x64', '/optimize+', '/warnaserror+', '/codepage:65001', `/out:${wanted.out}`,
-      `/win32manifest:${join(SOURCES, 'app.manifest')}`, `/win32icon:${join(SOURCES, 'ShareTable.ico')}`,
+      `/win32manifest:${join(SOURCES, 'app.manifest')}`, `/win32icon:${join(SOURCES, 'Toastable.ico')}`,
       ...['System.dll', 'System.Core.dll', 'System.Windows.Forms.dll', ...wanted.libraries].map((name) => `/r:${name}`),
       ...(wanted.carries === undefined ? [] : [`/resource:${wanted.carries},program.zip`]),
       ...wanted.sources.map((name) => join(SOURCES, name)), about,
@@ -35,20 +35,20 @@ function compile(wanted: Wanted): void {
   } finally { rmSync(folder, { recursive: true, force: true }); }
 }
 
-/** `ShareTable.exe` for the start menu. It lies in the program, and installing puts it beside `ShareTable.cmd`. */
+/** `Toastable.exe` for the start menu. It lies in the program, and installing puts it beside `Toastable.cmd`. */
 export function buildLauncher(program: string, version: string): void {
-  compile({ out: join(program, 'ShareTable.exe'), title: 'ShareTable', version, sources: ['Launcher.cs', 'OurNode.cs', 'Said.cs'], libraries: [] });
+  compile({ out: join(program, 'Toastable.exe'), title: 'Toastable', version, sources: ['Launcher.cs', 'OurNode.cs', 'Said.cs'], libraries: [] });
 }
 
-/** `ShareTable-Setup.exe`: one file with the whole program in it. */
+/** `Toastable-Setup.exe`: one file with the whole program in it. */
 export function buildWindowsSetup(program: string, out: string, version: string): void {
-  const folder = mkdtempSync(join(tmpdir(), 'sharetable-pack-'));
+  const folder = mkdtempSync(join(tmpdir(), 'toastable-pack-'));
   try {
     const carries = join(folder, 'program.zip');
     // The paths go beside the command and not into it, so no sign in them can become a part of it.
     execFileSync(POWERSHELL, ['-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::CreateFromDirectory($env:PACK_FROM, $env:PACK_TO, 'Optimal', $false)"], {
       env: { ...process.env, PACK_FROM: program, PACK_TO: carries }, stdio: ['ignore', 'inherit', 'inherit'],
     });
-    compile({ out, title: 'ShareTable Setup', version, sources: ['Setup.cs', 'OurNode.cs', 'Said.cs'], libraries: ['System.Drawing.dll', 'System.IO.Compression.dll', 'System.IO.Compression.FileSystem.dll'], carries });
+    compile({ out, title: 'Toastable Setup', version, sources: ['Setup.cs', 'OurNode.cs', 'Said.cs'], libraries: ['System.Drawing.dll', 'System.IO.Compression.dll', 'System.IO.Compression.FileSystem.dll'], carries });
   } finally { rmSync(folder, { recursive: true, force: true }); }
 }

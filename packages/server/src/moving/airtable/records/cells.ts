@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Id, ParcelRecord } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Id, ParcelRecord } from '@toastable/shared';
 import type { RecordThere } from '../api.ts';
 import type { PlannedField } from '../fields/planned.ts';
 import { idFor } from '../ids.ts';

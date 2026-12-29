@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { ExportState, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { ExportState, Id } from '@toastable/shared';
 import { recoverExportsAtStart } from '../../src/handlers/exports.ts';
 import { accountPorts } from '../../src/handlers/accounts.ts';
 import { auditOf, MINUTE } from '../accounts/world.ts';

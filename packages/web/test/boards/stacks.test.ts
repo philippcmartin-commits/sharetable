@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FieldDescription, ListGroup, ListHead } from '@sharetable/shared';
+import type { FieldDescription, ListGroup, ListHead } from '@toastable/shared';
 import { columnCount, nextIndex } from '../../src/boards/gallery/columns.ts';
 import { NONE, keyOf, stacksOf, stretchesOf } from '../../src/boards/kanban/stacks.ts';
 

@@ -1,5 +1,5 @@
-import { AppError, isId } from '@sharetable/shared';
-import type { IdKind, Scope } from '@sharetable/shared';
+import { AppError, isId } from '@toastable/shared';
+import type { IdKind, Scope } from '@toastable/shared';
 import type { Ports } from './ports.ts';
 
 /** `grantId`, `ruleId` and so on: the name in the path says which kind of ID it must be. */
@@ -7,7 +7,7 @@ const KIND: Record<string, IdKind | readonly IdKind[]> = {
   workspaceId: 'workspace', baseId: 'base', tableId: 'table', fieldId: 'field', viewId: 'view', recordId: 'record', attachmentId: 'attachment', commentId: 'comment',
   exportId: 'export', tokenId: 'token', userId: 'user', groupId: 'group', sessionId: 'session', inviteId: 'invite', roleId: 'role', grantId: 'grant', ruleId: 'rule', interfaceId: 'interface',
   automationId: 'automation', runId: 'run', secretId: 'secret', pageId: 'page', formLinkId: 'formLink', snapshotId: 'snapshot', moveId: 'move', importId: 'import', syncId: 'sync',
-  extensionId: 'extension', extensionPlaceId: 'extensionPlace', providerId: 'provider', tieId: 'tie', viewLinkId: 'viewLink',
+  extensionId: 'extension', extensionPlaceId: 'extensionPlace', providerId: 'provider', tieId: 'tie', viewLinkId: 'viewLink', pictureId: 'picture',
   /** A form is a view or a page. */ formId: ['view', 'page'],
 };
 /** For whoever puts an address together. */

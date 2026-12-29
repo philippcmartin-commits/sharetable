@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Step, TriggerType } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Step, TriggerType } from '@toastable/shared';
 import type { IconName } from '../../parts/Icon.tsx';
 import type { Guarded } from '../draft/guarded.ts';
 

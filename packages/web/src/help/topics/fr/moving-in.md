@@ -9,7 +9,7 @@ Ensuite, un rapport dit ce qui est différent ou manque, et compare les résulta
 - **Airtable :** avec un jeton que vous créez là-bas. La page dit comment, et quels droits il lui faut. Les commentaires prennent du temps et peuvent être laissés de côté. Les automatisations arrivent désactivées ; les interfaces et les formulaires ne sont pas repris.
 - **Baserow :** avec votre connexion là-bas, ou avec un jeton de base de données, qui lit moins de choses. Un serveur de votre propre réseau doit être autorisé une fois dans les paramètres.
 - **Fichiers CSV :** jusqu’à 50 à la fois, chacun devient une table. Vous pouvez corriger les types supposés avant de commencer. Pour des jours comme 01/02/2026 et des nombres comme 52.520, une question vous est posée si le fichier ne dit pas ce qu’ils signifient. Si une colonne contient les noms d’enregistrements d’un autre fichier, un lien est proposé.
-- **Fichier ZIP de ShareTable :** une base entière, de cette installation ou d’une autre.
+- **Fichier ZIP de Toastable :** une base entière, de cette installation ou d’une autre.
 
 Un jeton ou un mot de passe reste en mémoire pendant l’import et n’est jamais enregistré. Supprimez ensuite le jeton dans l’autre programme.
 
@@ -21,4 +21,4 @@ Les personnes dans les enregistrements deviennent les comptes d’ici qui ont la
 
 Ce n’est pas une sauvegarde de l’installation. Voir *Instantanés et sauvegardes*.
 
-<!-- from c6a6b7dbdcfd -->
+<!-- from 6b6a95b68815 -->

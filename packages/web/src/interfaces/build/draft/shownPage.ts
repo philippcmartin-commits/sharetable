@@ -1,4 +1,4 @@
-import type { PageConfig, PageDraft } from '@sharetable/shared';
+import type { PageConfig, PageDraft } from '@toastable/shared';
 import { sameContent } from '../../../drafts/sameContent.ts';
 
 /** What decides which records are asked for and in which shape they come. Texts, widths and heights aren't among it. */

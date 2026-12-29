@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Changes } from '../../table/Changes.ts';
 import { changesOf } from '../../table/openChanges.ts';
 import { TableData } from '../../table/TableData.ts';

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { t } from '@sharetable/shared';
-import type { SessionInfo } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SessionInfo } from '@toastable/shared';
 import { Bell } from '../inbox/Bell.tsx';
 import { IconButton } from '../parts/Button.tsx';
 import { forgetChanges } from '../table/openChanges.ts';
@@ -15,16 +15,20 @@ import { followInbox } from '../state/inbox.ts';
 import { leaveInterfaces } from '../interfaces/askPage.ts';
 import { openInterfaces } from '../state/interfaces.ts';
 import { usePlace } from '../state/place.ts';
+import { setPlain, usePlain } from '../state/plain.ts';
 import type { Place } from '../state/place.ts';
 import { forgetPlaces, loadWorkspaces, openBase, useBase } from '../state/places.ts';
 import { Asked } from './Asked.tsx';
 import { answered, leaveBase } from './asked.ts';
 import { EmptyBase } from './EmptyBase.tsx';
 import { Home } from './Home.tsx';
+import { PlainBack } from './PlainBack.tsx';
+import { canBePlain } from './canBePlain.ts';
 import { Sidebar } from './Sidebar.tsx';
 import { RestoredCopy } from './RestoredCopy.tsx';
 import { SignOut } from './SignOut.tsx';
 import { useSidebar } from './useSidebar.ts';
+import { useSidebarKey } from './useSidebarKey.ts';
 import { useTitle } from './useTitle.ts';
 import { ViewingAs } from './ViewingAs.tsx';
 import styles from './Shell.module.css';
@@ -51,7 +55,11 @@ const WhatsNew = lazy(() => import('../whatsNew/WhatsNew.tsx'));
 /** Sidebar on the left, the place one is at on the right. On small screens the sidebar lies over it. `isCovered`: nobody may see it now. */
 export function Shell({ info, isCovered }: { info: SessionInfo; isCovered: boolean }) {
   const place = usePlace();
-  const { isOpen, isOver, show, hide } = useSidebar(place);
+  const sidebar = useSidebar(place, info.user.id);
+  const { isOver, show, hide } = sidebar;
+  const isPlain = usePlain() && canBePlain(place);
+  const isOpen = sidebar.isOpen && !isPlain;
+  useSidebarKey(() => { if (isPlain) setPlain(false); if (isOpen) hide(); else show(); });
   useEffect(() => { void loadWorkspaces(); return forgetPlaces; }, []);
   useEffect(() => forgetChanges, []);
   // After forgetting the places, which ends the connection.
@@ -70,11 +78,12 @@ export function Shell({ info, isCovered }: { info: SessionInfo; isCovered: boole
       <a href="#main" className={styles['skip']} onClick={(event) => { event.preventDefault(); document.getElementById('main')?.focus(); }}>{t('Skip to content')}</a>
       {info.viewingAs && <ViewingAs as={info.viewingAs} />}
       {info.isRestoredCopy && <RestoredCopy />}
-      <div className={styles['shell']} data-sidebar={isOpen ? 'open' : 'closed'}>
+      <div className={styles['shell']} data-sidebar={isOpen ? 'open' : isPlain ? 'none' : 'closed'}>
+        {isPlain && <PlainBack />}
         {isOpen && <Sidebar info={info} onHide={hide} />}
         {isOpen && <div className={styles['veil']} onClick={hide} />}
-        <main id="main" tabIndex={-1} inert={isOver} className={styles['main']}>
-          {!isOpen && <div className={styles['show']}><IconButton id="show-sidebar" icon="sidebar" label={t('Show sidebar')} onClick={show} /><Bell mayRead={!info.viewingAs} /></div>}
+        <main id="main" tabIndex={-1} inert={isOver && !isPlain} className={styles['main']}>
+          {!isOpen && !isPlain && <div className={styles['show']}><IconButton id="show-sidebar" icon="sidebar" label={t('Show sidebar')} aria-keyshortcuts="Control+B" onClick={show} /><Bell mayRead={!info.viewingAs} /></div>}
           <Unsettled />
           <FaultBoundary key={`${place.page} ${baseId}`}><Suspense fallback={<Loading />}><Here info={info} /></Suspense></FaultBoundary>
         </main>

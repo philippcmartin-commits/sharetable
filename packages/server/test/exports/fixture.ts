@@ -2,8 +2,8 @@ import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { ExportWishes, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { ExportWishes, Id } from '@toastable/shared';
 import { Exports } from '../../src/data/exports/exports.ts';
 import type { ExportResult } from '../../src/data/exports/exports.ts';
 import { readExport, readExportState } from '../../src/data/exports/read.ts';
@@ -34,7 +34,7 @@ export interface ExportWorld extends World {
 }
 export function exportWorld(): ExportWorld {
   const w = world();
-  const root = mkdtempSync(join(tmpdir(), 'sharetable-exports-'));
+  const root = mkdtempSync(join(tmpdir(), 'toastable-exports-'));
   roots.push(root);
   const files = new FileFolder(root);
   const storage = { storageBytes: 10_000_000, hours: 24 };

@@ -1,5 +1,5 @@
-import { AppError, saidIn, tokenWrites } from '@sharetable/shared';
-import type { Actor, Door, Guard, Id, Route, RouteName, ThroughAi } from '@sharetable/shared';
+import { AppError, saidIn, tokenWrites } from '@toastable/shared';
+import type { Actor, Door, Guard, Id, Route, RouteName, ThroughAi } from '@toastable/shared';
 import { checkThroughPage, splitDoor } from './door.ts';
 import type { Ports, SignedIn } from './ports.ts';
 import { REQUESTS_PER_MINUTE, limitsFor } from './limits.ts';

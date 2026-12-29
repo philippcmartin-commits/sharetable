@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { ENGLISH, localeFor, speakAs } from '@sharetable/shared';
-import type { Language, Speech } from '@sharetable/shared';
-import { WORDS } from '@sharetable/words/server';
+import { ENGLISH, localeFor, speakAs } from '@toastable/shared';
+import type { Language, Speech } from '@toastable/shared';
+import { WORDS } from '@toastable/words/server';
 
 const now = new AsyncLocalStorage<Speech>();
 speakAs(() => now.getStore() ?? ENGLISH);

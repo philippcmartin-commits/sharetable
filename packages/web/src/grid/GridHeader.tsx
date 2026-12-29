@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { FIELD_ICONS } from '../fields/fieldTypes.ts';
 import { names } from '../look/names.ts';
 import { IconButton } from '../parts/Button.tsx';
@@ -18,9 +18,9 @@ export interface HeaderActions {
   onAddField: ((anchor: Element) => void) | null;
 }
 /** Names of the fields. The grid is one stop for the Tab key, so everything here is also in the menu of a cell or of its column (Shift+F10, Alt+Down). Drag an edge to change the width, the name to move the column. */
-export function GridHeader({ columns, first, last, sorted, actions, allChecked, onCheckAll, right, signOf }: {
+export function GridHeader({ columns, first, last, sorted, actions, allChecked, onCheckAll, right, signOf, zoneOf }: {
   columns: readonly Column[]; first: number; last: number; sorted: ReadonlyMap<string, 'asc' | 'desc'>; actions: HeaderActions; allChecked: boolean; onCheckAll: () => void; /** Right edge of the last column. */ right: number;
-  /** A field that a sync brings. */ signOf: (fieldId: string) => Sign | null;
+  /** A field that a sync brings. */ signOf: (fieldId: string) => Sign | null; /** One that shows times in another zone than the base. */ zoneOf: (field: Column['field']) => Sign | null;
 }) {
   const [target, setTarget] = useState<number | null>(null);
   const drag = useRef<{ kind: 'width' | 'move'; column: number; x: number; width: number; moved: boolean } | null>(null);
@@ -59,7 +59,7 @@ export function GridHeader({ columns, first, last, sorted, actions, allChecked, 
         className={names(styles['head'], target === index && styles['before'], target === index + 1 && index === columns.length - 1 && styles['after'])} style={isPrimary ? { width } : { width, left }}
         onPointerDown={(event) => { if (!isPrimary) start(event, 'move', index); else actions.onSelect(index, event.shiftKey); }} onPointerMove={move} onPointerUp={end}
         onContextMenu={(event) => { if (!actions.onMenu) return; event.preventDefault(); actions.onMenu(index, new DOMRect(event.clientX, event.clientY, 0, 0)); }}>
-        <Icon name={FIELD_ICONS[field.type]} size={14} /><span>{field.name}</span><SignAt sign={signOf(field.id)} />{direction && <Icon name={direction === 'asc' ? 'arrowUp' : 'arrowDown'} size={12} />}
+        <Icon name={FIELD_ICONS[field.type]} size={14} /><span>{field.name}</span><SignAt sign={signOf(field.id)} /><SignAt sign={zoneOf(field)} />{direction && <Icon name={direction === 'asc' ? 'arrowUp' : 'arrowDown'} size={12} />}
         {actions.onMenu && <span className={styles['menu']} onPointerDown={(event) => { event.stopPropagation(); }}><IconButton icon="down" label={t('More about {name}', { name: field.name })} tabIndex={-1}
           onClick={(event) => { actions.onMenu?.(index, event.currentTarget); }} /></span>}
         <span className={styles['edge']} onPointerDown={(event) => { start(event, 'width', index); }} onPointerMove={move} onPointerUp={end} />

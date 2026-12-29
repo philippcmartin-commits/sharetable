@@ -1,5 +1,5 @@
-import { READ_ONLY_TYPES, fieldsInFilter } from '@sharetable/shared';
-import type { Door, Field, FieldAccess, FilterGroup, Id, Permission, ScopedPermission, TableAccess } from '@sharetable/shared';
+import { NEVER_BY_LINK, READ_ONLY_TYPES, fieldsInFilter } from '@toastable/shared';
+import type { Door, Field, FieldAccess, FilterGroup, Id, Permission, ScopedPermission, TableAccess } from '@toastable/shared';
 import type { AccessField } from '../data/access/rows.ts';
 import type { SyncLimits } from '../data/syncs/limits.ts';
 import { rightsAt, unboundOnPages } from './decide.ts';
@@ -94,6 +94,17 @@ function addingOnly(reader: Reader, who: Who, tableId: Id<'table'>, permissions:
   };
 }
 
+/**
+ * Whether a stranger may write into this field where the page lets readers do so. A link that takes only one record says that it is taken, also by a record that a
+ * rule hides. So it stays closed as soon as there is such a rule for the table behind it.
+ */
+function isForStrangers(reader: Reader, who: Who, rights: Rights, { type, options }: AccessField): boolean {
+  if (NEVER_BY_LINK.has(type)) return false;
+  if (type !== 'link') return true;
+  const { single, tableId } = options as Extract<Field, { type: 'link' }>['options'];
+  return !single || rulesOnPage(reader, who, rights, tableId).filters === null;
+}
+
 /** Exactly what the page has, as far as the role on the interface and the rules allow it. */
 function throughPage(reader: Reader, who: Who, door: PageDoor, tableId: Id<'table'>): TableAccess {
   const page = openPage(reader, who, door);
@@ -106,7 +117,7 @@ function throughPage(reader: Reader, who: Who, door: PageDoor, tableId: Id<'tabl
   const base = page.draft ? throughBase(reader, who, tableId) : null;
   if (base && !base.permissions.has('record.read')) return closedTable(tableId);
   const { rights } = page;
-  const may = (permission: ScopedPermission): boolean => rights.has(permission) && (!base || base.permissions.has(permission));
+  const may = (permission: ScopedPermission): boolean => rights.has(permission) && (!base || base.permissions.has(permission)) && (permission === 'record.read' || !who.link || !page.isExtension);
   const sight = rulesOnPage(reader, who, rights, tableId);
   const creates = source.create && may('record.create');
   const editsCells = may('record.update') || creates;
@@ -116,11 +127,13 @@ function throughPage(reader: Reader, who: Who, door: PageDoor, tableId: Id<'tabl
   for (const field of reader.liveFields(tableId)) {
     const { id } = field;
     const onPage = source.fields.get(id);
-    if (!onPage) continue;
+    // Nobody clicks where strangers look, and what a button opens isn't for them (decision 031).
+    if (!onPage || (who.link && field.type === 'button')) continue;
     // Which records a filter offers says something about the fields it reads. In a draft nobody has decided to tell that yet.
     if (field.type === 'link' && onPage.choices !== undefined) linkChoices.set(id, page.draft && !readsAll(reader, who, field, onPage.choices) ? null : onPage.choices);
     const allowed = lessOpen(fieldAccessIn(sight, id), base ? base.fields.get(id) ?? 'hidden' : 'editable');
-    if (onPage.shown) fields.set(id, lessOpen(onPage.editable && editsCells && openOnOtherSide(reader, who, rights, field) ? 'editable' : 'readOnly', allowed));
+    const isOpen = onPage.editable && editsCells && openOnOtherSide(reader, who, rights, field) && (!who.link || isForStrangers(reader, who, rights, field));
+    if (onPage.shown) fields.set(id, lessOpen(isOpen ? 'editable' : 'readOnly', allowed));
     else {
       fields.set(id, 'hidden');
       // Publishing decides that a page may sort and group by a field its readers can't see. For strangers a rule for everyone still counts.
@@ -140,7 +153,19 @@ function throughPage(reader: Reader, who: Who, door: PageDoor, tableId: Id<'tabl
   const records = base ? openInBoth(recordFilters(sight), base.recordFilters) : recordFilters(sight);
   // Sorting by a field that a rule hides from this person would tell them something about its values.
   const doorSort = source.sort.filter(({ fieldId }) => doorFields.has(fieldId) || (fields.get(fieldId) ?? 'hidden') !== 'hidden');
-  return { tableId, permissions, fields, doorFields, recordFilters: source.read ? records : [], doorFilter: source.filter, doorSort, linkChoices, ...(source.comment && !who.link ? {} : { withoutComments: true }) };
+  const sees = (id: Id<'field'>): boolean => (fields.get(id) ?? 'hidden') !== 'hidden';
+  // A published page decides by all its fields. In a draft and for strangers only by those that the page may work with for them.
+  const works = (id: Id<'field'>): boolean => (page.draft || who.link ? sees(id) || doorFields.has(id) : fields.has(id));
+  const doorShowing = source.showing.filter(({ fieldId }) => sees(fieldId)).flatMap(({ fieldId, filter }) => {
+    const named = [...fieldsInFilter(filter)];
+    if (who.link) return [{ fieldId, filter: named.every(works) ? filter : null }];
+    return named.every(sees) || !named.every(works) ? [] : [{ fieldId, filter }];
+  });
+  const doorButtons = page.draft || who.link ? [] : source.buttons;
+  return {
+    tableId, permissions, fields, doorFields, recordFilters: source.read ? records : [], doorFilter: source.filter, doorSort, linkChoices,
+    ...(doorButtons.length > 0 ? { doorButtons } : {}), ...(doorShowing.length > 0 ? { doorShowing, ...(who.link ? { withholds: true as const } : {}) } : {}), ...(source.comment && !who.link ? {} : { withoutComments: true }),
+  };
 }
 function readsAll(reader: Reader, who: Who, { options }: AccessField, filter: FilterGroup | null): boolean {
   const { fields } = throughBase(reader, who, (options as Extract<Field, { type: 'link' }>['options']).tableId);

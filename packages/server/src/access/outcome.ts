@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { Id, RightsChange } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Id, RightsChange } from '@toastable/shared';
 import { affectedBy, grantedTo, placesWithGrants } from './change.ts';
 import type { Affected, Side } from './change.ts';
 import type { Reader } from './reader.ts';

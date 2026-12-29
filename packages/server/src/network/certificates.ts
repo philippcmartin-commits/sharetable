@@ -36,7 +36,7 @@ export function makeAuthority(names: readonly string[], now: Date): Authority {
   const { privateKey, publicKey } = newKey();
   // A part of the key in the name: somebody with two of our servers can tell them apart in the list of their device.
   // no text
-  const name = nameOf(`ShareTable on ${(names[0] ?? 'this computer').slice(0, 40)} (${keyId(publicKey).toString('hex').slice(0, 6)})`);
+  const name = nameOf(`Toastable on ${(names[0] ?? 'this computer').slice(0, 40)} (${keyId(publicKey).toString('hex').slice(0, 6)})`);
   const allowed = wrapped(0, ...names.map((one) => sequence(plain(2, Buffer.from(one, 'ascii')))), ...[...PRIVATE, ...PRIVATE_V6].map(([address, mask]) => sequence(plain(7, Buffer.concat([addressBytes(address), addressBytes(mask)])))));
   const certificate = signed({
     issuer: name, subject: name, publicKey, signer: privateKey, from: now, days: AUTHORITY_DAYS, extensions: [

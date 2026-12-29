@@ -1,5 +1,5 @@
-import type { Cause, Id } from '@sharetable/shared';
-import { SYNC_LIMITS } from '@sharetable/shared';
+import type { Cause, Id } from '@toastable/shared';
+import { SYNC_LIMITS } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { decisive, originOf } from '../../src/data/syncs/origins.ts';
 import { askAgain } from '../../src/data/syncs/making.ts';

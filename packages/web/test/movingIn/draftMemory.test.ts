@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { draftMemory } from '../../src/movingIn/files/draftMemory.ts';
 
 const [tab, browser] = [new Map<string, string>(), new Map<string, string>()];

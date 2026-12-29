@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest';
-import { ENGLISH, speakAs } from '@sharetable/shared';
+import { ENGLISH, speakAs } from '@toastable/shared';
 import { pagesText } from '../../../src/interfaces/share/links/linkWords.ts';
 
 afterEach(() => { speakAs(() => ENGLISH); });

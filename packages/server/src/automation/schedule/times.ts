@@ -1,4 +1,4 @@
-import type { Schedule } from '@sharetable/shared';
+import type { Schedule } from '@toastable/shared';
 import { zoned } from '../../time/zones.ts';
 
 type Calendar = Extract<Schedule, { every: 'days' | 'weeks' | 'months' }>;

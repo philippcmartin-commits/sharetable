@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { readAttachment } from '../../src/data/attachments/read.ts';
 import { UploadSlots } from '../../src/data/attachments/slots.ts';
 import { uploadAttachment } from '../../src/data/attachments/upload.ts';
@@ -13,7 +13,7 @@ import { input, workshop } from '../structure/workshop.ts';
 import { PNG, sent } from './fixture.ts';
 
 type FieldId = Id<'field'>;
-const root = mkdtempSync(join(tmpdir(), 'sharetable-lookup-'));
+const root = mkdtempSync(join(tmpdir(), 'toastable-lookup-'));
 afterAll(() => { rmSync(root, { recursive: true, force: true }); });
 
 it('a lookup hands out the files it shows, also when their own field or table is closed, but not those of hidden records', async () => {

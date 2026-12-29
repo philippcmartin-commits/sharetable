@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaserowLook, MoveState } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaserowLook, MoveState } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { FormError } from '../../parts/FormError.tsx';
 import { useSubmit } from '../../parts/useSubmit.ts';

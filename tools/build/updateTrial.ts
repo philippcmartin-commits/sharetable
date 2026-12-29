@@ -48,7 +48,7 @@ function releaseOf(commit: string, folder: string): string {
       const inside = entry.startsWith('@') ? readdirSync(join(installed, entry)).map((one) => join(entry, one)) : [entry];
       mkdirSync(entry.startsWith('@') ? join(modules, entry) : modules, { recursive: true });
       // Our own packages are those of the older version, not of this one.
-      for (const one of inside) symlinkSync(entry === '@sharetable' ? join(source, 'packages', basename(one)) : realpathSync(join(installed, one)), join(modules, one), 'junction');
+      for (const one of inside) symlinkSync(entry === '@toastable' ? join(source, 'packages', basename(one)) : realpathSync(join(installed, one)), join(modules, one), 'junction');
     }
   }
   run(process.execPath, [join(source, 'tools/build/release.ts'), '--out', release], { cwd: source });
@@ -78,6 +78,9 @@ function stored(file: string): Stored {
   } finally { db.close(); }
 }
 
+/** Until 0.6.0 they had the name of the program before. */
+const tablesIn = (folder: string): string => join(folder, existsSync(join(folder, 'sharetable.db')) ? 'sharetable.db' : 'toastable.db');
+
 async function trial(from: string, folder: string): Promise<string> {
   const old = join(existsSync(from) ? resolve(from) : releaseOf(from, folder), 'program');
   const before = versionOf(old);
@@ -86,9 +89,9 @@ async function trial(from: string, folder: string): Promise<string> {
   await buildRelease(next, after);
 
   const [place, data, port] = [new Place(join(folder, 'installed')), join(folder, 'data'), await freePort()];
-  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('SHARETABLE_')));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('TOASTABLE_')));
   const install = (program: string): string => run(join(program, basename(place.node(before))), [join(program, 'manage.js'), 'install', '--to', place.folder, '--data', data, '--port', String(port),
-    '--name', `ShareTableTrial${randomBytes(4).toString('hex')}`, '--no-autostart'], { env });
+    '--name', `ToastableTrial${randomBytes(4).toString('hex')}`, '--no-autostart'], { env });
   try {
     install(old);
     const { url = '', setupCode } = place.state ?? {};
@@ -115,7 +118,7 @@ async function trial(from: string, folder: string): Promise<string> {
 
     const [copy = '', ...others] = readdirSync(join(data, 'before-update'));
     assert.ok(copy.startsWith(`${before}-`) && others.length === 0, 'The database was copied before');
-    const [was, is] = [stored(join(data, 'before-update', copy, 'sharetable.db')), stored(join(data, 'sharetable.db'))];
+    const [was, is] = [stored(tablesIn(join(data, 'before-update', copy))), stored(join(data, 'toastable.db'))];
     assert.deepEqual([was.broken, is.broken], [0, 0]);
     assert.equal(is.people, was.people);
     const known = new Set((JSON.parse(was.records) as { id: string }[]).map(({ id }) => id));
@@ -132,5 +135,5 @@ async function trial(from: string, folder: string): Promise<string> {
 
 const [from] = process.argv.slice(2);
 if (from === undefined || from.startsWith('-')) { console.error(HELP); process.exit(1); }
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-update-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-update-'));
 try { console.log(`update: ok, ${await trial(from, folder)}`); } finally { rmSync(folder, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }); }

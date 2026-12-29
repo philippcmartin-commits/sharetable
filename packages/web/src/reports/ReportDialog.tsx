@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import { COPY_BY_HAND, copyText } from '../parts/copyText.ts';
 import { Dialog } from '../parts/Dialog.tsx';
@@ -25,7 +25,7 @@ export default function ReportDialog({ error, where, version, to, onClose }: Rep
         <Button onClick={() => { copy(t('The report is copied.')); }}>{t('Copy the report')}</Button>
         <a href={mail.href} className={styles['mail']} onClick={() => { if (!mail.isWhole) copy(t('The report is copied. Paste it into the mail.')); }}>{t('Open my mail program')}</a>
       </>}>
-      <p>{t('The report goes to the people who make ShareTable. You send it with your own mail, so they see your email address. ShareTable itself sends nothing.')}</p>
+      <p>{t('The report goes to the people who make Toastable. You send it with your own mail, so they see your email address. Toastable itself sends nothing.')}</p>
       <Labelled label={error === null ? t('What is wrong?') : t('What were you doing? (optional)')} hint={t('This becomes a part of the report, just as you write it.')}>
         {(ids) => <textarea {...ids} className={styles['doing']} rows={3} maxLength={5000} value={doing} onChange={({ target }) => { setDoing(target.value); }} />}
       </Labelled>

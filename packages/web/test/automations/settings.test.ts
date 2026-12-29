@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Expression, Schedule } from '@sharetable/shared';
+import type { Expression, Schedule } from '@toastable/shared';
 import { standInFor } from '../../src/automations/conditions/standIn.ts';
 import { clockFrom, dayText, newSchedule, scheduleText, sortedClocks } from '../../src/automations/settings/schedule/scheduleDraft.ts';
 import { isCleared, withAdding, withValue, withoutField } from '../../src/automations/settings/writes.ts';

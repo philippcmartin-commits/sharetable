@@ -1,4 +1,4 @@
-import { FRAME_LIMITS } from '@sharetable/shared';
+import { FRAME_LIMITS } from '@toastable/shared';
 
 /** Each says false when it is too much. Counts in windows, so somebody can use up two at once, but not more. */
 export function counterOf(clock: () => number = () => performance.now()): { hears(letters: number): boolean; opens(): boolean } {

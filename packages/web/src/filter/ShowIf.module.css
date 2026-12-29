@@ -1,0 +1,4 @@
+.showIf { display: grid; gap: var(--s2); min-width: 0; margin: var(--s1) 0 var(--s2) 1.5rem; padding: var(--s2) var(--s3); border-inline-start: 2px solid var(--line); }
+.showIf > strong { font-size: var(--text-s); font-weight: 500; }
+.showIf > p { max-width: 34rem; color: var(--ink-soft); font-size: var(--text-s); }
+.on { border-radius: var(--round); background: var(--accent-soft); color: var(--accent-ink); }

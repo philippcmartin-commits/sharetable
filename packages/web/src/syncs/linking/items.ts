@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FieldDescription, TableDescription } from '@toastable/shared';
 import type { MenuItem } from '../../parts/Menu.tsx';
 import { may } from '../../structure/rights.ts';
 

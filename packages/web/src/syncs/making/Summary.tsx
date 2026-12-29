@@ -1,5 +1,5 @@
-import { list, t, tCount } from '@sharetable/shared';
-import type { BaseDescription } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { Loading } from '../../parts/Loading.tsx';
 import { useLoad } from '../../parts/useLoad.ts';
 import { peopleOf } from '../../state/people.ts';

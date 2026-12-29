@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { compileFormula } from '../../src/formula/compile.ts';
 import type { FormulaRow, TypeInfo } from '../../src/formula/compile.ts';
 import type { FormulaFunction } from '../../src/formula/functionTypes.ts';

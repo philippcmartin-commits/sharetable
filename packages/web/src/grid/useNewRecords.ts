@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { t } from '@sharetable/shared';
-import type { Id, ListGroup, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, ListGroup, TableDescription } from '@toastable/shared';
 import { isWritable } from '../fields/fieldTypes.ts';
 import { say } from '../parts/Toasts.tsx';
 import type { Changes } from '../table/Changes.ts';
@@ -52,7 +52,7 @@ export function useNewRecords(tools: Tools) {
       const values = into && head?.groups ? groupPath(head.groups, into).map((one, index) => ({ fieldId: config.group[index]?.fieldId as Id<'field'>, value: one.value })) : [];
       void block.run(async () => {
         const [created] = await changes.create([defaultsFor(table, config, values)]);
-        if (!created) return;
+        if (!created) { say(t('The record was created, but the filter of this view hides it.')); return; }
         if (latest.current.isEditing) { data.refresh(); say(t('The record was created.')); return; }
         const spot = await goTo(created.id, 0);
         if (!spot) return;

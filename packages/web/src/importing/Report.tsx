@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { locale, t, tCount } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { locale, t, tCount } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import { safeName, saveFile } from '../parts/saveFile.ts';
 import { basePlace, goTo } from '../state/place.ts';

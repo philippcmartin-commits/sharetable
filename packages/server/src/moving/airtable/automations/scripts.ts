@@ -1,5 +1,5 @@
-import { ENGLISH, phrase, spoken } from '@sharetable/shared';
-import type { Said } from '@sharetable/shared';
+import { ENGLISH, phrase, spoken } from '@toastable/shared';
+import type { Said } from '@toastable/shared';
 import { MISSING } from '../../../../../script-runner/src/index.ts';
 import { asValue } from '../../../language/said.ts';
 

@@ -1,9 +1,9 @@
-import { FUNCTIONS } from '@sharetable/shared';
-import type { Expression } from '@sharetable/shared';
+import { FUNCTIONS } from '@toastable/shared';
+import type { Expression } from '@toastable/shared';
 import type { Piece } from './pieces.ts';
 
 /** How pills are copied from one field to another. Other programs get the text. */
-export const CARRIED = 'application/x-sharetable-values';
+export const CARRIED = 'application/x-toastable-values';
 const KINDS = new Set(['value', 'ref', 'item', 'text', 'call']);
 const KNOWN: ReadonlySet<unknown> = new Set(FUNCTIONS);
 const isStrings = (value: unknown): boolean => Array.isArray(value) && value.every((one) => typeof one === 'string');

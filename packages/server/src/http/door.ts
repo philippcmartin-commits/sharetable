@@ -1,5 +1,5 @@
-import { AppError, doorSchema } from '@sharetable/shared';
-import type { Actor, Door, Id, Permission, Route } from '@sharetable/shared';
+import { AppError, doorSchema } from '@toastable/shared';
+import type { Actor, Door, Id, Permission, Route } from '@toastable/shared';
 import { notFound } from './params.ts';
 import type { Ports } from './ports.ts';
 

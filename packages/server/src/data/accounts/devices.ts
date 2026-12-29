@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 
 /** Browsers that have signed in before. They only decide which slow-down counts, never whether someone is let in. */

@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { recoverExports } from '../data/exports/cleanUp.ts';
 import type { Exports } from '../data/exports/exports.ts';
 import { readExport, readExportState } from '../data/exports/read.ts';

@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { may } from '../../../structure/rights.ts';
 import type { ScriptStep } from '../../draft/scripts.ts';
 import { useEditing } from '../../editing.ts';

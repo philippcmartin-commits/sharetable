@@ -1,4 +1,4 @@
-import { PARCEL_LIMITS } from '@sharetable/shared';
+import { PARCEL_LIMITS } from '@toastable/shared';
 import type { FileFolder } from '../../files/folder.ts';
 import { linesOf } from '../parcel/lines.ts';
 import { readJson } from '../parcel/json.ts';

@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 
 interface GroupRow { id: Id<'group'>; name: string; createdAt: string }

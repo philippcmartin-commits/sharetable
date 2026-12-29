@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, StepCondition, StepConditionGroup } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, StepCondition, StepConditionGroup } from '@toastable/shared';
 import { ConditionLine } from '../../filter/ConditionLine.tsx';
 import { newCondition, operatorsOf } from '../../filter/conditions.ts';
 import { GroupEditor } from '../../filter/GroupEditor.tsx';

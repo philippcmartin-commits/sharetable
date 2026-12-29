@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CellValue, may, openRecord, useFields, useUpdate } from '@sharetable/extension';
-import type { RecordItem } from '@sharetable/extension';
+import { CellValue, may, openRecord, useFields, useUpdate } from '@toastable/extension';
+import type { RecordItem } from '@toastable/extension';
 
 export function Task({ task }: { task: RecordItem }) {
   const update = useUpdate('tasks');

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Expression, FunctionName } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Expression, FunctionName } from '@toastable/shared';
 import { itemOf } from './shapes.ts';
 import type { Shape } from './shapes.ts';
 

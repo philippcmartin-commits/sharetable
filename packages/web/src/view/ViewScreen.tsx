@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState, useMemo } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, Id, TableDescription, ViewDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, Id, TableDescription, ViewDescription } from '@toastable/shared';
 import { Board } from '../boards/Board.tsx';
 import { GridCards } from '../boards/GridCards.tsx';
 import { useRemembered } from '../boards/useRemembered.ts';
@@ -69,7 +69,7 @@ function Opened({ base, table, view, recordId, open, search, onSearch }: OpenedP
             : isSmall && small === 'cards' ? <GridCards {...props} config={open.config} />
             : <GridScreen base={base} table={table} open={open} isSearched={search !== ''} config={open.config} fieldActions={fieldActions} onOpen={show} onDependencies={(id) => { openDependencies.set(id); if (recordId) show(null); }} />}
         </div>
-        {recordId && <Suspense><RecordPanel base={base} table={table} shown={open.config.fields} data={open.data} changes={open.changes} recordId={recordId} onOpen={show} onClose={() => { show(null); }} /></Suspense>}
+        {recordId && <Suspense><RecordPanel base={base} table={table} shown={open.config.fields} data={open.data} changes={open.changes} recordId={recordId} viewId={view.id} onOpen={show} onClose={() => { show(null); }} /></Suspense>}
         {dependencies && !recordId && <Suspense><DependenciesPanel base={base} field={dependencies} onClose={closeDependencies} /></Suspense>}
       </div>
       <AskStructure base={base} asking={fieldActions.asking} onClose={fieldActions.onClose} />

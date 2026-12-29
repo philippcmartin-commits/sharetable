@@ -1,4 +1,4 @@
-import type { PageDraft } from '@sharetable/shared';
+import type { PageDraft } from '@toastable/shared';
 import { withoutEmpty } from '../saying.ts';
 import { tool } from '../tool.ts';
 import type { Said, Tool } from '../tool.ts';

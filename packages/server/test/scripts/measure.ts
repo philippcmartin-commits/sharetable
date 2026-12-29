@@ -2,8 +2,8 @@
  * Not a test. How long a script holds up the server: node packages/server/test/scripts/measure.ts
  * A table of 50,000 records. Each case shows the longest times in which nobody else had a turn, and how much the memory of the server grew.
  */
-import { DEFAULT_RUN_SETTINGS, DEFAULT_SCRIPT_LIMITS, newId } from '@sharetable/shared';
-import type { AutomationDefinition } from '@sharetable/shared';
+import { DEFAULT_RUN_SETTINGS, DEFAULT_SCRIPT_LIMITS, newId } from '@toastable/shared';
+import type { AutomationDefinition } from '@toastable/shared';
 import { runnerCommand } from '../../../script-runner/src/index.ts';
 import { createAccessService } from '../../src/access/service.ts';
 import { Scripts } from '../../src/automation/scripts/service.ts';

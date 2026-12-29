@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { Id, RestoreAnswer, StoredRecord, TrashItem } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Id, RestoreAnswer, StoredRecord, TrashItem } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { trashedAutomation } from '../automations/stored.ts';

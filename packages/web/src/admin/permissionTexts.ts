@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { InstallationPermission, ScopedPermission } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { InstallationPermission, ScopedPermission } from '@toastable/shared';
 
 /** A label and one plain sentence per permission, so no screen invents its own words for the same right. */
 export const PERMISSION_TEXTS: Record<ScopedPermission | InstallationPermission, { label: string; text: string }> = {

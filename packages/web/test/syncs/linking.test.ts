@@ -1,4 +1,4 @@
-import type { BaseDescription, SyncView, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, SyncView, TableDescription } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { linkingItems, whyNotReal } from '../../src/syncs/linking/items.ts';
 import type { Linking } from '../../src/syncs/linking/items.ts';

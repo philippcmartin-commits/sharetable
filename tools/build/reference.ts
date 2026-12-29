@@ -59,7 +59,7 @@ const helpOf = (path: string): string => {
   return `\`\`\`\n${stdout.trim()}\n\`\`\``;
 };
 const commands = (): string => `# Commands\n\n## The server from the source\n\n\`node packages/server/src/app/main.ts\`\n\n${helpOf('packages/server/src/app/main.ts')}\n
-## An installed ShareTable\n\n\`ShareTable.cmd\` on Windows, \`sharetable\` on Linux and Mac. The first part belongs to the downloaded folder: \`install.cmd\` or \`install.sh\`.\n\n${helpOf('packages/setup/src/main.ts')}\n`;
+## An installed Toastable\n\n\`Toastable.cmd\` on Windows, \`toastable\` on Linux and Mac. The first part belongs to the downloaded folder: \`install.cmd\` or \`install.sh\`.\n\n${helpOf('packages/setup/src/main.ts')}\n`;
 
 /** Every page with its path from the root of the repository. */
 export const referencePages = (): Map<string, string> => new Map(Object.entries({ routes, permissions, database, commands }).map(([name, write]) => [`${FOLDER}${name}.md`, HEAD + write()]));

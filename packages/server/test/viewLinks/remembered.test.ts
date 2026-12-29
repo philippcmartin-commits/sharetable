@@ -1,6 +1,6 @@
 import { setImmediate } from 'node:timers/promises';
 import { beforeAll, expect, it } from 'vitest';
-import type { Actor, Id } from '@sharetable/shared';
+import type { Actor, Id } from '@toastable/shared';
 import type { Database } from '../../src/db/open.ts';
 import { inTransaction } from '../../src/db/open.ts';
 import { pagesNow } from '../../src/data/viewLinks/known.ts';

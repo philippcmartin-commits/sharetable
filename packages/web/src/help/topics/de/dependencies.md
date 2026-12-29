@@ -17,7 +17,7 @@ Die Liste bleibt offen, wenn du in eine andere Ansicht gehst, und sie folgt dem,
 
 Ein Skript kann ein Feld in Anführungszeichen nennen, und dasselbe Wort kann dort etwas anderes bedeuten. Eine solche Automatisierung steht für sich, unter **Verwendet es vielleicht**. Alles andere ist sicher.
 
-Programme außerhalb der App, die deine Base lesen, kann ShareTable hier nicht kennen. Darum sagt die Liste nie, dass nichts ein Feld verwendet, sondern nur, dass nichts es tut, was du sehen kannst.
+Programme außerhalb der App, die deine Base lesen, kann Toastable hier nicht kennen. Darum sagt die Liste nie, dass nichts ein Feld verwendet, sondern nur, dass nichts es tut, was du sehen kannst.
 
 ## Wer was sieht
 

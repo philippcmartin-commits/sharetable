@@ -1,5 +1,5 @@
-import { extensionFilesSchema } from '@sharetable/shared';
-import type { ExtensionFile, ExtensionManifest } from '@sharetable/shared';
+import { extensionFilesSchema } from '@toastable/shared';
+import type { ExtensionFile, ExtensionManifest } from '@toastable/shared';
 import { link } from './link.ts';
 import { readManifest } from './manifest.ts';
 import { Mistake } from './problems.ts';

@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import type { Actor } from '@sharetable/shared';
+import type { Actor } from '@toastable/shared';
 import { Turns, questionTurns } from '../../src/data/query/turns.ts';
 
 const busy = (ms: number): void => { for (const until = performance.now() + ms; performance.now() < until;); };

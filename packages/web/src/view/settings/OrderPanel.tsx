@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Id, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, TableDescription } from '@toastable/shared';
 import { Button, IconButton } from '../../parts/Button.tsx';
 import { Select } from '../../parts/Select.tsx';
 import styles from './Settings.module.css';

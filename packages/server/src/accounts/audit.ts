@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { ApiErrorCode, AuditRow, Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { ApiErrorCode, AuditRow, Id } from '@toastable/shared';
 import type { AuditFilter } from '../data/accounts/audit.ts';
 import { addressKey } from './addresses.ts';
 import { HOUR, timeAt } from './context.ts';

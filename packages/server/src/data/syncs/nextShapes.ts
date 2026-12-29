@@ -1,4 +1,4 @@
-import type { Field, Id, SyncHow } from '@sharetable/shared';
+import type { Field, Id, SyncHow } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { BaseSchema, LinkField } from '../memory/schema.ts';
 import { mayNarrow } from '../structure/convert.ts';
@@ -41,7 +41,7 @@ export function changeOf(field: SyncField, source: BaseSchema, copy: BaseSchema,
     }
     if (field.how === 'link' && !isElsewhere) return null;
   }
-  const shape = shapeOf(source, from, { mustName: names(copy, to) });
+  const shape = shapeOf(source, from, { mustName: names(copy, to), zone: field.zone });
   if (!shape) return { do: 'release' };
   if (field.how === shape.how && contentOf(shape) === contentOf(to)) return null;
   return { do: 'write', shape, anew: field.how !== shape.how || to.type !== shape.type || mayNarrow(to, { ...to, ...shape } as Field) };

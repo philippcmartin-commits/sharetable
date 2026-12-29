@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription } from '@toastable/shared';
 import { FormError } from '../parts/FormError.tsx';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
@@ -9,6 +9,7 @@ import { TextField } from '../parts/TextField.tsx';
 import { useSubmit } from '../parts/useSubmit.ts';
 import { loadBase, loadWorkspaces } from '../state/places.ts';
 import { removeBase } from './actions.ts';
+import { FollowingZone } from './FollowingZone.tsx';
 import { Setting } from './settings/Setting.tsx';
 import { TimeZonePicker } from './settings/TimeZonePicker.tsx';
 
@@ -28,6 +29,7 @@ export function BaseSettings({ base, onClose }: Props) {
       <Setting label={t('Time zone')} plain hint={t('Decides which day a moment belongs to. Fields and formulas with a zone of their own keep it.')}>
         <TimeZonePicker value={timeZone} onChange={(zone) => { if (zone) setTimeZone(zone); }} />
       </Setting>
+      <FollowingZone base={base} timeZone={timeZone} />
       <FormError>{error}</FormError>
     </Dialog>
   );

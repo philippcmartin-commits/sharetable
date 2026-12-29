@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { PageConfig, PageView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { PageConfig, PageView } from '@toastable/shared';
 import { Empty, Loading } from '../../parts/Loading.tsx';
 import { SearchBox } from '../../view/SearchBox.tsx';
 import { useOpenTable } from '../../view/useOpenTable.ts';

@@ -1,4 +1,4 @@
-import type { AiConnection as Shown, AiUse, Id } from '@sharetable/shared';
+import type { AiConnection as Shown, AiUse, Id } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 
 interface AiCallRow { tokenId: Id<'token'>; tokenName: string; userId: Id<'user'>; /** undefined: this call didn't say. */ program: string | null | undefined; at: string; calls: number }

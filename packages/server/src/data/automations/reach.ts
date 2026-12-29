@@ -1,4 +1,4 @@
-import type { Field, Id, Permission } from '@sharetable/shared';
+import type { Field, Id, Permission } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { BaseSchema, TableSchema } from '../memory/schema.ts';
 import { isReadable } from '../structure/reach.ts';

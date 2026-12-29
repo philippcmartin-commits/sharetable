@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { AutomationDefinition, AutomationDraft, AutomationState, Id, NamedUser } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AutomationDefinition, AutomationDraft, AutomationState, Id, NamedUser } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';

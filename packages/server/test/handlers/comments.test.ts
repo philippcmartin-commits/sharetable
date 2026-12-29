@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { p, tables } from '../records/fixture.ts';
 import { contentSite } from './contentSite.ts';
 

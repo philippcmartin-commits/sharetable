@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { ChartGroup, DashboardItem, PageView, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ChartGroup, DashboardItem, PageView, TableDescription } from '@toastable/shared';
 import { Failed, Loading } from '../../parts/Loading.tsx';
 import { RichText } from '../../parts/RichText.tsx';
 import { groupFilter, openField } from './groupFilter.ts';

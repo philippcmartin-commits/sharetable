@@ -1,5 +1,5 @@
-import { list, t } from '@sharetable/shared';
-import type { BaseDescription, Id, PageConfig, PageSummary } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { BaseDescription, Id, PageConfig, PageSummary } from '@toastable/shared';
 import { conditionsIn } from '../../../table/viewConfig.ts';
 import { usesOf } from '../draft/used.ts';
 import type { Part } from '../draft/used.ts';
@@ -11,7 +11,8 @@ export interface Given {
   tableId: Id<'table'>; seen: FieldId[]; /** Not shown, but what it is used for says something about it. */ unseen: Map<FieldId, string>; editable: FieldId[];
   /** `some`: only those that fit conditions, at every place of the page. */ records: 'all' | 'some'; creates: boolean; deletes: boolean; comments: boolean;
   /** Link fields in which other records can be chosen. */ chosen: FieldId[]; /** Only sent in, nothing is read. */ asked: FieldId[]; /** Written by a form without asking. */ filledIn: FieldId[];
-  /** What stands on them. Each starts an automation, with the rights of whoever published that. */ buttons: string[];
+  /** What stands on them. Each starts an automation, with the rights of whoever published that. */ buttons: string[]; /** Those that open an address. */ addresses: string[];
+  /** What a form shows beside the names in a link field. */ beside: { fieldId: FieldId; shows: FieldId }[];
 }
 export const partsIn = (config: PageConfig): Part[] => {
   if (config.type === 'list' || config.type === 'record') return [config];
@@ -24,7 +25,7 @@ const add = <T>(all: T[], ...more: readonly T[]): void => { for (const one of mo
 export function givenBy(config: PageConfig): Given[] {
   const found = new Map<Id<'table'>, Given>();
   const at = (tableId: Id<'table'>, records: Given['records']): Given => {
-    const known = found.get(tableId) ?? { tableId, seen: [], unseen: new Map(), editable: [], records, creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [] };
+    const known = found.get(tableId) ?? { tableId, seen: [], unseen: new Map(), editable: [], records, creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [], addresses: [], beside: [] };
     found.set(tableId, known);
     return known;
   };
@@ -41,13 +42,16 @@ export function givenBy(config: PageConfig): Given[] {
     const { unseen } = usesOf(part);
     for (const [id, what] of unseen) if (!given.unseen.has(id)) given.unseen.set(id, what);
     given.creates ||= source.allowCreate; given.deletes ||= source.allowDelete; given.comments ||= source.allowComments;
-    if ('buttons' in part) add(given.buttons, ...part.buttons.map(({ label }) => label));
+    if (!('buttons' in part)) continue;
+    add(given.buttons, ...part.buttons.filter(({ automationId }) => automationId).map(({ label }) => label));
+    add(given.addresses, ...part.buttons.filter(({ address }) => address).map(({ label }) => label));
   }
   if (config.type === 'form') {
     const given = at(config.tableId, 'some');
     given.creates = true;
     add(given.asked, ...config.fields.filter(({ asked }) => asked).map(({ fieldId }) => fieldId));
     add(given.filledIn, ...config.fields.filter(({ asked }) => !asked).map(({ fieldId }) => fieldId));
+    given.beside = config.fields.flatMap(({ asked, linkChoices, linkShows, fieldId }) => (asked && linkChoices && linkShows ? [{ fieldId, shows: linkShows }] : []));
     add(given.chosen, ...config.fields.filter(({ asked, linkChoices }) => asked && linkChoices).map(({ fieldId }) => fieldId));
   }
   for (const given of found.values()) for (const id of given.seen) given.unseen.delete(id);
@@ -58,6 +62,11 @@ const GONE = t('a deleted field');
 export function namerIn(base: Base, tableId: Id<'table'>): (id: FieldId) => string {
   const fields = base.tables.find(({ id }) => id === tableId)?.fields;
   return (id) => fields?.find((field) => field.id === id)?.name ?? GONE;
+}
+/** What a form shows beside the names of the records of a link field. */
+export function besideName(base: Base, tableId: Id<'table'>, linkId: FieldId, shows: FieldId): string {
+  const link = base.tables.find(({ id }) => id === tableId)?.fields.find(({ id }) => id === linkId);
+  return link?.type === 'link' ? namerIn(base, link.options.tableId)(shows) : GONE;
 }
 export const tableName = (base: Base, tableId: Id<'table'>): string => base.tables.find(({ id }) => id === tableId)?.name ?? t('A table that you can\'t open');
 
@@ -88,12 +97,15 @@ export function givenWords(given: Given, base: Base): string[] {
   const links = linkedTo(given.seen);
   if (links.length > 0) lines.push(t('They see the names of linked records in {tables}.', { tables: list(links) }));
   const choices = linkedTo(given.chosen);
-  if (choices.length > 0) lines.push(t('They can find and choose the records of {tables} that fit the conditions set for it.', { tables: list(choices) }));
+  if (choices.length > 0) lines.push(t('They can find and choose the records of {tables} that this page offers.', { tables: list(choices) }));
+  for (const { fieldId, shows } of given.beside) lines.push(t('In {name}, they also read “{other}” beside the names.', { name: nameOf(fieldId), other: besideName(base, given.tableId, fieldId, shows) }));
   const may = [given.creates && given.asked.length === 0 && t('add records'), given.deletes && t('delete records'), given.comments && t('read and write comments')].filter((one) => one !== false);
   if (may.length > 0) lines.push(t('They can {rights}.', { rights: list(may) }));
-  const { buttons } = given;
-  const labels = { labels: list(buttons.map((label) => t('“{name}”', { name: label }))) };
+  const { buttons, addresses } = given;
+  const quoted = (all: readonly string[]) => ({ labels: list(all.map((label) => t('“{name}”', { name: label }))) });
+  const labels = quoted(buttons);
   if (buttons.length > 0) lines.push(buttons.length === 1 ? t('They can press {labels}. It starts an automation with the record.', labels) : t('They can press {labels}. Each starts an automation with the record.', labels));
+  if (addresses.length > 0) lines.push(t('With {labels} they open an address that is worked out for each record. They can read it.', quoted(addresses)));
   return lines;
 }
 /** Whether somebody could change something at all. What the page allows still needs a role that allows it. */
@@ -106,6 +118,6 @@ export function overviewWords({ text, pageIds }: Extract<PageConfig, { type: 'ov
 }
 /** Pages that this one leads to and that readers can't open yet. */
 export function closedPages(config: PageConfig, others: readonly PageSummary[]): PageSummary[] {
-  const ids = config.type === 'overview' ? config.pageIds : partsIn(config).map(({ source }) => source.detailPageId);
+  const ids = config.type === 'overview' ? config.pageIds : partsIn(config).flatMap((part) => [part.source.detailPageId, ...('buttons' in part ? part.buttons.map(({ pageId }) => pageId ?? null) : [])]);
   return others.filter(({ id, building }) => ids.includes(id) && building?.isPublished === false);
 }

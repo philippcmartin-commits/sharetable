@@ -2,8 +2,8 @@
  * Not a test. How long automations hold up the server: node packages/server/test/automations/measureRunning.ts
  * A table of 10,000 records with formulas that are really calculated. Each case shows the longest times in which nobody else had a turn.
  */
-import { DEFAULT_RUN_SETTINGS, newId } from '@sharetable/shared';
-import type { AutomationDefinition, Id, Step } from '@sharetable/shared';
+import { DEFAULT_RUN_SETTINGS, newId } from '@toastable/shared';
+import type { AutomationDefinition, Id, Step } from '@toastable/shared';
 import { enqueue } from '../../src/data/automations/queue.ts';
 import { createRecords } from '../../src/data/records/write.ts';
 import { Base, count, formula, ids, link, number, user } from '../calculation/base.ts';

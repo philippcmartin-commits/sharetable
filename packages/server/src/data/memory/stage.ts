@@ -1,5 +1,5 @@
-import { COMPUTED_TYPES } from '@sharetable/shared';
-import type { EventKind, Field, Id, RecordEvent, StoredCell, StoredRecord } from '@sharetable/shared';
+import { isWorkedOut } from '@toastable/shared';
+import type { EventKind, Field, Id, RecordEvent, StoredCell, StoredRecord } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { cellOf, isEmptyCell } from '../cells/context.ts';
 import type { CellContext } from '../cells/context.ts';
@@ -124,7 +124,7 @@ export class Stage {
   /** The result of a formula, lookup, rollup or count. false: it had this value already. */
   setComputed(tableId: Id<'table'>, id: Id<'record'>, fieldId: Id<'field'>, value: StoredCell): boolean {
     const field = this.#schema.fields.get(fieldId);
-    if (!field || field.tableId !== tableId || !COMPUTED_TYPES.has(field.type)) throw new Error(`Field ${fieldId} is not a computed field of table ${tableId}`);
+    if (!field || field.tableId !== tableId || !isWorkedOut(field)) throw new Error(`Field ${fieldId} is not a computed field of table ${tableId}`);
     // Most results stay the same. Looking first saves a copy of the record.
     const record = this.record(tableId, id);
     if (record && sameCell(record.cells[fieldId], isEmptyCell(value) ? null : value)) return false;

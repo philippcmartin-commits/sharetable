@@ -1,5 +1,5 @@
-import { AI_USE_DAYS, AppError, DEFAULT_AI_SETTINGS, aiSettingsSchema } from '@sharetable/shared';
-import type { AiConnection, AiGroup, AiSettings, AiUse, BodyOf, Id } from '@sharetable/shared';
+import { AI_USE_DAYS, AppError, DEFAULT_AI_SETTINGS, aiSettingsSchema } from '@toastable/shared';
+import type { AiConnection, AiGroup, AiSettings, AiUse, BodyOf, Id } from '@toastable/shared';
 import { revisionOf } from '../data/revision.ts';
 import { recorded } from './audit.ts';
 import { DAY, callerId, missing, timeAt } from './context.ts';

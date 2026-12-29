@@ -1,6 +1,6 @@
 # 027 Signing in with the account of another provider
 
-People of a company often have one account for everything, at Microsoft, Google, Okta, Keycloak or Authentik. An admin can connect such a provider, up to five, and its people sign in to ShareTable with it. The standard is **OpenID Connect** (authorization code with PKCE). It needs no new package: Node checks the signatures itself. Nothing leaves this server unless an admin connects a provider.
+People of a company often have one account for everything, at Microsoft, Google, Okta, Keycloak or Authentik. An admin can connect such a provider, up to five, and its people sign in to Toastable with it. The standard is **OpenID Connect** (authorization code with PKCE). It needs no new package: Node checks the signatures itself. Nothing leaves this server unless an admin connects a provider.
 
 Not part of it, and on the [roadmap](../../ROADMAP.md): SAML, taking over groups, removing people automatically when the provider does (SCIM, back-channel logout).
 
@@ -32,13 +32,13 @@ A new password through a link from an admin, ending all access, and being suspen
 
 ## Without a password
 
-An account that was made through a provider has no password. Where ShareTable asks for the password before something sensitive, everybody with a tie can sign in at the provider again instead (`prompt=login`, `max_age=0`, and `claims`, which Google wants), and `auth_time` has to be from after the question. A provider that doesn't send `auth_time` can't be used for this, and the person is told to set a password with a link from an admin. So a session that began with a provider doesn't start with the ten minutes after a password.
+An account that was made through a provider has no password. Where Toastable asks for the password before something sensitive, everybody with a tie can sign in at the provider again instead (`prompt=login`, `max_age=0`, and `claims`, which Google wants), and `auth_time` has to be from after the question. A provider that doesn't send `auth_time` can't be used for this, and the person is told to set a password with a link from an admin. So a session that began with a provider doesn't start with the ten minutes after a password.
 
 The last way in can't be taken away: neither the last tie without a password that counts, nor a provider that is the only way of somebody who manages users, settings, or owns something. The same goes for another `issuer`, which ends all ties of a provider, because its numbers mean other people then.
 
 An admin can require the provider for everybody ("Nobody signs in with a password"). Owners and people with `settings.manage` keep their password as the emergency door, and the screen names them. It can only be switched on when a provider is connected, somebody with `settings.manage` has a password, and nobody who manages users would be shut out. Sessions that are open stay, API tokens too, and a password still shows who one is in a session. The command on the server that makes a code for a new password works always; for somebody who isn't one of the two groups the new password only counts again when passwords are allowed.
 
-**The second factor** of ShareTable is asked for after the provider as after a password, unless the admin says that this provider checks one itself. Then such a session is also enough where a second factor is required of everybody.
+**The second factor** of Toastable is asked for after the provider as after a password, unless the admin says that this provider checks one itself. Then such a session is also enough where a second factor is required of everybody.
 
 ## The way through
 
@@ -49,7 +49,7 @@ An admin can require the provider for everybody ("Nobody signs in with a passwor
 
 If the provider was changed in between, before step 3 or before step 4, the start is worth nothing.
 
-The address of the return is a setting (the address of the server as people type it) and never comes from the request. Whoever opens ShareTable at another address is told where it works. Without HTTPS it works on `localhost` only. No token of the provider is stored; of the ID token only `sub` and the address stay, and of the start nothing after it was used.
+The address of the return is a setting (the address of the server as people type it) and never comes from the request. Whoever opens Toastable at another address is told where it works. Without HTTPS it works on `localhost` only. No token of the provider is stored; of the ID token only `sub` and the address stay, and of the start nothing after it was used.
 
 ## Requests to the provider
 

@@ -1,4 +1,4 @@
-import type { ReadAttachment } from '@sharetable/shared';
+import type { ReadAttachment } from '@toastable/shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { hasPreview } from '../../src/extensions/frame/files/draw.ts';
 import { DrawingLine } from '../../src/extensions/frame/files/line.ts';

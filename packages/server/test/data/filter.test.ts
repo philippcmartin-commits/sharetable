@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Condition, Field, FilterGroup, Operand, Operator, StoredCell } from '@sharetable/shared';
+import type { Condition, Field, FilterGroup, Operand, Operator, StoredCell } from '@toastable/shared';
 import { compileFilter } from '../../src/data/filter/compile.ts';
 import { clientLink, clients, context, field, file, options, people, record, select, tags } from './sample.ts';
 

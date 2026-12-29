@@ -8,10 +8,10 @@ const all = Object.values(SECRETS);
 const AROUND: readonly ((secret: string) => string)[] = [
   (s) => s, (s) => `Cannot read properties of undefined (reading '${s}')`, (s) => `Unexpected token 'x', "${s}" is not valid JSON`, (s) => `Unexpected token 'x', ..."${s}\nmore of ${s}"... is not valid JSON`,
   (s) => `There is no table ${s} in this base`, (s) => `There is no table “${s}”.`, (s) => `„${s}“ fehlt`, (s) => `Le champ « ${s} » manque`, (s) => `password=${s}`, (s) => `password: ${s}, try again`, (s) => `{"name":"${s}"}`,
-  (s) => `no such column: ${s}`, (s) => `ENOENT: no such file or directory, open 'C:\\Users\\${s}\\ShareTable data\\sharetable.db'`, (s) => `C:\\Users\\${s}\\my file\\open is not a folder`, (s) => `\\\\${s}\\share\\data`, (s) => `/home/${s}/data is missing`,
+  (s) => `no such column: ${s}`, (s) => `ENOENT: no such file or directory, open 'C:\\Users\\${s}\\Toastable data\\toastable.db'`, (s) => `C:\\Users\\${s}\\my file\\open is not a folder`, (s) => `\\\\${s}\\share\\data`, (s) => `/home/${s}/data is missing`,
   (s) => `connect ECONNREFUSED http://${s}/api`, (s) => `connect ECONNREFUSED ${s}:${s}`, (s) => `Create the first admin at http://localhost:4300/setup#${s}\nor type this code there: ${s}`, (s) => `the code ${s}`, (s) => `ended with ${s}`,
   (s) => `(${s})`, (s) => `[${s}]`, (s) => `${s}.map is not a function`, (s) => `it isn't "${s} and '${s}' or ${s}`, (s) => `\`${s}\``, (s) => `a\t${s}\u00a0${s}`, (s) => `${s}Error: failed`, (s) => `http://x/files/${s}.js failed`,
-  (s) => `EACCES: permission denied, mkdir '/Users/${s}/Library'`, (s) => `EACCES: permission denied, open /Users/${s}/sharetable-data/a.db`, (s) => `/srv/homes/${s} is missing`, (s) => `~/${s}/data failed`, (s) => `file:///home/${s}/x failed`,
+  (s) => `EACCES: permission denied, mkdir '/Users/${s}/Library'`, (s) => `EACCES: permission denied, open /Users/${s}/toastable-data/a.db`, (s) => `/srv/homes/${s} is missing`, (s) => `~/${s}/data failed`, (s) => `file:///home/${s}/x failed`,
   (s) => `getaddrinfo ENOTFOUND ${s}.local`, (s) => `systemctl --user enable ${s}.service did not work: Failed to connect to ${s}`,
 ];
 
@@ -27,7 +27,7 @@ describe('an error message', () => {
   it.each([
     ['Cannot read properties of undefined (reading \'map\')', 'Cannot read properties of undefined (reading ….map)'], ['e.forEach is not a function', '….forEach is not a function'],
     ['UNIQUE constraint failed: users.email', 'UNIQUE constraint failed: …'], ['database disk image is malformed', 'database disk image is malformed'], ['disk I/O error', 'disk I/O error'],
-    ['EBUSY: resource busy or locked, unlink \'C:\\x\'', 'EBUSY: resource busy or locked, …'], ['ShareTable doesn\'t start: It ended with the code 3221225477', 'ShareTable doesn\'t start: It ended with the code … (code 3221225477)'],
+    ['EBUSY: resource busy or locked, unlink \'C:\\x\'', 'EBUSY: resource busy or locked, …'], ['Toastable doesn\'t start: It ended with the code 3221225477', 'Toastable doesn\'t start: It ended with the code … (code 3221225477)'],
     ['Minified React error #31; visit https://react.dev/errors/31?args[]=object%20with%20keys%20%7BSalaries%7D for the full message', 'Minified React error …; … for the full message (error #31)'],
     ['Failed to fetch dynamically imported module: http://studio-pc:4343/files/App-D3k_x9Za.js', 'Failed to fetch dynamically imported module: files/App-D3k_x9Za.js'],
   ])('still says what happened: %s', (message, said) => { expect(harmlessText(message)).toBe(said); });
@@ -41,8 +41,8 @@ describe('an error', () => {
   const stackOf = (...lines: string[]): Error => Object.assign(new TypeError('x is not a function'), { stack: ['TypeError: x is not a function', ...lines].join('\n') });
   it('says where in the code it happened, and nothing of what stands before the file', () => {
     expect(faultOf(stackOf(
-      '    at Salaries.nine-slow-trains (file:///C:/Users/Mira%20Okafor/AppData/Local/Programs/ShareTable/versions/0.3.0/manage.js:812:19)', '    at async C:\\Users\\Mira Okafor\\Programs\\versions\\0.3.0\\server.js:1:2',
-      '    at C:\\Users\\Mira Okafor\\ShareTable\\packages\\setup\\src\\guide\\home.ts:7:1', '    at node:internal/process/task_queues:105:5', '    at Mira (C:\\Users\\Mira\\Salaries.js:3:4)', '    at open (/Users/Mira Okafor/.local/lib/sharetable/versions/0.3.0/server.js:4:5)', '    at /srv/homes/mira/x/manage.js:6:7', '    at Bonus (http://192.168.7.23/files/Bonus.js:3:4)',
+      '    at Salaries.nine-slow-trains (file:///C:/Users/Mira%20Okafor/AppData/Local/Programs/Toastable/versions/0.3.0/manage.js:812:19)', '    at async C:\\Users\\Mira Okafor\\Programs\\versions\\0.3.0\\server.js:1:2',
+      '    at C:\\Users\\Mira Okafor\\Toastable\\packages\\setup\\src\\guide\\home.ts:7:1', '    at node:internal/process/task_queues:105:5', '    at Mira (C:\\Users\\Mira\\Salaries.js:3:4)', '    at open (/Users/Mira Okafor/.local/lib/toastable/versions/0.3.0/server.js:4:5)', '    at /srv/homes/mira/x/manage.js:6:7', '    at Bonus (http://192.168.7.23/files/Bonus.js:3:4)',
       'Bonus@http://tables.kiteworks.example:4399/files/App-D3k_x9Za.js:1:48213', 'https://tables.kiteworks.example/files/Home-aaaabbbb.js:2:3', '    at x (http://a.example/Salaries/files/App-D3k_x9Za.js:1:4)', '    at x (chrome-extension://abc/files/App-D3k_x9Za.js:1:4)',
     )).places).toEqual(['manage.js:812:19', 'server.js:1:2', 'packages/setup/src/guide/home.ts:7:1', 'node:internal/process/task_queues:105:5', '…', 'server.js:4:5', 'manage.js:6:7', '…', 'files/App-D3k_x9Za.js:1:48213', 'files/Home-aaaabbbb.js:2:3', '…']);
   });

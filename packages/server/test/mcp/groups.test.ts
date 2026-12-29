@@ -1,4 +1,4 @@
-import type { AiGroup } from '@sharetable/shared';
+import type { AiGroup } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { TOOLS } from '../../src/mcp/tools/index.ts';
 import { SCRIPT_STEP } from '../../src/mcp/guide/examples.ts';

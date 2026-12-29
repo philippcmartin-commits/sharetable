@@ -1,6 +1,7 @@
-import { isGroup, operandProblemForField, operatorsFor, t } from '@sharetable/shared';
-import type { BaseDescription, Condition, FieldDescription, FieldShape, FilterGroup, Operand, Operator } from '@sharetable/shared';
+import { isGroup, operandProblemForField, operatorsFor, t } from '@toastable/shared';
+import type { BaseDescription, Condition, FieldDescription, FieldShape, FilterGroup, Operand, Operator } from '@toastable/shared';
 import { fieldIn, isNumeric, lookOf, shownBy } from '../fields/look.ts';
+import { dayZoneOf } from '../fields/zones.ts';
 
 /** What stands between field and value. Dates have words of their own. */
 const NAMES: Readonly<Record<Operator, string>> = {
@@ -54,13 +55,13 @@ function firstValue(kind: ValueKind, timeZone: string): Operand | undefined {
 export function newCondition(field: FieldDescription, base: Base): Condition {
   const operators = operatorsOf(field, base);
   const operator = operators.find((one) => ['contains', 'isAnyOf', 'hasAnyOf'].includes(one)) ?? operators[0] ?? 'isEmpty';
-  const value = firstValue(valueKind(field, operator, base), base.timeZone);
+  const value = firstValue(valueKind(field, operator, base), dayZoneOf(field, base));
   return { fieldId: field.id, operator, ...(value === undefined ? {} : { value }) };
 }
 /** The value stays if it still means something with the other operator. */
 export function withOperator<C extends Pick<Condition, 'operator' | 'value'>>(condition: C, operator: Operator, field: FieldDescription, base: Base): C {
   const [before, kind] = [valueKind(field, condition.operator, base), valueKind(field, operator, base)];
-  const value = before === kind && isMany(condition.operator) === isMany(operator) ? condition.value : firstValue(kind, base.timeZone);
+  const value = before === kind && isMany(condition.operator) === isMany(operator) ? condition.value : firstValue(kind, dayZoneOf(field, base));
   const { value: _, ...rest } = condition;
   return { ...rest, operator, ...(value === undefined ? {} : { value }) } as C;
 }

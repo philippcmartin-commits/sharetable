@@ -17,6 +17,8 @@ Auf dem Kopf einer Gruppe klappt **Enter** sie auf und zu, **Umschalt+Enter** er
 
 In einer offenen Zelle speichert **Enter** und geht nach unten, **Umschalt+Enter** nach oben, **Tab** nach rechts, **Escape** verwirft. In einem langen Text speichert **Strg+Enter**.
 
+**Strg+B** schließt und öffnet die Seitenleiste. Mit **Nur diese Seite** im Menü der Seitenleiste verschwindet alles um eine Seite oder Tabelle herum, zum Beispiel für einen Bildschirm an der Wand. **Alles zeigen** ganz unten, **Strg+B** oder **Escape** holen es zurück. Die Adresse endet dann auf `?plain=1` und lässt sich so aufheben.
+
 Im Fenster eines Datensatzes schließt **Escape** das Fenster; **Alt+Pfeil runter** und **Alt+Pfeil hoch** gehen zum nächsten und zum vorherigen Datensatz. Wo du Automatisierungen und Seiten baust, machen **Strg+Z** und **Strg+Y** rückgängig und wiederholen.
 
-<!-- from b2d3b60003c0 -->
+<!-- from 447b2554ab71 -->

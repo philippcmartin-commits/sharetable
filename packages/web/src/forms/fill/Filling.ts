@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { FormView, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { FormView, Id } from '@toastable/shared';
 import { ApiError, messageOf } from '../../api/ApiError.ts';
 import { newKey } from '../../api/newKey.ts';
 import { holdPage } from '../../state/leaving.ts';

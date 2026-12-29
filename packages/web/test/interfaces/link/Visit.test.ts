@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { Visit } from '../../../src/interfaces/link/Visit.ts';
 import { addressIn, partsOf } from '../../../src/interfaces/link/place.ts';
 
@@ -64,7 +64,7 @@ describe('looking at an interface by link', () => {
     expect(asked.slice(1)).toEqual([{ secret: SECRET, password: 'wrong' }, { secret: SECRET, password: 'right' }, { secret: SECRET, pass: 'for it' }]);
   });
   it('keeps what came for one link apart from another in the same tab', async () => {
-    const [first, second] = ['sharetable_view_invented-one', 'sharetable_view_invented-two'] as const;
+    const [first, second] = ['toastable_view_invented-one', 'toastable_view_invented-two'] as const;
     await new Visit(first).open();
     await new Visit(second).open();
     await new Visit(first).open();

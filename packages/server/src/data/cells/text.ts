@@ -1,1 +1,1 @@
-export { cellText, durationText } from '@sharetable/shared';
+export { cellText, durationText } from '@toastable/shared';

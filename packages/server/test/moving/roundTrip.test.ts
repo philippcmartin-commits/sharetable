@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import type { ArrivalReport, Id } from '@sharetable/shared';
+import type { ArrivalReport, Id } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { refused } from '../automationApi/office.ts';
 import { fullBase } from './full.ts';

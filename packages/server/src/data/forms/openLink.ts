@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { Reading } from '../memory/stage.ts';
 import { readCopy } from './copy.ts';
 import { findForm } from './find.ts';

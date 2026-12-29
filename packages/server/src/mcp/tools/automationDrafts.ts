@@ -1,4 +1,4 @@
-import { isId, newId } from '@sharetable/shared';
+import { isId, newId } from '@toastable/shared';
 import { isObject } from '../messages.ts';
 
 /**

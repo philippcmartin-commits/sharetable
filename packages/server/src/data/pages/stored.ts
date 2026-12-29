@@ -1,19 +1,21 @@
-import { AppError, interfacePictureSchema, pageConfigSchema } from '@sharetable/shared';
-import type { Id, InterfacePicture, PageConfig, PageType } from '@sharetable/shared';
+import { AppError, interfaceLookSchema, interfaceNavigationSchema, interfacePictureSchema, pageConfigSchema } from '@toastable/shared';
+import type { Id, InterfaceLook, InterfaceNavigation, InterfacePicture, PageConfig, PageType } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
+import { readLook } from '../looks/rows.ts';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';
 
-export interface StoredInterface { id: Id<'interface'>; name: string; description: string; picture: InterfacePicture }
+export interface StoredInterface { id: Id<'interface'>; name: string; description: string; picture: InterfacePicture; look: InterfaceLook | null; navigation: InterfaceNavigation | null }
 /** `draft` and `published` as they are stored, so that two of them can be compared. */
 export interface StoredPage {
   id: Id<'page'>; interfaceId: Id<'interface'>; name: string; draft: string; revision: number;
   /** null: nobody but builders sees the page. */ published: string | null; publishedAt: string | null; publishedBy: Id<'user'> | null;
 }
-const INTERFACE = 'SELECT id, name, description, icon, color FROM interfaces';
+const INTERFACE = 'SELECT id, name, description, icon, color, look, navigation FROM interfaces';
 const interfaceFrom = (row: Row): StoredInterface => ({
   id: row['id'] as Id<'interface'>, name: String(row['name']), description: String(row['description']),
   picture: interfacePictureSchema.safeParse({ icon: row['icon'], color: row['color'] }).data ?? null,
+  look: readLook(interfaceLookSchema, row['look']), navigation: interfaceNavigationSchema.safeParse(row['navigation']).data ?? null,
 });
 const PAGE = 'SELECT id, interface_id, name, draft, revision, published, published_at, published_by FROM pages';
 const pageFrom = (row: Row): StoredPage => ({

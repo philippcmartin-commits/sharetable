@@ -1,5 +1,5 @@
-import { DEFAULT_SCRIPT_LIMITS, newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { DEFAULT_SCRIPT_LIMITS, newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { fetcher } from '../../src/automation/scripts/fetch/fetch.ts';
 import { ownFile } from '../../src/automation/scripts/fetch/ownFiles.ts';

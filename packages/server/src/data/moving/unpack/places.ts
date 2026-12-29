@@ -1,5 +1,5 @@
-import { extensionUseSchema, phrase } from '@sharetable/shared';
-import type { ExtensionUse, Parcel, Said } from '@sharetable/shared';
+import { extensionUseSchema, phrase } from '@toastable/shared';
+import type { ExtensionUse, Parcel, Said } from '@toastable/shared';
 import { createPlace } from '../../extensions/places.ts';
 import { usedVersion } from '../../extensions/stored.ts';
 import { unfit } from './fieldInput.ts';

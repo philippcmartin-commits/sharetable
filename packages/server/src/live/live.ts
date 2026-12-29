@@ -1,5 +1,5 @@
-import { LIVE_CLOSE } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { LIVE_CLOSE } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { maybeOtherNumber, withUnreadIn } from '../data/notifications/affected.ts';
 import { moment } from '../data/query/moment.ts';
 import { Turns } from '../data/query/turns.ts';

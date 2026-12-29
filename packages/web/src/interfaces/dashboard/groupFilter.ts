@@ -1,7 +1,8 @@
-import type { BaseDescription, ChartGroup, Condition, DashboardItem, FieldDescription, Id, Operand, Operator } from '@sharetable/shared';
+import type { BaseDescription, ChartGroup, Condition, DashboardItem, FieldDescription, Id, Operand, Operator } from '@toastable/shared';
 import { dateOf, dayOf, isoOf } from '../../boards/dates/days.ts';
 import type { Day } from '../../boards/dates/days.ts';
 import { operatorsOf, valueKind } from '../../filter/conditions.ts';
+import { dayZoneOf } from '../../fields/zones.ts';
 import { dayText } from '../../fields/format.ts';
 
 export type Chart = Extract<DashboardItem, { kind: 'chart' }>;
@@ -22,9 +23,10 @@ export function groupFilter({ key, isRest }: ChartGroup, field: FieldDescription
   const condition = (operator: Operator, value?: Operand): Condition => ({ fieldId: field.id, operator, ...(value === undefined ? {} : { value }) });
   if (key === null) return operators.includes('isEmpty') ? [condition('isEmpty')] : null;
   if (interval !== null) {
-    const first = dayIn(key, base.timeZone);
+    const timeZone = dayZoneOf(field, base);
+    const first = dayIn(key, timeZone);
     if (first === null) return null;
-    const on = (day: Day): Operand => ({ mode: 'exactDate', date: isoOf(day), timeZone: base.timeZone });
+    const on = (day: Day): Operand => ({ mode: 'exactDate', date: isoOf(day), timeZone });
     const last = dayOf(dateOf(first).add(LONG[interval])) - 1;
     return last === first ? [condition('is', on(first))] : [condition('gte', on(first)), condition('lte', on(last))];
   }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { FormError } from './FormError.tsx';
 import { Button } from './Button.tsx';
 import { Dialog } from './Dialog.tsx';

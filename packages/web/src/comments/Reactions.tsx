@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { Id, ReadComment } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { Id, ReadComment } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { IconButton } from '../parts/Button.tsx';
 import { Popover } from '../parts/Popover.tsx';

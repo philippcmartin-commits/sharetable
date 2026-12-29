@@ -1,12 +1,12 @@
 import { useId, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { names } from '../look/names.ts';
 import { Icon } from './Icon.tsx';
 import { Popover } from './Popover.tsx';
 import styles from './ChoiceList.module.css';
 
-export interface Choice { id: string; name: string; hue?: string }
+export interface Choice { id: string; name: string; hue?: string; /** Tells two with the same name apart. */ beside?: string | undefined }
 /** A button that shows what is chosen, and behind it a list with a search. `onSearch`: the list comes from the server. */
 export function ChoiceList({ label, many, chosen, choices, isLoading = false, onSearch, onChange }: {
   label: string; many: boolean; chosen: readonly string[]; choices: readonly Choice[]; isLoading?: boolean; onSearch?: (text: string) => void; onChange: (ids: string[]) => void;

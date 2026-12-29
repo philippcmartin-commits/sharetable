@@ -38,7 +38,7 @@ export class TunnelKeeper {
     return this.#runs === '' ? null : this.#lines.size > 0 ? 'connected' : 'trying';
   }
 
-  /** Without the door of ShareTable behind it, the tunnel would lead to whatever else answers at that port. */
+  /** Without the door of Toastable behind it, the tunnel would lead to whatever else answers at that port. */
   look(door: OpenDoor): void {
     let way: Place['way'];
     // The file is being written just now. The next round is soon.

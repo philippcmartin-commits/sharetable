@@ -1,5 +1,5 @@
-import { list } from '@sharetable/shared';
-import type { Id, MoveState } from '@sharetable/shared';
+import { list } from '@toastable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 

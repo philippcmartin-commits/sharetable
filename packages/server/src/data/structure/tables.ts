@@ -1,5 +1,5 @@
-import { AppError, COMPUTED_TYPES, NAMING_TYPES, newId, t } from '@sharetable/shared';
-import type { BodyOf, CreatedTable, Id, ViewConfig } from '@sharetable/shared';
+import { AppError, isWorkedOut, NAMING_TYPES, newId, t } from '@toastable/shared';
+import type { BodyOf, CreatedTable, Id, ViewConfig } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import type { BaseSchema, LinkField } from '../memory/schema.ts';
@@ -29,7 +29,7 @@ export function createTableIn(db: Database, gate: Gate, baseId: Id<'base'>, inpu
   const fieldIds: Id<'field'>[] = [];
   const warnings: string[] = [];
   // Calculated fields come after the ones they can read.
-  const order = input.fields.map((field, index) => ({ field, index })).sort((a, b) => Number(COMPUTED_TYPES.has(a.field.type)) - Number(COMPUTED_TYPES.has(b.field.type)) || a.index - b.index);
+  const order = input.fields.map((field, index) => ({ field, index })).sort((a, b) => Number(isWorkedOut(a.field)) - Number(isWorkedOut(b.field)) || a.index - b.index);
   for (const { field, index } of order) {
     try {
       const saved = createFieldIn(db, gate, { baseId, tableId: id }, field, now, new Set(fieldIds.filter(Boolean)));

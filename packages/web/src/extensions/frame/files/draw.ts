@@ -1,5 +1,5 @@
-import { framePicture, PICTURE_LIMITS } from '@sharetable/shared';
-import type { FramePicture, ReadAttachment } from '@sharetable/shared';
+import { framePicture, PICTURE_LIMITS } from '@toastable/shared';
+import type { FramePicture, ReadAttachment } from '@toastable/shared';
 import { errorFrom } from '../../../api/ApiError.ts';
 import { shownAs } from '../../../files/fileKinds.ts';
 

@@ -1,7 +1,7 @@
 import { mkdir, readdir, rm, statfs } from 'node:fs/promises';
 import { join } from 'node:path';
-import { isId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { StorageUse } from '../../files/storage.ts';
 import type { Database } from '../../../db/open.ts';
 import { MoveEnded } from '../progress.ts';

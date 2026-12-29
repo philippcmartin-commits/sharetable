@@ -24,6 +24,6 @@ Dans une base, c’est l’application dans votre navigateur qui limite une exte
 
 ## Quand une extension se bloque
 
-Une extension qui ne répond plus est arrêtée, et vous pouvez la relancer après quelques secondes. Plusieurs extensions peuvent partager un même programme du navigateur ; si l’une se bloque, elle peut donc arrêter les autres. Certains navigateurs exécutent les extensions avec l’application ; là, tout l’onglet se fige. Fermez-le et rouvrez la page : ShareTable demande alors avant de montrer cette extension.
+Une extension qui ne répond plus est arrêtée, et vous pouvez la relancer après quelques secondes. Plusieurs extensions peuvent partager un même programme du navigateur ; si l’une se bloque, elle peut donc arrêter les autres. Certains navigateurs exécutent les extensions avec l’application ; là, tout l’onglet se fige. Fermez-le et rouvrez la page : Toastable demande alors avant de montrer cette extension.
 
-<!-- from 667fac6dc5e0 -->
+<!-- from f616d0a6c123 -->

@@ -1,7 +1,7 @@
 .place { display: inline-flex; max-width: 100%; }
 .button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--s1); min-width: 0; height: 1.5rem; padding: 0 var(--s3); border: 1px solid transparent;
   border-radius: var(--round);
-  background: var(--hue-soft); color: var(--hue-ink); font-weight: 500; }
+  background: var(--hue-soft); color: var(--hue-ink); font-weight: 500; text-decoration: none; }
 .button:not([aria-disabled]):hover { border-color: currentcolor; }
 .button[aria-disabled] { cursor: default; }
 .button[aria-disabled]:not([data-now]) { opacity: 0.6; }

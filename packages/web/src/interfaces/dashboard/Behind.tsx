@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { PageView } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { PageView } from '@toastable/shared';
 import { IconButton } from '../../parts/Button.tsx';
 import { Empty, Loading } from '../../parts/Loading.tsx';
 import { useMedia } from '../../parts/useMedia.ts';

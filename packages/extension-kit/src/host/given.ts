@@ -1,4 +1,4 @@
-import type { CellLook, Change, ExtensionManifest, FieldType, FramePerson, FramePicture, FrameQuery, Operator, ReadAttachment, ReadCell, SelectOption } from '@sharetable/shared';
+import type { CellLook, Change, ExtensionManifest, FieldType, FramePerson, FramePicture, FrameQuery, Operator, ReadAttachment, ReadCell, SelectOption } from '@toastable/shared';
 import type { Cover, PageDocument, PageElement } from './keyboard.ts';
 
 /** A field that somebody has chosen. Only what is named here gets into the frame, whatever else the object has. */

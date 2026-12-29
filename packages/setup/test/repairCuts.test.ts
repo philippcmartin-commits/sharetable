@@ -21,13 +21,13 @@ vi.mock('node:fs', async (original) => {
   const link = (from: string, to: string): void => { cut(real.mkdirSync)(to); for (const name of real.readdirSync(from)) cut(real.linkSync)(`${from}/${name}`, `${to}/${name}`); };
   return { ...real, cpSync: link, copyFileSync: cut(real.copyFileSync), renameSync: cut(real.renameSync), rmSync: ((path, options) => { if (real.existsSync(path)) cut(real.rmSync)(path, options); }) as typeof real.rmSync, writeFileSync: cut(real.writeFileSync), mkdirSync: cut(real.mkdirSync) };
 });
-vi.mock('node:child_process', async (original) => ({ ...await original<typeof import('node:child_process')>(), spawnSync: () => ({ status: 0, stdout: 'ShareTable 1.0.0' }) }));
+vi.mock('node:child_process', async (original) => ({ ...await original<typeof import('node:child_process')>(), spawnSync: () => ({ status: 0, stdout: 'Toastable 1.0.0' }) }));
 
 const answering = createServer((_, answer) => { answer.end('{"needed":false}'); });
 beforeAll(() => new Promise<void>((done) => { answering.listen(0, '127.0.0.1', done); }));
 afterAll(() => { answering.close(); answering.closeAllConnections(); });
 
-const NAMES = ['sharetable.db', 'sharetable.db-wal', 'encryption.key'];
+const NAMES = ['toastable.db', 'toastable.db-wal', 'encryption.key'];
 /** Each has its own name in it. */
 const textsIn = (folder: string): string[] => [textOf(folder), ...NAMES.slice(1).map((name) => readFileSync(join(folder, name), 'utf8'))];
 const FILES = ['node', 'node.exe', 'manage.js', 'package.json', 'server.js'];

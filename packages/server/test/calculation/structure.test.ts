@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { recalculateByClock } from '../../src/data/calculation/clock.ts';
 import { Memory } from '../../src/data/memory/memory.ts';
 import { updateRecords } from '../../src/data/records/write.ts';

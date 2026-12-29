@@ -1,5 +1,5 @@
-import { phrase, spoken } from '@sharetable/shared';
-import type { CellError } from '@sharetable/shared';
+import { phrase, spoken } from '@toastable/shared';
+import type { CellError } from '@toastable/shared';
 
 /**
  * Everything a cell can say instead of a result. It is stored in English and told when somebody reads it. A test looks that none is missing here.
@@ -37,6 +37,7 @@ export const CELL_MESSAGES: ReadonlySet<string> = new Set([
   phrase('This date does not exist'),
   phrase('This date is out of range'),
   phrase('This field needs itself'),
+  phrase('This is no address that a button can open. It has to begin with https://, http://, mailto: or tel:'),
   phrase('This formula is missing'),
   phrase('This formula reports an error'),
   phrase('This locale is not known'),

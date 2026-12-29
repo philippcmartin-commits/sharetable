@@ -1,5 +1,5 @@
-import { ENGLISH, cellText, finderFor, lookOf as shownAs, speakAs, writerOf } from '@sharetable/shared';
-import type { CellContext, Field } from '@sharetable/shared';
+import { ENGLISH, cellText, finderFor, lookOf as shownAs, speakAs, writerOf } from '@toastable/shared';
+import type { CellContext, Field } from '@toastable/shared';
 import { afterEach, expect, it } from 'vitest';
 import { textOf } from '../../src/fields/format.ts';
 import { lookOf } from '../../src/fields/look.ts';

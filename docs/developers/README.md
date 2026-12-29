@@ -1,6 +1,6 @@
 # For developers
 
-For everybody who sets ShareTable up from its source, changes it, or builds on top of it; people and AIs alike.
+For everybody who sets Toastable up from its source, changes it, or builds on top of it; people and AIs alike.
 
 | You want to | Read |
 |---|---|

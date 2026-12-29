@@ -1,5 +1,5 @@
-import { fieldInputSchema, ROUTES, viewInputSchema } from '@sharetable/shared';
-import type { Actor, BodyInput, BodyOf, FieldInput, Id, StoredCell } from '@sharetable/shared';
+import { fieldInputSchema, ROUTES, viewInputSchema } from '@toastable/shared';
+import type { Actor, BodyInput, BodyOf, FieldInput, Id, StoredCell } from '@toastable/shared';
 import { recalculate, recalculateFields } from '../../src/data/calculation/recalculate.ts';
 import { Memory } from '../../src/data/memory/memory.ts';
 import { Stage } from '../../src/data/memory/stage.ts';

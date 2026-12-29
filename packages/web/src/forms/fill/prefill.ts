@@ -1,6 +1,6 @@
-import { t } from '@sharetable/shared';
-import type { FormQuestion } from '@sharetable/shared';
-import { readDate } from '../../fields/editors/DateEditor.tsx';
+import { t } from '@toastable/shared';
+import type { FormQuestion } from '@toastable/shared';
+import { readDate } from '../../fields/readDate.ts';
 import { isNumeric } from '../../fields/look.ts';
 import { decimalSign } from '../../fields/numerals.ts';
 import { parseNumber } from '../../fields/parse.ts';

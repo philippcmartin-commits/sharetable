@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, HistoryAnswer, HistoryChange, HistoryEntry, ReadCell, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, HistoryAnswer, HistoryChange, HistoryEntry, ReadCell, TableDescription } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { CellView } from '../fields/CellView.tsx';
 import { isWritable } from '../fields/fieldTypes.ts';

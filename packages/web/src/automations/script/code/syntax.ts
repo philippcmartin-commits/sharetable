@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { Problem } from './problems.ts';
 import { everyChild, insideOf, isFunction } from './nodes.ts';
 import type { Node, Tree } from './nodes.ts';

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Id, ReadLink, ReadLookup, StoredRecord } from '@sharetable/shared';
+import type { Id, ReadLink, ReadLookup, StoredRecord } from '@toastable/shared';
 import { updateRecords } from '../../src/data/records/write.ts';
 import type { QueryInput } from '../../src/data/query/plan.ts';
 import { sortInTurns, Turns } from '../../src/data/query/turns.ts';

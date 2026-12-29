@@ -1,4 +1,4 @@
-import { locale } from '@sharetable/shared';
+import { locale } from '@toastable/shared';
 import { dateOf } from './days.ts';
 import type { Day } from './days.ts';
 

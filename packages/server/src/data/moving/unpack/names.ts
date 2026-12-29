@@ -1,6 +1,6 @@
-import { cutShort, nameSchema, phrase } from '@sharetable/shared';
+import { cutShort, nameSchema, phrase } from '@toastable/shared';
 import type { Leftovers } from '../parcel/left.ts';
-import type { LeftOut } from '@sharetable/shared';
+import type { LeftOut } from '@toastable/shared';
 
 const [LONGEST, LONGEST_TEXT] = [255, 5000];
 /** Made once: making one takes much longer than using it, and a base can bring tens of thousands of names. */

@@ -1,6 +1,6 @@
 # Le serveur
 
-La page **Ce serveur**, dans les paramètres de l’installation, dit comment va ShareTable : la **Version**, **En marche depuis**, l’**Adresse dans les liens** (celle que les liens et les e-mails doivent utiliser), le **Dossier de données**, la place que prennent les tables et les fichiers, et ce qui est **Libre sur le disque**. En dessous de cinq gigaoctets, elle avertit : les envois de fichiers et les sauvegardes risquent d’échouer.
+La page **Ce serveur**, dans les paramètres de l’installation, dit comment va Toastable : la **Version**, **En marche depuis**, l’**Adresse dans les liens** (celle que les liens et les e-mails doivent utiliser), le **Dossier de données**, la place que prennent les tables et les fichiers, et ce qui est **Libre sur le disque**. En dessous de cinq gigaoctets, elle avertit : les envois de fichiers et les sauvegardes risquent d’échouer.
 
 La **Vue d’ensemble**, sur la première page et dans le menu d’un espace de travail, montre ce que contiennent les bases que vous gérez et voyez en entier : enregistrements, données, fichiers, modifications par jour et leurs auteurs. Dépliez-y une base pour voir ses tables. **Données** désigne ce qui se trouve dans les cellules ; le fichier de la base de données contient aussi l’historique et les index. Les personnes qui n’ont qu’une interface ne comptent pas comme personnes avec un rôle.
 
@@ -8,7 +8,7 @@ La page **Ce serveur** montre aussi **Qui est là** — qui a ouvert l’applica
 
 ## Rester en éveil
 
-Sous **Rester en éveil**, **Garder cet ordinateur en éveil** empêche l’ordinateur de se mettre en veille tout seul. Fermer un ordinateur portable le met quand même en veille, et sa batterie se vide plus vite. Si le système ne le permet pas, la page le dit, et il faut modifier les réglages d’énergie à la place. Pendant que l’ordinateur est en veille, personne ne peut utiliser ShareTable.
+Sous **Rester en éveil**, **Garder cet ordinateur en éveil** empêche l’ordinateur de se mettre en veille tout seul. Fermer un ordinateur portable le met quand même en veille, et sa batterie se vide plus vite. Si le système ne le permet pas, la page le dit, et il faut modifier les réglages d’énergie à la place. Pendant que l’ordinateur est en veille, personne ne peut utiliser Toastable.
 
 ## Journaux
 
@@ -20,4 +20,4 @@ La place que tous les fichiers peuvent prendre se règle dans les paramètres so
 
 Le programme et les données sont deux dossiers. Une mise à jour place la nouvelle version à côté de l’ancienne, fait une sauvegarde, démarre la nouvelle, lui demande si tout va bien, et sinon revient à l’ancienne et à la sauvegarde. Une mise à jour ne modifie la base de données qu’après cette sauvegarde. Si l’application est une copie restaurée, une barre tout en haut le dit, jusqu’à ce que quelqu’un confirme qu’elle peut continuer.
 
-<!-- from c4fdd5549e04 -->
+<!-- from cad60ebce42d -->

@@ -1,4 +1,4 @@
-import type { Field, Id } from '@sharetable/shared';
+import type { Field, Id } from '@toastable/shared';
 import { shownField } from '../cells/context.ts';
 import type { Recalculate, Stage } from '../memory/stage.ts';
 import { calculatorOf } from './calculators.ts';

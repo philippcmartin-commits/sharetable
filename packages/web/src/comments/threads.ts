@@ -1,4 +1,4 @@
-import type { ReadComment } from '@sharetable/shared';
+import type { ReadComment } from '@toastable/shared';
 
 export interface Thread { first: ReadComment; /** Oldest first. */ replies: ReadComment[] }
 /** From the pages of the server, newest first, to threads as one reads them: oldest first. `isTorn`: a reply is there without its first comment, which is on an older page. */

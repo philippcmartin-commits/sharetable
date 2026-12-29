@@ -1,5 +1,5 @@
-import { isId } from '@sharetable/shared';
-import type { ArrivalReport, ComparedField, Field, Id, ParcelRecord } from '@sharetable/shared';
+import { isId } from '@toastable/shared';
+import type { ArrivalReport, ComparedField, Field, Id, ParcelRecord } from '@toastable/shared';
 import { lookOf, shownField } from '../../cells/context.ts';
 import type { CellContext } from '../../cells/context.ts';
 import type { Reading } from '../../memory/stage.ts';

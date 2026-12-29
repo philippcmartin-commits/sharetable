@@ -12,7 +12,7 @@ import type { Flow, Stage } from '../stage.ts';
 import { strangersOf } from './moving.ts';
 
 const PROJECT = 'https://github.com/invented/table';
-const DOT = 'There is something new in ShareTable';
+const DOT = 'There is something new in Toastable';
 /** After the accounts of the demo were made, so that this version is an update for them. */
 const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
 const CHANGES = `# Top\n\n## Not released yet\n\n### New\n\n- A secret plan\n\n## 0.2.0 (${tomorrow})\n\n### New\n\n- Extensions of your own. (step 12)\n\n### Security\n\n- A hole is closed.\n\n## 0.1.0 (2026-12-26)\n\n### New\n\n- Tables and forms.\n`;
@@ -23,7 +23,7 @@ let isGone = false;
 export const whatsNew: Flow = {
   name: 'after an update a dot leads to what is new, an admin looks for a newer version, and whoever has only an interface hears nothing of all that', records: 10, sourceOnly: true,
   async beside() {
-    const folder = mkdtempSync(join(tmpdir(), 'sharetable-news-'));
+    const folder = mkdtempSync(join(tmpdir(), 'toastable-news-'));
     const changelog = join(folder, 'CHANGELOG.md');
     writeFileSync(changelog, CHANGES);
     // Stands in for GitHub, which is never asked by a test.
@@ -106,7 +106,7 @@ async function newerVersions(stage: Stage, page: Page): Promise<void> {
 async function others(stage: Stage): Promise<void> {
   const ben = await stage.signIn('ben', '/help');
   await ben.getByRole('img', { name: DOT }).waitFor();
-  await ben.getByRole('link', { name: 'What’s new in ShareTable' }).click();
+  await ben.getByRole('link', { name: 'What’s new in Toastable' }).click();
   await versions(ben).first().waitFor();
   const text = await ben.getByRole('main').innerText();
   assert.match(text, /Extensions of your own\./);

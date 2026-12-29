@@ -1,4 +1,4 @@
-import type { BaseDescription, DashboardItem, FieldDescription, PageConfig, PageSource, TableDescription, ViewDescription } from '@sharetable/shared';
+import type { BaseDescription, DashboardItem, FieldDescription, PageConfig, PageSource, TableDescription, ViewDescription } from '@toastable/shared';
 
 /** A base with two tables, invented. IDs are the names, so that a test can be read. */
 export const field = (id: string, type: string, options: object = {}, access = 'editable'): FieldDescription => ({ id, name: id[0]?.toUpperCase() + id.slice(1), type, options, access,

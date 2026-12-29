@@ -1,4 +1,4 @@
-import { MOST_ALLOWED_ADDRESSES, t } from '@sharetable/shared';
+import { MOST_ALLOWED_ADDRESSES, t } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { FormError } from '../../parts/FormError.tsx';
 import { Failed, Loading } from '../../parts/Loading.tsx';

@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { VIEW_LINK, t } from '@sharetable/shared';
-import type { Id, OpenedView } from '@sharetable/shared';
-import { Icon } from '../../parts/Icon.tsx';
+import { VIEW_LINK, t } from '@toastable/shared';
+import type { Id, OpenedView } from '@toastable/shared';
+import { styleOf } from '../../look/style.ts';
+import { Banner, Logo } from '../../looks/LookPictures.tsx';
 import { Empty, Failed, Loading } from '../../parts/Loading.tsx';
 import { ErrorBoundary } from '../../shell/ErrorBoundary.tsx';
+import { PlainBack } from '../../shell/PlainBack.tsx';
 import { live } from '../../state/live.ts';
+import { usePlain } from '../../state/plain.ts';
 import { useStore } from '../../state/store.ts';
 import { Page } from '../Page.tsx';
-import { PAGE_ICONS } from '../pageIcons.ts';
-import { PageLink } from '../PageLink.tsx';
+import { PageTabs } from '../PageTabs.tsx';
 import { usePage } from '../usePage.ts';
 import { PageWayProvider } from '../way.ts';
 import type { PageWay } from '../way.ts';
@@ -20,7 +22,7 @@ import { Visit } from './Visit.ts';
 import styles from './LinkView.module.css';
 
 interface Props { secret: string; at: PlaceByLink; go: (to: PlaceByLink, options?: { replace?: boolean }) => void; /** What the tab of the browser can say. */ onNamed?: ((name: string) => void) | undefined }
-/** The pages of an interface for whoever has the link: nothing of the app around them, and nothing that changes anything. */
+/** The pages of an interface for whoever has the link: nothing of the app around them, and only what the link allows to change. */
 export function LinkView({ secret, at, go, onNamed }: Props) {
   const [visit, setVisit] = useState<Visit | null>(null);
   useEffect(() => {
@@ -50,10 +52,12 @@ function Visited({ visit, secret, at, go, onNamed }: Props & { visit: Visit }) {
     case 'loading': return <Loading />;
     case 'failed': return <Failed error={now.error} onRetry={() => { void visit.open(); }} />;
     case 'closed': return <Closed onEnter={(password) => visit.enter(password)} />;
-    case 'open': return page ? <Opened name={now.name} pages={pages} pageId={page.id} handle={visit.handle} secret={secret} at={at} go={go} /> : <Closed onEnter={(password) => visit.enter(password)} />;
+    case 'open': return page ? <Opened view={now} pages={pages} pageId={page.id} handle={visit.handle} secret={secret} at={at} go={go} /> : <Closed onEnter={(password) => visit.enter(password)} />;
   }
 }
-function Opened({ name, pages, pageId, handle, secret, at, go }: Pick<Props, 'secret' | 'at' | 'go'> & { name: string; pages: OpenedView['pages']; pageId: Id<'page'>; handle: Id<'base'> }) {
+function Opened({ view: { name, look, navigation }, pages, pageId, handle, secret, at, go }: Pick<Props, 'secret' | 'at' | 'go'> & {
+  view: Pick<OpenedView, 'name' | 'look' | 'navigation'>; pages: OpenedView['pages']; pageId: Id<'page'>; handle: Id<'base'>;
+}) {
   const way = useMemo((): PageWay => {
     // What was open belonged to another page if this one isn't the one of the address.
     const spot = at.pageId === null || at.pageId === pageId ? at.spot : NOWHERE;
@@ -62,17 +66,22 @@ function Opened({ name, pages, pageId, handle, secret, at, go }: Pick<Props, 'se
       openPage: (to) => { go({ pageId: to, spot: NOWHERE }); }, addressOf: (to) => addressIn(secret, to),
     };
   }, [pages, pageId, secret, at, go]);
+  const isPlain = usePlain();
   return (
     <PageWayProvider value={way}>
-      <header className={styles['head']}>
-        <p>{name}</p>
-        {pages.length > 1 && (
-          <nav aria-label={t('Pages')}><ul>{pages.map((one) => (
-            <li key={one.id}><PageLink pageId={one.id} isHere={one.id === pageId}><Icon name={PAGE_ICONS[one.type]} /><span>{one.name}</span></PageLink></li>
-          ))}</ul></nav>
+      <div className={styles['view']} data-ground={look?.background} style={styleOf(look)}>
+        {!isPlain && <Banner look={look} />}
+        {isPlain ? <PlainBack /> : (
+          <header className={styles['head']}>
+            <Logo look={look} /><p>{name}</p>
+            {(navigation === undefined || navigation === 'top') && <PageTabs pages={pages} pageId={pageId} at="top" />}
+          </header>
         )}
-      </header>
-      <div className={styles['page']}><ErrorBoundary key={pageId}><OnePage key={pageId} handle={handle} pageId={pageId} way={way} /></ErrorBoundary></div>
+        <div className={styles['body']}>
+          {!isPlain && navigation === 'side' && <PageTabs pages={pages} pageId={pageId} at="side" />}
+          <div className={styles['page']}><ErrorBoundary key={pageId}><OnePage key={pageId} handle={handle} pageId={pageId} way={way} /></ErrorBoundary></div>
+        </div>
+      </div>
     </PageWayProvider>
   );
 }

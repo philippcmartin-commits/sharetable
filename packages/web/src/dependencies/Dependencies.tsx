@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { Failed, Loading } from '../parts/Loading.tsx';
 import { Groups } from './Lines.tsx';
 import { useDependencies } from './useDependencies.ts';

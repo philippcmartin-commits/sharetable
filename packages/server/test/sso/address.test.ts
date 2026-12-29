@@ -1,4 +1,4 @@
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import type { Member } from './invented.ts';
 import { ADA, BOB, EVE, browser, must, site, whoIs } from './site.ts';

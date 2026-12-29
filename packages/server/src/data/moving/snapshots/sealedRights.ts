@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import type { FieldRule, RecordRule, RoleGrant } from '../../access/rows.ts';
 import { createAccessStore } from '../../access/store.ts';

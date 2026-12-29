@@ -34,7 +34,7 @@ async function newPassword(stage: Stage): Promise<void> {
   // Fewer rights end the session. The sentence was about the sign-in before.
   const { baseId, benId } = stage.site;
   await stage.site.ada.send('PUT', `/bases/${baseId}/access`, { principal: { type: 'user', id: benId }, scope: { level: 'base', id: baseId }, role: 'commenter' });
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   assert.equal(await note.count(), 0, 'The sentence about the new password is there again');
   await page.getByLabel('Email').fill(BEN.email);
   await page.getByLabel('Password').fill(password);
@@ -44,14 +44,14 @@ async function newPassword(stage: Stage): Promise<void> {
   await page.evaluate(`history.pushState(null, '', '/reset#${await link()}'); dispatchEvent(new PopStateEvent('popstate'))`);
   await page.getByLabel('New password').fill(password);
   await page.getByRole('button', { name: 'Save password' }).click();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   await note.waitFor();
   await page.getByLabel('Email').fill(BEN.email);
   await page.getByLabel('Password').fill(password);
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: BEN.name }).click();
   await page.getByRole('menuitem', { name: 'Sign out' }).click();
-  await page.getByRole('heading', { name: 'Sign in to ShareTable' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to Toastable' }).waitFor();
   assert.equal(await note.count(), 0, 'The sentence about the new password is still there after signing out');
 }
 /** Finding 18. */

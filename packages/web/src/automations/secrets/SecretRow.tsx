@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, SecretSummary, SecretUse } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, SecretSummary, SecretUse } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { Say } from '../../parts/Say.tsx';
 import { When } from '../../parts/When.tsx';

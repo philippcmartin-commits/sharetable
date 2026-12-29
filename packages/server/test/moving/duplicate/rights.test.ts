@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { refused } from '../../automationApi/office.ts';
 import { studio, when } from '../../pages/studio.ts';
 import type { Studio } from '../../pages/studio.ts';

@@ -1,9 +1,9 @@
-import { newId } from '@sharetable/shared';
-import type { Id, ReadAttachment } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, ReadAttachment } from '@toastable/shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { behindPage } from '../../src/api/door.ts';
-import { enterByLink, leaveLink } from '../../src/api/linkDoor.ts';
+import { enterByLink, leaveLink } from '../../src/api/linkWay.ts';
 import type { FileShown } from '../../src/extensions/frame/files/wireFiles.ts';
 import { heldInBase, surroundingsOf } from '../../src/extensions/frame/held.ts';
 import { wire } from '../../src/extensions/frame/wiring.ts';

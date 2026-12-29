@@ -1,4 +1,4 @@
-import { setNetworkSchema } from '@sharetable/shared';
+import { setNetworkSchema } from '@toastable/shared';
 import { createResetCodeOnServer, removeSecondFactorOnServer, restoreOnServer, withoutSecondFactor } from '../accounts/index.ts';
 import { doorBeforeInternet, setNetworkOnServer } from '../network/settings.ts';
 import type { NetworkContext } from '../network/settings.ts';
@@ -12,7 +12,7 @@ const forPerson = (run: (parts: NetworkContext, email: string) => string | null)
   return said;
 };
 
-/** From the internet anybody can try passwords, so for whoever manages this ShareTable a password alone isn't enough. */
+/** From the internet anybody can try passwords, so for whoever manages this Toastable a password alone isn't enough. */
 function needSecondFactors({ accounts }: NetworkContext): void {
   const missing = withoutSecondFactor(accounts);
   if (missing.length > 0 || !accounts.data.users.exist()) throw new Error(`No second factor: ${missing.join(', ') || 'nobody has an account yet'}`);
@@ -24,7 +24,7 @@ function openForProxy(parts: NetworkContext, { what, doorPort = '4343', from, be
   setNetworkOnServer(parts, wanted.data, isForInternet);
   return `${what} is let in on port ${doorPort}, ${from ? `only through ${from}` : 'only through a program on this computer'}. It counts from the next start.`;
 }
-const ONLY_HERE = 'Only this computer reaches ShareTable from the next start.'; // no text
+const ONLY_HERE = 'Only this computer reaches Toastable from the next start.'; // no text
 /** For someone who sits at the server. Whoever can use this can read the data folder anyway. */
 export const COMMANDS: Record<string, (parts: NetworkContext, words: CommandWords) => string> = {
   'reset-password': forPerson(({ accounts }, email) => { const made = createResetCodeOnServer(accounts, email); return made && `Code for a new password, valid for one hour:\n${made.secret}`; }),
@@ -33,7 +33,7 @@ export const COMMANDS: Record<string, (parts: NetworkContext, words: CommandWord
   // On a rented server nobody can open the settings before the door is open.
   'open-for-proxy': (parts, words) => openForProxy(parts, words),
   // For a tunnel, which the program that keeps the server running looks after (`packages/setup/src/tunnel`).
-  'ready-for-internet': (parts) => { needSecondFactors(parts); return 'Everybody who manages this ShareTable has a second factor.'; },
+  'ready-for-internet': (parts) => { needSecondFactors(parts); return 'Everybody who manages this Toastable has a second factor.'; },
   'open-to-internet': (parts, words) => { needSecondFactors(parts); return openForProxy(parts, { ...words, from: undefined, before: undefined }, true); },
   'leave-internet': (parts) => {
     const port = doorBeforeInternet(parts);

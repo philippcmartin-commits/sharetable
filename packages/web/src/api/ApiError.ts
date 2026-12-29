@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { ApiErrorBody, ApiErrorCode } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ApiErrorBody, ApiErrorCode } from '@toastable/shared';
 
 /** What went wrong with a request. `offline`: no answer at all. `message` is written for people and can be shown. */
 export class ApiError extends Error {

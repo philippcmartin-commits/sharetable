@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { UserRow } from '../data/accounts/users.ts';
 import { addressKey } from './addresses.ts';
 import { writeAudit } from './audit.ts';

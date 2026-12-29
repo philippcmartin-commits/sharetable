@@ -1,5 +1,5 @@
-import { isId, phrase } from '@sharetable/shared';
-import type { Id, Parcel } from '@sharetable/shared';
+import { isId, phrase } from '@toastable/shared';
+import type { Id, Parcel } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import { prepared } from '../../memory/statements.ts';
 import type { Leftovers } from '../parcel/left.ts';

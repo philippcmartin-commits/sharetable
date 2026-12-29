@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { PageRouteName } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { PageRouteName } from '@toastable/shared';
 import { meant } from '../pages/meant.ts';
 import { MARK } from './cast.ts';
 import type { Things } from './cast.ts';

@@ -1,5 +1,5 @@
-import { fitsSetting, t } from '@sharetable/shared';
-import type { BaseDescription, Change, ExtensionManifest, ExtensionUse, FieldDescription, Id, TableDescription, UsableVersions } from '@sharetable/shared';
+import { fitsSetting, t } from '@toastable/shared';
+import type { BaseDescription, Change, ExtensionManifest, ExtensionUse, FieldDescription, Id, TableDescription, UsableVersions } from '@toastable/shared';
 import { conditionsIn } from '../../table/viewConfig.ts';
 
 export type Source = ExtensionUse['sources'][number];

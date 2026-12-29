@@ -1,4 +1,4 @@
-import type { TableDescription, ViewConfig, ViewDescription } from '@sharetable/shared';
+import type { TableDescription, ViewConfig, ViewDescription } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { holdPage } from '../state/leaving.ts';
 import { loadBase } from '../state/places.ts';

@@ -1,6 +1,6 @@
 import { existsSync, lstatSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
-import type { BackupListFile } from '@sharetable/shared';
+import type { BackupListFile } from '@toastable/shared';
 import { decrypt } from '../../accounts/encryption.ts';
 import { KEY_CHECK } from '../../accounts/keyCheck.ts';
 import { faultInDatabase } from '../../data/backups/snapshot.ts';

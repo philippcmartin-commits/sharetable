@@ -87,7 +87,7 @@ it('with a password: everything is there on the new computer, nobody is signed i
   const theirs = contentOf(o.target);
   await n.running.parts.backups.round();
   expect((await n.must('GET', '/backups')).folders).toMatchObject([{ problem: null, copies: 1, lastGood: { encrypted: true } }]);
-  expect(readdirSync(o.target).filter((name) => name.startsWith('sharetable-'))).toHaveLength(2);
+  expect(readdirSync(o.target).filter((name) => name.startsWith('toastable-'))).toHaveLength(2);
   expect(contentOf(o.target)).toMatchObject(theirs);
 });
 
@@ -154,7 +154,7 @@ describe('refused, with nothing written', () => {
     const { p, answers } = await oneCopy(null);
     const { data, error } = await restoreFrom(p.target, answers, { data: join(p.target, 'data') });
     expect(error).toBeNull();
-    expect(existsSync(join(data, 'sharetable.db'))).toBe(true);
+    expect(existsSync(join(data, 'toastable.db'))).toBe(true);
   });
   it('a wrong password, which can be typed again', async () => {
     const { p } = await oneCopy(BACKUP_PASSWORD);
@@ -197,10 +197,10 @@ describe('refused, with nothing written', () => {
     const { p, copy, files } = await oneCopy(null);
     const path = join(p.root, 'copies', copy, 'list');
     const [, text = ''] = readFileSync(path, 'utf8').split('\n');
-    for (const evil of ['../evil', '../../evil', 'C:/sharetable-evil', '//127.0.0.1/evil', 'snapshots/../../evil', 'sharetable.db', 'encryption.key']) {
+    for (const evil of ['../evil', '../../evil', 'C:/toastable-evil', '//127.0.0.1/evil', 'snapshots/../../evil', 'toastable.db', 'encryption.key']) {
       const changed = text.replace(files[0] ?? '', evil);
       expect(changed).not.toBe(text);
-      writeFileSync(path, `ShareTable backup list 1 ${createHash('sha256').update(changed).digest('hex')}\n${changed}`);
+      writeFileSync(path, `Toastable backup list 1 ${createHash('sha256').update(changed).digest('hex')}\n${changed}`);
       const around = folder();
       const { error } = await restoreFrom(p.target, [''], { data: join(around, 'a', 'data') });
       expect(error?.message, evil).toMatch(/damaged/);
@@ -211,7 +211,7 @@ describe('refused, with nothing written', () => {
     const { p, copy } = await oneCopy(null);
     const path = join(p.root, 'copies', copy, 'list');
     const changed = (readFileSync(path, 'utf8').split('\n')[1] ?? '').replace(/"version":\d+/, '"version":999');
-    writeFileSync(path, `ShareTable backup list 1 ${createHash('sha256').update(changed).digest('hex')}\n${changed}`);
+    writeFileSync(path, `Toastable backup list 1 ${createHash('sha256').update(changed).digest('hex')}\n${changed}`);
     expect((await restoreFrom(p.target, [''])).error?.message).toContain('newer version');
   });
   it('a folder without copies, and a number that is not there', async () => {
@@ -244,7 +244,7 @@ it('several installations in one folder: all are listed, and each comes back as 
   other.db.exec("UPDATE bases SET name = 'Second'");
   await other.round({ installation: '00000000000000aa', folders: [{ id: 'x', path: p.target }], nowMs: p.clock.ms + 60_000 });
   const { DatabaseSync } = await import('node:sqlite');
-  const nameIn = (data: string) => { const db = new DatabaseSync(join(data, 'sharetable.db'), { readOnly: true }); try { return db.prepare('SELECT name FROM bases').get()?.['name']; } finally { db.close(); } };
+  const nameIn = (data: string) => { const db = new DatabaseSync(join(data, 'toastable.db'), { readOnly: true }); try { return db.prepare('SELECT name FROM bases').get()?.['name']; } finally { db.close(); } };
   const newest = await restoreFrom(p.target, ['1']);
   expect(newest.text).toContain('installation 00000000000000aa');
   expect(nameIn(newest.data)).toBe('Second');

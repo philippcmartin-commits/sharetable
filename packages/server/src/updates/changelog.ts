@@ -1,5 +1,5 @@
-import { compareVersions, NEWS_KINDS } from '@sharetable/shared';
-import type { NewsKind, NewsSection, NewsVersion } from '@sharetable/shared';
+import { compareVersions, NEWS_KINDS } from '@toastable/shared';
+import type { NewsKind, NewsSection, NewsVersion } from '@toastable/shared';
 
 export const NEWS_TITLES: Readonly<Record<NewsKind, string>> = { new: 'New', changed: 'Changed', fixed: 'Fixed', security: 'Security' };
 const UNRELEASED = 'Not released yet';

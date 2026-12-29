@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { DraftTrigger, Id } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { DraftTrigger, Id } from '@toastable/shared';
 import type { PlannedTable } from '../plan.ts';
 import { idFor } from '../ids.ts';
 import { at, listAt, textAt } from '../loose.ts';

@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { openDatabase } from '../../src/db/open.ts';
 import { createIn } from '../../src/data/records/create.ts';
 import { deleteIn } from '../../src/data/records/remove.ts';
@@ -182,7 +182,7 @@ it('several requests fit into one transaction, also when the last one deletes wh
 });
 
 it('a real file has the same content after it is opened again', () => {
-  const folder = mkdtempSync(join(tmpdir(), 'sharetable-'));
+  const folder = mkdtempSync(join(tmpdir(), 'toastable-'));
   const file = join(folder, 'test.db');
   try {
     const w = world({ file });

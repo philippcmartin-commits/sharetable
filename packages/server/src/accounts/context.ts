@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { AccessService, Actor, Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AccessService, Actor, Id } from '@toastable/shared';
 import type { AccessChanges } from '../access/changes/index.ts';
 import type { Powers } from '../access/powers.ts';
 import type { AccountData } from '../data/accounts/store.ts';

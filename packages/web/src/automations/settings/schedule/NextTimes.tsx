@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { AnswerOf, Id, Schedule } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { AnswerOf, Id, Schedule } from '@toastable/shared';
 import { messageOf } from '../../../api/ApiError.ts';
 import { call } from '../../../api/call.ts';
 import styles from '../Settings.module.css';

@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Gate } from '../../gate.ts';
 import type { RecordStore } from '../../records/store.ts';
 import { seesWholeBase } from '../../structure/reach.ts';

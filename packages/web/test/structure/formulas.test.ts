@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FieldDescription } from '@sharetable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import { inBraces, namesInFormula } from '../../src/structure/field/formulaNames.ts';
 import { inserted, insertables, searchInsertables, wordEnd } from '../../src/structure/settings/insertable.ts';
 

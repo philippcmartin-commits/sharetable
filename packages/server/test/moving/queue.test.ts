@@ -1,4 +1,4 @@
-import type { Id, MoveState } from '@sharetable/shared';
+import type { Id, MoveState } from '@toastable/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { packed } from './parcels.ts';
 import { snapshotOffice } from './snapshotOffice.ts';

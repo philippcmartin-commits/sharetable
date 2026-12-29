@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 
 /** What to say when `copyText` answered false and the text is selected. */
 export const COPY_BY_HAND = t('Copying didn\'t work. The text is selected now, so you can copy it with Ctrl+C.');

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Expression, FieldDescription, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Expression, FieldDescription, Id } from '@toastable/shared';
 import { fieldIn } from '../../fields/look.ts';
 import { sourceOf } from '../../filter/conditions.ts';
 import { shapeOf } from '../values/scope.ts';

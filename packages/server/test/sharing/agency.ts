@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { OTHER_PASSWORD } from '../accounts/world.ts';
 import { browser } from '../app/client.ts';
 import type { Browser, Reply } from '../app/client.ts';

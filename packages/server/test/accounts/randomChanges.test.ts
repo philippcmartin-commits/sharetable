@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { AppError, FIELD_ACCESS, INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS, SEPARATE_PERMISSIONS } from '@sharetable/shared';
-import type { Scope, TableAccess } from '@sharetable/shared';
+import { AppError, FIELD_ACCESS, INSTALLATION_PERMISSIONS, SCOPED_PERMISSIONS, SEPARATE_PERMISSIONS } from '@toastable/shared';
+import type { Scope, TableAccess } from '@toastable/shared';
 import { removeGroup, removeUser, updateGroup } from '../../src/accounts/index.ts';
 import type { UserActor } from '../../src/accounts/context.ts';
 import type { RulePrincipal } from '../../src/data/access/rows.ts';

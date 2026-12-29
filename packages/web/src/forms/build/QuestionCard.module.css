@@ -8,3 +8,6 @@
 .sign { color: var(--ink-soft); }
 .problem { color: var(--warn); }
 .tools { position: absolute; inset-block-start: var(--s2); inset-inline-end: var(--s2); display: flex; font-size: var(--text-m); cursor: default; }
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s3); border-radius: var(--round); background: var(--warn-soft); color: var(--warn); font-size: var(--text-m); cursor: default; }
+.choice p { flex: 1 0 100%; }
+.choice button { color: var(--ink); }

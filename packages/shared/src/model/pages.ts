@@ -1,10 +1,11 @@
 import { z } from 'zod';
+import { timeZoneSchema } from './dates.ts';
 import { idSchema } from './ids.ts';
 import type { Id } from './ids.ts';
 import { extensionShape, extensionUseProblems } from './extensionPlaces.ts';
 import { fieldsInFilter } from './filters.ts';
 import { fieldsInForm, formProblem, formShape } from './forms.ts';
-import { pageSourceSchema, sourceProblems } from './pageSources.ts';
+import { decidesNothing, pageSourceSchema, sourceProblems } from './pageSources.ts';
 import type { PageSource } from './pageSources.ts';
 import { colorRuleSchema, fieldsInColor } from './views.ts';
 import { refusal } from '../language/refusal.ts';
@@ -12,8 +13,13 @@ import { phrase } from '../language/speech.ts';
 import type { Said } from '../language/speech.ts';
 
 const fieldId = idSchema('field');
-/** Starts an automation whose trigger is a button, with the record that is open or the row it stands in. */
-const pageButtonSchema = z.strictObject({ id: z.string().min(1).max(40), label: z.string().min(1).max(60), automationId: idSchema('automation') });
+/** Does one thing with the record that is open or the row it stands in. */
+const pageButtonSchema = z.strictObject({
+  id: z.string().min(1).max(40), label: z.string().min(1).max(60),
+  /** Its trigger is a button. */ automationId: idSchema('automation').optional(),
+  /** Worked out for each record, like a button field. Its fields are in the list of the page. */ address: z.strictObject({ formula: z.string().max(20_000), timeZone: timeZoneSchema }).optional(),
+  /** Of the same interface. */ pageId: idSchema('page').optional(),
+}).refine(({ automationId, address, pageId }) => [automationId, address, pageId].filter(Boolean).length === 1, phrase('A button starts an automation, opens an address or opens a page, and only one of these'));
 const buttons = z.array(pageButtonSchema).max(20);
 
 /** How a list looks. */
@@ -33,7 +39,7 @@ const dashboardItemSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('number'), ...place, source: pageSourceSchema, measure }),
   z.strictObject({
     kind: z.literal('chart'), ...place, source: pageSourceSchema, measure, shape: z.enum(['bar', 'stackedBar', 'line', 'area', 'pie', 'donut']),
-    groupBy: fieldId, splitBy: fieldId.nullable(), /** Dates are put together by this, in the time zone of the base. null: the groups are no dates. */ interval: z.enum(['day', 'week', 'month', 'quarter', 'year']).nullable(),
+    groupBy: fieldId, splitBy: fieldId.nullable(), /** Dates are put together by this, in the time zone that the field shows. null: the groups are no dates. */ interval: z.enum(['day', 'week', 'month', 'quarter', 'year']).nullable(),
     /** `group`: in the order of the options, of time or of the alphabet. */ order: z.enum(['group', 'largest']).default('group'),
   }).refine(({ shape, splitBy }) => splitBy === null || (shape !== 'pie' && shape !== 'donut'), phrase('A pie has one ring, so it cannot be split')),
   z.strictObject({ kind: z.literal('list'), ...place, source: pageSourceSchema, ...looks }),
@@ -72,6 +78,7 @@ export const pageConfigSchema = pageShape.superRefine((page, ctx) => {
   if (page.type === 'extension') for (const problem of extensionUseProblems(page)) say(problem);
   if (page.type !== 'dashboard') return;
   for (const item of page.items) {
+    if (item.kind === 'number' || item.kind === 'chart') for (const problem of decidesNothing(item.source)) say(problem);
     if (item.kind === 'number') need(item.source, [item.measure.fieldId]);
     if (item.kind === 'chart') need(item.source, [item.measure.fieldId, item.groupBy, item.splitBy]);
     if (item.kind === 'list') need(item.source, fieldsInColor(item.color), seenInLayout(item.layout));

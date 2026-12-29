@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { DraftBranch, DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DraftBranch, DraftStep } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { MenuButton } from '../../parts/Menu.tsx';
 import { TextField } from '../../parts/TextField.tsx';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import * as structure from '../../src/data/structure/index.ts';
 import { purgeTrash } from '../../src/data/structure/purge.ts';
 import { TRASH_LIST } from '../../src/data/structure/trash.ts';

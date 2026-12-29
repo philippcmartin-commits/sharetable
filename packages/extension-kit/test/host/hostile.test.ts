@@ -1,4 +1,4 @@
-import { FRAME_LIMITS } from '@sharetable/shared';
+import { FRAME_LIMITS } from '@toastable/shared';
 import { expect, test } from 'vitest';
 import { REC, play } from './stage.ts';
 

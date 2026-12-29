@@ -1,5 +1,5 @@
-import { fitsType, t, tCount } from '@sharetable/shared';
-import type { FieldType } from '@sharetable/shared';
+import { fitsType, t, tCount } from '@toastable/shared';
+import type { FieldType } from '@toastable/shared';
 import { Icon } from '../parts/Icon.tsx';
 import styles from './Preview.module.css';
 

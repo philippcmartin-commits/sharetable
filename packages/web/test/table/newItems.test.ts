@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import type { BaseDescription, FieldDescription, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, TableDescription } from '@toastable/shared';
 import { behindPage } from '../../src/api/door.ts';
-import { mayAddLinked, mayAddOption, whyNoLinked } from '../../src/fields/newItems.ts';
+import { mayAddLinked, mayAddOption, whyNoLinked } from '../../src/fields/mayAdd.ts';
 import { homeOf, settle } from '../../src/state/homes.ts';
 import { Changes } from '../../src/table/Changes.ts';
 import { saveCell } from '../../src/table/saveCell.ts';

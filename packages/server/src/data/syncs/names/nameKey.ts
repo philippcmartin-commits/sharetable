@@ -1,5 +1,5 @@
-import { cutShort } from '@sharetable/shared';
-import type { StoredRecord } from '@sharetable/shared';
+import { cutShort } from '@toastable/shared';
+import type { StoredRecord } from '@toastable/shared';
 import { nameOf } from '../../memory/names.ts';
 import type { Reading } from '../../memory/stage.ts';
 

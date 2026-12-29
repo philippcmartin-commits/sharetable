@@ -1,4 +1,4 @@
-import type { AutomationDraft, AutomationView } from '@sharetable/shared';
+import type { AutomationDraft, AutomationView } from '@toastable/shared';
 import { OpenDraft } from '../../drafts/OpenDraft.ts';
 import type { DraftServer, DraftState } from '../../drafts/OpenDraft.ts';
 import { isStepRefused, refusedKind, withStored } from './guarded.ts';

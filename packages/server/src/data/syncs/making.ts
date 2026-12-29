@@ -1,6 +1,6 @@
-import { AppError, NAMING_TYPES, newId, phrase } from '@sharetable/shared';
-import type { ChangeSync, Field, FilterGroup, Id, Said, SyncedAlong } from '@sharetable/shared';
-import { isId, leavesOf } from '@sharetable/shared';
+import { AppError, NAMING_TYPES, newId, phrase } from '@toastable/shared';
+import type { ChangeSync, Field, FilterGroup, Id, Said, SyncedAlong, SyncZoneChoice } from '@toastable/shared';
+import { isId, leavesOf } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { inTransaction } from '../../db/open.ts';
 import type { BaseSchema } from '../memory/schema.ts';
@@ -12,7 +12,7 @@ import { filterProblem } from '../structure/settle.ts';
 import { insertView } from '../structure/tables.ts';
 import { writeLog } from './log.ts';
 import type { LogLine } from './log.ts';
-import { askComparison, askLinked, insertSync, needRoom, readSync, releaseField, removeSync, syncsBeside, writeKeeper, writeOptions, writeSettings, writeState, writeWantsBack } from './rows.ts';
+import { askComparison, askLinked, insertSync, needRoom, readSync, releaseField, removeSync, syncsBeside, writeKeeper, writeOptions, writeSettings, writeState, writeWantsBack, writeZone } from './rows.ts';
 import type { End, Sync } from './rows.ts';
 import { needsSettling } from './nextShapes.ts';
 import { addSyncFields, settleShapes } from './shapeChanges.ts';
@@ -56,7 +56,7 @@ function insertSyncs(db: Database, schema: BaseSchema, { source: { baseId: sourc
     const source = { baseId: sourceBase, tableId: input.sourceTableId };
     const table = schema.tables.get(source.tableId);
     if (!table) throw notThere();
-    const chosen = input.fields.map(({ fieldId, goesBack }) => ({ fieldId, goesBack, newId: newId('field'), mustName: false }));
+    const chosen = input.fields.map(({ fieldId, goesBack }) => ({ fieldId, goesBack, newId: newId('field'), mustName: false, zone: chosenZone(input.zones, fieldId) }));
     const primary = chosen.find(({ fieldId }) => fieldId === table.primaryFieldId) ?? chosen.find(({ fieldId }) => isNaming(schema, schema.fields.get(fieldId)));
     if (!primary) throw new AppError('invalidValue', 'One of the fields has to name the records of the copy, so it needs a text of its own', { path: ['fields'] });
     primary.mustName = true;
@@ -79,6 +79,8 @@ function insertSyncs(db: Database, schema: BaseSchema, { source: { baseId: sourc
 const notThere = (): AppError => new AppError('notFound', 'This does not exist, or you have no access to it');
 const isNaming = (schema: BaseSchema, field: Field | undefined): boolean => { const shape = field && shapeOf(schema, field); return !!shape && NAMING_TYPES.has(shape.type); };
 
+/** One that goes into the field of the source is not kept here as well: if somebody takes it out there, it is asked for again. */
+const chosenZone = (zones: readonly SyncZoneChoice[] = [], id: Id<'field'>): SyncZoneChoice['timeZone'] | null => zones.find(({ fieldId, inSource }) => fieldId === id && !inSource)?.timeZone ?? null;
 /** Rights have been checked for the sync as it will be, and for those that come `along`, which are answered. */
 export function changeSync(store: RecordStore, sync: Sync, { along = [], ...change }: ChangeSync, by: Id<'user'>): MadeSync[] {
   const look = store.lookAtBase(sync.source.baseId);
@@ -99,9 +101,11 @@ export function changeSync(store: RecordStore, sync: Sync, { along = [], ...chan
           if (now && !now.goesBack) prepared(db, 'UPDATE fields SET default_value = NULL WHERE id = ?').run(field.copyId);
         }
         const known = new Set(sync.fields.map((field) => field.sourceId));
-        addSyncFields(db, sync.id, look.stage.schema, change.fields.filter(({ fieldId }) => !known.has(fieldId)).map((one) => ({ ...one, newId: newId('field'), mustName: false })), now);
+        addSyncFields(db, sync.id, look.stage.schema, change.fields.filter(({ fieldId }) => !known.has(fieldId)).map((one) => ({ ...one, newId: newId('field'), mustName: false, zone: chosenZone(change.zones, one.fieldId) })), now);
       }
-      askComparison(db, sync.id);
+      for (const { slot, sourceId } of sync.fields) { const zone = chosenZone(change.zones, sourceId); if (zone) writeZone(db, sync.id, slot, zone); }
+      // Another zone changes no moment, so there is nothing to compare.
+      if (along.length > 0 || Object.entries(change).some(([key, value]) => key !== 'zones' && value !== undefined)) askComparison(db, sync.id);
       writeLog(db, sync.id, now, [{ kind: 'changed', by }]);
       return { value: made, rewritten: settleShapes(db, sync.id, look.stage, copy?.stage ?? null, now).filter((one) => !made.some(({ tableId }) => tableId === one)) };
     });

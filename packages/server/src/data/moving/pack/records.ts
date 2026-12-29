@@ -1,5 +1,5 @@
-import { COMPUTED_TYPES, PARCEL_LIMITS, phrase } from '@sharetable/shared';
-import type { Field, Id, ParcelFile, ParcelRecord, StoredRecord } from '@sharetable/shared';
+import { isWorkedOut, PARCEL_LIMITS, phrase } from '@toastable/shared';
+import type { Field, Id, ParcelFile, ParcelRecord, StoredRecord } from '@toastable/shared';
 import type { TableSchema } from '../../memory/schema.ts';
 import { prepared } from '../../memory/statements.ts';
 import { Pace } from '../pace.ts';
@@ -50,7 +50,7 @@ function packedRecord(still: StillBase, table: TableSchema, record: StoredRecord
   for (const field of table.fields) {
     const cell = record.cells[field.id] ?? null;
     if (cell === null) continue;
-    if (COMPUTED_TYPES.has(field.type)) { if (comparable.has(field.id)) shown[field.id] = plainOf(field, cell, still.context); continue; }
+    if (isWorkedOut(field)) { if (comparable.has(field.id)) shown[field.id] = plainOf(field, cell, still.context); continue; }
     if (field.type === 'attachment') { cells[field.id] = filesOf(still, cell as Id<'attachment'>[], named); continue; }
     if (namesPeople(field)) for (const id of [cell].flat()) named.people.add(String(id));
     cells[field.id] = cell;

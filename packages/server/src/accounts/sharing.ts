@@ -1,5 +1,5 @@
-import { AppError, newId } from '@sharetable/shared';
-import type { BodyOf, Id, InvitesAnswer, NewLink, SharingAnswer } from '@sharetable/shared';
+import { AppError, newId } from '@toastable/shared';
+import type { BodyOf, Id, InvitesAnswer, NewLink, SharingAnswer } from '@toastable/shared';
 import { recorded } from './audit.ts';
 import { callerId, missing, timeAt } from './context.ts';
 import type { Accounts, Caller, UserActor } from './context.ts';

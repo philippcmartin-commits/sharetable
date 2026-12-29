@@ -1,4 +1,4 @@
-import type { AiGroup } from '@sharetable/shared';
+import type { AiGroup } from '@toastable/shared';
 import { firstAdmin, dataFolder, startIn } from '../app/client.ts';
 import type { StartOptions } from '../../src/app/start.ts';
 

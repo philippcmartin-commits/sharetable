@@ -1,5 +1,5 @@
-import { list, t, tCount } from '@sharetable/shared';
-import type { FieldDescription, Id } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { FieldDescription, Id } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { isBehindPage } from '../api/door.ts';
 import { isNew } from '../fields/newItems.ts';

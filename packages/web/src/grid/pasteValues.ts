@@ -1,9 +1,9 @@
-import { readable, settled, writingOf } from '@sharetable/shared';
-import type { FieldType, ReadCell, Writing } from '@sharetable/shared';
+import { readable, settled, writingOf } from '@toastable/shared';
+import type { FieldType, ReadCell, Writing } from '@toastable/shared';
 import { itemsOf } from '../fields/look.ts';
 import type { Look } from '../fields/look.ts';
 import { clockOf } from '../fields/moments.ts';
-import { readDate } from '../fields/editors/DateEditor.tsx';
+import { readDate } from '../fields/readDate.ts';
 import { decimalSign } from '../fields/numerals.ts';
 import { parseDuration, percentOf } from '../fields/parse.ts';
 import type { Column } from './columns.ts';

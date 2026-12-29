@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { Eyes } from '../../src/data/query/eyes.ts';
 import { readRecord } from '../../src/data/query/read.ts';
 import type { QueryInput } from '../../src/data/query/plan.ts';

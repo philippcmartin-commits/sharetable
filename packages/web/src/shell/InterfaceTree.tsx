@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { Id, InterfaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Id, InterfaceSummary } from '@toastable/shared';
 import { InterfaceMark } from '../interfaces/InterfaceMark.tsx';
 import { PAGE_ICONS } from '../interfaces/pageIcons.ts';
 import { Icon } from '../parts/Icon.tsx';
@@ -32,7 +32,7 @@ export function InterfaceSwitcher({ place }: { place: InterfacePlace }) {
   const { data } = useInterfaces();
   const [isOutside, onlyHere] = [useIsOutside(), useOnlyBase()];
   const open = openOne(data, place);
-  if (open && data?.length === 1 && onlyHere === place.baseId) return <p className={styles['switcher']}><InterfaceMark picture={open.picture} /><span>{open.name}</span></p>;
+  if (open && data?.length === 1 && onlyHere === place.baseId) return <p className={styles['switcher']}><InterfaceMark of={open} /><span>{open.name}</span></p>;
   const items: MenuItem[] = [
     ...(data ?? []).map((one): MenuItem => ({ label: one.name, icon: 'screen', onSelect: () => { goTo(placeOf(one)); } })),
     { label: isOutside ? t('Shared with you') : t('All workspaces'), icon: 'home', line: true, onSelect: () => { goTo({ page: 'home' }); } },
@@ -40,7 +40,7 @@ export function InterfaceSwitcher({ place }: { place: InterfacePlace }) {
   return (
     <>
       <button type="button" className={styles['switcher']} aria-haspopup="menu" aria-expanded={anchor !== null} onClick={(event) => { setAnchor(event.currentTarget); }}>
-        {open?.picture && <InterfaceMark picture={open.picture} />}<span>{open?.name ?? t('Interfaces')}</span><Icon name="down" size={12} />
+        {open && (open.picture || open.look?.logo) && <InterfaceMark of={open} />}<span>{open?.name ?? t('Interfaces')}</span><Icon name="down" size={12} />
       </button>
       {anchor && <Menu anchor={anchor} label={t('Open another interface')} items={items} onClose={() => { setAnchor(null); }} />}
     </>
@@ -59,7 +59,8 @@ export function InterfaceTree({ place }: { place: InterfacePlace }) {
     </div>
   );
 }
-const Pages = ({ inside, place }: { inside: InterfaceSummary; place: InterfacePlace }) => (
+/** Nothing if the interface has its pages on top or nowhere. */
+const Pages = ({ inside, place }: { inside: InterfaceSummary; place: InterfacePlace }) => inside.navigation !== 'top' && inside.navigation !== 'hidden' && (
   <ul className={styles['list']} aria-label={t('Pages of {interface}', { interface: inside.name })}>
     {inside.pages.map(({ id, name, type }) => (
       <li key={id}><Go to={interfacePlace(place.baseId, { interfaceId: inside.id, pageId: id })} className={styles['entry']} current={id === place.pageId}><Icon name={PAGE_ICONS[type]} /><span>{name}</span></Go></li>
@@ -81,7 +82,7 @@ export function Interfaces({ interfaces }: { interfaces: readonly InterfaceSumma
         const items = may(one, 'interface.edit') ? moveItems(interfaces, one.id, move) : [];
         return (
           <li key={one.id} className={own['row']} {...drag(one.id, items.length > 0)}>
-            <Go to={placeOf(one)} className={styles['entry']}><InterfaceMark picture={one.picture} /><span>{one.name}</span></Go>
+            <Go to={placeOf(one)} className={styles['entry']}><InterfaceMark of={one} /><span>{one.name}</span></Go>
             {items.length > 0 && <span className={own['more']}><MenuButton label={t('More about the interface {name}', { name: one.name })} items={items} /></span>}
           </li>
         );

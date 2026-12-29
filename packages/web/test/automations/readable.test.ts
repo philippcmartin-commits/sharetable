@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DraftStep } from '@sharetable/shared';
+import type { DraftStep } from '@toastable/shared';
 import { cellOf, nameOfCells, namesIn } from '../../src/automations/readable/cells.ts';
 import { linesOf } from '../../src/automations/readable/lines.ts';
 import type { Line } from '../../src/automations/readable/lines.ts';

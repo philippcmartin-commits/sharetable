@@ -41,3 +41,18 @@ it('shows none unless the link says so, and then its code, its records and nothi
   w.db.prepare('UPDATE view_link_pages SET extension = 0 WHERE link_id = ?').run(id);
   for (const [path, more] of [['open', {}], ['page', { pageId: page }], ['code', { pageId: page }], ['records', { pageId: page, item: 0, tableId: w.tasks, asked: {} }]] as const) expect([path, (await post(path, { secret, ...more })).status]).toEqual([path, 404]);
 });
+it('stays for looking only, also with a link that may change something', async () => {
+  w.db.prepare("INSERT INTO settings (key, value) VALUES ('viewLinksMayChange', 'true')").run();
+  const pages = [{ pageId: page, extension: true }];
+  const rights = { mayChange: true, mayDelete: true };
+  const { versions, tables } = await w.must('ada', 'POST', `${links()}/preview`, { pages, ...rights });
+  expect(tables[0].changes).toEqual({ fields: [], create: false, delete: false });
+  const { secret } = await w.must('ada', 'POST', links(), { name: 'x', expiresAt: null, pages: [{ ...pages[0], ...versions[0] }], ...rights });
+  const at = { secret, pageId: page, item: 0, tableId: w.tasks };
+  const { parts } = JSON.parse((await post('page', { secret, pageId: page })).text);
+  expect(parts[0].table).toMatchObject({ permissions: ['record.read'], fields: [{ id: w.name, access: 'readOnly' }] });
+  const { version = 'x' } = JSON.parse((await post('record', { ...at, recordId: roof })).text);
+  const tries = [['change', { ...at, recordId: roof, version, fields: { [w.name]: 'By a stranger' } }], ['create', { ...at, fields: { [w.name]: 'Roof' } }], ['delete', { ...at, recordId: roof }]] as const;
+  for (const [path, body] of tries) expect([path, (await post(path, body)).status]).toEqual([path, 403]);
+  expect((await w.must('ada', 'GET', `/bases/${w.base}/tables/${w.tasks}/records/${roof}`)).fields[w.name]).toBe('Roof');
+});

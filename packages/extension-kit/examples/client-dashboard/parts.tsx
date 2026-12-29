@@ -1,7 +1,7 @@
 import type { ReactNode, Ref, TextareaHTMLAttributes } from 'react';
 import { useId } from 'react';
-import { Button, FilePreview, filesOf, openFile, useField } from '@sharetable/extension';
-import type { RecordItem, RecordList } from '@sharetable/extension';
+import { Button, FilePreview, filesOf, openFile, useField } from '@toastable/extension';
+import type { RecordItem, RecordList } from '@toastable/extension';
 
 /** Whatever belongs to one client. For a client the rules give nothing else anyway; this is for people who see several. */
 export const of = (client: string) => ({ field: 'client', operator: 'hasAnyOf' as const, value: [client] });

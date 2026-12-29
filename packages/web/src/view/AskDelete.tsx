@@ -1,4 +1,4 @@
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { Sure } from '../parts/Sure.tsx';
 import { useStore } from '../state/store.ts';
 import { doomed } from '../table/askDelete.ts';

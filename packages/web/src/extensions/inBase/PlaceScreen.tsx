@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, ExtensionPlaceView, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, ExtensionPlaceView, Id } from '@toastable/shared';
 import { isPassing } from '../../api/patiently.ts';
 import { call } from '../../api/call.ts';
 import { PageHead } from '../../interfaces/PageHead.tsx';

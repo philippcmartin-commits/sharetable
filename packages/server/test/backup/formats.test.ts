@@ -2,8 +2,8 @@ import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { backupListSchema, isBackupPlace, timeOfCopy } from '@sharetable/shared';
-import type { BackupList } from '@sharetable/shared';
+import { backupListSchema, isBackupPlace, timeOfCopy } from '@toastable/shared';
+import type { BackupList } from '@toastable/shared';
 import { box, boxedSize, fileKeyIn, newFileKey, unbox } from '../../src/backup/box.ts';
 import { DamagedKeyFile, WrongPassword, newKeyFile, openKeyFile, readKeyFile } from '../../src/backup/keyFile.ts';
 import { listPieces, readList } from '../../src/backup/list.ts';
@@ -135,7 +135,7 @@ describe('the list of a copy', () => {
     const wrong = [
       '../evil', '..\\evil', '/etc/evil', 'C:/evil', 'C:evil', '\\\\server\\share\\evil', '//server/evil', 'attachments/../evil', `attachments/ab/${name}/..`, 'attachments/ab/evil', `attachments/cd/${name}`, 'snapshots/../evil',
       'snapshots/a/../../evil', 'snapshots/./a', 'snapshots//a', 'snapshots', 'snapshots/', 'snapshots/a\\b', 'snapshots/a:b', 'snapshots/con', 'snapshots/NUL.box', 'snapshots/com1', 'snapshots/a.', 'snapshots/a ', 'snapshots/.a',
-      'snapshots/a\0b', 'snapshots/a.part', 'sharetable.db', 'encryption.key', 'restoring', 'logs/a', '', 'Attachments/ab/x', 'snapshots/a/b/c/d/e',
+      'snapshots/a\0b', 'snapshots/a.part', 'toastable.db', 'encryption.key', 'restoring', 'logs/a', '', 'Attachments/ab/x', 'snapshots/a/b/c/d/e',
     ];
     for (const place of wrong) {
       expect(isBackupPlace(place), JSON.stringify(place)).toBe(false);

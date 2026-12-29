@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { automationDraftSchema, newId, readDraft } from '@sharetable/shared';
-import type { AutomationDefinition, FilterGroup, Id, Step, Trigger } from '@sharetable/shared';
+import { automationDraftSchema, newId, readDraft } from '@toastable/shared';
+import type { AutomationDefinition, FilterGroup, Id, Step, Trigger } from '@toastable/shared';
 import { create, from, item, say, step, text, update } from '../automations/running.ts';
 import { office } from './office.ts';
 import type { Office } from './office.ts';

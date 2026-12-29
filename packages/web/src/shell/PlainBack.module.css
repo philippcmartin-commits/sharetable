@@ -1,0 +1,6 @@
+/* Small, but always there: whoever stands in front of the screen has to find out. */
+.back { position: absolute; inset-block-end: 2px; inset-inline-end: var(--s3); z-index: 9; display: flex; align-items: center; gap: var(--s2); min-height: 1.75rem; padding: 0 var(--s2);
+  border: 1px solid var(--line-control); border-radius: var(--round); background: var(--raised); color: var(--ink-soft); font-size: var(--text-s); }
+.back:hover, .back:focus-visible { color: var(--ink); }
+/* On a phone the picture says it. The words stay for screen readers. */
+@media (max-width: 599px) { .back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

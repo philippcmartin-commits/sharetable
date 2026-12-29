@@ -22,7 +22,7 @@ A name is written like a name in code and is there once per base, whatever its c
 
 **The key** that encrypts secrets, mail passwords and authenticator codes is itself protected by Windows (DPAPI): the file is useless on another computer or in another account. Mac and Linux have no counterpart that works without a person, so there only the account of the server can read the file, and the server refuses to start if others can.
 
-On every system `SHARETABLE_KEY_FILE` can name a file somewhere else, for example a Docker secret. A variable with the key itself isn't offered, because child processes and error reports get to see those. This is also the way where PowerShell isn't allowed: Windows is asked through its own PowerShell, which costs about a second per start and no package with native code.
+On every system `TOASTABLE_KEY_FILE` can name a file somewhere else, for example a Docker secret. A variable with the key itself isn't offered, because child processes and error reports get to see those. This is also the way where PowerShell isn't allowed: Windows is asked through its own PowerShell, which costs about a second per start and no package with native code.
 
 A file from before is protected at the next start; whenever the computer goes off meanwhile, a whole file is there. A new key is only made where there is no database, and a key that belongs to another database is noticed. One risk is new: if an admin **resets** the password of the Windows account, Windows can't open the key any more (changing it oneself does no harm). A backup must therefore contain the key in another form, else moving to a new computer loses these three.
 

@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { LeftOut } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { LeftOut } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { TextField } from '../../parts/TextField.tsx';
 import { Original } from './Original.tsx';

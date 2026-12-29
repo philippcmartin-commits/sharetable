@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { newId, ROUTES } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId, ROUTES } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { createComment } from '../../src/data/comments/write.ts';
 import { updateRecords } from '../../src/data/records/write.ts';
 import { createField, createView, removeField, updateField } from '../../src/data/structure/index.ts';

@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, PageConfig, PageProblem } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, PageConfig, PageProblem } from '@toastable/shared';
 
 /** The groups of settings beside a page. A problem leads to one of them. */
 export type Section = 'about' | 'records' | 'fields' | 'layout' | 'chart' | 'colors' | 'readers' | 'buttons' | 'open' | 'questions' | 'pages' | 'extension' | 'tables' | 'options';

@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { SecretSummary } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { SecretSummary } from '@toastable/shared';
 import { purgeTrash } from '../../src/data/structure/purge.ts';
 import { emptyOwedLog } from '../../src/db/open.ts';
 import { from, script } from '../automations/running.ts';

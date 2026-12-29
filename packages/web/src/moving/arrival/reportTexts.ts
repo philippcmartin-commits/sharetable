@@ -1,5 +1,5 @@
-import { list, t, tCount } from '@sharetable/shared';
-import type { ArrivalReport, ComparedField, Counted, LeftOut } from '@sharetable/shared';
+import { list, t, tCount } from '@toastable/shared';
+import type { ArrivalReport, ComparedField, Counted, LeftOut } from '@toastable/shared';
 
 type What = LeftOut['what'];
 /** How many of a kind. The order is that of the report: first what others depend on. */

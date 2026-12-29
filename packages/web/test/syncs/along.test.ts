@@ -1,4 +1,4 @@
-import type { BaseDescription, FieldDescription, FieldType, Id, SyncOffer, SyncOfferLink, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, FieldType, Id, SyncOffer, SyncOfferLink, TableDescription } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import type { Source } from '../../src/syncs/otherBase.ts';
 import { alongWishes, broughtBy, canBring, linkedTables, problemAlong, together, wantedOf } from '../../src/syncs/making/along.ts';
@@ -9,7 +9,7 @@ type Known = [name: string, type: FieldType, link?: SyncOfferLink];
 const link = (tableId: Id<'table'>, copy: SyncOfferLink['copy'] = null): SyncOfferLink => ({ tableId, mayGoBack: true, copy });
 const [tasks, firms, people]: Id<'table'>[] = ['tblTasks', 'tblFirms', 'tblPeople'];
 const tableOf = (id: Id<'table'>, name: string, fields: Known[]) => ({ id, name, primaryFieldId: `fld${name}${fields[0]![0]}`, fields: fields.map(([called, type]) => ({ id: `fld${name}${called}`, name: called, type }) as FieldDescription) }) as TableDescription;
-const offerOf = (name: string, fields: Known[]): SyncOffer => ({ isLimited: false, missing: [], missingFor: { mayCreate: [], mayDelete: [], mayAddOptions: [] }, fields: fields.map(([called, type, to]) => ({
+const offerOf = (name: string, fields: Known[]): SyncOffer => ({ isLimited: false, zones: null, missing: [], missingFor: { mayCreate: [], mayDelete: [], mayAddOptions: [] }, fields: fields.map(([called, type, to]) => ({
   fieldId: `fld${name}${called}`, how: to ? 'names' : 'same', type: to ? 'longText' : type, mayGoBack: !to, missing: [], isLimited: false, ...(to ? { link: to } : {}),
 })) });
 const FIELDS: Record<string, [Id<'table'>, Known[]]> = {

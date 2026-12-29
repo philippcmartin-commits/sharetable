@@ -1,5 +1,5 @@
-import { dayOfOperand, daysOfRange, fieldsInFilter, leavesOf } from '@sharetable/shared';
-import type { Actor, DateOperand, DateRange, Field, FilterGroup, Id } from '@sharetable/shared';
+import { dayOfOperand, daysOfRange, fieldsInFilter, leavesOf } from '@toastable/shared';
+import type { Actor, DateOperand, DateRange, Field, FilterGroup, Id } from '@toastable/shared';
 import type { Gate } from '../data/gate.ts';
 import type { Reading } from '../data/memory/stage.ts';
 import { linkRules, tablesBehind } from '../data/query/eyes.ts';
@@ -40,8 +40,8 @@ function rightsOf(actor: Extract<Actor, { kind: 'user' }>, gate: Gate, stage: Re
     tables.add(id);
     for (const [linked, sight] of links) if (sight) tables.add(linked);
     for (const field of columns) tablesBehind(stage.schema, field, new Set(), fields);
-    filters.push(...access.recordFilters ?? [], ...(access.doorFilter ? [access.doorFilter] : []), ...links.flatMap(([, sight]) => sight?.recordFilters ?? []));
-    return [id, [...access.permissions], columns.map((field) => [field.id, access.fields.get(field.id)]), access.recordFilters, access.doorFilter, links, access.doorSort, access.withoutComments];
+    filters.push(...access.recordFilters ?? [], ...(access.doorFilter ? [access.doorFilter] : []), ...(access.doorShowing?.flatMap(({ filter }) => filter ?? []) ?? []), ...links.flatMap(([, sight]) => sight?.recordFilters ?? []));
+    return [id, [...access.permissions], columns.map((field) => [field.id, access.fields.get(field.id)]), access.recordFilters, access.doorFilter, links, access.doorSort, access.withoutComments, access.doorShowing];
   });
   for (const id of filters.flatMap((filter) => [...fieldsInFilter(filter)])) {
     const field = stage?.schema.fields.get(id);

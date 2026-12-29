@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { t } from '@sharetable/shared';
-import type { FormView } from '@sharetable/shared';
+import type { CSSProperties } from 'react';
+import { t } from '@toastable/shared';
+import type { FormView } from '@toastable/shared';
 import { Failed, Loading } from '../../parts/Loading.tsx';
 import { ErrorBoundary } from '../../shell/ErrorBoundary.tsx';
 import { Filling } from '../fill/Filling.ts';
@@ -15,7 +16,10 @@ export default function OpenPage() {
   return <main className={styles['page']}><ErrorBoundary key={secret}><FormByLink secret={secret} /></ErrorBoundary></main>;
 }
 
-type Found = { state: 'loading' | 'closed' } | { state: 'failed'; error: unknown } | { state: 'open'; filling: Filling; form: FormView };
+type Found = { state: 'loading' | 'closed' } | { state: 'failed'; error: unknown } | { state: 'open'; filling: Filling; form: FormView; style: CSSProperties | undefined };
+/** The page of a form stays small: what works out colours only comes for a form that has some. */
+const styleFor = async ({ look }: FormView): Promise<CSSProperties | undefined> =>
+  (look ? (await import('../../look/style.ts')).styleOf(look, { isBehindCard: true }) : undefined);
 function FormByLink({ secret }: { secret: string }) {
   const trap = useRef<HTMLInputElement>(null);
   const [way] = useState(() => wayByLink(secret, () => trap.current?.value ?? ''));
@@ -25,7 +29,11 @@ function FormByLink({ secret }: { secret: string }) {
     if (!secret) return undefined;
     let isHere = true;
     const show = (next: Found): void => { if (isHere) setFound(next); };
-    way.read().then((form) => { show({ state: 'open', form, filling: new Filling(form, way, { address: location.search }) }); }, (error: unknown) => { show(isClosed(error) ? { state: 'closed' } : { state: 'failed', error }); });
+    const read = async (): Promise<Found> => {
+      const form = await way.read();
+      return { state: 'open', form, style: await styleFor(form), filling: new Filling(form, way, { address: location.search }) };
+    };
+    read().then(show, (error: unknown) => { show(isClosed(error) ? { state: 'closed' } : { state: 'failed', error }); });
     return () => { isHere = false; };
   }, [way, secret, turn]);
   const title = found.state === 'open' ? found.form.title : '';
@@ -35,9 +43,9 @@ function FormByLink({ secret }: { secret: string }) {
     case 'closed': return <div className={styles['closed']}><h1>{t('This form is closed')}</h1><p>{t('If you still want to answer, ask whoever gave you the link.')}</p></div>;
     case 'failed': return <Failed error={found.error} onRetry={() => { setFound({ state: 'loading' }); setTurn(turn + 1); }} />;
     case 'open': return (
-      <FormFill filling={found.filling} way={way}>
+      <div className={styles['ground']} style={found.style}><FormFill filling={found.filling} way={way}>
         <div className={styles['trap']} aria-hidden="true"><label>{t('Leave this empty')}<input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      </FormFill>
+      </FormFill></div>
     );
   }
 }

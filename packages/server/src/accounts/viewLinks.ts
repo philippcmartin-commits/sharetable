@@ -1,10 +1,11 @@
-import { createHmac } from 'node:crypto';
-import type { Id } from '@sharetable/shared';
+import { createCipheriv, createDecipheriv, createHmac, randomBytes } from 'node:crypto';
+import type { Id } from '@toastable/shared';
 import { addressKey } from './addresses.ts';
-import { HOUR, MINUTE } from './context.ts';
+import { HOUR } from './context.ts';
 import type { Accounts } from './context.ts';
 import { SLOWDOWNS, brake, release, succeeded } from './limits.ts';
 import type { Brake } from './limits.ts';
+import { FILE_MS, isAhead } from './moments.ts';
 import { hashSecret, sameText } from './secrets.ts';
 
 /*
@@ -16,8 +17,6 @@ type Link = { id: Id<'viewLink'>; passwordHash: string | null };
 
 /** Whoever has a page open goes on for so long without the password. */
 const PASS_MS = 12 * HOUR;
-/** An address stays the same for this long, so that asking for new records doesn't load every picture again. It is good for one to two times as long. */
-const FILE_MS = 10 * MINUTE;
 
 const signed = ({ encryptionKey }: Pick<Context, 'encryptionKey'>, what: 'pass' | 'file', link: Link, parts: readonly (string | number)[]): string => {
   const key = createHmac('sha256', encryptionKey).update(`view link ${what}`).digest(); // no text
@@ -35,8 +34,27 @@ export function passFits(context: Pick<Context, 'clock' | 'encryptionKey'>, link
   const [, until = '', proof = ''] = /^(\d{1,15})\.([\w-]{43})$/.exec(pass ?? '') ?? [];
   return isAhead(context, until, PASS_MS) && sameText(signed(context, 'pass', link, [until]), proof);
 }
-/** A moment further away than any that we give: the clock of the PC was changed. */
-const isAhead = ({ clock }: Pick<Context, 'clock'>, until: string, mostMs: number): boolean => { const left = Number(until) - clock().getTime(); return until !== '' && left > 0 && left <= mostMs; };
+
+const VERSION = 'aes-256-gcm';
+const versionKey = ({ encryptionKey }: Pick<Context, 'encryptionKey'>): Buffer => createHmac('sha256', encryptionKey).update('view link version').digest(); // no text
+/**
+ * The revision of a record, for whoever may change it by link. A number would tell that somebody changed a field that isn't shown there. So it is encrypted, another text at
+ * each reading and of the same length, and good for this link and this record only.
+ */
+export function sealVersion(context: Pick<Context, 'encryptionKey'>, { id }: Pick<Link, 'id'>, record: { id: string; revision: number }): string {
+  const nonce = randomBytes(12);
+  const cipher = createCipheriv(VERSION, versionKey(context), nonce).setAAD(Buffer.from(`${id} ${record.id}`));
+  const revision = Buffer.alloc(8);
+  revision.writeBigUInt64BE(BigInt(record.revision));
+  return Buffer.concat([nonce, cipher.update(revision), cipher.final(), cipher.getAuthTag()]).toString('base64url');
+}
+/** null: this server didn't make it for this link and this record. */
+export function openVersion(context: Pick<Context, 'encryptionKey'>, { id }: Pick<Link, 'id'>, recordId: string, version: string): number | null {
+  const sealed = Buffer.from(version, 'base64url');
+  if (sealed.length !== 36) return null;
+  const decipher = createDecipheriv(VERSION, versionKey(context), sealed.subarray(0, 12)).setAAD(Buffer.from(`${id} ${recordId}`)).setAuthTag(sealed.subarray(20));
+  try { return Number(Buffer.concat([decipher.update(sealed.subarray(12, 20)), decipher.final()]).readBigUInt64BE()); } catch { return null; }
+}
 
 /** `file`: page, place on it, record, field and file. */
 export function signFile(context: Pick<Context, 'clock' | 'encryptionKey'>, link: Link, file: readonly string[]): { until: string; proof: string } {

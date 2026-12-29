@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { Choice } from '../../parts/ChoiceList.tsx';
 import { isBehindPage } from '../../api/door.ts';
 import { homeOf } from '../../state/homes.ts';

@@ -1,4 +1,4 @@
-import type { AccessService, Actor, Id } from '@sharetable/shared';
+import type { AccessService, Actor, Id } from '@toastable/shared';
 import { moment } from '../data/query/moment.ts';
 import type { Connection } from './connection.ts';
 

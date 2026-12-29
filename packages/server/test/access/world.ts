@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Actor, ChosenTable, FieldAccess, FieldType, FilterGroup, Id, Permission, RolePermission, Scope, ScopedPermission } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, ChosenTable, FieldAccess, FieldType, FilterGroup, Id, Permission, RolePermission, Scope, ScopedPermission } from '@toastable/shared';
 import { createAccessChanges } from '../../src/access/changes/index.ts';
 import type { RecordMatches } from '../../src/access/explain.ts';
 import { createAccessService } from '../../src/access/service.ts';

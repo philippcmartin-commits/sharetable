@@ -1,4 +1,4 @@
-import type { SyncView } from '@sharetable/shared';
+import type { SyncView } from '@toastable/shared';
 import { progressText } from './words.ts';
 import styles from './Syncs.module.css';
 

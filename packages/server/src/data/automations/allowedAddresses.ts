@@ -1,6 +1,6 @@
 import { isIP } from 'node:net';
-import { AppError, phrase } from '@sharetable/shared';
-import type { AllowedAddresses, Id, Said } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { AllowedAddresses, Id, Said } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';

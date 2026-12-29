@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { FieldDescription, ReadCell } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { FieldDescription, ReadCell } from '@toastable/shared';
 import { CellView } from '../fields/CellView.tsx';
 import type { Look } from '../fields/look.ts';
 import { names } from '../look/names.ts';

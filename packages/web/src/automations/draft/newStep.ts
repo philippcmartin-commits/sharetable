@@ -1,4 +1,4 @@
-import type { DraftBranch, DraftStep, Expression, Id, Step } from '@sharetable/shared';
+import type { DraftBranch, DraftStep, Expression, Id, Step } from '@toastable/shared';
 import { newId } from '../../api/newId.ts';
 import type { StepId } from './tree.ts';
 import { everyStep } from './tree.ts';

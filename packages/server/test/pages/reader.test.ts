@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { FieldDescription, Id, PagePart } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FieldDescription, Id, PagePart } from '@toastable/shared';
 import { create as step, say } from '../automations/running.ts';
 import { dashboard, list, overview, source, studio, when } from './studio.ts';
 import type { Studio } from './studio.ts';

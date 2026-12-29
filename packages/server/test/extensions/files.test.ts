@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Id, ReadAttachment } from '@sharetable/shared';
+import type { Id, ReadAttachment } from '@toastable/shared';
 import { refused } from '../automationApi/office.ts';
 import { source, when } from '../pages/studio.ts';
 import { filesWith, TASKS, workshop } from './workshop.ts';

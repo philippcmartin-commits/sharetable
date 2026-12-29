@@ -1,5 +1,5 @@
-import { AppError, ROUTES } from '@sharetable/shared';
-import type { Id, ScriptCalls } from '@sharetable/shared';
+import { AppError, ROUTES } from '@toastable/shared';
+import type { Id, ScriptCalls } from '@toastable/shared';
 import { readAttachment } from '../../../data/attachments/read.ts';
 import type { FileFolder } from '../../../data/files/folder.ts';
 import type { Gate } from '../../../data/gate.ts';

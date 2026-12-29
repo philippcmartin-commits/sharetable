@@ -38,7 +38,7 @@ it('the database in a copy has everything up to that moment and is a plain file'
 it('forty states in a row, with nothing else going on: none of them waits for something that never comes', async () => {
   const p = place();
   const began = performance.now();
-  for (let at = 0; at < 40; at++) await takeSnapshot(join(p.data, 'sharetable.db'), join(p.target, `${at}`), () => {});
+  for (let at = 0; at < 40; at++) await takeSnapshot(join(p.data, 'toastable.db'), join(p.target, `${at}`), () => {});
   expect(performance.now() - began).toBeLessThan(20_000);
 });
 it('a file the database names but nobody has is said, and so is one that differs from what the database says', async () => {
@@ -62,8 +62,8 @@ describe('nothing in the folder that is not ours is touched', () => {
     p.attach('one');
     await p.round({ installation: '00000000000000aa', keep: 1 });
     writeFileSync(join(p.target, 'holiday.jpg'), 'x');
-    mkdirSync(join(p.target, 'sharetable-notes'));
-    writeFileSync(join(p.target, 'sharetable-notes', 'list'), 'x');
+    mkdirSync(join(p.target, 'toastable-notes'));
+    writeFileSync(join(p.target, 'toastable-notes', 'list'), 'x');
     const foreign = contentOf(p.target);
     await p.round({ keep: 1 });
     const inside = { [`copies/letter.txt`]: 'x', [`files/ab/letter.txt`]: 'x', [`files/letters/one.part`]: 'x', [`copies/2026-old.part/a`]: 'x', [`copies/${p.copies()[0]}/mine.txt`]: 'x' };

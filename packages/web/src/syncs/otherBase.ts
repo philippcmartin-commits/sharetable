@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, SyncOffer, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, SyncOffer, TableDescription } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { settle } from '../state/homes.ts';
 

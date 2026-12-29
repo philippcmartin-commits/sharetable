@@ -40,7 +40,7 @@
     "other": "{workspace}: {count} weitere Bases, die du nicht vollständig siehst. Ihre Zahlen fehlen deshalb hier."
   },
   "Still counting. Numbers appear as soon as they are known.": "Es wird noch gezählt. Die Zahlen erscheinen, sobald sie bekannt sind.",
-  "Not everything could be counted. ShareTable tries again soon.": "Nicht alles ließ sich zählen. ShareTable versucht es bald noch einmal.",
+  "Not everything could be counted. Toastable tries again soon.": "Nicht alles ließ sich zählen. Toastable versucht es bald noch einmal.",
   "Counted {when}": "Gezählt {when}",
   "{names} and {count} more": {
     "one": "{names} und {count} weitere",
@@ -98,6 +98,7 @@
   "The API": "Die API",
   "An AI": "Eine KI",
   "A form": "Ein Formular",
+  "People with a link": "Personen mit einem Link",
   "An import": "Ein Import",
   "Automations": "Automatisierungen",
   "Syncs": "Syncs",

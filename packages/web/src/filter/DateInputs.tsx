@@ -1,6 +1,6 @@
 import { useContext } from 'react';
-import { t } from '@sharetable/shared';
-import type { DateOperand, DateRange, Operand } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DateOperand, DateRange, Operand } from '@toastable/shared';
 import { Select } from '../parts/Select.tsx';
 import { WrittenInput } from '../parts/WrittenInput.tsx';
 import { FilterFormContext } from './filterForm.ts';

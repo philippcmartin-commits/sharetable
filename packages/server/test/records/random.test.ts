@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
-import { AppError } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
+import { AppError } from '@toastable/shared';
 import { createRecords, deleteRecords, restoreRecords, updateRecords, upsertRecords } from '../../src/data/records/write.ts';
 import { addAutomation, c, eventsAfter, everything, fromDatabase, gate, options, p, t, tables, users, where, world } from './fixture.ts';
 import type { World } from './fixture.ts';

@@ -1,5 +1,5 @@
-import { MAX_BATCH, OPERATORS, READ_LIMITS, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { FieldDescription, TableDescription } from '@sharetable/shared';
+import { MAX_BATCH, OPERATORS, READ_LIMITS, READ_ONLY_TYPES } from '@toastable/shared';
+import type { FieldDescription, TableDescription } from '@toastable/shared';
 
 /**
  * The JSON schemas of the OpenAPI file, built piece by piece. Only the keywords listed in `fits` of
@@ -61,7 +61,7 @@ function valueSchema(field: FieldDescription): Schema {
       { type: 'array', items: ONE_OF({ type: 'string' }, { type: 'number' }, { type: 'boolean' }) },
       CELL_ERROR,
     );
-    case 'button': return { type: 'null' };
+    case 'button': return field.options.address ? ONE_OF({ type: 'null' }, { type: 'string', format: 'uri' }, CELL_ERROR) : { type: 'null' };
   }
 }
 

@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { Summary, SummaryValue } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { Summary, SummaryValue } from '@toastable/shared';
 import type { Look } from '../fields/look.ts';
 import type { Column } from './columns.ts';
 import { summaryName, summaryText } from './summaryText.ts';

@@ -6,7 +6,7 @@ import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { connect } from 'node:tls';
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import type { NetworkAnswer } from '@sharetable/shared';
+import type { NetworkAnswer } from '@toastable/shared';
 import type { Running } from '../../src/app/start.ts';
 import { ADMIN, firstAdmin, startIn } from '../app/client.ts';
 import { ask, set, signIn, until, world } from './world.ts';
@@ -101,7 +101,7 @@ test('a new address gets a new certificate without a restart, and a new name say
   expect([fourth.addresses[0], fourth.authority?.fingerprint === first.authority?.fingerprint]).toEqual([`https://new-pc:${port}`, false]);
 
   await running.stop();
-  const stored = new DatabaseSync(join(data, 'sharetable.db'), { readOnly: true });
+  const stored = new DatabaseSync(join(data, 'toastable.db'), { readOnly: true });
   expect(JSON.stringify(stored.prepare('SELECT * FROM network').all())).not.toContain('PRIVATE KEY');
   expect(JSON.stringify(stored.prepare("SELECT * FROM audit_log WHERE action = 'setNetwork'").all())).not.toMatch(/PRIVATE KEY|BEGIN/);
   stored.close();

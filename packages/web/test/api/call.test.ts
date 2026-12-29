@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ROUTES } from '@sharetable/shared';
+import { ROUTES } from '@toastable/shared';
 import { ADDRESSES } from '../../src/api/addresses.ts';
 import { ApiError } from '../../src/api/ApiError.ts';
 import { addressOf, call, setAround, setCsrfToken } from '../../src/api/call.ts';

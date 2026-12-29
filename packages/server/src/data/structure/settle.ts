@@ -1,5 +1,5 @@
-import { AppError, COMPUTED_TYPES, leavesOf, operandProblemForField, phrase } from '@sharetable/shared';
-import type { Field, FieldInput, FieldShape, FilterGroup, Id, ResultFormat, Said } from '@sharetable/shared';
+import { AppError, isWorkedOut, leavesOf, operandProblemForField, phrase, workedAs } from '@toastable/shared';
+import type { Field, FieldInput, FieldShape, FilterGroup, Id, ResultFormat, Said } from '@toastable/shared';
 import { toStoredFormula, typedPosition } from '../../formula/rename.ts';
 import { FormulaSyntaxError } from '../../formula/tokens.ts';
 import type { Database } from '../../db/open.ts';
@@ -16,15 +16,22 @@ export interface Settling {
 type Options<T extends Field['type']> = Extract<Field, { type: T }>['options'];
 const refuse = (problem: Said, ...path: (string | number)[]): never => { throw new AppError('invalidValue', problem, { path: ['options', ...path] }); };
 /** The path ends with the first wrong character, counted from 0, so that the editor can show it. */
-const refuseFormula = (error: FormulaSyntaxError, at: number): never => refuse(error.said, 'formula', at);
+const refuseFormula = (error: FormulaSyntaxError, path: readonly string[], at: number): never => refuse(error.said, ...path, at);
+/** Where the formula stands in the options. */
+const placeIn = ({ type }: Pick<Field, 'type'>): string[] => (type === 'button' ? ['address', 'formula'] : ['formula']);
 
 /** A request for a field as it is stored: names in formulas become IDs, and everything it refers to exists and fits. */
 export function settleField(settling: Settling, input: Omit<FieldInput, 'default'>): Field {
   const { tableId, id } = settling;
   const field = { id, tableId, name: input.name, description: input.description, type: input.type, options: optionsFor(settling, input) } as Field;
-  if (field.type === 'formula' || field.type === 'rollup') {
-    try { compileField(field, settling.seen); } catch (error) {
-      if (error instanceof FormulaSyntaxError) refuseFormula(error, typedPosition((input.options as { formula: string }).formula, field.options.formula, error.at));
+  const worked = workedAs(field);
+  if (worked.type === 'formula' || worked.type === 'rollup') {
+    const typed = field.type === 'button' ? (input.options as { address: { formula: string } }).address : input.options as { formula: string };
+    try {
+      const { result } = compileField(worked, settling.seen);
+      if (field.type === 'button' && result !== 'text') refuse(phrase('The formula of a button has to give a text with an address'), ...placeIn(field));
+    } catch (error) {
+      if (error instanceof FormulaSyntaxError) refuseFormula(error, placeIn(field), typedPosition(typed.formula, worked.options.formula, error.at));
       throw error;
     }
   }
@@ -62,30 +69,35 @@ function optionsFor(settling: Settling, { type, options }: Pick<FieldInput, 'typ
       for (const id of watchedFieldIds ?? []) {
         const watched = seen(id);
         if (watched?.tableId !== tableId || watched.id === settling.id) refuse(phrase('This field is not in the table'), 'watchedFieldIds');
-        if (watched && COMPUTED_TYPES.has(watched.type)) refuse(phrase('A calculated field is never edited, so it cannot be watched'), 'watchedFieldIds');
+        if (watched && isWorkedOut(watched)) refuse(phrase('A calculated field is never edited, so it cannot be watched'), 'watchedFieldIds');
       }
       return options;
     }
     case 'button': {
-      const { automationId } = options as Options<'button'>;
+      const { address, ...button } = options as Options<'button'>;
+      const { automationId } = button;
       const found = automationId === null || prepared(settling.db, 'SELECT 1 FROM automations WHERE id = ? AND base_id = ? AND deleted_at IS NULL').get(automationId, schema.id);
-      return found ? options : refuse(phrase('This automation does not exist'), 'automationId');
+      if (!found) refuse(phrase('This automation does not exist'), 'automationId');
+      if (!address) return button;
+      const { formula, timeZone } = formulaOptions(settling, address, new Set(), placeIn({ type }));
+      return { ...button, address: { formula, timeZone } };
     }
     default: return options;
   }
 }
 
-function formulaOptions({ schema, tableId, before, seen }: Settling, given: { formula: string; timeZone?: string; format?: ResultFormat | null }, keep: ReadonlySet<string>): Omit<Options<'formula'>, never> {
+function formulaOptions({ schema, tableId, before, seen }: Settling, given: { formula: string; timeZone?: string; format?: ResultFormat | null }, keep: ReadonlySet<string>, path = placeIn({ type: 'formula' })): Options<'formula'> {
   // Only fields the person can read have a name here.
   const named = (schema.tables.get(tableId)?.fields ?? []).flatMap((field) => seen(field.id) ?? []);
   const idOf = (text: string): Id<'field'> | null =>
     (named.find((field) => field.id === text || field.name === text) ?? named.find((field) => field.name.toLowerCase() === text.toLowerCase()))?.id ?? null;
-  const old = before?.type === 'formula' || before?.type === 'rollup' ? before.options : null;
+  const was = before && workedAs(before);
+  const old = was?.type === 'formula' || was?.type === 'rollup' ? was.options : null;
   const format = given.format === undefined ? old?.format : given.format;
   try {
     return { formula: toStoredFormula(given.formula, idOf, keep), result: old?.result ?? 'text', timeZone: given.timeZone ?? old?.timeZone ?? schema.timeZone, ...(format ? { format } : {}) };
   } catch (error) {
-    if (error instanceof FormulaSyntaxError) return refuseFormula(error, error.at);
+    if (error instanceof FormulaSyntaxError) return refuseFormula(error, path, error.at);
     throw error;
   }
 }

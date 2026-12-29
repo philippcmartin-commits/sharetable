@@ -5,8 +5,8 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { Cause, Id, TableAccess } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Cause, Id, TableAccess } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import type { Recalculate } from '../../src/data/memory/stage.ts';
 import { RecordStore } from '../../src/data/records/store.ts';
@@ -21,7 +21,7 @@ const [title, client, label, clientName, items] = Array.from({ length: 5 }, () =
 const texts = Array.from({ length: 14 }, () => newId('field'));
 const numbers = Array.from({ length: 13 }, () => newId('field'));
 
-const folder = mkdtempSync(join(tmpdir(), 'sharetable-measure-'));
+const folder = mkdtempSync(join(tmpdir(), 'toastable-measure-'));
 const db = openDatabase(join(folder, 'measure.db'));
 const row = (index: number) => ({ [title]: `Item ${index}`, ...Object.fromEntries(texts.map((id) => [id, `Some text ${index}`])), ...Object.fromEntries(numbers.map((id, i) => [id, index * (i + 1)])) });
 const crowded = newId('record');

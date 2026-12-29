@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { usePageWay } from './way.ts';
 
 /** To another page of the same interface. With Ctrl or the middle button it opens in a new tab, like any link. */

@@ -1,5 +1,5 @@
-import { AppError, fieldsInColor, fieldsInFilter, phrase, t, viewConfigSchema } from '@sharetable/shared';
-import type { FilterGroup, Id, Said, ViewConfig } from '@sharetable/shared';
+import { AppError, fieldsInColor, fieldsInFilter, phrase, t, viewConfigSchema } from '@toastable/shared';
+import type { FilterGroup, Id, Said, ViewConfig } from '@toastable/shared';
 import { asValue } from '../../../language/said.ts';
 import type { RecordStore } from '../../records/store.ts';
 import { createView } from '../../structure/views.ts';
@@ -64,19 +64,19 @@ const SHARED = "SELECT 1 FROM views WHERE table_id = ? AND owner_id IS NULL AND 
 function* lesser(config: ViewConfig, isThere: (id: string) => boolean): Generator<ViewConfig> {
   yield config;
   if (config.type === 'form') {
-    yield { ...config, fields: config.fields.filter((one) => isThere(one.fieldId)).map((one) => ({ ...one, showIf: one.showIf && allThere(one.showIf, isThere) ? one.showIf : null, linkChoices: null })) };
+    yield { ...config, fields: config.fields.filter((one) => isThere(one.fieldId)).map((one) => ({ ...one, showIf: one.showIf && allThere(one.showIf, isThere) ? one.showIf : null, linkChoices: null, linkShows: undefined })) };
     return;
   }
   const without = withoutGone(config, isThere);
   yield without;
-  yield { ...without, filter: null, color: null };
+  yield { ...without, filter: null, color: null, fields: without.fields.map(({ showIf: _showIf, ...column }) => column) };
 }
 const allThere = (filter: FilterGroup, isThere: (id: string) => boolean): boolean => [...fieldsInFilter(filter)].every(isThere);
 function withoutGone(config: Records, isThere: (id: string) => boolean): Records {
   const cover = (id: Id<'field'> | null): Id<'field'> | null => (id && isThere(id) ? id : null);
   const common = {
     filter: config.filter && allThere(config.filter, isThere) ? config.filter : null, color: fieldsInColor(config.color).every(isThere) ? config.color : null,
-    sort: config.sort.filter((one) => isThere(one.fieldId)), fields: config.fields.filter((one) => isThere(one.fieldId)),
+    sort: config.sort.filter((one) => isThere(one.fieldId)), fields: config.fields.filter((one) => isThere(one.fieldId)).map(({ showIf, ...column }) => (showIf && allThere(showIf, isThere) ? { ...column, showIf } : column)),
   };
   switch (config.type) {
     case 'grid': case 'timeline': return { ...config, ...common, group: config.group.filter((one) => isThere(one.fieldId)) };

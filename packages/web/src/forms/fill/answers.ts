@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Field, FormQuestion, StoredCell } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Field, FormQuestion, StoredCell } from '@toastable/shared';
 import { editableNumber, readNumber } from '../../fields/editors/NumberEditor.tsx';
 import { lookOf } from '../../fields/look.ts';
 import type { Look } from '../../fields/look.ts';

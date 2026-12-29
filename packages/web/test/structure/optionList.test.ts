@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SelectOption } from '@sharetable/shared';
+import type { SelectOption } from '@toastable/shared';
 import { movedOption, newOptionId, nextHue, optionProblem, optionsFromLines } from '../../src/structure/settings/optionList.ts';
 
 const options = (...names: string[]): SelectOption[] => names.map((name, index) => ({ id: `sel${index}`, name, color: 'blue' }));

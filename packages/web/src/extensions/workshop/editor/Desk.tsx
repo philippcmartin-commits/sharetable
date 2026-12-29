@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { ExtensionDraft, ExtensionFiles, WorkspaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ExtensionDraft, ExtensionFiles, WorkspaceSummary } from '@toastable/shared';
 import { messageOf } from '../../../api/ApiError.ts';
 import type { OpenEditor } from '../../../automations/script/editor/openEditor.ts';
 import { tellLost } from '../../../drafts/lost.ts';

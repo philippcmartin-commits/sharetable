@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { SyncNews } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { SyncNews } from '@toastable/shared';
 import { PAUSED_LINES } from '../syncs/pauses.ts';
 
 /** What happened, for somebody who sees the names of the table and its base below it. */

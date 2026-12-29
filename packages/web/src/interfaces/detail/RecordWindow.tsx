@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo } from 'react';
 import type { ReactNode } from 'react';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { OpenTable } from '../../view/useOpenTable.ts';
 import { PageNews } from '../PageNews.tsx';
 import { PLAIN, tableOnPage } from '../records/pageRecords.ts';

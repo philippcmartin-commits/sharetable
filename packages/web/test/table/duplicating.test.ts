@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import type { FieldDescription } from '@sharetable/shared';
+import type { FieldDescription } from '@toastable/shared';
 import { behindPage } from '../../src/api/door.ts';
 import { Changes } from '../../src/table/Changes.ts';
 import { mayDuplicate, needFew, saidOfCopies } from '../../src/table/duplicating.ts';

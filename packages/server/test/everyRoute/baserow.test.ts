@@ -1,4 +1,4 @@
-import type { BaserowRouteName } from '@sharetable/shared';
+import type { BaserowRouteName } from '@toastable/shared';
 import { everyRoute, inWorkspace, installation } from './matrix.ts';
 import type { Case } from './matrix.ts';
 

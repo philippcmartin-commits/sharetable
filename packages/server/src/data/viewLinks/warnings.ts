@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { quoted } from '../../language/said.ts';
 import type { BaseSchema } from '../memory/schema.ts';
 import { prepared } from '../memory/statements.ts';
@@ -27,10 +27,12 @@ export function publishWarnings(store: RecordStore, asking: Asking, schema: Base
   }
 }
 
+/** Whoever may share it has said yes by changing it, unless strangers could change more afterwards. */
+const isYes = (store: RecordStore, asking: Asking, { interfaceId, opensMore }: Touched): boolean => !opensMore && store.mayShare(asking.gate.userId, interfaceId);
+
 function inWords(store: RecordStore, asking: Asking, touched: readonly Touched[]): LinkWarnings {
-  const mayShare = ({ interfaceId }: Touched): boolean => store.mayShare(asking.gate.userId, interfaceId);
-  const shown = touched.filter(mayShare);
-  const { known, unknown } = apart(asking, touched.filter((one) => !mayShare(one)));
+  const shown = touched.filter((one) => isYes(store, asking, one));
+  const { known, unknown } = apart(asking, touched.filter((one) => !isYes(store, asking, one)));
   return {
     shown: shown.length === 0 ? [] : [tCount(shown.length, 'Everybody with a link to the page {pages} sees at once what this shows then.',
       'Everybody with a link to the pages {pages} sees at once what this shows then.', named(store, shown))],
@@ -52,11 +54,10 @@ export function leftOutNow(store: RecordStore, asking: Asking, touched: readonly
 }
 /** After a change of a rule for everyone. */
 export function changedNow(store: RecordStore, asking: Asking, touched: readonly Touched[]): string[] {
-  const mayShare = ({ interfaceId }: Touched): boolean => store.mayShare(asking.gate.userId, interfaceId);
-  const shown = touched.filter(mayShare);
+  const shown = touched.filter((one) => isYes(store, asking, one));
   return [
     ...(shown.length > 0 ? [tCount(shown.length, 'Everybody with a link to the page {pages} sees now what this changed.', 'Everybody with a link to the pages {pages} sees now what this changed.', named(store, shown))] : []),
-    ...leftOutNow(store, asking, touched.filter((one) => !mayShare(one))),
+    ...leftOutNow(store, asking, touched.filter((one) => !isYes(store, asking, one))),
   ];
 }
 function apart({ may }: Asking, touched: readonly Touched[]): { known: Touched[]; unknown: number } {

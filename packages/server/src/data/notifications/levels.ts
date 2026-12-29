@@ -1,5 +1,5 @@
-import { DEFAULT_LEVEL } from '@sharetable/shared';
-import type { Id, NotificationLevel, NotificationReason } from '@sharetable/shared';
+import { DEFAULT_LEVEL } from '@toastable/shared';
+import type { Id, NotificationLevel, NotificationReason } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 

@@ -1,5 +1,5 @@
-import { LIST_LIMITS, t } from '@sharetable/shared';
-import type { ApiRecord, Id, ListAnswer, ListHead, LiveMessage } from '@sharetable/shared';
+import { LIST_LIMITS, t } from '@toastable/shared';
+import type { ApiRecord, Id, ListAnswer, ListHead, LiveMessage } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { isMeantFor } from '../api/door.ts';
 import { live } from '../state/live.ts';

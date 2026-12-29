@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
-import { AppError } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { UserRow } from '../data/accounts/users.ts';
 import { recorded } from './audit.ts';
 import { callerId, missing, timeAt } from './context.ts';
@@ -47,7 +47,7 @@ export function removeTotp(context: Accounts, own: Own): void {
     requireOwn(context, own);
     const need = needsSecondFactor(context, own.userId);
     if (need === 'everyone') throw new AppError('conflict', 'A second factor is required for everyone here.');
-    if (need === 'internet') throw new AppError('conflict', 'This ShareTable is on the internet, so whoever manages it needs a second factor.');
+    if (need === 'internet') throw new AppError('conflict', 'This Toastable is on the internet, so whoever manages it needs a second factor.');
     context.data.secondFactor.turnOff(own.userId);
     context.data.sessions.removeOfUser(own.userId, own.sessionId);
   });

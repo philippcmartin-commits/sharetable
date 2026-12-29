@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { numbersOf } from '@sharetable/shared';
-import type { AutomationSummary, DraftStep, DraftTrigger, RunStep } from '@sharetable/shared';
+import { numbersOf } from '@toastable/shared';
+import type { AutomationSummary, DraftStep, DraftTrigger, RunStep } from '@toastable/shared';
 import { stateWords } from '../../src/automations/head/stateWords.ts';
 import { rowWords, sectionsOf } from '../../src/automations/list/sections.ts';
 import { problemWords } from '../../src/automations/settings/problemWords.ts';

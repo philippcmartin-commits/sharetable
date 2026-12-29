@@ -1,6 +1,6 @@
 import { constants } from 'node:os';
-import { newId } from '@sharetable/shared';
-import type { AutomationDraft, Id, SecretSharing, SecretSummary, Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { AutomationDraft, Id, SecretSharing, SecretSummary, Step } from '@toastable/shared';
 import { create, say, script } from '../automations/running.ts';
 import { office } from './office.ts';
 import type { Office } from './office.ts';

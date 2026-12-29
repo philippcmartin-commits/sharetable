@@ -1,5 +1,5 @@
-import { tCount } from '@sharetable/shared';
-import type { Id, RestoreAnswer, TrashItem } from '@sharetable/shared';
+import { tCount } from '@toastable/shared';
+import type { Id, RestoreAnswer, TrashItem } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';

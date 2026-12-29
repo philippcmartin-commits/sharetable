@@ -1,15 +1,15 @@
-import { COMPUTED_TYPES, PARCEL_LIMITS, phrase } from '@sharetable/shared';
-import type { FieldType, Id, Said } from '@sharetable/shared';
+import { COMPUTED_TYPES, PARCEL_LIMITS, phrase } from '@toastable/shared';
+import type { FieldType, Id, Said } from '@toastable/shared';
 import type { Leftovers } from '../../../data/moving/parcel/left.ts';
 import { asValue, quoted } from '../../../language/said.ts';
 import type { Kind } from '../formulas/kinds.ts';
 import { idFor } from '../ids.ts';
-import { listAt, numberAt, textAt } from '../loose.ts';
+import { at, listAt, numberAt, textAt } from '../loose.ts';
 import type { FieldThere, TableThere } from '../schema.ts';
 import { choicesOf } from './choices.ts';
 import { computedOf } from './computed.ts';
 import { linkOf } from './links.ts';
-import { currencyOf, dateFormatOf, durationOf, isTwelveHours, precisionOf, zoneOf } from './looks.ts';
+import { currencyOf, dateFormatOf, durationOf, isTwelveHours, precisionOf, zoneNotes, zoneOf } from './looks.ts';
 import type { PlannedField, Reads } from './planned.ts';
 
 interface PlanAround {
@@ -51,7 +51,7 @@ function madeOf(there: FieldThere, around: PlanAround): Made {
     case 'rating': return ratingOf(options);
     case 'checkbox': return { type: 'checkbox', reads: { how: 'box' }, notes: signNotes(options, 'check', 'greenBright') };
     case 'date': return plain('date', 'day', { format: dateFormatOf(options) });
-    case 'dateTime': return plain('dateTime', 'time', { format: dateFormatOf(options), hour12: isTwelveHours(options), timeZone: zoneOf(options) });
+    case 'dateTime': return plain('dateTime', 'time', { format: dateFormatOf(options), hour12: isTwelveHours(options), timeZone: zoneOf(options) }, zoneNotes(options));
     case 'multipleAttachments': return plain('attachment', 'files');
     case 'singleSelect': case 'multipleSelects': case 'externalSyncSource': return selectOf(there);
     case 'singleCollaborator': return { type: 'singleUser', options: { notify: true }, reads: { how: 'people', many: false } };
@@ -63,7 +63,7 @@ function madeOf(there: FieldThere, around: PlanAround): Made {
     }
     case 'formula': case 'rollup': case 'count': case 'lookup': case 'multipleLookupValues': return workedOut(there, around);
     case 'autoNumber': return numberingOf(there, around);
-    case 'createdTime': return { type: 'createdTime', options: { withTime: textAt(options, 'result', 'type') !== 'date' }, reads: { how: 'nothing' } };
+    case 'createdTime': { const { looks, notes } = momentOf(options); return { type: 'createdTime', options: looks, reads: { how: 'nothing' }, notes }; }
     case 'createdBy': return { type: 'createdBy', reads: { how: 'madeBy' } };
     case 'lastModifiedTime': case 'lastModifiedBy': return changedOf(there, around);
     case 'barcode': return { type: 'text', reads: { how: 'asText' }, notes: [phrase('It holds the text of the barcode. Which kind of barcode it was is not kept')] };
@@ -106,6 +106,11 @@ function numberingOf(there: FieldThere, { table }: PlanAround): Made {
   return plain('number', 'number', { precision: 0, allowNegative: true }, [phrase('A table has one count of its records here, and another field has it already. New records get no number in this one')]);
 }
 const WORKED_OUT: ReadonlySet<string> = new Set(['formula', 'rollup', 'count', 'lookup', 'multipleLookupValues', 'createdTime', 'createdBy', 'lastModifiedTime', 'lastModifiedBy', 'autoNumber', 'button', 'manualSort']);
+/** When a record was made or changed. */
+function momentOf(options: unknown): { looks: { withTime: boolean; timeZone: string | null }; notes: Said[] } {
+  const [withTime, shown] = [textAt(options, 'result', 'type') !== 'date', at(options, 'result', 'options')];
+  return { looks: { withTime, timeZone: zoneOf(shown) }, notes: withTime ? zoneNotes(shown) : [] };
+}
 /** "Last modified", of the whole record or of certain fields. */
 function changedOf(there: FieldThere, { table }: PlanAround): Made {
   const isTime = there.type === 'lastModifiedTime';
@@ -114,8 +119,9 @@ function changedOf(there: FieldThere, { table }: PlanAround): Made {
   const isWatched = watched.length > 0;
   const notes = named.length > 0 && !isWatched ? [phrase('It looked at fields that can’t be watched here, so it looks at the whole record now')] : [];
   const watching = { watchedFieldIds: isWatched ? watched : null };
+  const { looks, notes: more } = momentOf(there.options);
   return isTime
-    ? { type: 'modifiedTime', options: { withTime: textAt(there.options, 'result', 'type') !== 'date', ...watching }, reads: { how: 'changedAt', isWatched }, notes }
+    ? { type: 'modifiedTime', options: { ...looks, ...watching }, reads: { how: 'changedAt', isWatched }, notes: [...notes, ...more] }
     : { type: 'modifiedBy', options: watching, reads: { how: 'changedBy', isWatched }, notes };
 }
 

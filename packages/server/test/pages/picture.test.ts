@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { InterfaceSummary } from '@sharetable/shared';
+import type { InterfaceSummary } from '@toastable/shared';
 import { refused } from '../automationApi/office.ts';
 import { studio } from './studio.ts';
 

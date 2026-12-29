@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { SSO_MOST_PROVIDERS, SSO_RETURN, list, t, tCount } from '@sharetable/shared';
-import type { SsoProviderView, SsoSettingsAnswer } from '@sharetable/shared';
+import { SSO_MOST_PROVIDERS, SSO_RETURN, list, t, tCount } from '@toastable/shared';
+import type { SsoProviderView, SsoSettingsAnswer } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button, IconButton } from '../parts/Button.tsx';
 import { FormError } from '../parts/FormError.tsx';
@@ -45,7 +45,7 @@ function Rules({ now, onSaved }: { now: SsoSettingsAnswer; onSaved: () => void }
   const [withPassword, without] = [now.keepPassword.filter((one) => one.hasPassword), now.keepPassword.filter((one) => !one.hasPassword)].map((all) => list((all ?? []).map(({ name }) => name)));
   return (
     <form className={styles['group']} noValidate onSubmit={(event) => { event.preventDefault(); submit(); }}>
-      <TextField label={t('Address of this ShareTable')} type="url" required autoComplete="off" value={address} onChange={setAddress} error={tried && !isAddress ? t('Enter an address like https://tables.example.com.') : errorAt('address')}
+      <TextField label={t('Address of this Toastable')} type="url" required autoComplete="off" value={address} onChange={setAddress} error={tried && !isAddress ? t('Enter an address like https://tables.example.com.') : errorAt('address')}
         hint={t('As people type it. It has to begin with https://, or be http://localhost for this computer only. Signing in with a provider works at this address and nowhere else.')} />
       <div className={styles['what']}>
         <span>{t('Address for the way back')}</span>
@@ -82,7 +82,7 @@ function Providers({ now, onChanged }: { now: SsoSettingsAnswer; onChanged: () =
   return (
     <div className={styles['group']}>
       <h3>{t('Providers')}</h3>
-      {now.address === null && <p className={styles['warn']}>{t('Save the address of this ShareTable first. Until then nobody sees a provider.')}</p>}
+      {now.address === null && <p className={styles['warn']}>{t('Save the address of this Toastable first. Until then nobody sees a provider.')}</p>}
       {now.providers.length === 0 ? <p>{t('No provider is connected.')}</p> : (
         <ul className={styles['list']}>
           {now.providers.map((provider) => (

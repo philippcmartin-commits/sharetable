@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, FilterGroup, Id, SyncView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, FilterGroup, Id, SyncView } from '@toastable/shared';
 import { fieldIn } from '../fields/look.ts';
 import { filterWords } from '../interfaces/filterWords.ts';
 import { Button } from '../parts/Button.tsx';

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { ExtensionFile } from '@sharetable/shared';
+import type { ExtensionFile } from '@toastable/shared';
 import { compile } from 'tailwindcss';
 import { tailwindFile } from '../ownFiles.ts';
 import { classNamesIn } from './classNames.ts';

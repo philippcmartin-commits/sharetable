@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import styles from './Script.module.css';
 
 /** A name that is taken over while somebody writes, as long as it can be one. What can't stays in the field, with the reason, and the name from before counts. */

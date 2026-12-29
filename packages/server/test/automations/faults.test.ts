@@ -1,5 +1,5 @@
-import { DEFAULT_RUN_SETTINGS } from '@sharetable/shared';
-import type { FilterGroup, Id, Trigger } from '@sharetable/shared';
+import { DEFAULT_RUN_SETTINGS } from '@toastable/shared';
+import type { FilterGroup, Id, Trigger } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { Matcher } from '../../src/automation/matching/matcher.ts';
 import { updateRecords } from '../../src/data/records/write.ts';

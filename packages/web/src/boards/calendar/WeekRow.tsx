@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { Say } from '../../parts/Say.tsx';
 import { Bar } from '../dates/Bar.tsx';

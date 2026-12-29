@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { RefObject } from 'react';
-import { Button, CellValue, may, useField, useRecords, useSettings, useUpdate } from '@sharetable/extension';
-import type { RecordItem } from '@sharetable/extension';
+import { Button, CellValue, may, useField, useRecords, useSettings, useUpdate } from '@toastable/extension';
+import type { RecordItem } from '@toastable/extension';
 import { Files, of, Problem, Section, TextArea } from './parts';
 
 /** The options that stand for yes and no. The field names them, and the settings say which ones they are. */

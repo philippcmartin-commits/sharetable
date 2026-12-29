@@ -1,5 +1,5 @@
-import { isId, isMailAddress } from '@sharetable/shared';
-import type { Expression, Id } from '@sharetable/shared';
+import { isId, isMailAddress } from '@toastable/shared';
+import type { Expression, Id } from '@toastable/shared';
 import { accountAddress } from '../../data/mail/stepReceivers.ts';
 import type { StoredReceiver } from '../../data/mail/stepReceivers.ts';
 import type { RecordStore } from '../../data/records/store.ts';

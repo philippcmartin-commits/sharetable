@@ -1,5 +1,5 @@
 import { statfsSync } from 'node:fs';
-import type { AwakeState, StatusAnswer } from '@sharetable/shared';
+import type { AwakeState, StatusAnswer } from '@toastable/shared';
 import { requirePermission } from '../accounts/permissions.ts';
 import type { Accounts } from '../accounts/index.ts';
 import { backupFolders } from '../data/backups/settings.ts';

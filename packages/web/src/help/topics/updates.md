@@ -8,7 +8,7 @@
 
 ## Is there a newer version?
 
-On the page **This server**, under **Newer versions**, press **Look for newer versions**. From then on ShareTable asks the page of the project on GitHub once a day, and **Look now** asks at once. It is off at first. If this part is missing, your copy doesn't know where the project lies.
+On the page **This server**, under **Newer versions**, press **Look for newer versions**. From then on Toastable asks the page of the project on GitHub once a day, and **Look now** asks at once. It is off at first. If this part is missing, your copy doesn't know where the project lies.
 
 The request says nothing about you, your data or your installation, but GitHub sees the internet address it comes from. If nobody answers, nothing happens; the page says when the last look worked. A version that closes a security hole is marked, and you should take it soon.
 

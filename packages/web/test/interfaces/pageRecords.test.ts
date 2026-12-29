@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FilterGroup, PageSource, PageView } from '@sharetable/shared';
+import type { FilterGroup, PageSource, PageView } from '@toastable/shared';
 import { doorIn } from '../../src/api/door.ts';
 import { pageButtonIn } from '../../src/clicks/pageButtons.ts';
 import { PLAIN, tableOnPage } from '../../src/interfaces/records/pageRecords.ts';

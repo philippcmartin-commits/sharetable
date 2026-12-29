@@ -1,5 +1,5 @@
-import { AppError, fieldsInFilter, isId, ruleFilterSchema, t } from '@sharetable/shared';
-import type { Field, FilterGroup, Id } from '@sharetable/shared';
+import { AppError, fieldsInFilter, isId, ruleFilterSchema, t, workedAs } from '@toastable/shared';
+import type { Field, FilterGroup, Id } from '@toastable/shared';
 import { fieldPlaces } from '../../formula/parse.ts';
 import { FormulaSyntaxError } from '../../formula/tokens.ts';
 import type { Gate } from '../gate.ts';
@@ -22,7 +22,7 @@ export function sourcesOf(schema: BaseSchema, field: Field): Sources {
   const read = (id: Id<'field'>): void => readInFull(schema, id, found);
   const conditions = (filter: FilterGroup | null): void => { if (filter) fieldsInFilter(filter).forEach(read); };
   // From the text of the formula, because one that doesn't work at the moment has no plan.
-  if (field.type === 'formula') namedIn(field).forEach(read);
+  if (workedAs(field).type === 'formula') namedIn(field).forEach(read);
   // Kept once for everyone, too, so it changes when someone links a record that not all can see.
   if (field.type === 'modifiedTime' || field.type === 'modifiedBy') namedIn(field).filter((id) => schema.fields.get(id)?.type === 'link').forEach(read);
   if (field.type === 'lookup' || field.type === 'rollup' || field.type === 'count') {
@@ -68,7 +68,8 @@ const hiddenInTrash = (db: Database, id: Id<'field'>): boolean | null => {
 export const isOpenInTrash = (db: Database, id: Id<'field'>): boolean => hiddenInTrash(db, id) === false;
 export const isRuledInTrash = (db: Database, id: Id<'field'>): boolean => hiddenInTrash(db, id) === true;
 /** Fields that the saved options name. Also for a formula that doesn't work at the moment. */
-export function namedIn(field: Field): Id<'field'>[] {
+export function namedIn(one: Field): Id<'field'>[] {
+  const field = workedAs(one);
   switch (field.type) {
     case 'formula':
       try { return fieldPlaces(field.options.formula).flatMap(({ name }) => (isId('field', name) ? [name] : [])); } catch (error) {

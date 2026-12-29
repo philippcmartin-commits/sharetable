@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Actor } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Actor } from '@toastable/shared';
 
 /** Longest time in a row, so that other requests don't wait for a big query. */
 const SLICE_MS = 12;

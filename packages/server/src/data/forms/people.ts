@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Actor, BodyOf, Cause, Door, FormChoices, FormFile, FormSent, FormView, Id, Permission, Scope } from '@sharetable/shared';
+import { AppError, pictureAddress } from '@toastable/shared';
+import type { Actor, BodyOf, Cause, Door, FormChoices, FormFile, FormSent, FormView, Id, Permission, Scope } from '@toastable/shared';
 import { uploadWaiting } from '../attachments/upload.ts';
 import type { FileContext, SentFile } from '../attachments/upload.ts';
 import type { Gate } from '../gate.ts';
@@ -44,7 +44,7 @@ function openForm(context: FormContext, { actor, baseId, formId, draft = false }
     if (!context.may(actor, 'record.read', scope) || (draft && !context.may(actor, 'interface.edit', scope))) throw missing();
   } else if (draft || !permissions.has('record.read') || (place.ownerId !== null && place.ownerId !== gate.userId)) throw missing();
   if (!permissions.has('record.create')) throw new AppError('notAllowed', 'You cannot add records with this form');
-  return { place, gate, way: { by: 'person', gate, onPage: place.interfaceId !== null, mayFilterBy: filtersFor(context, actor, place, draft) } };
+  return { place, gate, way: { by: 'person', gate, onPage: place.interfaceId !== null, mayFilterBy: filtersFor(context, actor, place, draft), isDecided: place.interfaceId !== null && !draft } };
 }
 /**
  * Which records a filter offers tells what is in the fields it reads. Whoever published a page decided that. Nobody has decided it for
@@ -64,7 +64,7 @@ function look<T>({ store }: FormContext, { place, way }: Open, work: (stage: Rea
 export function readForm(context: FormContext, asked: Asked): FormView {
   const open = openForm(context, asked);
   const files: FileLimits = { mostBytes: context.limits().fileBytes, most: MOST_FILES };
-  return look(context, open, (stage, plan) => viewOf(stage, plan, open.gate, files));
+  return look(context, open, (stage, plan) => viewOf(stage, plan, open.gate, files, (id) => pictureAddress(asked.baseId, id)));
 }
 
 /** Saves the answers as one record. Always the published page. The same key again gives the same answer. */

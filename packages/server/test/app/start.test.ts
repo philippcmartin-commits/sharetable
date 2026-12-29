@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import type { ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
-import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { connect } from 'node:net';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -23,7 +23,7 @@ function keyOutside(): string {
 }
 /** The real command in its own process, until it prints `until` or ends. */
 async function command(args: string[], keyFile: string, until?: RegExp, before: string[] = []) {
-  const child = spawn(process.execPath, [...before, MAIN, ...args], { stdio: ['ignore', 'pipe', 'pipe', 'ipc'], env: { ...process.env, SHARETABLE_KEY_FILE: keyFile } });
+  const child = spawn(process.execPath, [...before, MAIN, ...args], { stdio: ['ignore', 'pipe', 'pipe', 'ipc'], env: { ...process.env, TOASTABLE_KEY_FILE: keyFile } });
   children.add(child);
   let text = '';
   const ended = once(child, 'exit');
@@ -141,7 +141,7 @@ it('the command: starts, survives being killed, and lets someone in again', { ti
   expect((await command(['reset-password', ADMIN.email, '--data', data], keyFile)).text()).toContain('already running');
   expect((await ada.send('GET', '/session')).status).toBe(200);
   // It writes its log once a second, and what is killed writes nothing any more.
-  await until('the log', () => readFileSync(join(data, 'logs', 'server.log'), 'utf8').includes('"route":"setup"'));
+  await until('the log', () => existsSync(join(data, 'logs', 'server.log')) && readFileSync(join(data, 'logs', 'server.log'), 'utf8').includes('"route":"setup"'));
   server.child.kill('SIGKILL');
   await server.ended;
 

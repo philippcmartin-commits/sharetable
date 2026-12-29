@@ -8,7 +8,8 @@ The frame around every screen.
 - `InterfaceTree.tsx` the same for an interface: switching to another one, and its pages. `SharedInterfaces.tsx` in the list of workspaces, for bases of which somebody has nothing but interfaces.
 - `EmptyBase.tsx` a base without tables, with the button for the first one.
 - `asked.ts` and `Asked.tsx` the dialogs that are opened from the sidebar. They live beside it, because the sidebar goes away in a narrow window.
-- `useSidebar.ts` whether the sidebar is open, and where the focus goes when it opens, closes or leads to another page.
+- `useSidebar.ts` whether the sidebar is open, and where the focus goes when it opens, closes or leads to another page. `keptSidebar.ts` remembers it for each person, `useSidebarKey.ts` is Ctrl+B.
+- `PlainBack.tsx` the way back from "Only this page" (`state/plain.ts`). `canBePlain.ts` says where that is offered.
 - `ViewingAs.tsx` the bar above a base that one sees as somebody else.
 - `RestoredCopy.tsx` the bar above everything after a backup was brought back, for whoever can decide.
 - `OpenAnyway.tsx` the question before something opens to people from outside, see `state/openQuestion.ts`.

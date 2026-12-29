@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { LeftOut, Parcel } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { LeftOut, Parcel } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import { Leftovers } from '../parcel/left.ts';
 import { Renewal } from '../parcel/renew.ts';

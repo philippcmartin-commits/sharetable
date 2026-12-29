@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { Block, MailReceiver, StepMail } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { Block, MailReceiver, StepMail } from '@toastable/shared';
 import { mailProblemText } from '../../admin/EmailProblems.ts';
 import { isObject } from '../readable/cells.ts';
 

@@ -1,4 +1,4 @@
-import type { ArrivalReport, LeftOut } from '@sharetable/shared';
+import type { ArrivalReport, LeftOut } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { losesDigits } from '../../../src/moving/baserow/digits.ts';
 import type { Invented } from './invented.ts';

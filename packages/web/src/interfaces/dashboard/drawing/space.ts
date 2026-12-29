@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { Chart } from './data/chart.ts';
 import { valueText } from './data/measure.ts';
 import type { Measure } from './data/measure.ts';

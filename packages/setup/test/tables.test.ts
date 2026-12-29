@@ -18,14 +18,14 @@ import { atEnd, folder, keepRunning, madeUpSystem, makeTables, newPlace } from '
 const SERVER = pathToFileURL(join(import.meta.dirname, '..', '..', 'server', 'src', 'app', 'main.ts')).href;
 vi.setConfig({ testTimeout: process.env['CI'] ? 300_000 : 90_000, hookTimeout: 60_000 });
 let port = 25_300 + Math.floor(Math.random() * 500);
-const DATABASE = 'sharetable.db';
+const DATABASE = 'toastable.db';
 const soon = (ms = 50): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
 
 function realRelease(at: string): void {
   mkdirSync(at, { recursive: true });
   writeFileSync(join(at, 'manage.js'), '');
   writeFileSync(join(at, 'package.json'), JSON.stringify({ version: '1.0.0', type: 'module' }));
-  writeFileSync(join(at, 'server.js'), `if (process.argv.includes('--version')) { console.log('ShareTable 1.0.0'); process.exit(0); }\nawait import(${JSON.stringify(SERVER)});\n`);
+  writeFileSync(join(at, 'server.js'), `if (process.argv.includes('--version')) { console.log('Toastable 1.0.0'); process.exit(0); }\nawait import(${JSON.stringify(SERVER)});\n`);
   const node = join(at, process.platform === 'win32' ? 'node.exe' : 'node');
   try { linkSync(process.execPath, node); } catch { copyFileSync(process.execPath, node); }
 }
@@ -59,7 +59,7 @@ async function used() {
 
 describe('looking at the tables', () => {
   const filesOf = (data: string) => readdirSync(data).filter((name) => name !== `${DATABASE}-shm`).sort().map((name) => [name, readFileSync(join(data, name)).toString('base64')]);
-  it('tells tables of a ShareTable from everything else, and changes nothing', () => {
+  it('tells tables of a Toastable from everything else, and changes nothing', () => {
     const kinds = {
       missing: () => {}, empty: (file: string) => { writeFileSync(file, ''); }, ours: (file: string) => { makeTables(dirname(file), 'x'); },
       damaged: (file: string) => { writeFileSync(file, 'half a letter'); },
@@ -97,7 +97,7 @@ describe('looking at the tables', () => {
       db.exec('INSERT INTO users VALUES (1)');
     } finally { db.close(); }
   });
-  it('knows a copy that ShareTable made itself, and which folder it is of', () => {
+  it('knows a copy that Toastable made itself, and which folder it is of', () => {
     const data = join(folder(), 'data');
     mkdirSync(data);
     makeTables(data, 'x');
@@ -113,12 +113,12 @@ describe('looking at the tables', () => {
     cpSync(join(before, 'before-update', 'x', '..'), own, { recursive: true });
     expect([ownCopy(before), ownCopy(own)]).toEqual([null, null]);
     const stick = join(folder(), 'stick');
-    mkdirSync(join(stick, 'sharetable-0123456789abcdef', 'copies'), { recursive: true });
-    for (const one of [stick, join(stick, 'sharetable-0123456789abcdef'), join(stick, 'sharetable-0123456789abcdef', 'copies')]) expect(ownCopy(one)).toEqual({ real: null });
+    mkdirSync(join(stick, 'toastable-0123456789abcdef', 'copies'), { recursive: true });
+    for (const one of [stick, join(stick, 'toastable-0123456789abcdef'), join(stick, 'toastable-0123456789abcdef', 'copies')]) expect(ownCopy(one)).toEqual({ real: null });
   });
 });
 
-it('a file of the tables with nothing in it is damage, and no reason to open an empty ShareTable', async () => {
+it('a file of the tables with nothing in it is damage, and no reason to open an empty Toastable', async () => {
   const { place, data, job, wish } = await used();
   // What a full disk, a power cut or a program that cleans up leaves of a file.
   truncateSync(join(data, DATABASE), 0);
@@ -159,12 +159,12 @@ it('a start at sign-in makes no new tables where the old ones were, and goes on 
   expect([await beginsAnew(place), place.settings.data]).toEqual([false, away]);
 });
 
-it('a copy that ShareTable made itself is not taken for the tables', async () => {
+it('a copy that Toastable made itself is not taken for the tables', async () => {
   const { place, data, job, wish } = await used();
   const { copy } = await repair(job, wish);
   await stop(place);
   writeFileSync(join(place.folder, 'settings.json'), 'damaged');
-  // The page says: look for the folder that has "sharetable.db" in it. A search finds this one, too.
+  // The page says: look for the folder that has "toastable.db" in it. A search finds this one, too.
   await expect(repair(job, { ...wish, tables: copy ?? '' })).rejects.toMatchObject({ why: 'dataIsCopy', real: data, message: expect.stringContaining(data) as string });
   expect(place.settingsFound).toBeNull();
 });
@@ -180,7 +180,7 @@ function keeper(place: Place) {
   return said;
 }
 // Windows refuses to put a new file in place of one that somebody is just reading. The setup and the app read this one several times a second, and virus scanners read whatever is new.
-it.runIf(process.platform === 'win32')('somebody who reads `state.json` for a while does not end what keeps ShareTable running, and what happened is written later', async () => {
+it.runIf(process.platform === 'win32')('somebody who reads `state.json` for a while does not end what keeps Toastable running, and what happened is written later', async () => {
   const { place } = await used();
   const said = keeper(place);
   await running(place);

@@ -1,8 +1,9 @@
-import { isId, t } from '@sharetable/shared';
-import type { ApiRecord, Field, FieldDescription, Id, PageConfig, PagePart, PageSource, PageView, ReadCell, SharedPage } from '@sharetable/shared';
+import { isId, t } from '@toastable/shared';
+import type { ApiRecord, Field, FieldDescription, Id, PageConfig, PagePart, PageSource, PageView, ReadCell, SharedPage, SharedRow } from '@toastable/shared';
 
 /*
- * What a page tells people with a role on the interface and a stranger doesn't need: how a value is worked out, what a page filters by, which
+ * Whether something can be changed here comes from the gate, in the settings and the fields that `readPage` answers with. Nothing of that is decided here.
+ * It takes out what a page tells people with a role on the interface and a stranger doesn't need: how a value is worked out, what a page filters by, which
  * choices exist that no record here has, IDs of what is elsewhere, and how many records there have ever been.
  */
 type OptionIds = ReadonlyMap<Id<'field'>, ReadonlySet<string>>;
@@ -10,7 +11,7 @@ type OptionIds = ReadonlyMap<Id<'field'>, ReadonlySet<string>>;
 interface Cutting { isLinked(pageId: Id<'page'>): boolean; used: ReadonlyMap<number | null, OptionIds> }
 
 export function cutPage({ baseId: _baseId, interfaceId: _interfaceId, ...page }: PageView, { isLinked, used }: Cutting): SharedPage {
-  // Nobody can click here, and a button that does nothing is worse than none.
+  // Strangers click nothing, and a button that does nothing is worse than none.
   const buttons = new Set(page.parts.flatMap(({ table }) => table.fields.filter(({ type }) => type === 'button').map(({ id }) => id)));
   // Whoever made the page isn't somebody that a stranger could ask.
   const problems = page.problems.map(({ path }) => ({ path, message: t('This can\'t be shown here') }));
@@ -18,8 +19,9 @@ export function cutPage({ baseId: _baseId, interfaceId: _interfaceId, ...page }:
 }
 function cutConfig(config: PageConfig, isLinked: Cutting['isLinked'], buttons: ReadonlySet<Id<'field'>>): PageConfig {
   const cut = (source: PageSource): PageSource => ({
-    ...source, filter: null, fields: source.fields.filter(({ fieldId }) => !buttons.has(fieldId)).map(({ fieldId }) => ({ fieldId, shown: true, editable: false, linkChoices: null })),
-    allowCreate: false, allowDelete: false, allowComments: false, detailPageId: source.detailPageId && isLinked(source.detailPageId) ? source.detailPageId : null,
+    // Each record says by itself what a condition hides. Which conditions there are is nobody's business here.
+    ...source, filter: null, fields: source.fields.filter(({ fieldId }) => !buttons.has(fieldId)).map(({ showIf: _showIf, ...field }) => field),
+    allowComments: false, detailPageId: source.detailPageId && isLinked(source.detailPageId) ? source.detailPageId : null,
   });
   switch (config.type) {
     case 'overview': return { ...config, pageIds: config.pageIds.filter(isLinked) };
@@ -31,18 +33,19 @@ function cutConfig(config: PageConfig, isLinked: Cutting['isLinked'], buttons: R
 }
 const cutPart = ({ item, table }: PagePart, used: OptionIds): PagePart => ({
   item, unseen: [], table: {
-    ...table, name: '', description: '', permissions: ['record.read'], views: [], fields: table.fields.filter(({ type }) => type !== 'button').map(({ incomplete: _incomplete, default: _default, shows, ...field }): FieldDescription => {
-      const ids = used.get(field.id) ?? new Set<string>();
+    ...table, name: '', description: '', views: [], fields: table.fields.filter(({ type }) => type !== 'button').map(({ incomplete: _incomplete, default: _default, shows, ...field }): FieldDescription => {
+      // Whoever can choose one has to see them all.
+      const ids = field.access === 'editable' ? null : used.get(field.id) ?? new Set<string>();
       // The revision is a fingerprint of the settings, also of those that are left out here.
-      return { ...cutField(field, ids), access: 'readOnly', revision: '', ...(shows ? { shows: { ...cutField(shows, ids), name: '' } } : {}) } as FieldDescription;
+      return { ...cutField(field, ids), revision: '', ...(shows ? { shows: { ...cutField(shows, ids), name: '' } } : {}) } as FieldDescription;
     }),
   },
 });
-function cutField<F extends Field>(field: F, used: ReadonlySet<string>): F {
+function cutField<F extends Field>(field: F, used: ReadonlySet<string> | null): F {
   const { type, options } = field as Field;
   const next = (changed: object): F => ({ ...field, description: '', options: { ...options, ...changed } });
   switch (type) {
-    case 'singleSelect': case 'multiSelect': return next({ options: (options as Extract<Field, { type: 'singleSelect' }>['options']).options.filter(({ id }) => used.has(id)) });
+    case 'singleSelect': case 'multiSelect': return next({ options: (options as Extract<Field, { type: 'singleSelect' }>['options']).options.filter(({ id }) => used?.has(id) !== false) });
     case 'formula': return next({ formula: '' });
     case 'rollup': return next({ formula: '', filter: null });
     case 'lookup': case 'count': return next({ filter: null });
@@ -53,10 +56,10 @@ function cutField<F extends Field>(field: F, used: ReadonlySet<string>): F {
 }
 
 type FileAddress = (place: { recordId: Id<'record'>; fieldId: Id<'field'>; attachmentId: Id<'attachment'> }) => string;
-/** Numbers and times of making tell how many records there are that this page doesn't show, and a revision that somebody changed a field that it doesn't show. */
-export function cutRecord(record: ApiRecord, addressOf: FileAddress): ApiRecord {
+/** `version`: in place of the revision, where it can be changed. Numbers and times of making tell how many records there are that this page doesn't show, and a revision that somebody changed a field that it doesn't show. */
+export function cutRecord(record: ApiRecord, addressOf: FileAddress, version?: string): SharedRow {
   const cells = (Object.entries(record.fields) as [Id<'field'>, ReadCell][]).map(([fieldId, cell]) => [fieldId, withAddresses(cell, (attachmentId) => addressOf({ recordId: record.id as Id<'record'>, fieldId, attachmentId }))] as const);
-  return { ...record, number: 0, revision: 0, createdAt: '', fields: Object.fromEntries(cells) };
+  return { ...record, number: 0, revision: 0, createdAt: '', fields: Object.fromEntries(cells), ...(version === undefined ? {} : { version }) };
 }
 /** Also files inside of a lookup. */
 function withAddresses(value: unknown, addressOf: (id: Id<'attachment'>) => string): ReadCell {

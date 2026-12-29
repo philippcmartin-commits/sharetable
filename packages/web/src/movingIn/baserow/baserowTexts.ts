@@ -1,5 +1,5 @@
-import { t, tCount } from '@sharetable/shared';
-import type { BaserowLook, BodyInput } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaserowLook, BodyInput } from '@toastable/shared';
 
 type Login = BodyInput<'lookAtBaserow'>['login'];
 type LoginKind = Login['kind'];

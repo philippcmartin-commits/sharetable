@@ -1,4 +1,4 @@
-import type { FilterGroup, Id, RunSettings } from '@sharetable/shared';
+import type { FilterGroup, Id, RunSettings } from '@toastable/shared';
 import { alertOwners } from '../../data/automations/alerts.ts';
 import { inBase, inBaseAlone } from '../../data/automations/inBase.ts';
 import { isRefillOwed, refillDone } from '../../data/automations/members.ts';

@@ -1,5 +1,5 @@
-import { locale, t, tCount } from '@sharetable/shared';
-import type { BaseDescription, Condition, FieldDescription } from '@sharetable/shared';
+import { locale, t, tCount } from '@toastable/shared';
+import type { BaseDescription, Condition, FieldDescription } from '@toastable/shared';
 import { operatorName, sourceOf, valueKind } from '../filter/conditions.ts';
 
 const day = new Intl.DateTimeFormat(locale(), { timeZone: 'UTC', dateStyle: 'medium' });

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { fieldsInPage, newId, pageConfigSchema } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { fieldsInPage, newId, pageConfigSchema } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { placesUsing } from '../../src/data/extensions/uses.ts';
 import { refused } from '../automationApi/office.ts';
 import { source, when } from '../pages/studio.ts';
@@ -26,7 +26,7 @@ describe('an extension in a base', () => {
     expect((await listed('ada')).map((one: { id: string }) => one.id)).toEqual([second, first]);
     await refused(w.send('ada', 'PATCH', `${w.places}/${second}`, { before: newId('extensionPlace') }), 'notFound');
     await refused(w.send('vera', 'PATCH', `${w.places}/${second}`, { name: 'Mine' }), 'notAllowed');
-    expect((await w.must('vera', 'GET', `${w.places}/${first}/code`)).code).toMatch(/^sharetableStart\(.*=> null/s);
+    expect((await w.must('vera', 'GET', `${w.places}/${first}/code`)).code).toMatch(/^toastableStart\(.*=> null/s);
   });
   it('needs readable tables and fields to be placed, and a published version', async () => {
     await w.person('cleo', 'creator');

@@ -1,5 +1,5 @@
-import { isGroup, isId } from '@sharetable/shared';
-import type { Expression, Field, FilterGroup, FindGroup, Id, Operand, Operator, StepCondition, StepConditionGroup, StoredCell, StoredRecord } from '@sharetable/shared';
+import { isGroup, isId } from '@toastable/shared';
+import type { Expression, Field, FilterGroup, FindGroup, Id, Operand, Operator, StepCondition, StepConditionGroup, StoredCell, StoredRecord } from '@toastable/shared';
 import { isCellError } from '../../data/cells/context.ts';
 import { compileFilter } from '../../data/filter/compile.ts';
 import type { BaseSchema } from '../../data/memory/schema.ts';

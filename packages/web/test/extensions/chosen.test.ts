@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { UsableExtension } from '@sharetable/shared';
+import type { UsableExtension } from '@toastable/shared';
 import { firstGap, suggestUse, versionOf, withSource, withVersion } from '../../src/extensions/choosing/chosen.ts';
 import { newNeeds, otherNeeds } from '../../src/extensions/choosing/needsWords.ts';
 import { changesFor } from '../../src/interfaces/build/publish/changes.ts';

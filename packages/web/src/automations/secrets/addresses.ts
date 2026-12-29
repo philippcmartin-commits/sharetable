@@ -1,4 +1,4 @@
-import type { AllowedAddresses } from '@sharetable/shared';
+import type { AllowedAddresses } from '@toastable/shared';
 
 export type Address = AllowedAddresses['addresses'][number];
 /** As it stands in an address: IPv6 in brackets. */

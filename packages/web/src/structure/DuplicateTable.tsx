@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, TableDescription } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { MoveProgress } from '../moving/MoveProgress.tsx';
 import { follow, useMoves } from '../moving/moves.ts';

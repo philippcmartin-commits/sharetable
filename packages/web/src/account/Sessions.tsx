@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { SessionView } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { SessionView } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { Failed, Loading } from '../parts/Loading.tsx';

@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Actor, Id, Settings } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Actor, Id, Settings } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 
 export type ReadLimits = Pick<Settings, 'tokenRecordsPerHour' | 'sessionRecordsPerHour' | 'pageWithoutExport'>;

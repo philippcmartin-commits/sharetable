@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Actor, BodyOf, Id } from '@sharetable/shared';
+import type { Actor, BodyOf, Id } from '@toastable/shared';
 import { structureHandlers } from '../../src/handlers/structure.ts';
 import type { StructureParts } from '../../src/handlers/structure.ts';
 import { savedTogether } from '../../src/db/together.ts';

@@ -8,7 +8,7 @@ Files in cells: taking in, handing out, cleaning up. The content is in `../files
 | `waiting.ts` | Gives a waiting file to the record that is being created |
 | `slots.ts` | `UploadSlots`: how much may come in at the same time |
 | `read.ts` | `readAttachment`: opens a file through its record and field |
-| `cleanUp.ts` | `removeUnusedFiles`, the hourly job |
+| `cleanUp.ts` | `removeUnusedFiles`, the hourly job, also for the pictures of `../looks` |
 
 ## Rules
 

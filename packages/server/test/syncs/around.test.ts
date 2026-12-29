@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { syncUsesOf } from '../../src/data/syncs/uses.ts';
 import type { SyncUse } from '../../src/data/syncs/uses.ts';

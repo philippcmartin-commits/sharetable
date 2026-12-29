@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { SsoFinished } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SsoFinished } from '@toastable/shared';
 import { Front } from '../account/Front.tsx';
 import { ApiError, messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';

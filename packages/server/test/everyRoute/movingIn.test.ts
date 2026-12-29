@@ -1,4 +1,4 @@
-import type { MovingInRouteName } from '@sharetable/shared';
+import type { MovingInRouteName } from '@toastable/shared';
 import { MARK } from './cast.ts';
 import type { Site } from './cast.ts';
 import { everyRoute, inBase, inWorkspace, own } from './matrix.ts';

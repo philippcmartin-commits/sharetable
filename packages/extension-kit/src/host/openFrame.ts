@@ -1,5 +1,5 @@
-import { FRAME_LIMITS, framePicture, readFrameMessage } from '@sharetable/shared';
-import type { FromFrame, ToFrame } from '@sharetable/shared';
+import { FRAME_LIMITS, framePicture, readFrameMessage } from '@toastable/shared';
+import type { FromFrame, ToFrame } from '@toastable/shared';
 import { counterOf } from './counting.ts';
 import type { AppSide, EndReason, HostFile, Opening, Place, Surroundings } from './given.ts';
 import { Handed } from './handed.ts';
@@ -132,7 +132,7 @@ export function openFrame(place: Place, { address, title, code, css, manifest, n
     if (isLoaded) { end('left'); return; }
     isLoaded = true;
     answers();
-    frame.contentWindow?.postMessage('sharetable', '*', [theirs]);
+    frame.contentWindow?.postMessage('toastable', '*', [theirs]);
     say({ kind: 'start', code, css, now: naming.surroundings });
   });
   for (const [name, value] of [['sandbox', 'allow-scripts'], ['allow', ''], ['referrerpolicy', 'no-referrer'], ['title', title], ['src', address]] as const) frame.setAttribute(name, value);

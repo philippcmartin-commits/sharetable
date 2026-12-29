@@ -1,8 +1,8 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId } from '@sharetable/shared';
-import type { Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Step } from '@toastable/shared';
 import { afterAll, describe, expect, it } from 'vitest';
 import { stepsOf } from '../../src/data/automations/results.ts';
 import { RecordStore } from '../../src/data/records/store.ts';

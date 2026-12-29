@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from 'vitest';
 import { constants } from 'node:os';
-import { SCRIPT_CUT } from '@sharetable/shared';
+import { SCRIPT_CUT } from '@toastable/shared';
 import { office } from './office.ts';
 import { from, script } from '../automations/running.ts';
 

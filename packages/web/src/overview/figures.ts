@@ -1,5 +1,5 @@
-import { list, locale, t, tCount } from '@sharetable/shared';
-import type { Id, OverviewActivity, OverviewActor, OverviewAnswer, OverviewBase, OverviewWorkspace } from '@sharetable/shared';
+import { list, locale, t, tCount } from '@toastable/shared';
+import type { Id, OverviewActivity, OverviewActor, OverviewAnswer, OverviewBase, OverviewWorkspace } from '@toastable/shared';
 
 /** What isn't counted yet, or was left out. */
 export const UNKNOWN = '…';
@@ -51,8 +51,8 @@ export function sumOf<T>(all: readonly T[], value: (one: T) => number | null | u
 }
 export const changesOf = (activity: OverviewActivity | null): number | null => (activity ? sumOf(activity.changesPerDay, (count) => count) : null);
 
-const NOBODY: Readonly<Record<OverviewActor['via'], string>> = { app: t('Someone'), api: t('The API'), ai: t('An AI'), form: t('A form'), import: t('An import'),
-  automation: t('Automations'), sync: t('Syncs'), system: 'ShareTable', clock: 'ShareTable' };
+const NOBODY: Readonly<Record<OverviewActor['via'], string>> = { app: t('Someone'), api: t('The API'), ai: t('An AI'), form: t('A form'), link: t('People with a link'), import: t('An import'),
+  automation: t('Automations'), sync: t('Syncs'), system: 'Toastable', clock: 'Toastable' };
 export const actorName = ({ user, via }: OverviewActor): string => user?.name ?? NOBODY[via];
 interface Busy { key: string; name: string; changes: number; bases: string[] }
 /** Who changed something in the last days in any of the bases, whoever changed most first. `bases` in the same order. */

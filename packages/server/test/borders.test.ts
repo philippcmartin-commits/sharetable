@@ -18,8 +18,8 @@ describe('the border check itself', () => {
     ['packages/server/src/http/a.ts', "const n = 'node:' + 'sqlite'; await import(n);"],
     ['packages/server/src/data/index.ts', "export { openDatabase } from '../db/open.ts';"],
     ['packages/server/src/jobs/a.ts', "import { x } from '../http/a.ts';"],
-    ['packages/web/src/app.ts', "import { x } from '@sharetable/server';"],
-    ['packages/web/src/app.ts', "import { startWith } from '@sharetable/script-runner';"],
+    ['packages/web/src/app.ts', "import { x } from '@toastable/server';"],
+    ['packages/web/src/app.ts', "import { startWith } from '@toastable/script-runner';"],
     ['packages/web/src/app.ts', "import { x } from '../../script-runner/src/main.ts';"],
     ['packages/server/src/http/a.mjs', "import { DatabaseSync } from 'node:sqlite';"],
     ['packages/server/src/http/a.mts', "import { DatabaseSync } from 'node:sqlite';"],
@@ -30,7 +30,7 @@ describe('the border check itself', () => {
     ['packages/script-runner/src/a.ts', "import { x } from '../../server/src/access/a.ts';"],
   ])('refuses %s with %s', (path, source) => { expect(bordersBroken(path, source).length).toBeGreaterThan(0); });
   it('lets the app use the reference of scripts, which is plain data', () => {
-    expect(bordersBroken('packages/web/src/a.ts', "import { SCRIPT_REFERENCE } from '@sharetable/script-runner/reference';")).toEqual([]);
+    expect(bordersBroken('packages/web/src/a.ts', "import { SCRIPT_REFERENCE } from '@toastable/script-runner/reference';")).toEqual([]);
   });
   it('is not irritated by comments and texts', () => {
     expect(bordersBroken('packages/web/src/a.ts', "export const text = 'These steps require (admin) rights';")).toEqual([]);

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { JOIN_CERTIFICATE } from '@sharetable/shared';
-import type { NetworkRouteName } from '@sharetable/shared';
+import { JOIN_CERTIFICATE } from '@toastable/shared';
+import type { NetworkRouteName } from '@toastable/shared';
 import { ACTORS, newSite } from './cast.ts';
 import { everyRoute, installation } from './matrix.ts';
 import type { Case } from './matrix.ts';

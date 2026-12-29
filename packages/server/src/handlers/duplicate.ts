@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AccessService, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AccessService, Id } from '@toastable/shared';
 import { needFieldCopy, needTableCopy } from '../data/moving/duplicate/rights.ts';
 import type { Moving } from '../data/moving/moving.ts';
 import { missing, needFreeName } from '../data/structure/request.ts';

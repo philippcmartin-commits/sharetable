@@ -10,7 +10,7 @@ A record that an AI drops or changes on the way looks like any other record; nob
 
 ```
 Airtable (token)  ─┐
-Baserow (token)   ─┼─> parcel: tables, fields, records, files ─> check ─> ShareTable ─> compare
+Baserow (token)   ─┼─> parcel: tables, fields, records, files ─> check ─> Toastable ─> compare
 CSV, or any tool  ─┘
 ```
 

@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { SnapshotSummary } from '@sharetable/shared';
+import type { SnapshotSummary } from '@toastable/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { hourly } from '../../src/app/jobs.ts';
 import { storedBytes } from '../../src/data/files/storage.ts';

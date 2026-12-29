@@ -1,4 +1,4 @@
-import type { Id, RecordEvent, Trigger, TriggerData } from '@sharetable/shared';
+import type { Id, RecordEvent, Trigger, TriggerData } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { nameOf } from '../memory/names.ts';
 import type { Reading } from '../memory/stage.ts';

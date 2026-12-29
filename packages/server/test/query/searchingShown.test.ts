@@ -1,5 +1,5 @@
-import { cellText, dayIn, finderFor, listRecordsSchema, newId } from '@sharetable/shared';
-import type { CellContext, Field, StoredCell } from '@sharetable/shared';
+import { cellText, dayIn, finderFor, listRecordsSchema, newId } from '@toastable/shared';
+import type { CellContext, Field, StoredCell } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { listRecords } from '../../src/data/query/list.ts';
 import { p, tables } from '../records/fixture.ts';

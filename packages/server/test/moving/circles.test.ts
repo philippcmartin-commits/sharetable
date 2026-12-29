@@ -1,4 +1,4 @@
-import { newId, parcelSchema } from '@sharetable/shared';
+import { newId, parcelSchema } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { lookAtStructure } from '../../src/data/moving/unpack/look.ts';
 import { office } from '../automationApi/office.ts';
@@ -11,7 +11,7 @@ function circles(rounds: number, wide: number) {
   const c = [...Array.from({ length: rounds }, (_, nr) => field(`F${nr}`, 'formula', { formula: `{${link.id}} & "${nr}"` })), link];
   const table = (fields: ReturnType<typeof field>[], id = newId('table')) => ({ id, name: 'T', primaryFieldId: fields[0]!.id, fields, views: [], records: 0 });
   const others = Array.from({ length: wide }, () => { const a = field('A'); return table([a, ...Array.from({ length: 999 }, (_, nr) => field(`G${nr}`, 'formula', { formula: `{${a.id}}` }))]); });
-  return parcelSchema.parse({ format: 'sharetable-parcel', version: 1, from: { program: 'x', id: null, readAt: '2026-12-01T10:00:00.000Z' }, base: { name: 'B', timeZone: 'UTC' }, people: [], tables: [table(c, self), ...others], automations: [], interfaces: [], left: [] });
+  return parcelSchema.parse({ format: 'toastable-parcel', version: 1, from: { program: 'x', id: null, readAt: '2026-12-01T10:00:00.000Z' }, base: { name: 'B', timeZone: 'UTC' }, people: [], tables: [table(c, self), ...others], automations: [], interfaces: [], left: [] });
 }
 it.each([[10, 4], [900, 4]])('%i formulas that could each stand on a circle, beside %i wide tables, are settled in one go', async (rounds, wide) => {
   const s = await office();

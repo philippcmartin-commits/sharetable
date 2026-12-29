@@ -1,4 +1,4 @@
-import { AppError, INSTALLATION_PERMISSIONS, newId } from '@sharetable/shared';
+import { AppError, INSTALLATION_PERMISSIONS, newId } from '@toastable/shared';
 import { recorded, writeAudit } from './audit.ts';
 import { missing, timeAt } from './context.ts';
 import type { Accounts } from './context.ts';

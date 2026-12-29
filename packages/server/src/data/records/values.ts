@@ -1,5 +1,5 @@
-import { AppError, phrase, READ_ONLY_TYPES } from '@sharetable/shared';
-import type { Field, Id, StoredCell, StoredRecord } from '@sharetable/shared';
+import { AppError, phrase, READ_ONLY_TYPES } from '@toastable/shared';
+import type { Field, Id, StoredCell, StoredRecord } from '@toastable/shared';
 import { takeWaiting, uploaderOf } from '../attachments/waiting.ts';
 import { convertToCell } from '../cells/convert.ts';
 import type { TextLookups } from '../cells/convert.ts';
@@ -56,9 +56,10 @@ export function readValues(writing: Writing, sent: SentFields, path: Path): Cell
   }
   return cells;
 }
-function readValue({ stage, sight, lookups, convertText }: Writing, id: Id<'field'>, value: unknown): StoredCell {
+function readValue({ stage, gate, sight, lookups, convertText }: Writing, id: Id<'field'>, value: unknown): StoredCell {
   const field = fieldOf(stage, id);
-  if (!convertText) return validateCell(field, value);
+  // Looking a record up by the name that a stranger sent would tell them which names there are.
+  if (!convertText || (field.type === 'link' && gate.actor.kind === 'viewLink')) return validateCell(field, value);
   const first = convertToCell(field, value, stage.context, lookups);
   if ('cell' in first) return first.cell;
   if ((field.type !== 'singleSelect' && field.type !== 'multiSelect') || !sight.may(field.tableId, 'schema.manage')) throw new AppError('invalidValue', 'This option does not exist');
@@ -115,6 +116,12 @@ function withHidden(writing: Writing, field: LinkField, recordId: RecordId, save
   const before = linkedIds(stage, field, recordId);
   const had = new Set(before);
   for (const id of saved) if (!had.has(id)) mustOffer(writing, field, id);
+  // Taking a link away empties the other side, too, so it has to be one that could be written there.
+  const kept = new Set(saved);
+  for (const id of before) {
+    const linked = kept.has(id) ? undefined : stage.record(field.options.tableId, id);
+    if (linked && sight.link(linked) && sight.closes(field, linked)) throw new AppError('notAllowed', 'You can read this field but not change it');
+  }
   const hidden = new Set(before.filter((id) => { const linked = stage.record(field.options.tableId, id); return !linked || !sight.link(linked); }));
   // A cell that grew through the other side can still be edited, but it only gets shorter.
   if (saved.length > Math.max(MAX_ITEMS, before.length - hidden.size)) throw new AppError('invalidValue', phrase('At most {most} entries', { most: String(MAX_ITEMS) }));

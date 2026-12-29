@@ -1,6 +1,6 @@
 import { X509Certificate } from 'node:crypto';
 import { expect, test } from 'vitest';
-import type { NetworkAnswer } from '@sharetable/shared';
+import type { NetworkAnswer } from '@toastable/shared';
 import { NetworkDoor } from '../../src/network/door.ts';
 import { setNetwork } from '../../src/network/settings.ts';
 import { DAY, MINUTE, withAdmin } from '../accounts/world.ts';

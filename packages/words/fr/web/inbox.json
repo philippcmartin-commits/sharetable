@@ -54,6 +54,7 @@
     "other": "{count} enregistrements que vous avez créés ou modifiés ne sont plus dans « {table} », car ils ne remplissent pas les conditions de la synchronisation. Ils sont toujours dans la source."
   },
   "Someone": "Quelqu’un",
+  "Somebody with the link “{link}”": "Une personne ayant le lien « {link} »",
   "{who} mentioned you": "{who} vous mentionne",
   "{who} replied to you": "{who} vous a répondu",
   "{who} wrote a comment": "{who} a écrit un commentaire",

@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { textOf } from '../format.ts';
 import type { Look } from '../look.ts';
 import { digitsOf } from '../numerals.ts';

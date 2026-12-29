@@ -1,5 +1,5 @@
-import { NAMING_TYPES, t } from '@sharetable/shared';
-import type { FieldDescription, FieldType, TableDescription } from '@sharetable/shared';
+import { NAMING_TYPES, t } from '@toastable/shared';
+import type { FieldDescription, FieldType, TableDescription } from '@toastable/shared';
 import { FIELD_NAMES } from '../../fields/fieldTypes.ts';
 
 /** Every type with one line on what it is for, in the order in which people are likely to need them. */

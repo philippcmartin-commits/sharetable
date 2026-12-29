@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { LinkLanes } from '../../src/data/viewLinks/lane.ts';
 import { viewLinkHandlers } from '../../src/handlers/viewLinks.ts';
 import { shop } from './shop.ts';

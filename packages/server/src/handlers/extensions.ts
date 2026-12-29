@@ -1,5 +1,5 @@
 import { Readable } from 'node:stream';
-import type { AccessService, ExtensionDraft, ExtensionPlaceView, ExtensionRouteName, Id, RouteName } from '@sharetable/shared';
+import type { AccessService, ExtensionDraft, ExtensionPlaceView, ExtensionRouteName, Id, RouteName } from '@toastable/shared';
 import * as extensions from '../data/extensions/extensions.ts';
 import type { Writing } from '../data/extensions/extensions.ts';
 import { createPlace, placeCode, readPlace, removePlace, updatePlace } from '../data/extensions/places.ts';

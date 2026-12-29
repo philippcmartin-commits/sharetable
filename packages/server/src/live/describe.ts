@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { AppError } from '@sharetable/shared';
-import type { AccessService, Actor, Door, Id, Permission, Scope } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { AccessService, Actor, Door, Id, Permission, Scope } from '@toastable/shared';
 import type { Gate } from '../data/gate.ts';
 import type { PageRequest } from '../data/pages/building.ts';
 import { listInterfaces, readPage, readPageDraft } from '../data/pages/describe.ts';

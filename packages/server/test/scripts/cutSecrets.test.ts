@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SCRIPT_CUT } from '@sharetable/shared';
+import { SCRIPT_CUT } from '@toastable/shared';
 import { runnerCommand } from '../../../script-runner/src/index.ts';
 import { hiding } from '../../src/automation/scripts/secrets.ts';
 import { tables } from '../records/fixture.ts';

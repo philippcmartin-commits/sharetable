@@ -42,7 +42,7 @@ describe('a sync that missed something', () => {
     await h.trash(clients, copy.tableId, [await rowAt(clients, copy.tableId, 'Three', name)]);
     await h.settled();
     // As if the server had been stopped between saving and the round.
-    await work.restart(() => { const db = new DatabaseSync(join(work.folder, 'sharetable.db')); db.exec("UPDATE syncs SET state = 'on', reason = NULL"); db.close(); });
+    await work.restart(() => { const db = new DatabaseSync(join(work.folder, 'toastable.db')); db.exec("UPDATE syncs SET state = 'on', reason = NULL"); db.close(); });
     await h.settled();
     expect(await both()).toEqual([['One of the source', 'Two of the copy', 'While off'], ['One of the source', 'Two of the copy', 'While off']]);
   });
@@ -68,7 +68,7 @@ describe('a sync that missed something', () => {
   it('compares everything in a restored installation, but only when somebody lets it go on', async () => {
     const { work } = h;
     await work.restart(() => {
-      const file = join(work.folder, 'sharetable.db');
+      const file = join(work.folder, 'toastable.db');
       const db = new DatabaseSync(file);
       // Not one event says it.
       db.prepare('UPDATE records SET cells = json_set(cells, ?, ?) WHERE table_id = ? AND json_extract(cells, ?) = ?').run(`$.${work.name}`, 'Changed in the copy of everything', work.tasks, `$.${work.name}`, 'Forgotten');
@@ -94,7 +94,7 @@ describe('a copy that is not finished', () => {
     const count = () => Number(work.db.prepare('SELECT count(*) AS n FROM records WHERE table_id = ?').get(made.tableId)?.['n']);
     while (count() === 0) await new Promise((done) => { setImmediate(done); });
     let before = 0;
-    await work.restart(() => { const db = new DatabaseSync(join(work.folder, 'sharetable.db')); before = Number(db.prepare('SELECT count(*) AS n FROM records WHERE table_id = ?').get(made.tableId)?.['n']); db.close(); });
+    await work.restart(() => { const db = new DatabaseSync(join(work.folder, 'toastable.db')); before = Number(db.prepare('SELECT count(*) AS n FROM records WHERE table_id = ?').get(made.tableId)?.['n']); db.close(); });
     expect(before).toBeGreaterThan(0);
     expect(before).toBeLessThan(1500);
     await own.settled();

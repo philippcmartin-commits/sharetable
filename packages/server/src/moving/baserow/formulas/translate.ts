@@ -1,4 +1,4 @@
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import { FUNCTIONS, quoted } from './functions.ts';
 import type { Kind, Part } from './functions.ts';
 import { Untranslatable, parse } from './parse.ts';

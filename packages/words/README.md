@@ -10,7 +10,7 @@ The German and French texts of the app (decision 025). English stands in the cod
 
 ## Saying something
 
-`t`, `tCount`, `phrase`, `phraseCount` and `spoken` come from `@sharetable/shared` (`src/language/speech.ts`), `<Say>` from `packages/web/src/parts/Say.tsx`.
+`t`, `tCount`, `phrase`, `phraseCount` and `spoken` come from `@toastable/shared` (`src/language/speech.ts`), `<Say>` from `packages/web/src/parts/Say.tsx`.
 
 | In the code | For |
 |---|---|

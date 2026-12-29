@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { NetworkAnswer } from '@sharetable/shared';
+import type { NetworkAnswer } from '@toastable/shared';
 import { fingerprintText } from '../../src/join/InstallByHand.tsx';
 import { formOf, inputOf, isChanged, isSettled } from '../../src/admin/networkForm.ts';
 

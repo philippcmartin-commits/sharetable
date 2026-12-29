@@ -1,5 +1,5 @@
-import { AppError, INBOX_ENTRIES, INBOX_PAGE, INBOX_TEXT } from '@sharetable/shared';
-import type { AutomationMessage, Id, InboxEntry, InboxPage, InboxRecord, MarkRead } from '@sharetable/shared';
+import { AppError, INBOX_ENTRIES, INBOX_PAGE, INBOX_TEXT } from '@toastable/shared';
+import type { AutomationMessage, Id, InboxEntry, InboxPage, InboxRecord, MarkRead } from '@toastable/shared';
 import { readAccessNews } from '../access/news.ts';
 import { alertsOf, readAlerts } from '../automations/alerts.ts';
 import { readWarnings, warningsOf } from '../backups/warnings.ts';
@@ -149,12 +149,12 @@ function describePile(store: RecordStore, gate: Gate, placeOf: PlaceOf, { newest
     entries: notices.slice(0, most).map((notice) => describeEntry(store, gate, place, notice)),
   };
 }
-function describeEntry({ db }: RecordStore, gate: Gate, { stage }: Place, { id, reason, at, isRead, by, commentId, fieldId, baseId, recordId }: Notice): InboxEntry {
+function describeEntry({ db }: RecordStore, gate: Gate, { stage }: Place, { id, reason, at, isRead, by, link, commentId, fieldId, baseId, recordId }: Notice): InboxEntry {
   const row = commentId && prepared(db, 'SELECT reply_to, text FROM comments WHERE id = ?').get(commentId);
   const text = row ? shortened(String(row['text'])) : '';
   const field = fieldId ? stage.schema.fields.get(fieldId) : undefined;
   return {
-    id, reason, at, read: isRead, by: namedBeside(db, gate, { baseId, recordId })(by),
+    id, reason, at, read: isRead, by: namedBeside(db, gate, { baseId, recordId })(by), ...(link !== null && gate.knowsPeople(baseId) ? { link } : {}),
     comment: commentId && row ? { id: commentId, replyTo: row['reply_to'] as Id<'comment'> | null, text, mentions: namesFor(db, gate, { baseId, recordId }, [text]) } : null,
     field: field ? { id: field.id, name: field.name } : null,
   };

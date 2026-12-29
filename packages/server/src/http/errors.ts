@@ -1,5 +1,5 @@
-import { AppError, t, spoken } from '@sharetable/shared';
-import type { ApiErrorBody } from '@sharetable/shared';
+import { AppError, t, spoken } from '@toastable/shared';
+import type { ApiErrorBody } from '@toastable/shared';
 
 /** Fastify's own refusals: broken JSON, too large, unknown content type. */
 function fromFramework(error: unknown): AppError | null {

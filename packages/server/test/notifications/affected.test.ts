@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import type { Database } from '../../src/db/open.ts';
 import { collectMails } from '../../src/data/mail/outbox.ts';
 import { daysInRules, maybeOtherNumber } from '../../src/data/notifications/affected.ts';

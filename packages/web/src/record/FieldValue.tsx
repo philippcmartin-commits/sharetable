@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, FieldDescription, Id, ReadCell, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FieldDescription, Id, ReadCell, TableDescription } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { isBehindPage } from '../api/door.ts';
 import { RecordButton } from '../clicks/RecordButton.tsx';
@@ -17,6 +17,7 @@ import { tell } from '../parts/Toasts.tsx';
 import { basePlace, goTo } from '../state/place.ts';
 import { useStore } from '../state/store.ts';
 import { SignAt } from '../syncs/SignAt.tsx';
+import { zoneSign } from '../fields/zones.ts';
 import { fieldSign, whyFixed } from '../syncs/signs.ts';
 import { pendingKey } from '../table/Changes.ts';
 import { changesOf } from '../table/openChanges.ts';
@@ -51,7 +52,7 @@ export function FieldValue({ base, table, field, record, mayChange, onSave, onLe
   const isEmpty = itemsOf(value).length === 0;
   const address = addressOf(value, look);
   const body = (): React.ReactNode => {
-    if (look.as === 'button') return <div className={styles['fixed']}><RecordButton field={field} recordId={record.id} look={look} /></div>;
+    if (look.as === 'button') return <div className={styles['fixed']}><RecordButton field={field} record={record} look={look} /></div>;
     if (field.type === 'attachment' && !canWrite) return <FileList field={field} value={value} place={{ baseId: base.id, tableId: table.id, recordId: record.id }} onSave={null} onAdded={() => {}} />;
     if (canWrite && CHOSEN.has(field.type)) {
       if (isChoosing) return <div className={styles['choosing']}><CellEditor field={field} look={look} value={value} start={null} place="cell" 
@@ -72,7 +73,7 @@ export function FieldValue({ base, table, field, record, mayChange, onSave, onLe
   return (
     <section className={styles['field']} aria-label={field.name} onFocus={(event) => { if (event.target instanceof HTMLInputElement
       || event.target instanceof HTMLTextAreaElement) begin(); }} onBlur={() => { began.current = undefined; }}>
-      <h3><Icon name={FIELD_ICONS[field.type]} size={14} />{field.name}<SignAt sign={fieldSign(table, field.id)} />
+      <h3><Icon name={FIELD_ICONS[field.type]} size={14} />{field.name}<SignAt sign={fieldSign(table, field.id)} /><SignAt sign={zoneSign(field, base)} />
         {canWrite && address && <a href={address} target={tabOf(address)} rel="noopener noreferrer">{t('Open')}</a>}</h3>
       {field.description && <p>{field.description}</p>}
       {mayChange && whyFixed(table, field.id) && <p>{whyFixed(table, field.id)}</p>}

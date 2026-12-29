@@ -1,5 +1,5 @@
-import { AppError, fieldDefaultSchema, phrase } from '@sharetable/shared';
-import type { Field, FieldDefault, Id, Said } from '@sharetable/shared';
+import { AppError, fieldDefaultSchema, phrase } from '@toastable/shared';
+import type { Field, FieldDefault, Id, Said } from '@toastable/shared';
 import type { Database } from '../../../db/open.ts';
 import { asValue } from '../../../language/said.ts';
 import type { BaseSchema } from '../../memory/schema.ts';

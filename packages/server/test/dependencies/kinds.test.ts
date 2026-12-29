@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id, StepConditionGroup } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, StepConditionGroup } from '@toastable/shared';
 import { create, from, say, script, step, update } from '../automations/running.ts';
 import { workshop } from '../extensions/workshop.ts';
 import type { Workshop } from '../extensions/workshop.ts';
@@ -38,6 +38,12 @@ describe('used by', () => {
     expect(await usedBy(done)).toEqual([]);
     // The field that names the records of a table, for the table and for whoever links to it.
     expect(await usedBy(w.name)).toEqual(['table Tasks: ', 'field Task: linkedName']);
+  });
+  it('a button that opens an address, for the fields that its formula reads', async () => {
+    const town = await fresh('B town', 'text', {});
+    const button = await fresh('B map', 'button', { label: 'Map', color: 'blue', automationId: null, address: { formula: '"https://maps.example/" & {B town}' } });
+    expect(await usedBy(town)).toEqual(['field B map: formula']);
+    expect(lines((await ask(button)).uses)).toEqual(['field B town: formula']);
   });
   it('views: what they do with it, but not that they show it', async () => {
     const [number, choice, day, files] = [await fresh('V number'), await fresh('V choice', 'singleSelect', { options: [{ id: newId('option'), name: 'A', color: 'blue' }] }), await fresh('V day', 'date', { format: 'iso' }), await fresh('V files', 'attachment', {})];

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   FIELD_OPTIONS, FIELD_TYPES, asksForUser, dateOperandSchema, fieldInputSchema, fieldsInFilter, fieldsInForm, fieldsInView, filterGroupSchema, idSchema, isId, nameSchema, newId, operandProblemForField,
   operatorsFor, pageConfigSchema, queryRecordsSchema, timeZoneSchema, updateRecordsSchema, viewConfigSchema,
-} from '@sharetable/shared';
-import type { FilterGroup } from '@sharetable/shared';
+} from '@toastable/shared';
+import type { FilterGroup } from '@toastable/shared';
 
 describe('IDs', () => {
   it('are unique, have the right shape and are not mixed up between kinds', () => {

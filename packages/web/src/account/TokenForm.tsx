@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { Id, TokenView } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { Id, TokenView } from '@toastable/shared';
 import { AiHint } from '../admin/AiHint.tsx';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';

@@ -1,5 +1,5 @@
-import { AppError } from '@sharetable/shared';
-import type { Actor, CoveredTable, Id, PlanAnswer, SharedPerson, SharingAnswer, ViewingPlan } from '@sharetable/shared';
+import { AppError } from '@toastable/shared';
+import type { Actor, CoveredTable, Id, PlanAnswer, SharedPerson, SharingAnswer, ViewingPlan } from '@toastable/shared';
 import type { RoleRef } from '../../data/access/rows.ts';
 import { samePrincipal, usersBehind } from '../change.ts';
 import { opensBase } from '../clients.ts';

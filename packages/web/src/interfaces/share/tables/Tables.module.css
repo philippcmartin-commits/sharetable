@@ -1,0 +1,10 @@
+.tables { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.tables > legend { margin-bottom: var(--s1); font-weight: 500; }
+.table { display: grid; gap: var(--s2); min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--round-l); overflow-wrap: anywhere; }
+.view { display: grid; gap: var(--s1); }
+.view > span { color: var(--ink-soft); font-size: var(--text-s); }
+.table summary { min-height: 1.75rem; cursor: pointer; }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); gap: var(--s1) var(--s3); margin-top: var(--s2); }
+.before { display: grid; gap: var(--s2); }
+.before ul { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.before li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }

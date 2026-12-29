@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 
 type Known = readonly (readonly [string, RegExp])[];
 // In this order: Edge and Opera also call themselves Chrome, and Chrome calls itself Safari. Names are the same everywhere, so they are no text.

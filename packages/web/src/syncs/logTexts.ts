@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { SyncLogEntry, SyncReason } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SyncLogEntry, SyncReason } from '@toastable/shared';
 import { PAUSED_LINES } from './pauses.ts';
 
 /** What happened, as a sentence. The record stands beside it as a link, and its name isn't said here. */

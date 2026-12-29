@@ -1,4 +1,4 @@
-import type { AccessAnswer, Id, PeopleAnswer, RoleSummary } from '@sharetable/shared';
+import type { AccessAnswer, Id, PeopleAnswer, RoleSummary } from '@toastable/shared';
 import { ApiError } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 

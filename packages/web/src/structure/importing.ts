@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import type { ComponentType } from 'react';
-import type { BaseDescription, Id } from '@sharetable/shared';
+import type { BaseDescription, Id } from '@toastable/shared';
 
 /** `tableId` null: the file becomes a new table. */
 interface ImportDialogProps { base: BaseDescription; tableId: Id<'table'> | null; onClose: () => void }

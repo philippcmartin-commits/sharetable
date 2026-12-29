@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import type { Gate } from '../../src/data/gate.ts';
 import { createRecords, deleteRecords, restoreRecords, updateRecords, upsertRecords } from '../../src/data/records/write.ts';
 import { eventsAfter, everything, fromDatabase, gate, lastSeq, options, p, refusal, rowsIn, t, tables, users, world } from './fixture.ts';

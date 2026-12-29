@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { names } from '../look/names.ts';
 import { IconButton } from './Button.tsx';
 import { Icon } from './Icon.tsx';

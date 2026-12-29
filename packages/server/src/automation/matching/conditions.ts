@@ -1,5 +1,5 @@
-import { fieldsInFilter } from '@sharetable/shared';
-import type { Field, FilterGroup, Id, StoredRecord, Trigger } from '@sharetable/shared';
+import { fieldsInFilter } from '@toastable/shared';
+import type { Field, FilterGroup, Id, StoredRecord, Trigger } from '@toastable/shared';
 import { viewFilter } from '../../data/automations/viewFilter.ts';
 import { zonesIn } from '../../data/calculation/plan.ts';
 import { compileFilter } from '../../data/filter/compile.ts';

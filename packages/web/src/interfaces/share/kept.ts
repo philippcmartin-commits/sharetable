@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { signedInAs } from '../../state/session.ts';
 import { tabStorage } from '../../state/storage.ts';
 import type { Draft } from './draft.ts';

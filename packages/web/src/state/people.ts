@@ -1,5 +1,5 @@
-import { locale } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { locale } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { realBase } from '../api/door.ts';
 

@@ -1,6 +1,6 @@
 import { join } from 'node:path';
-import { phrase } from '@sharetable/shared';
-import type { ParcelFile } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { ParcelFile } from '@toastable/shared';
 import type { AllowedHost } from '../../outgoing/destination.ts';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import type { Room } from '../files/place.ts';

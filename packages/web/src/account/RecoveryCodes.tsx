@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import { Dialog } from '../parts/Dialog.tsx';
 import { COPY_BY_HAND, copyText } from '../parts/copyText.ts';
@@ -25,7 +25,7 @@ export function RecoveryCodes({ codes, onClose }: { codes: readonly string[]; on
     const url = URL.createObjectURL(new Blob([recoveryFileText(codes)], { type: 'text/plain' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = t('sharetable-recovery-codes.txt');
+    link.download = t('toastable-recovery-codes.txt');
     document.body.append(link);
     link.click();
     link.remove();

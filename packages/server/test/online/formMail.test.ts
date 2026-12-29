@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Step } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Step } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { cell, join, mailStep, say, studio } from '../automationMail/studio.ts';
 import type { Studio } from '../automationMail/studio.ts';

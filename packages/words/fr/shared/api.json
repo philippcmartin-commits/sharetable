@@ -34,9 +34,14 @@
   "This only counts together with finding accounts by their address": "Cela ne compte que si les comptes sont aussi trouvés par leur adresse",
   "A field can go along once": "Un champ ne peut être inclus qu’une fois",
   "A table can come along once": "Une table peut être reprise une seule fois",
+  "A table can be chosen once": "Une table peut être choisie une seule fois",
+  "A field can be chosen once": "Un champ peut être choisi une seule fois",
+  "Who may create or delete may also change": "Qui peut créer ou supprimer peut aussi modifier",
   "Without reading, a token can only add records": "Sans droit de lecture, un jeton ne peut qu’ajouter des enregistrements",
   "A table is in the list twice": "Une table figure deux fois dans la liste",
   "Choose at least one base or table": "Choisissez au moins une base ou une table",
   "A token that writes scripts has to be one that writes": "Un jeton qui écrit des scripts doit avoir le droit d’écrire",
-  "A page can be chosen once": "Une page ne peut être choisie qu’une fois"
+  "A page can be chosen once": "Une page ne peut être choisie qu’une fois",
+  "Who may delete may also change": "Qui peut supprimer peut aussi modifier",
+  "At most 500 fields": "500 champs au maximum"
 }

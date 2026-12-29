@@ -76,7 +76,7 @@ One word for one thing, everywhere. If a new one is needed, it is added here fir
 | login (for another program) | Zugangsdaten | connexion |
 | disk | Laufwerk | disque |
 | link to join (brings a computer here) | Link zum Beitreten | lien pour rejoindre |
-| the ShareTable app (on a computer) | die ShareTable-App | l’application ShareTable |
+| the Toastable app (on a computer) | die Toastable-App | l’application Toastable |
 | first steps | Erste Schritte | premiers pas |
 | let others in (the network) | andere hereinlassen | laisser entrer les autres |
 | leave out (a step) | überspringen | passer |

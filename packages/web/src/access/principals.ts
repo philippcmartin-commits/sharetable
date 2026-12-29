@@ -1,5 +1,5 @@
-import { locale, t } from '@sharetable/shared';
-import type { AccessAnswer, BaseDescription, Id, PeopleAnswer, RoleSummary, Scope } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { AccessAnswer, BaseDescription, Id, PeopleAnswer, RoleSummary, Scope } from '@toastable/shared';
 
 /** Who a field or record rule can name. */
 export type RulePrincipal = AccessAnswer['fieldRules'][number]['principal'];

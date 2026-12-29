@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { t } from '@sharetable/shared';
-import type { InterfaceSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { InterfaceSummary } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { signedInAs } from '../../state/session.ts';
 import { askPage } from '../askPage.ts';

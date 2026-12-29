@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { Button } from '../parts/Button.tsx';
 import type { ImportProgress as Progress } from './sendBatches.ts';
 import styles from './ImportProgress.module.css';

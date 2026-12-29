@@ -1,5 +1,5 @@
-import { AppError, newId } from '@sharetable/shared';
-import type { Id, InstallationPermission, RightsChange } from '@sharetable/shared';
+import { AppError, newId } from '@toastable/shared';
+import type { Id, InstallationPermission, RightsChange } from '@toastable/shared';
 import type { Accounts, Caller, UserActor } from './context.ts';
 
 /** Only signed-in people manage an installation: no tokens, no automations, and nobody who is viewing as someone else. */

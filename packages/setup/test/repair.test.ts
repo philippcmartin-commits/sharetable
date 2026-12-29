@@ -12,12 +12,12 @@ import { folder, keepRunning, madeUpSystem, makeTables, newPlace, release, textO
 import type { Behaviour } from './world.ts';
 
 let port = 24_100;
-/** What an installation leaves, without the minute it takes. `sharetable.db` has tables that no test may change. */
+/** What an installation leaves, without the minute it takes. `toastable.db` has tables that no test may change. */
 function installed({ version = '1.0.0', behaviour = 'quiet', given = release(version, 'quiet'), autostart = 'on' }: { version?: string; behaviour?: Behaviour; given?: string; autostart?: Autostart } = {}) {
   const { place, data } = newPlace();
   const settings: Settings = { data, port: ++port, name: 'Test', openPort: 4343 };
   makeTables(data, 'the tables');
-  writeFileSync(join(data, 'sharetable.db-wal'), 'the last changes');
+  writeFileSync(join(data, 'toastable.db-wal'), 'the last changes');
   writeFileSync(join(data, 'encryption.key'), 'the key');
   mkdirSync(join(data, 'attachments'));
   writeFileSync(join(data, 'attachments', 'a'), 'a picture');
@@ -41,7 +41,7 @@ function installed({ version = '1.0.0', behaviour = 'quiet', given = release(ver
   const menu: string[] = [];
   const wish = { name: 'Test', port: 4300, autostart: false, answerMs: 1500, addToMenu: () => { menu.push('menu'); return Promise.resolve(); } };
   /** Everything in the folder of the tables that was there before. */
-  const tables = (): string[] => [textOf(data), ...['sharetable.db-wal', 'encryption.key', 'attachments/a'].map((name) => readFileSync(join(data, name), 'utf8'))];
+  const tables = (): string[] => [textOf(data), ...['toastable.db-wal', 'encryption.key', 'attachments/a'].map((name) => readFileSync(join(data, name), 'utf8'))];
   return { place, data, settings, job, wish, said, registered, menu, tables, put, broken: (name: string) => join(place.version(version), name) };
 }
 const TABLES = ['the tables', 'the last changes', 'the key', 'a picture'];
@@ -70,7 +70,7 @@ it.each(damages)('puts back what is missing, says so, and leaves tables and sett
   for (const name of readdirSync(job.release)) expect([name, existsSync(world.broken(name))]).toEqual([name, true]);
   // The copy is whole, and lies beside the tables.
   expect(done.copy?.startsWith(join(data, 'before-update', 'repair-'))).toBe(true);
-  expect([textOf(done.copy ?? ''), ...['sharetable.db-wal', 'encryption.key'].map((name) => readFileSync(join(done.copy ?? '', name), 'utf8'))]).toEqual(TABLES.slice(0, 3));
+  expect([textOf(done.copy ?? ''), ...['toastable.db-wal', 'encryption.key'].map((name) => readFileSync(join(done.copy ?? '', name), 'utf8'))]).toEqual(TABLES.slice(0, 3));
 });
 
 it('stops a server that runs, repairs, and starts it again', async () => {
@@ -95,7 +95,7 @@ describe('the tables are never at risk', () => {
     damage(place);
     const files = (): string[] => readdirSync(place.folder).sort();
     const before = files();
-    // Tables in the usual folder may be those of another ShareTable, so they are no answer either.
+    // Tables in the usual folder may be those of another Toastable, so they are no answer either.
     const usual = { program: place.folder, data: folder() };
     makeTables(usual.data, 'other tables');
     await expect(repair({ ...job, system: { ...job.system, usual } }, wish)).rejects.toMatchObject({ why: 'tablesUnknown' });
@@ -226,13 +226,13 @@ describe('what it leaves alone', () => {
     const strange = folder();
     for (const name of ['settings.json', 'state.json', 'letter.txt']) writeFileSync(join(strange, name), 'mine');
     const there = new Place(strange);
-    await expect(repair({ ...job, place: there }, wish)).rejects.toThrow('There is no ShareTable in');
+    await expect(repair({ ...job, place: there }, wish)).rejects.toThrow('There is no Toastable in');
     expect([readdirSync(strange).sort(), there.isThere]).toEqual([['letter.txt', 'settings.json', 'state.json'], false]);
   });
   it('is found by its task when somebody has deleted the whole folder', async () => {
     const { place, data, job, wish, tables } = installed();
     rmSync(place.folder, { recursive: true });
-    await expect(repair(job, wish)).rejects.toThrow('There is no ShareTable in');
+    await expect(repair(job, wish)).rejects.toThrow('There is no Toastable in');
     const known = { ...job, system: { ...job.system, registeredAt: () => place.command } };
     await expect(repair(known, wish)).rejects.toMatchObject({ why: 'tablesUnknown' });
     expect(await repair(known, { ...wish, port: ++port, tables: data })).toMatchObject({ files: true, command: true, current: true, settings: true });
@@ -266,7 +266,7 @@ describe('an update over a damaged one', () => {
     expect([two.place.current, two.place.trial, textOf(two.data)]).toEqual(['1.0.0', null, 'the tables before the update']);
     // The undecided one has harmed them: the new one gets those from before.
     const three = undecided();
-    writeFileSync(join(three.data, 'sharetable.db'), 'harmed');
+    writeFileSync(join(three.data, 'toastable.db'), 'harmed');
     expect(await update({ ...three.job, release: release('1.2.0', 'quiet') })).toMatchObject({ version: '1.2.0' });
     expect(textOf(three.data)).toBe('the tables before the update');
   });

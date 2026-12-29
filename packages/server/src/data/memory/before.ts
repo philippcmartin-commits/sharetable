@@ -1,4 +1,4 @@
-import type { Id, StoredRecord } from '@sharetable/shared';
+import type { Id, StoredRecord } from '@toastable/shared';
 import type { CellContext } from '../cells/context.ts';
 import type { Database } from '../../db/open.ts';
 import { contextOf } from './names.ts';

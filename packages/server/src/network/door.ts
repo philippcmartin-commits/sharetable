@@ -1,6 +1,6 @@
 import { isIP } from 'node:net';
 import type { BlockList } from 'node:net';
-import type { Network, NetworkAnswer } from '@sharetable/shared';
+import type { Network, NetworkAnswer } from '@toastable/shared';
 import { fingerprintOf, isValidAt, makeServerCertificate, validUntil } from './certificates.ts';
 import type { ServerCertificate } from './certificates.ts';
 import type { Hosts } from './hosts.ts';

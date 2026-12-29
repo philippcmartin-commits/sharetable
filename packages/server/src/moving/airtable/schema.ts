@@ -1,4 +1,4 @@
-import { phrase } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import { at, isLoose, listAt, textAt } from './loose.ts';
 

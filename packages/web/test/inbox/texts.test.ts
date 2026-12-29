@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { mentionOf, newId } from '@sharetable/shared';
-import type { BaseDescription, Id, InboxEntry, InboxRecord, InterfaceSummary } from '@sharetable/shared';
+import { mentionOf, newId } from '@toastable/shared';
+import type { BaseDescription, Id, InboxEntry, InboxRecord, InterfaceSummary } from '@toastable/shared';
 import { badge, bellLabel, excerpt, joined, sentence, withRead } from '../../src/inbox/texts.ts';
 import { titleOf } from '../../src/shell/useTitle.ts';
 import { basePlace, interfacePlace } from '../../src/state/place.ts';
@@ -17,6 +17,7 @@ describe('what the inbox says', () => {
     expect(sentence(entry({ reason: 'comment', by: null }))).toBe('Someone wrote a comment');
     expect(sentence(entry({ reason: 'assigned', field }))).toBe('Ada Lund put you into "Lead"');
     expect(sentence(entry({ reason: 'assigned', by: null }))).toBe('You were put into a field for people');
+    expect(sentence(entry({ reason: 'assigned', by: null, field, link: 'For Harbour' }))).toBe('Somebody with the link “For Harbour” put you into "Lead"');
   });
   it('shows a comment with names on one line', () => {
     const comment = { id: newId('comment'), replyTo: null, text: `Hi ${mentionOf(ada.id)},\n\nlook **here**`, mentions: [ada] };
@@ -36,9 +37,9 @@ describe('the list after something was read', () => {
 it('names the tab after what is open', () => {
   const [baseId, tableId] = [newId('base'), newId('table')];
   const base = { id: baseId, name: 'Shop', tables: [{ id: tableId, name: 'Orders' }] } as unknown as BaseDescription;
-  expect(titleOf(basePlace(baseId, { tableId }), base, 2)).toBe('(2) Orders · Shop · ShareTable');
-  expect(titleOf(basePlace(baseId), base, 0)).toBe('Shop · ShareTable');
-  expect(titleOf({ page: 'home' }, base, 0)).toBe('ShareTable');
+  expect(titleOf(basePlace(baseId, { tableId }), base, 2)).toBe('(2) Orders · Shop · Toastable');
+  expect(titleOf(basePlace(baseId), base, 0)).toBe('Shop · Toastable');
+  expect(titleOf({ page: 'home' }, base, 0)).toBe('Toastable');
   const interfaces = [{ id: 'itfA', name: 'Portal', pages: [{ id: 'pagA', name: 'Welcome' }] }] as unknown as InterfaceSummary[];
-  expect(titleOf(interfacePlace(baseId, { interfaceId: 'itfA' as Id<'interface'>, pageId: 'pagA' as Id<'page'> }), null, 1, interfaces)).toBe('(1) Welcome · Portal · ShareTable');
+  expect(titleOf(interfacePlace(baseId, { interfaceId: 'itfA' as Id<'interface'>, pageId: 'pagA' as Id<'page'> }), null, 1, interfaces)).toBe('(1) Welcome · Portal · Toastable');
 });

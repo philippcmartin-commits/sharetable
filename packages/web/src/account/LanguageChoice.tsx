@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { LANGUAGES, isLanguage, t } from '@sharetable/shared';
-import type { Language } from '@sharetable/shared';
+import { LANGUAGES, isLanguage, t } from '@toastable/shared';
+import type { Language } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Labelled } from '../parts/TextField.tsx';
 import { say, tell } from '../parts/Toasts.tsx';

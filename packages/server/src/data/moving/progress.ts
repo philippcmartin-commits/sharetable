@@ -1,4 +1,4 @@
-import type { MovePhase, MoveProblem } from '@sharetable/shared';
+import type { MovePhase, MoveProblem } from '@toastable/shared';
 
 /** Work that can't go on. `stopped`: somebody wanted that, or the server stops. */
 export class MoveEnded extends Error {

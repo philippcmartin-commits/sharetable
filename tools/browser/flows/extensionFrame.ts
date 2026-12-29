@@ -113,7 +113,7 @@ async function saysWhere(page: Page): Promise<void> {
   const nothing: Surroundings = { tables: {}, settings: {}, person, theme: 'light', timeZone: 'UTC' };
   const cases: [string, string, string, number][] = [
     ['start', "export default null;\n\nthrow new Error('Oh');", 'Oh', 3], ['drawing', 'export default function App() {\n  const list: string[] = undefined as never;\n  return <p>{list.map((one) => one)}</p>;\n}', 'undefined', 3],
-    ['later', "export default function App() {\n  return <button onClick={() => {\n    throw new Error('Clicked');\n  }}>Go</button>;\n}", 'Clicked', 3], ['asking', "import { useRecords } from '@sharetable/extension';\nexport default function App() {\n  useRecords('nothing');\n  return null;\n}", 'names no table "nothing"', 3],
+    ['later', "export default function App() {\n  return <button onClick={() => {\n    throw new Error('Clicked');\n  }}>Go</button>;\n}", 'Clicked', 3], ['asking', "import { useRecords } from '@toastable/extension';\nexport default function App() {\n  useRecords('nothing');\n  return null;\n}", 'names no table "nothing"', 3],
   ];
   for (const [name, text, why, line] of cases) {
     const extension = await made([{ path: 'extension.json', text: '{"name":"x"}' }, { path: 'App.tsx', text: `import Part from './part';\nexport default Part;` }, { path: 'part.tsx', text }]);
@@ -175,7 +175,7 @@ const linesOf = ({ said }: Tried): string => [...said].map(([way, { troubles, en
 export const extensionFrame: Flow = {
   name: 'an extension runs in its closed frame and nothing gets out of it', records: 0,
   async run() {
-    const folder = mkdtempSync(join(tmpdir(), 'sharetable-extension-'));
+    const folder = mkdtempSync(join(tmpdir(), 'toastable-extension-'));
     const example = join(root, 'packages/extension-kit/example');
     const { browser, close } = await recordedChrome(folder);
     try {

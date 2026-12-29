@@ -1,5 +1,5 @@
-import { AppError, phrase, spoken } from '@sharetable/shared';
-import type { CellProblem, Field, Id, Said, StoredCell, StoredRecord } from '@sharetable/shared';
+import { AppError, phrase, spoken } from '@toastable/shared';
+import type { CellProblem, Field, Id, Said, StoredCell, StoredRecord } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { cellOf, isEmptyCell } from '../cells/context.ts';
 import { recast } from '../cells/recast.ts';

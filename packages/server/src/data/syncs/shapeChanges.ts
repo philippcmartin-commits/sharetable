@@ -1,4 +1,4 @@
-import type { Field, Id, SyncHow } from '@sharetable/shared';
+import type { Field, Id, SyncHow } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { cellOf, isEmptyCell } from '../cells/context.ts';
 import { sideOf } from '../memory/linkRows.ts';
@@ -144,19 +144,19 @@ function writeColumn({ db, sync, field, source, before, now }: Work, from: Field
 }
 
 /** New fields at the end of the copy. Links begin on their own; `settleShapes` afterwards finds their other end. The answer has the IDs in the copy. */
-export function addSyncFields(db: Database, id: Id<'sync'>, source: BaseSchema, chosen: readonly { fieldId: Id<'field'>; goesBack: boolean; newId: Id<'field'>; mustName: boolean }[], now: string): void {
+export function addSyncFields(db: Database, id: Id<'sync'>, source: BaseSchema, chosen: readonly { fieldId: Id<'field'>; goesBack: boolean; newId: Id<'field'>; mustName: boolean; zone: SyncField['zone'] }[], now: string): void {
   const sync = readSync(db, id);
   if (!sync) return;
   const syncs = syncsBeside(db, sync).filter((one) => one.id === id || one.reason === null);
   const { tableId } = sync.copy;
-  for (const { fieldId, goesBack, newId, mustName } of chosen) {
+  for (const { fieldId, goesBack, newId, mustName, zone } of chosen) {
     const from = source.fields.get(fieldId);
     if (!from) continue;
     const target = from.type === 'link' && !mustName ? targetOf(syncs, freshSchema(db, sync.copy.baseId), from, undefined) : undefined;
-    const shape = shapeOf(source, from, { mustName, asLink: target !== undefined });
+    const shape = shapeOf(source, from, { mustName, asLink: target !== undefined, zone });
     if (!shape) continue;
     const options = target && from.type === 'link' ? { tableId: target.copy.tableId, reverseFieldId: null, side: 'from', single: from.options.single } : shape.options;
     insertField(db, { id: newId, tableId, name: freeName(db, 'fields', tableId, from.name), description: '', type: shape.type, options } as Field, now);
-    insertSyncField(db, id, { sourceId: fieldId, copyId: newId, how: shape.how, wantsBack: goesBack });
+    insertSyncField(db, id, { sourceId: fieldId, copyId: newId, how: shape.how, wantsBack: goesBack, zone });
   }
 }

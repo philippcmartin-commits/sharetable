@@ -1,6 +1,7 @@
-import { t } from '@sharetable/shared';
-import type { DashboardItem, FilterGroup, Id, PageConfig, PageSource } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DashboardItem, FilterGroup, Id, PageConfig, PageSource } from '@toastable/shared';
 import { conditionsIn } from '../../../table/viewConfig.ts';
+import { fieldsReadIn } from './addressFields.ts';
 
 type FieldId = Id<'field'>;
 type ListPage = Extract<PageConfig, { type: 'list' }>;
@@ -14,7 +15,7 @@ interface Uses { seen: ReadonlyMap<FieldId, string>; unseen: ReadonlyMap<FieldId
 /** They stand in sentences like "needed for the groups". */
 export const USED_FOR = {
   groups: t('the groups'), stacks: t('the stacks'), cover: t('the picture on the cards'), calendar: t('the calendar'), conditions: t('the conditions'), order: t('the order'), colors: t('the colours'),
-  readers: t('the filters for readers'), numbers: t('the numbers'),
+  readers: t('the filters for readers'), numbers: t('the numbers'), addresses: t('the address of a button'), showing: t('showing other fields'),
 } as const;
 
 const inFilter = (filter: FilterGroup | null): FieldId[] => conditionsIn(filter).map(({ fieldId }) => fieldId);
@@ -38,9 +39,11 @@ const firstOf = (uses: readonly (readonly [FieldId | null, string])[]): Map<Fiel
 export function usesOf(part: Part): Uses {
   const unseen: [FieldId | null, string][] = [...inFilter(part.source.filter).map((id): [FieldId, string] => [id, USED_FOR.conditions]), ...part.source.sort.map(({ fieldId }): [FieldId,
     string] => [fieldId, USED_FOR.order])];
+  for (const { showIf } of part.source.fields) unseen.push(...inFilter(showIf ?? null).map((id): [FieldId, string] => [id, USED_FOR.showing]));
   const seen: [FieldId | null, string][] = [];
   if ('layout' in part) { seen.push(...inLayout(part.layout)); unseen.push(...inColor(part.color).map((id): [FieldId, string] => [id, USED_FOR.colors])); }
   if ('userFilters' in part) seen.push(...part.userFilters.map((id): [FieldId, string] => [id, USED_FOR.readers]));
+  if ('buttons' in part) for (const { address } of part.buttons) if (address) unseen.push(...fieldsReadIn(part.source.tableId, address.formula).map((id): [FieldId, string] => [id, USED_FOR.addresses]));
   if ('measure' in part) unseen.push([part.measure.fieldId, USED_FOR.numbers]);
   if ('groupBy' in part) unseen.push([part.groupBy, USED_FOR.groups], [part.splitBy, USED_FOR.colors]);
   return { seen: firstOf(seen), unseen: firstOf(unseen) };

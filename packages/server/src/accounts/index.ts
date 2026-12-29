@@ -10,6 +10,7 @@ export * from './groups.ts';
 export * from './invites.ts';
 export * from './takenInvites.ts';
 export * from './language.ts';
+export * from './lookPictures.ts';
 export * from './passwordHash.ts';
 export * from './passwords.ts';
 export { removeSecondFactor, removeSecondFactorOnServer, removeTotp, startTotp, finishTotp, withoutSecondFactor } from './secondFactor.ts';

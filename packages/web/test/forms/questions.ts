@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { FormQuestion, FormView } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FormQuestion, FormView } from '@toastable/shared';
 
 /** Invented questions. Each test asks for what it needs. */
 export const options = { open: newId('option'), done: newId('option'), red: newId('option'), green: newId('option') };

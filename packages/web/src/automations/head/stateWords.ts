@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { AutomationView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AutomationView } from '@toastable/shared';
 
 type Known = Pick<AutomationView, 'state' | 'stateReason' | 'liveVersion' | 'hasChanges' | 'liveProblems'>;
 /** What runs now and what is only a draft, in one sentence. `tone`: how it looks. */

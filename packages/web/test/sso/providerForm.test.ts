@@ -1,10 +1,10 @@
-import { newId, ssoProviderSchema } from '@sharetable/shared';
-import type { SsoProviderView } from '@sharetable/shared';
+import { newId, ssoProviderSchema } from '@toastable/shared';
+import type { SsoProviderView } from '@toastable/shared';
 import { describe, expect, it } from 'vitest';
 import { domainsIn, formOf, inputOf, losesPeople, missingIn, needsSecret } from '../../src/sso/providerForm.ts';
 
 const known: SsoProviderView = {
-  id: newId('provider'), name: 'Example Company', issuer: 'https://login.example.com/', clientId: 'sharetable', ownNetwork: false, byAddress: true, domains: ['example.com', 'example.org'],
+  id: newId('provider'), name: 'Example Company', issuer: 'https://login.example.com/', clientId: 'toastable', ownNetwork: false, byAddress: true, domains: ['example.com', 'example.org'],
   makesAccounts: true, confirmsAddresses: true, checksSecondFactor: false, needsSecret: false, people: 3, onlyWay: 0,
 };
 describe('the form for a provider', () => {

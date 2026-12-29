@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { SsoProviderView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { SsoProviderView } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { Dialog } from '../parts/Dialog.tsx';
@@ -44,13 +44,13 @@ export function ProviderDialog({ known, onClose, onSaved }: { known: SsoProvider
       <TextField label={t('Issuer')} type="url" hint={t('How the provider calls itself, sign by sign. For example https://login.example.com/realms/company')} required autoComplete="off"
         value={form.issuer} onChange={(issuer) => { edit({ issuer }); }} error={problem('issuer')} />
       {losesPeople(form, known) && <p className={styles['warn']}>{t('With another issuer nobody is connected with this provider any more, and whoever signed in with it is signed out.')}</p>}
-      <TextField label={t('Client ID')} hint={t('The provider gives it to you, together with the secret, when you add ShareTable there.')} required autoComplete="off"
+      <TextField label={t('Client ID')} hint={t('The provider gives it to you, together with the secret, when you add Toastable there.')} required autoComplete="off"
         value={form.clientId} onChange={(clientId) => { edit({ clientId }); }} error={problem('clientId')} />
       <TextField label={t('Client secret')} type="password" autoComplete="new-password"
         hint={needsSecret(form, known) ? t('It is stored encrypted and never shown again.') : t('Empty: it stays as it is.')} value={form.secret} onChange={(secret) => { edit({ secret }); }} error={problem('secret')} />
-      <Check checked={form.ownNetwork} title={t('It runs in my own network')} text={t('Otherwise ShareTable only asks servers on the internet. This opens exactly the address above.')} onChange={(ownNetwork) => { edit({ ownNetwork }); }} />
+      <Check checked={form.ownNetwork} title={t('It runs in my own network')} text={t('Otherwise Toastable only asks servers on the internet. This opens exactly the address above.')} onChange={(ownNetwork) => { edit({ ownNetwork }); }} />
       <Check checked={form.checksSecondFactor} title={t('It asks everybody for a second factor')}
-        text={t('Then ShareTable doesn’t ask for its own code. Only tick this if nobody there gets in with a password alone.')} onChange={(checksSecondFactor) => { edit({ checksSecondFactor }); }} />
+        text={t('Then Toastable doesn’t ask for its own code. Only tick this if nobody there gets in with a password alone.')} onChange={(checksSecondFactor) => { edit({ checksSecondFactor }); }} />
       <fieldset className={styles['choices']}>
         <legend>{t('Who gets in')}</legend>
         <p>{t('Whoever accepts an invite with this provider, or connects it in their own account.')}</p>

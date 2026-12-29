@@ -1,4 +1,4 @@
-import type { Id, RunView } from '@sharetable/shared';
+import type { Id, RunView } from '@toastable/shared';
 import { isPassing } from '../../api/patiently.ts';
 import { createStore } from '../../state/store.ts';
 import type { Store } from '../../state/store.ts';

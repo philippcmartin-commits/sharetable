@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { PageConfig, PageView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { PageConfig, PageView } from '@toastable/shared';
 import { useRemembered } from '../../boards/useRemembered.ts';
 import { IconButton } from '../../parts/Button.tsx';
 import { Empty, Loading } from '../../parts/Loading.tsx';

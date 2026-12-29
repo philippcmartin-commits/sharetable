@@ -33,7 +33,7 @@ export async function restore({ from, data, key, screen, nowMs }: RestoreOptions
 }
 
 async function choose(screen: Screen, copies: readonly CopyInFolder[]): Promise<CopyInFolder> {
-  if (copies.length === 0) throw new RestoreProblem('There are no backups of ShareTable in this folder.');
+  if (copies.length === 0) throw new RestoreProblem('There are no backups of Toastable in this folder.');
   const several = new Set(copies.map(({ shelf }) => shelf.installation)).size > 1;
   screen.say('Times are in UTC.');
   for (const [at, copy] of copies.entries()) {
@@ -86,6 +86,6 @@ function result({ list }: OpenCopy, { automations, people, files, lost, snapshot
     '', 'Everyone has to sign in again. API tokens, links to forms and open invitations of the copy are ended. Only this computer can reach it until somebody opens it to others again.',
     `People, passwords and roles are as they were on ${time(list.at)}. Whoever was suspended, removed or lost a role since then can use it again: look through People before you open it to others.`,
     `Nothing starts by itself yet: ${automations} automations, emails and backups wait until somebody who manages the settings says that this copy is the one to go on with.`,
-    'Say so only when the old ShareTable is not running any more. Otherwise both send the same emails.', ...(IS_BUILT ? [] : ['', `Start it with: node packages/server/src/app/main.ts start --data "${data}"`]),
+    'Say so only when the old Toastable is not running any more. Otherwise both send the same emails.', ...(IS_BUILT ? [] : ['', `Start it with: node packages/server/src/app/main.ts start --data "${data}"`]),
   ];
 }

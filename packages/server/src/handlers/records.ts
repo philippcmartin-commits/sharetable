@@ -1,4 +1,4 @@
-import type { DeleteAnswer, Id, WriteAnswer } from '@sharetable/shared';
+import type { DeleteAnswer, Id, WriteAnswer } from '@toastable/shared';
 import type { Gate } from '../data/gate.ts';
 import { prepareCreate, prepareWrite, queryRecords, readRecord, readWritten } from '../data/query/read.ts';
 import { moment } from '../data/query/moment.ts';
@@ -6,6 +6,7 @@ import type { Reads } from '../data/query/read.ts';
 import { listRecords } from '../data/query/list.ts';
 import { namingAsSent, withFieldIds } from '../data/query/fieldNames.ts';
 import type { FindField } from '../data/query/fieldNames.ts';
+import { hiddenFields } from '../data/query/showing.ts';
 import { recordHistory } from '../data/query/history.ts';
 import { restoreValue } from '../data/query/restoreValue.ts';
 import { once } from '../data/records/idempotency.ts';
@@ -18,7 +19,7 @@ import type { HandlerInput, Handlers } from '../http/server.ts';
 import { gateFor, pathId } from './content.ts';
 import type { ContentContext } from './content.ts';
 
-type Name = 'queryRecords' | 'listRecords' | 'readRecord' | 'createRecords' | 'updateRecords' | 'upsertRecords' | 'duplicateRecords' | 'linkNewRecords' | 'deleteRecords' | 'recordHistory' | 'restoreValue';
+type Name = 'queryRecords' | 'listRecords' | 'readRecord' | 'createRecords' | 'updateRecords' | 'upsertRecords' | 'duplicateRecords' | 'linkNewRecords' | 'deleteRecords' | 'readHiddenFields' | 'recordHistory' | 'restoreValue';
 /** `reads` with the same store. One for the whole server, so that the read limits count everything. */
 export interface RecordsContext extends ContentContext { reads: Reads; /** For files that belong to a copy. */ copies: FileParts }
 type WriteName = 'createRecords' | 'updateRecords' | 'upsertRecords';
@@ -54,6 +55,7 @@ export function recordHandlers(context: RecordsContext): Pick<Handlers, Name> {
       await store.memory.ready(pathId(input, 'tableId'));
       return listRecords(reads, gateFor(context, input), pathId(input, 'tableId'), input.body);
     },
+    readHiddenFields: (input) => hiddenFields(reads, gateFor(context, input), { tableId: pathId(input, 'tableId'), viewId: pathId(input, 'viewId'), recordId: pathId(input, 'recordId') }),
     recordHistory: (input) => recordHistory(reads, gateFor(context, input), pathId(input, 'tableId'), pathId(input, 'recordId'), input.query.before),
     restoreValue(input) {
       const [gate, tableId] = [gateFor(context, input), pathId(input, 'tableId')];

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { BaseDescription, Id, TableDescription, ViewDescription } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaseDescription, Id, TableDescription, ViewDescription } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { say } from '../parts/Toasts.tsx';
 import { Refused } from '../table/Changes.ts';
@@ -50,7 +50,7 @@ export function useBoard(props: BoardProps): { actions: BoardActions; news: stri
         await attempt(async () => {
           const { table, config, open: { data, changes }, onOpen } = latest.current;
           const [created] = await changes.create([defaultsFor(table, config, values)]);
-          if (!created) return;
+          if (!created) { say(t('The record was created, but the filter of this view hides it.')); return; }
           data.fresh.made(created.id, 'open');
           await data.reopen(created.id as Id<'record'>);
           if (data.placeOf(created.id) === null) say(t('The record was created, but the filter of this view hides it.'));

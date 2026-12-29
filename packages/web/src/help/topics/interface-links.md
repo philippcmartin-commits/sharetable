@@ -1,6 +1,6 @@
 # Interfaces by link
 
-With **Share** you can make a link with which anybody looks at the interface, without an account. It is for a client who only wants to see how things stand. Whoever has it can use the filters and the search of a page and open records and files, and can change nothing.
+With **Share** you can make a link with which anybody looks at the interface, without an account. It is for a client who only wants to see how things stand. Whoever has it can use filters and search and open records and files. Changing something needs your yes, see *Changing something by link*.
 
 First somebody who manages the settings allows such links, under **Interfaces by link**. Making one is a right of its own, which only Owners have at first, and it needs every right that publishing the pages needs.
 
@@ -10,4 +10,4 @@ First somebody who manages the settings allows such links, under **Interfaces by
 - The link always shows the page as it is published, with the records of this moment. If somebody who may not share it changes the page, or how a field on it is worked out, the page is left out until you have looked at it and confirmed it. The app tells them before they change such a field. It can also happen after restoring from the trash.
 - It stays open only as long as whoever keeps it open could make it. If they leave or lose the right, it closes, and somebody else can switch it on again.
 - **Switch off**, a new password or the end closes it within a minute also where it is open. What somebody has already read, copied or saved stays with them.
-- It opens only where the browser of the visitor can reach this ShareTable. The window says so if nobody can come from another computer yet; see *The network*.
+- It opens only where the browser of the visitor can reach this Toastable. The window says so if nobody can come from another computer yet; see *The network*.

@@ -1,4 +1,4 @@
-import type { Id, SyncOffer } from '@sharetable/shared';
+import type { Id, SyncOffer } from '@toastable/shared';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { refused } from '../automationApi/office.ts';
 import { house } from './house.ts';

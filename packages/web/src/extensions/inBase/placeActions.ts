@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, ExtensionPlaceSummary, ExtensionUse, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, ExtensionPlaceSummary, ExtensionUse, Id } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import type { MenuItem } from '../../parts/Menu.tsx';
 import { say, tell } from '../../parts/Toasts.tsx';

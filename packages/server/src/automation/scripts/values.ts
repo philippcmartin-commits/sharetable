@@ -1,4 +1,4 @@
-import type { Field, Id } from '@sharetable/shared';
+import type { Field, Id } from '@toastable/shared';
 import type { BaseSchema } from '../../data/memory/schema.ts';
 import { instantFrom } from '../../data/cells/validate.ts';
 

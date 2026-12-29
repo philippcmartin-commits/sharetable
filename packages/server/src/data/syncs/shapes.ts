@@ -1,11 +1,12 @@
-import { NAMING_TYPES, cutShort } from '@sharetable/shared';
-import type { Field, FieldType, Id, StoredCell, SyncHow } from '@sharetable/shared';
+import { NAMING_TYPES, cutShort, ownZoneOf } from '@toastable/shared';
+import type { Field, FieldType, Id, StoredCell, SyncHow } from '@toastable/shared';
 import { isCellError, isEmptyCell, itemsOf, lookOf } from '../cells/context.ts';
 import type { CellContext } from '../cells/context.ts';
 import type { TextLookups } from '../cells/convert.ts';
 import { fullText } from '../cells/fullText.ts';
 import { recast } from '../cells/recast.ts';
 import type { BaseSchema } from '../memory/schema.ts';
+import type { SyncField } from './rows.ts';
 
 /** How a field of the source looks in the copy. For a link that stays one, the options are worked out in `links.ts`. */
 export interface Shape { how: SyncHow; type: FieldType; options: unknown }
@@ -13,13 +14,19 @@ const TEXT: Pick<Shape, 'type' | 'options'> = { type: 'longText', options: { ric
 /** The most that a cell with text takes, see `cells/validate.ts`. */
 const MAX_TEXT = 100_000;
 
+interface Going { mustName?: boolean; asLink?: boolean; /** As it was chosen, see `SyncField`. */ zone?: SyncField['zone'] }
 /** null: it can't go along. `mustName`: it names the records of the copy, so its values are texts of their own. `asLink`: what it links to is synced beside it. */
-export function shapeOf(schema: BaseSchema, field: Field, { mustName = false, asLink = false }: { mustName?: boolean; asLink?: boolean } = {}): Shape | null {
+export function shapeOf(schema: BaseSchema, field: Field, { mustName = false, asLink = false, zone = null }: Going = {}): Shape | null {
   if (field.type === 'button') return null;
-  const shape = plainShape(schema, field, asLink);
+  const shape = plainShape(schema, field, asLink, zone);
   return mustName && !NAMING_TYPES.has(shape.type) ? { how: field.type === 'link' ? 'names' : 'value', ...TEXT } : shape;
 }
-function plainShape(schema: BaseSchema, field: Exclude<Field, { type: 'button' }>, asLink: boolean): Shape {
+/**
+ * The copy always names a zone, or a base with another one would show other times (decision 035). What the field of the source names comes first, then what somebody
+ * chose for this sync, then the zone of the base there.
+ */
+const zoneFor = (schema: BaseSchema, field: Field, chosen: SyncField['zone']): string => ownZoneOf(field) ?? (chosen === null || chosen === 'source' ? schema.timeZone : chosen);
+function plainShape(schema: BaseSchema, field: Exclude<Field, { type: 'button' }>, asLink: boolean, zone: SyncField['zone']): Shape {
   const value = (type: FieldType, options: unknown): Shape => ({ how: 'value', type, options });
   switch (field.type) {
     case 'link': return asLink ? { how: 'link', type: 'link', options: null } : { how: 'names', ...TEXT };
@@ -27,7 +34,7 @@ function plainShape(schema: BaseSchema, field: Exclude<Field, { type: 'button' }
     case 'lookup': return { how: 'value', ...TEXT };
     case 'count': case 'autonumber': return value('number', { precision: 0, allowNegative: true });
     case 'createdBy': case 'modifiedBy': return value('singleUser', { notify: false });
-    case 'createdTime': case 'modifiedTime': return field.options.withTime ? value('dateTime', { format: 'iso', hour12: false, timeZone: schema.timeZone }) : value('date', { format: 'iso' });
+    case 'createdTime': case 'modifiedTime': return field.options.withTime ? value('dateTime', { format: 'iso', hour12: false, timeZone: zoneFor(schema, field, zone) }) : value('date', { format: 'iso' });
     case 'formula': case 'rollup': {
       const shown = lookOf(field, { field: (id) => schema.fields.get(id) }) ?? field;
       if (shown.type === 'number') return value('number', { precision: shown.options.precision, allowNegative: true });
@@ -40,6 +47,7 @@ function plainShape(schema: BaseSchema, field: Exclude<Field, { type: 'button' }
         default: return { how: 'value', ...TEXT };
       }
     }
+    case 'dateTime': return { how: 'same', type: 'dateTime', options: { ...field.options, timeZone: zoneFor(schema, field, zone) } };
     default: return { how: 'same', type: field.type, options: field.options };
   }
 }

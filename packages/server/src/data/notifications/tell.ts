@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Cause, Id, NotificationReason, StoredRecord } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Cause, Id, NotificationReason, StoredRecord } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';
@@ -36,7 +36,7 @@ export function tell(stage: Stage, cause: Cause, news: News): void {
   const { userId, record, reason } = news;
   // Who set off an automation can be about a table this person doesn't see (as in the history of a record).
   const actor = cause.via === 'automation' ? null : cause.userId;
-  prepared(stage.db, `INSERT INTO notifications (id, user_id, base_id, table_id, record_id, reason, actor_id, comment_id, field_id, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .run(newId('notification'), userId, stage.schema.id, record.tableId, record.id, reason, actor, 'commentId' in news ? news.commentId : null, 'fieldId' in news ? news.fieldId : null, stage.now);
+  prepared(stage.db, `INSERT INTO notifications (id, user_id, base_id, table_id, record_id, reason, actor_id, view_link_id, comment_id, field_id, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(newId('notification'), userId, stage.schema.id, record.tableId, record.id, reason, actor, cause.viewLinkId ?? null, 'commentId' in news ? news.commentId : null, 'fieldId' in news ? news.fieldId : null, stage.now);
   stage.told.add(userId);
 }

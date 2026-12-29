@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { t } from '@sharetable/shared';
-import type { AccessAnswer, PeopleAnswer, RoleSummary, Scope } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AccessAnswer, PeopleAnswer, RoleSummary, Scope } from '@toastable/shared';
 import { losesText } from '../admin/signOutText.ts';
 import { Sure } from '../parts/Sure.tsx';
 import { FormError } from '../parts/FormError.tsx';

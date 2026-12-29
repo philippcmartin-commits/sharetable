@@ -21,7 +21,7 @@ export async function askProvider(address: string, { allowed, form }: Asked, { r
   const signal = AbortSignal.timeout(seconds * 1000);
   try {
     const destination = await destinationOf(url, { allowed: allowed ? [allowed] : [], baseId: 'sso', ...(resolve ? { resolve } : {}) }, signal);
-    const headers = new Map(Object.entries({ accept: 'application/json', 'user-agent': 'ShareTable', ...(form ? { 'content-type': 'application/x-www-form-urlencoded', ...form.headers } : {}) }));
+    const headers = new Map(Object.entries({ accept: 'application/json', 'user-agent': 'Toastable', ...(form ? { 'content-type': 'application/x-www-form-urlencoded', ...form.headers } : {}) }));
     const message = await send({ url, method: form ? 'POST' : 'GET', headers, body: form ? Buffer.from(new URLSearchParams(form.fields).toString()) : null }, destination, signal, ca);
     try {
       const { body } = await bodyOf(message, MOST_BYTES, signal);

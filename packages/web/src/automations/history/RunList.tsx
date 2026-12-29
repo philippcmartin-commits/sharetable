@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { BaseDescription, Id, RunSummary } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { BaseDescription, Id, RunSummary } from '@toastable/shared';
 import { call } from '../../api/call.ts';
 import { Button } from '../../parts/Button.tsx';
 import { Failed, Loading } from '../../parts/Loading.tsx';

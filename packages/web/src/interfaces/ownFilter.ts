@@ -1,4 +1,4 @@
-import type { BaseDescription, Condition, FilterGroup, Id, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, Condition, FilterGroup, Id, TableDescription } from '@toastable/shared';
 import { operatorsOf, problemOf } from '../filter/conditions.ts';
 
 /** What a reader has narrowed a page down to: conditions that all have to be met. It stands in the address, so that "back" and a copied link know it. */

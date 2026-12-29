@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { FilterGroup, Id } from '@sharetable/shared';
+import type { FilterGroup, Id } from '@toastable/shared';
 import { clockRounds } from '../../src/app/jobs.ts';
 import { create, from, say, step, update } from '../automations/running.ts';
 import { office, refused } from './office.ts';

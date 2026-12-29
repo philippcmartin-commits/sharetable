@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Said } from '@toastable/shared';
 import { SaidError } from '../../../language/said.ts';
 /** The formula can't be taken over. The message is for people and never has a value of a cell. */
 export class Untranslatable extends SaidError {

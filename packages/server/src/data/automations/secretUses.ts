@@ -1,5 +1,5 @@
-import { AppError, phrase } from '@sharetable/shared';
-import type { AutomationDraft, Id, Said } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { AutomationDraft, Id, Said } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { prepared } from '../memory/statements.ts';
 import { scriptsIn, secretsNamedIn } from './scripts.ts';

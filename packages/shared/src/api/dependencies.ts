@@ -15,11 +15,12 @@ export const DEPENDENCY_LIMITS = { /** In one group. */ items: 500, /** Of one a
  * `otherSide`: the field at the other end of a link. `followedNames`: a link in a copy follows the names in it (decision 020).
  */
 export type FieldRole = 'formula' | 'link' | 'target' | 'condition' | 'watched' | 'linkedName' | 'otherSide' | 'followedNames';
-export type LookRole = 'condition' | 'sort' | 'group' | 'color' | 'stack' | 'cover' | 'start' | 'end';
+/** `showing`: decides whether another field is shown in the window of a record. */
+export type LookRole = 'condition' | 'showing' | 'sort' | 'group' | 'color' | 'stack' | 'cover' | 'start' | 'end';
 /** `filledIn`: never asked, the form writes a value there. `choices`: decides which linked records can be chosen. `openLink`: stands in the form that a link opens, as it was published. */
 export type FormRole = 'question' | 'filledIn' | 'questionCondition' | 'choices' | 'openLink';
-/** `unseen`: in the list of the page, but not shown. `extension`: handed to the extension on it. */
-export type PageRole = LookRole | FormRole | 'shown' | 'unseen' | 'userFilter' | 'measure' | 'chartGroup' | 'chartSplit' | 'extension';
+/** `unseen`: in the list of the page, but not shown. `button`: in the address that a button opens. `extension`: handed to the extension on it. */
+export type PageRole = LookRole | FormRole | 'shown' | 'unseen' | 'userFilter' | 'measure' | 'chartGroup' | 'chartSplit' | 'button' | 'extension';
 /** `value`: a setting takes the value of the field. `scriptName`: its name stands in quotes in the code, which can also mean something else. */
 export type AutomationRole = 'trigger' | 'triggerCondition' | 'condition' | 'search' | 'write' | 'uniqueKey' | 'sort' | 'value' | 'script' | 'scriptName';
 export type SyncRole = 'synced' | 'condition' | 'linkedName';

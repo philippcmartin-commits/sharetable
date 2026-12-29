@@ -1,5 +1,5 @@
-import { EXTENSION_PATH, MANIFEST_FILE, t } from '@sharetable/shared';
-import type { ExtensionFile, ExtensionFiles } from '@sharetable/shared';
+import { EXTENSION_PATH, MANIFEST_FILE, t } from '@toastable/shared';
+import type { ExtensionFile, ExtensionFiles } from '@toastable/shared';
 
 /** What is wrong with a path for a new file. null: nothing. */
 export function pathProblem(path: string, files: ExtensionFiles, /** Of the file that gets this path. */ now: string | null = null): string | null {

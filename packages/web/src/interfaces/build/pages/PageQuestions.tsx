@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import type { PageQuestion } from '../../askPage.ts';
 import { askPage } from '../../askPage.ts';
 import { call } from '../../../api/call.ts';
@@ -12,6 +12,7 @@ import { ShareWindow } from '../../share/ShareWindow.tsx';
 import { NewInterface, NewPage } from '../new/NewPage.tsx';
 import { LookAs } from '../share/LookAs.tsx';
 import { AboutInterface } from './AboutInterface.tsx';
+import { LookOfInterface } from './LookOfInterface.tsx';
 
 const close = (): void => { askPage(null); };
 /** The dialog for what was asked about interfaces and pages. */
@@ -23,11 +24,12 @@ export default function PageQuestions({ question }: { question: PageQuestion }) 
       body: { name } }); await loadInterfaces(); }} />;
   }
   if (question.kind === 'about') return <AboutInterface baseId={baseId} inside={question.inside} onClose={close} />;
+  if (question.kind === 'look') return <LookOfInterface baseId={baseId} inside={question.inside} onClose={close} />;
   if (question.kind === 'share') return <ShareWindow interfaceId={question.inside.id} baseId={baseId} onClose={close} />;
   return <WithBase question={question} />;
 }
 /** On a page of an interface the tables aren't loaded, so these fetch them. */
-function WithBase({ question }: { question: Exclude<PageQuestion, { kind: 'renamePage' | 'about' | 'share' }> }) {
+function WithBase({ question }: { question: Exclude<PageQuestion, { kind: 'renamePage' | 'about' | 'look' | 'share' }> }) {
   const base = useLoad(question.baseId, () => call('readBase', { params: { baseId: question.baseId } }));
   if (!base.data) {
     return (

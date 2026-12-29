@@ -1,4 +1,4 @@
-import type { Id, StoredRecord } from '@sharetable/shared';
+import type { Id, StoredRecord } from '@toastable/shared';
 import type { Commit } from '../data/records/store.ts';
 
 type RecordId = Id<'record'>;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { GroupView, Id, InviteView, NewInvite, RoleSummary } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { GroupView, Id, InviteView, NewInvite, RoleSummary } from '@toastable/shared';
 import { roleName } from '../access/principals.ts';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';

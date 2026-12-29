@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { click } from '../../src/data/automations/clicks.ts';
 import { create, from, say, update } from '../automations/running.ts';
 import { office, refused } from './office.ts';
@@ -75,6 +75,8 @@ it('refuses what can not start, without naming the automation', async () => {
   await refused(o.click('vic'), 'notAllowed');
   await refused(o.click('ed', o.task, o.name), 'notFound');
   await refused(o.click('ed', o.task, await o.button(null)), 'conflict', 'does not start anything');
+  const opens = await o.must('ada', 'POST', `${o.inBase}/tables/${o.tasks}/fields`, { name: 'Opens', type: 'button', options: { label: 'Map', color: 'blue', automationId: null, address: { formula: '"https://example.com"' } } });
+  await refused(o.click('ed', o.task, opens.id), 'conflict', 'opens an address and starts nothing');
   const wrongKind = await o.automation({ type: 'recordCreated', tableId: o.tasks }, [create(o.log, {})]);
   await refused(o.click('ed', o.task, await o.button(wrongKind)), 'conflict', 'does not wait for a click');
   await o.must('ada', 'POST', `${o.all}/${o.topsecret}/state`, { on: false });

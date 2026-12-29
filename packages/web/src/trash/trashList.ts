@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { TrashItem } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { TrashItem } from '@toastable/shared';
 
 export type TrashKind = TrashItem['kind'] | 'all';
 

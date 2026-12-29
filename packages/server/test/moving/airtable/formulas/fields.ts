@@ -1,5 +1,5 @@
-import { spoken } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { spoken } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import type { Kind } from '../../../../src/moving/airtable/formulas/kinds.ts';
 import { translate } from '../../../../src/moving/airtable/formulas/translate.ts';
 

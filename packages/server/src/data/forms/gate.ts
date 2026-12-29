@@ -1,4 +1,4 @@
-import type { FieldAccess, Id, Permission } from '@sharetable/shared';
+import type { FieldAccess, Id, Permission } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { FormId } from './find.ts';
 import type { Plan } from './plan.ts';

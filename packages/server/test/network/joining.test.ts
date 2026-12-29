@@ -1,7 +1,7 @@
 import { X509Certificate } from 'node:crypto';
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import { JOIN_CERTIFICATE, newId, readJoinLink } from '@sharetable/shared';
-import type { JoinLink } from '@sharetable/shared';
+import { JOIN_CERTIFICATE, newId, readJoinLink } from '@toastable/shared';
+import type { JoinLink } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import { browser, firstAdmin } from '../app/client.ts';
 import { REQUESTS_PER_MINUTE } from '../../src/http/limits.ts';

@@ -1,6 +1,6 @@
 import { hash, randomBytes } from 'node:crypto';
-import { ID_PREFIXES, isId } from '@sharetable/shared';
-import type { Id, IdKind } from '@sharetable/shared';
+import { ID_PREFIXES, isId } from '@toastable/shared';
+import type { Id, IdKind } from '@toastable/shared';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 const RANDOM_LENGTH = 14;

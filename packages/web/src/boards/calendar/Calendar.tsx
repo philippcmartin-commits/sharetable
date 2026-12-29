@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent } from 'react';
-import { locale, t, tCount } from '@sharetable/shared';
-import type { Id, ViewConfig } from '@sharetable/shared';
+import { locale, t, tCount } from '@toastable/shared';
+import type { Id, ViewConfig } from '@toastable/shared';
 import { names } from '../../look/names.ts';
 import { Button, IconButton } from '../../parts/Button.tsx';
 import { Select } from '../../parts/Select.tsx';

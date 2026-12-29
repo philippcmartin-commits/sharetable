@@ -1,5 +1,5 @@
-import type { AutomationView, RunView } from '@sharetable/shared';
-import { startsFrom, t } from '@sharetable/shared';
+import type { AutomationView, RunView } from '@toastable/shared';
+import { startsFrom, t } from '@toastable/shared';
 import { hasHalfScript } from './runTree.ts';
 
 /** What somebody has to know before a run is repeated. `why`: it can't be, and what to do. The server decides, but nobody should find out by trying. */

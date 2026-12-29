@@ -1,5 +1,5 @@
-import { isLanguage, newId, speech, t } from '@sharetable/shared';
-import type { Id, SessionInfo, SessionView, ViewingAs } from '@sharetable/shared';
+import { isLanguage, newId, speech, t } from '@toastable/shared';
+import type { Id, SessionInfo, SessionView, ViewingAs } from '@toastable/shared';
 import type { SessionRow } from '../data/accounts/sessions.ts';
 import type { UserRow } from '../data/accounts/users.ts';
 import { recorded } from './audit.ts';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, FieldDescription, TableDescription, ViewConfig } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, TableDescription, ViewConfig } from '@toastable/shared';
 import { dependentsOf } from '../../src/structure/field/dependents.ts';
 import { placedFields } from '../../src/structure/field/placing.ts';
 import { copyName, freeName } from '../../src/structure/freeName.ts';

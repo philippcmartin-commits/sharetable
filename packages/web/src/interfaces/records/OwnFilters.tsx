@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Condition, FieldDescription, Id, Operator, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Condition, FieldDescription, Id, Operator, TableDescription } from '@toastable/shared';
 import { isByLink } from '../../api/linkDoor.ts';
 import { newCondition, operatorName, operatorsOf, problemOf, valueKind, withOperator } from '../../filter/conditions.ts';
 import { ValueInput } from '../../filter/ValueInput.tsx';

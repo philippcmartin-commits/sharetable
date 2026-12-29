@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Id, ParcelFile, ParcelRecord } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Id, ParcelFile, ParcelRecord } from '@toastable/shared';
 import type { Leftovers } from '../../data/moving/parcel/left.ts';
 import type { Examples } from '../reading/examples.ts';
 import type { LineBreaks } from '../reading/lineBreaks.ts';

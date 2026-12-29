@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, InboxPage, NotificationLevel, Permission } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, InboxPage, NotificationLevel, Permission } from '@toastable/shared';
 import { createComment } from '../../src/data/comments/write.ts';
 import type { Gate } from '../../src/data/gate.ts';
 import { chooseLevel } from '../../src/data/notifications/levels.ts';

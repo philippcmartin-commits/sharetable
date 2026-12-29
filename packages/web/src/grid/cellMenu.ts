@@ -1,4 +1,4 @@
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import type { MenuItem } from '../parts/Menu.tsx';
 
 /** null: this person may not, or it makes no sense here. */

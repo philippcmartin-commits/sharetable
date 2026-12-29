@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { extensionKeySchema } from '../extensions/manifest.ts';
 import { idSchema } from './ids.ts';
 import type { Id } from './ids.ts';
-import { pageSourceSchema, sourceProblems } from './pageSources.ts';
+import { decidesNothing, pageSourceSchema, sourceProblems } from './pageSources.ts';
 import { refusal } from '../language/refusal.ts';
 import { phrase } from '../language/speech.ts';
 import type { Said } from '../language/speech.ts';
@@ -36,7 +36,7 @@ export function extensionUseProblems({ sources }: Pick<ExtensionUse, 'sources'>)
   return [...twice, ...sources.flatMap(({ source, fields }) => {
     const named = new Set<string>(Object.values(fields).flat());
     return [
-      ...sourceProblems(source, [], [...named]),
+      ...sourceProblems(source, [], [...named]), ...decidesNothing(source),
       ...source.fields.filter((field) => field.shown && !named.has(field.fieldId)).map((field) => phrase('{fieldId} is shown, but the extension has no use for it', { fieldId: field.fieldId })),
     ];
   })];

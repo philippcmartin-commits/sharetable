@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { InterfaceSummary, RoleSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { InterfaceSummary, RoleSummary } from '@toastable/shared';
 
 export const hasPublished = ({ pages }: Pick<InterfaceSummary, 'pages'>): boolean => pages.some(({ building }) => building?.isPublished !== false);
 /** What a role is good for on an interface. What a page allows is always needed as well. */

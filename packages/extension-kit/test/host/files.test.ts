@@ -1,5 +1,5 @@
-import { FRAME_LIMITS, framePicture, PICTURE_LIMITS } from '@sharetable/shared';
-import type { FramePicture } from '@sharetable/shared';
+import { FRAME_LIMITS, framePicture, PICTURE_LIMITS } from '@toastable/shared';
+import type { FramePicture } from '@toastable/shared';
 import { expect, test } from 'vitest';
 import type { AppSide } from '../../src/host/given.ts';
 import { REC, now, play } from './stage.ts';

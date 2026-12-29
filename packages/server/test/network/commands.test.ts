@@ -76,7 +76,7 @@ test('the real program tells the one that started it how others get in, and when
   const [data, keys, port] = [dataFolder(), dataFolder(), await freePort()];
   const keyFile = join(keys, 'key');
   writeFileSync(keyFile, `${randomBytes(32).toString('base64')}\n`);
-  const main = (...args: string[]) => spawn(process.execPath, [join(import.meta.dirname, '../../src/app/main.ts'), ...args, '--data', data], { stdio: ['ignore', 'ignore', 'ignore', 'ipc'], env: { ...process.env, SHARETABLE_KEY_FILE: keyFile, [PARENT_LISTENS]: '1' } });
+  const main = (...args: string[]) => spawn(process.execPath, [join(import.meta.dirname, '../../src/app/main.ts'), ...args, '--data', data], { stdio: ['ignore', 'ignore', 'ignore', 'ipc'], env: { ...process.env, TOASTABLE_KEY_FILE: keyFile, [PARENT_LISTENS]: '1' } });
   // Behind a program on this computer, so nothing listens for the network.
   expect(await once(main('open-for-proxy', 'https://tables.example.com', '--door-port', String(port)), 'exit')).toEqual([0, null]);
   const server = main('start', '--port', String(await freePort()));

@@ -1,8 +1,8 @@
 import { mkdirSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { recoverExports, removeOldExports } from '../../src/data/exports/cleanUp.ts';
 import type { Interrupted } from '../../src/data/exports/cleanUp.ts';
 import { EXPORTS_AT_ONCE } from '../../src/data/exports/exports.ts';

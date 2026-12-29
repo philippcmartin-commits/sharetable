@@ -1,11 +1,11 @@
 # A dashboard for your clients
 
-Your clients see one page: how far their projects are, files to look at, what waits for their approval, and a form for wishes. Each client sees only what is theirs. They sign in for that, or they get a link and only look. The page is an extension that comes with ShareTable as an example, so you can change everything about it.
+Your clients see one page: how far their projects are, files to look at, what waits for their approval, and a form for wishes. Each client sees only what is theirs. They sign in for that, or they get a link and only look. The page is an extension that comes with Toastable as an example, so you can change everything about it.
 
 ## What you need
 
 - **The right to write extensions** in the workspace, and to manage the access of the base. Owners have both.
-- **An address that your clients can reach.** At first only your own computer can open ShareTable. [Other devices](other-devices.md) and [on a server](on-a-server.md) say what to do.
+- **An address that your clients can reach.** At first only your own computer can open Toastable. [Other devices](other-devices.md) and [on a server](on-a-server.md) say what to do.
 - **Four tables.** Names are up to you, and the fields marked with * can be left out:
 
 | Table | Fields |

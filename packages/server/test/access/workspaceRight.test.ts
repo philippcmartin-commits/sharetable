@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ApiErrorCode, Id, Scope } from '@sharetable/shared';
+import type { ApiErrorCode, Id, Scope } from '@toastable/shared';
 import { createWorld, everyone, principal, signedIn, smallOffice, viewAs, VIEWER } from './world.ts';
 
 const refused = (work: () => unknown): ApiErrorCode | 'worked' => {

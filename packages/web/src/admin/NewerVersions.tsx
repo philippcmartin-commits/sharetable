@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t, tCount } from '@sharetable/shared';
-import type { NewerVersion, UpdatesAnswer } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
+import type { NewerVersion, UpdatesAnswer } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
@@ -33,7 +33,7 @@ export function NewerVersions() {
         {isOn && newer.length > 0 && <p>{tCount(newer.length, 'There is a newer version.', 'There are {count} newer versions.')} {t('Version {version} runs here.', { version: installed })}</p>}
         {isOn && newer.length === 0 && lookedAt !== null && <p>{t('No newer version is known.')} {t('Version {version} runs here.', { version: installed })}</p>}
         {isOn && lookedAt !== null && <p className={styles['small']}><Say text="Last looked {when}." when={<When at={lookedAt} />} />{isFailed && ` ${t('Since then nobody answered.')}`}</p>}
-        {isOn && lookedAt === null && <p>{isFailed ? t('Nobody has answered so far. ShareTable tries again by itself.') : t('Nobody has looked yet.')}</p>}
+        {isOn && lookedAt === null && <p>{isFailed ? t('Nobody has answered so far. Toastable tries again by itself.') : t('Nobody has looked yet.')}</p>}
       </div>
       {newer.map((one) => <Newer key={one.version} one={one} project={project} />)}
       {newer.length > 0 && <p>
@@ -41,7 +41,7 @@ export function NewerVersions() {
         {t('It copies the database first, and goes back to this version if the new one doesn’t start.')}
       </p>}
       <p className={styles['small']}>
-        {t('Once a day, ShareTable asks the page of the project on GitHub for its list of versions.')}{' '}
+        {t('Once a day, Toastable asks the page of the project on GitHub for its list of versions.')}{' '}
         {t('The request says nothing about you, your data or this installation, but GitHub sees the internet address it comes from, as with every visit. Nothing is downloaded or installed by itself.')}
       </p>
       <div className={styles['buttons']}>

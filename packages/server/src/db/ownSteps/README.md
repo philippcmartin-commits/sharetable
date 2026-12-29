@@ -1,6 +1,6 @@
 # ownSteps
 
-For people who change their copy of ShareTable and need tables of their own in its database (decision 023). **In the project this folder stays empty**, apart from `index.ts` with an empty list, so an update never touches what you put here.
+For people who change their copy of Toastable and need tables of their own in its database (decision 023). **In the project this folder stays empty**, apart from `index.ts` with an empty list, so an update never touches what you put here.
 
 An example, from the file to the test: `docs/developers/your-own-version.md`. The rules, which `../runOwnSteps.ts` checks each time a step runs:
 

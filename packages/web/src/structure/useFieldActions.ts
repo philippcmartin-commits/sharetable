@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { BaseDescription, FieldDescription, Id, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, FieldDescription, Id, TableDescription } from '@toastable/shared';
 import { tell } from '../parts/Toasts.tsx';
 import { currentBase } from '../state/places.ts';
 import type { ListConfig } from '../table/viewConfig.ts';

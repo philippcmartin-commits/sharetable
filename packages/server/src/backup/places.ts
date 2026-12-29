@@ -3,8 +3,8 @@ import { realpath } from 'node:fs';
 import { open, rm, stat, statfs } from 'node:fs/promises';
 import { isAbsolute, join, parse, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import { AppError, phrase } from '@sharetable/shared';
-import type { Said } from '@sharetable/shared';
+import { AppError, phrase } from '@toastable/shared';
+import type { Said } from '@toastable/shared';
 
 /** The one of Node's own code. The other one of Windows would turn the drive letter of a network drive into the address of its server. */
 const realPath = promisify(realpath);
@@ -32,11 +32,11 @@ export async function checkFolder(given: string, at: number, closed: readonly st
   try {
     real = await realPath(path);
     if (!(await stat(real)).isDirectory()) throw new Error('not a folder');
-  } catch { throw refuse(phrase('There is no such folder on the computer that ShareTable runs on.')); }
+  } catch { throw refuse(phrase('There is no such folder on the computer that Toastable runs on.')); }
   if (isElsewhere(real)) throw refuse(phrase('A folder on another computer needs a drive letter. Connect it as a drive first.'));
-  if (await leadsInto(real, closed)) throw refuse(phrase('Choose a folder outside of the folders with the data and the program of ShareTable.'));
-  const trial = join(path, `sharetable-test-${randomBytes(8).toString('hex')}`);
-  try { await (await open(trial, 'wx')).close(); await rm(trial); } catch { throw refuse(phrase('ShareTable may not write into this folder.')); }
+  if (await leadsInto(real, closed)) throw refuse(phrase('Choose a folder outside of the folders with the data and the program of Toastable.'));
+  const trial = join(path, `toastable-test-${randomBytes(8).toString('hex')}`);
+  try { await (await open(trial, 'wx')).close(); await rm(trial); } catch { throw refuse(phrase('Toastable may not write into this folder.')); }
   return { path, real };
 }
 

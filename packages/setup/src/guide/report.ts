@@ -17,7 +17,7 @@ import { button, buttons, form, goTo, say, soft } from './parts.ts';
 import { NotConnected } from './reasons.ts';
 import { systemName, thisComputer, withoutNames } from './thisComputer.ts';
 
-/** `report`: about what has just failed. `report-home`: about a ShareTable that doesn't run. */
+/** `report`: about what has just failed. `report-home`: about a Toastable that doesn't run. */
 type About = 'report' | 'report-home';
 /** With every sign written in the longest way it still fits into a form (`../window/server.ts`). */
 const LONGEST = 1500;
@@ -56,10 +56,10 @@ function reportPage(context: Context, asked: Asked, about: About): Answer {
   return pageWith(about, to, text, doing);
 }
 function pageWith(about: About, to: string, text: string, doing: string): Page {
-  const mail = mailWith({ to, subject: 'ShareTable: error report', text, instead: t('Paste the report here. It is copied already.') }); // no text
+  const mail = mailWith({ to, subject: 'Toastable: error report', text, instead: t('Paste the report here. It is copied already.') }); // no text
   const alsoCopies = mail.isWhole ? {} : { 'data-copy': 'report', 'data-done': t('The report is copied. Paste it into the mail.') };
   return { title: t('Send an error report'), body: [
-    say(t('The report goes to the people who make ShareTable. You send it with your own mail, so they see your email address. ShareTable itself sends nothing.')),
+    say(t('The report goes to the people who make Toastable. You send it with your own mail, so they see your email address. Toastable itself sends nothing.')),
     form(about,
       h('label', { class: 'field', for: 'doing' }, t('What were you doing? (optional)')), h('textarea', { id: 'doing', name: 'doing', rows: 3, maxlength: LONGEST }, doing),
       buttons(button(t('Put it into the report')))),

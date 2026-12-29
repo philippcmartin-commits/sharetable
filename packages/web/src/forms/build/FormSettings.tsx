@@ -1,12 +1,18 @@
-import { t } from '@sharetable/shared';
-import type { FormConfig } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, FormConfig } from '@toastable/shared';
+import { LookEditor } from '../../looks/LookEditor.tsx';
+import { LookSample } from '../../looks/LookSample.tsx';
+import type { LookPlace } from '../../looks/PictureField.tsx';
 import { Say } from '../../parts/Say.tsx';
 import { Labelled, TextField } from '../../parts/TextField.tsx';
 import { Check } from '../../structure/settings/Setting.tsx';
 import styles from './Settings.module.css';
 
 /** Everything about the form as a whole. */
-export function FormSettings({ config, example, onChange }: { config: FormConfig; /** A name of a field, to show how the address fills in. */ example: string; onChange: (changes: Partial<FormConfig>) => void }) {
+export function FormSettings({ base, place, config, example, onChange }: {
+  base: BaseDescription; place: LookPlace; config: FormConfig; /** A name of a field, to show how the address fills in. */ example: string;
+  onChange: (changes: Partial<FormConfig>) => void;
+}) {
   const long = (label: string, key: 'intro' | 'thanks', hint: string) => (
     <Labelled label={label} hint={hint}>{(ids) => <textarea {...ids} className={styles['text']} rows={4} maxLength={5000} value={config[key]} onChange={({ target }) => { onChange({ [key]: target.value }); }} />}</Labelled>
   );
@@ -22,6 +28,12 @@ export function FormSettings({ config, example, onChange }: { config: FormConfig
         hint={<Say text="For example {address} at the end of the address, before the “#”. Whoever has the form then learns the names of its fields." address={<code>?{encodeURIComponent(example)}=text</code>} />}>
         {t('The address can bring answers')}
       </Check>
+      <div className={styles['part']}>
+        <h3>{t('Look|noun')}</h3>
+        <p>{t('What you choose is shown beside at once. A link shows it once the form is published there again.')}</p>
+        <LookEditor kind="form" baseId={base.id} place={place} look={config.look ?? {}} ofBase={base.look} onChange={(look) => { onChange({ look }); }} />
+        <LookSample kind="form" baseId={base.id} look={config.look ?? {}} name={config.title} />
+      </div>
     </section>
   );
 }

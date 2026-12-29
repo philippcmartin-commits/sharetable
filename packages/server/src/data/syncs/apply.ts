@@ -1,4 +1,4 @@
-import type { Cause, Id, StoredRecord } from '@sharetable/shared';
+import type { Cause, Id, StoredRecord } from '@toastable/shared';
 import { Room } from '../files/copies.ts';
 import type { FileParts } from '../files/copies.ts';
 import { defaultCell } from '../records/defaults.ts';

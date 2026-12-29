@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { Actor, Door, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Actor, Door, Id } from '@toastable/shared';
 import { byRole, createWorld, everyone, is, listPage, signedIn, smallOffice, source, viewAs } from './world.ts';
 
 const through = (pageId: Id<'page'>, more: { draft?: boolean; item?: number } = {}): Door => ({ via: 'page', pageId, draft: false, ...more });

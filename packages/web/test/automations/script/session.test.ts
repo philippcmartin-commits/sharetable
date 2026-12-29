@@ -1,4 +1,4 @@
-import type { DraftStep } from '@sharetable/shared';
+import type { DraftStep } from '@toastable/shared';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { OpenAutomation } from '../../../src/automations/draft/OpenAutomation.ts';
 import { changeStep, findStep } from '../../../src/automations/draft/tree.ts';

@@ -1,4 +1,5 @@
-import type { Field, FilterGroup, Id, LookupItem, StoredCell, StoredRecord, TableAccess } from '@sharetable/shared';
+import type { Field, FilterGroup, Id, LookupItem, ReadCell, StoredCell, StoredRecord, TableAccess } from '@toastable/shared';
+import { addressesOn } from '../calculation/addresses.ts';
 import { cellOf, isEmptyCell, itemsOf, shownField } from '../cells/context.ts';
 import { cellText } from '../cells/text.ts';
 import type { FilterContext } from '../filter/compile.ts';
@@ -22,6 +23,7 @@ export class Eyes {
   readonly #sight: Sight;
   readonly #linked = new Map<RecordId, boolean>();
   readonly #names = new Map<RecordId, string>();
+  readonly #addresses = new Map<Id<'table'>, ReturnType<typeof addressesOn>>();
 
   constructor(stage: Reading, gate: Gate) {
     this.stage = stage;
@@ -35,6 +37,15 @@ export class Eyes {
 
   get door(): Gate['door'] { return this.#gate.door; }
   access(tableId: Id<'table'>): TableAccess { return this.#gate.table(tableId); }
+  /** What the buttons of the page open for this record. undefined: there are none. */
+  addresses(record: StoredRecord): Record<string, ReadCell> | undefined {
+    let of = this.#addresses.get(record.tableId);
+    if (of === undefined) this.#addresses.set(record.tableId, of = addressesOn(this.stage, this.access(record.tableId)));
+    return of?.(record);
+  }
+  /** Fields that a condition of the page hides for this record. undefined: there is none that has to be worked out here. */
+  hides(record: StoredRecord): Id<'field'>[] | undefined { return this.#sight.hides(record); }
+  withheld(record: StoredRecord): readonly Id<'field'>[] { return this.#sight.withheld(record); }
   /** As a row of its own table. Record rules and the filter of the door read full values. */
   row(record: StoredRecord): boolean { return this.#sight.row(record); }
   /** As a link in another record. A missing record, or one in the trash, is not visible either. */
@@ -47,9 +58,10 @@ export class Eyes {
     return visible;
   }
 
-  /** The cell without hidden records. The same object as the stored cell if nothing is hidden. */
+  /** The cell without hidden records, and null where it is withheld. The same object as the stored cell if nothing is hidden. */
   see(record: StoredRecord, field: Field): StoredCell {
     const cell = cellOf(record, field);
+    if (cell !== null && this.withheld(record).includes(field.id)) return null;
     if (cell === null || (field.type !== 'link' && field.type !== 'lookup')) return cell;
     return field.type === 'link' ? this.#links(field.options.tableId, cell as RecordId[]) : this.lookup(field, cell);
   }
@@ -58,12 +70,15 @@ export class Eyes {
     const { fields } = this.stage.schema;
     const link = fields.get(field.options.linkFieldId);
     const target = fields.get(field.options.targetFieldId);
-    if (link?.type !== 'link' || !target || !shownField(field, this.context) || !Array.isArray(cell)) return null;
+    if (link?.type !== 'link' || !target || target.type === 'button' || !shownField(field, this.context) || !Array.isArray(cell)) return null;
     const items = cell as LookupItem[];
     const seen = items.flatMap((item) => (this.linked(link.options.tableId, item.recordId) ? this.#item(link.options.tableId, target, item) ?? [] : []));
     return seen.length === items.length && seen.every((item, index) => item === items[index]) ? cell : seen;
   }
   #item(tableId: Id<'table'>, target: Field, item: LookupItem): LookupItem | null {
+    // What a condition closes at its own record is closed here, too.
+    const from = this.access(tableId).withholds ? this.stage.record(tableId, item.recordId) : undefined;
+    if (from && this.withheld(from).includes(target.id)) return null;
     if (target.type === 'link') {
       const ids = [item.value].flat() as RecordId[];
       const seen = this.#links(target.options.tableId, ids);
@@ -86,7 +101,7 @@ export class Eyes {
     if (known !== undefined) return known;
     const record = this.stage.find(id);
     const primary = record && primaryOf(this.stage, record.tableId);
-    if (!record || !primary || !this.#sight.linkNames(record.tableId) || !this.linked(record.tableId, id)) return '';
+    if (!record || !primary || !this.#sight.linkNames(record.tableId) || !this.linked(record.tableId, id) || this.withheld(record).includes(primary.id)) return '';
     const name = cellText(primary, cellOf(record, primary), this.context);
     this.#names.set(id, name);
     return name;
@@ -109,4 +124,4 @@ export const linkRules = (schema: BaseSchema, gate: Gate, fields: Iterable<Field
   return [...tables].sort().map((id) => [id, gate.asLinks(id)]);
 };
 /** Rules of the table itself. */
-export const rowRules = ({ recordFilters, doorFilter }: TableAccess): (readonly FilterGroup[] | FilterGroup | null)[] => [recordFilters, doorFilter];
+export const rowRules = ({ recordFilters, doorFilter, doorShowing, withholds }: TableAccess): unknown[] => [recordFilters, doorFilter, ...(withholds ? [doorShowing] : [])];

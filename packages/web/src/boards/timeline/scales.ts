@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { dateOf, dayOf, weekStart } from '../dates/days.ts';
 import type { Day } from '../dates/days.ts';
 import { dayName } from '../dates/names.ts';

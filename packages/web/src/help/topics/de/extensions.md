@@ -24,6 +24,6 @@ In einer Base sorgt die App in deinem Browser dafür, dass eine Erweiterung nur 
 
 ## Wenn eine hängt
 
-Eine Erweiterung, die nicht mehr antwortet, wird beendet, und nach ein paar Sekunden kannst du sie neu starten. Mehrere Erweiterungen können sich ein Programm des Browsers teilen, eine hängende kann also auch die anderen blockieren. Manche Browser führen Erweiterungen zusammen mit der App aus; dort friert der ganze Tab ein. Schließ ihn und öffne die Seite noch einmal: ShareTable fragt dann, bevor es die Erweiterung zeigt.
+Eine Erweiterung, die nicht mehr antwortet, wird beendet, und nach ein paar Sekunden kannst du sie neu starten. Mehrere Erweiterungen können sich ein Programm des Browsers teilen, eine hängende kann also auch die anderen blockieren. Manche Browser führen Erweiterungen zusammen mit der App aus; dort friert der ganze Tab ein. Schließ ihn und öffne die Seite noch einmal: Toastable fragt dann, bevor es die Erweiterung zeigt.
 
-<!-- from 667fac6dc5e0 -->
+<!-- from f616d0a6c123 -->

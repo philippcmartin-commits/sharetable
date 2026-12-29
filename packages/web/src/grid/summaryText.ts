@@ -1,5 +1,5 @@
-import { locale, plainShape, summariesOf, t } from '@sharetable/shared';
-import type { FieldDescription, Summary, SummaryValue } from '@sharetable/shared';
+import { locale, plainShape, summariesOf, t } from '@toastable/shared';
+import type { FieldDescription, Summary, SummaryValue } from '@toastable/shared';
 import { textOf } from '../fields/format.ts';
 import type { Look } from '../fields/look.ts';
 

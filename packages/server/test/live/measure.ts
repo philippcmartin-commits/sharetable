@@ -3,8 +3,8 @@
  * 20 connections of 20 people, half of them with a rule on both tables, each with 100 records on the screen. 50,000 records with 30 fields:
  * 14 texts, 12 numbers, 2 selects, a link to 1,000 clients and a lookup of their name. Real sockets, real access rules, in one process.
  */
-import { newId } from '@sharetable/shared';
-import type { FilterGroup, Id, Permission } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FilterGroup, Id, Permission } from '@toastable/shared';
 import { createAccessService } from '../../src/access/service.ts';
 import { createAccessStore } from '../../src/data/access/store.ts';
 import { recalculate } from '../../src/data/calculation/recalculate.ts';

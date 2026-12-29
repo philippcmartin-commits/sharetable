@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { locale, speech, t, tCount } from '@sharetable/shared';
-import type { BaseDescription, ExportSeparator, ExportState, TableDescription, ViewDescription } from '@sharetable/shared';
+import { locale, speech, t, tCount } from '@toastable/shared';
+import type { BaseDescription, ExportSeparator, ExportState, TableDescription, ViewDescription } from '@toastable/shared';
 import { addressOf } from '../api/call.ts';
 import { sizeText } from '../files/fileKinds.ts';
 import { Button } from '../parts/Button.tsx';

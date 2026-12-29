@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { BaserowLook } from '@sharetable/shared';
+import type { BaserowLook } from '@toastable/shared';
 import type { WayProps } from '../MovingIn.tsx';
 import { ownTimeZone } from '../NewBase.tsx';
 import { starterFor } from '../starting.ts';

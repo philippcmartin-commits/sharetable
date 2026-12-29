@@ -18,7 +18,7 @@ export interface ArrivedMessage { type: 'arrived'; at: string | null }
  */
 export interface CopiesMessage { type: 'copies'; copies: Copies }
 /** Set by that program. A channel alone says nothing: every program that starts another one may open one. */
-export const PARENT_LISTENS = 'SHARETABLE_PARENT_LISTENS';
+export const PARENT_LISTENS = 'TOASTABLE_PARENT_LISTENS';
 const isThere = (): boolean => process.send !== undefined && process.env[PARENT_LISTENS] === '1';
 
 /** false: started by hand, nobody listens. */

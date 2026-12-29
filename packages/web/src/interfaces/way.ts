@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { ReactNode, Ref } from 'react';
-import type { Id, PageSummary } from '@sharetable/shared';
+import type { Id, PageSummary } from '@toastable/shared';
 
 /** What of a page is open: a record, a list or chart on a dashboard, and what the reader has narrowed it down to. */
 interface Spot { recordId: Id<'record'> | null; item: number | null; filter: string | null }

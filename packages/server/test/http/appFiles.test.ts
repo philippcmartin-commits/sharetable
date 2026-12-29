@@ -3,7 +3,7 @@ import { request } from 'node:http';
 import { join } from 'node:path';
 import { brotliDecompressSync } from 'node:zlib';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import type { Running } from '../../src/app/start.ts';
 import { readAppFiles } from '../../src/http/appFiles.ts';
 import { dataFolder, startIn } from '../app/client.ts';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { Loading } from '../parts/Loading.tsx';
 import { Ties } from '../sso/Ties.tsx';
 import { useSession } from '../state/session.ts';

@@ -1,5 +1,5 @@
-import { MANIFEST_FILE, extensionManifestSchema } from '@sharetable/shared';
-import type { ExtensionFile, ExtensionManifest } from '@sharetable/shared';
+import { MANIFEST_FILE, extensionManifestSchema } from '@toastable/shared';
+import type { ExtensionFile, ExtensionManifest } from '@toastable/shared';
 import { lineAt } from './problems.ts';
 import type { Problem } from './problems.ts';
 

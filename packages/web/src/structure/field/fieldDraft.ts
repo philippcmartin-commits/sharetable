@@ -1,5 +1,5 @@
-import { t } from '@sharetable/shared';
-import type { BaseDescription, BodyInput, Field, FieldDefault, FieldDescription, FieldType, FilterGroup, Id, ResultFormat, TableDescription } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, BodyInput, Field, FieldDefault, FieldDescription, FieldType, FilterGroup, Id, ResultFormat, TableDescription } from '@toastable/shared';
 import { optionProblem, optionsFromLines } from '../settings/optionList.ts';
 
 type FieldId = Id<'field'>;
@@ -91,7 +91,9 @@ export function problemIn(draft: FieldDraft): DraftProblem | null {
   switch (draft.type) {
     case 'singleSelect': case 'multiSelect': { const problem = optionProblem(draft.options.options); return problem && missing(problem.message); }
     case 'currency': return draft.options.symbol.trim() === '' ? missing(t('Say which currency, for example € or USD.')) : null;
-    case 'button': return draft.options.label.trim() === '' ? missing(t('Say what stands on the button.')) : null;
+    case 'button':
+      if (draft.options.label.trim() === '') return missing(t('Say what stands on the button.'));
+      return draft.options.address?.formula.trim() === '' ? missing(t('Write a formula that gives the address.')) : null;
     case 'link': return draft.options.tableId ? null : missing(t('Choose the table to link to.'));
     case 'count': return draft.options.linkFieldId ? null : missing(t('Choose a link field.'));
     case 'modifiedTime': case 'modifiedBy': return draft.options.watchedFieldIds?.length === 0 ? missing(t('Choose at least one field to watch.')) : null;

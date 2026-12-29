@@ -1,4 +1,4 @@
-import { BASE_LIMITS, TOO_MANY_FIELDS, newId } from '@sharetable/shared';
+import { BASE_LIMITS, TOO_MANY_FIELDS, newId } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { office } from '../automationApi/office.ts';
 

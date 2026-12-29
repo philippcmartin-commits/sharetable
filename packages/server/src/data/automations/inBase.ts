@@ -1,4 +1,4 @@
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { inTransaction } from '../../db/open.ts';
 import type { Linking } from '../memory/stage.ts';
 import type { RecordStore } from '../records/store.ts';

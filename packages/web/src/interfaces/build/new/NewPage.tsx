@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { BaseDescription, Id, InterfaceSummary, PageSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { BaseDescription, Id, InterfaceSummary, PageSummary } from '@toastable/shared';
 import { call } from '../../../api/call.ts';
 import { Button } from '../../../parts/Button.tsx';
 import { Dialog } from '../../../parts/Dialog.tsx';

@@ -1,5 +1,5 @@
-import { DASHBOARD_MOST, isGroup } from '@sharetable/shared';
-import type { DashboardItem, Field, FilterGroup, Id, ItemAnswer, StoredCell, StoredRecord } from '@sharetable/shared';
+import { DASHBOARD_MOST, isGroup } from '@toastable/shared';
+import type { DashboardItem, Field, FilterGroup, Id, ItemAnswer, StoredCell, StoredRecord } from '@toastable/shared';
 import { itemsOf } from '../cells/context.ts';
 import type { CellContext } from '../cells/context.ts';
 import { compileFilter } from '../filter/compile.ts';

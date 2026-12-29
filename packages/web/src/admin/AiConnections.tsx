@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { t } from '@sharetable/shared';
-import type { AiConnection } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AiConnection } from '@toastable/shared';
 import { reachLines } from '../account/tokenRights.ts';
 import { call } from '../api/call.ts';
 import { Failed, Loading } from '../parts/Loading.tsx';

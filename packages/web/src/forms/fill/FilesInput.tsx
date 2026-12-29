@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { DragEvent } from 'react';
-import { t, tCount } from '@sharetable/shared';
+import { t, tCount } from '@toastable/shared';
 import { sizeText } from '../../files/fileKinds.ts';
 import { names } from '../../look/names.ts';
 import { Button, IconButton } from '../../parts/Button.tsx';

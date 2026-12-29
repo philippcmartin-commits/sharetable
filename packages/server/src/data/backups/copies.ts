@@ -1,9 +1,9 @@
-import type { BackupProblem } from '@sharetable/shared';
+import type { BackupProblem } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { newestSnapshots } from '../moving/snapshots/rows.ts';
 import { backupFolders } from './settings.ts';
 
-/** Enough to see that it works. All of them are in ShareTable. */
+/** Enough to see that it works. All of them are in Toastable. */
 const PER_BASE = 3;
 const MOST_BASES = 30;
 

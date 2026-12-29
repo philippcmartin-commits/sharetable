@@ -17,9 +17,9 @@ const CHECK_MS = 800;
 /** In the setup. Both are on unless somebody takes them away. */
 export function wishes({ computer, use, wishes: { autostart, desktop } }: Context): (Html | null)[] {
   return [
-    checkbox('autostart', autostart, t('Start ShareTable when I sign in to this computer'), t('Only the server starts, without a window. Without this, nobody can work with it until you start it yourself.')),
-    computer.desktop === 'icon' ? checkbox('desktop', desktop, t('Put ShareTable on the desktop'), t('It shows whether everything is all right, and helps if something isn’t. You find the same in the menu of this computer.'))
-      : soft(t('When it is installed, you find ShareTable in the folder “Applications” of your account. Pull it into the Dock if you want it there.')),
+    checkbox('autostart', autostart, t('Start Toastable when I sign in to this computer'), t('Only the server starts, without a window. Without this, nobody can work with it until you start it yourself.')),
+    computer.desktop === 'icon' ? checkbox('desktop', desktop, t('Put Toastable on the desktop'), t('It shows whether everything is all right, and helps if something isn’t. You find the same in the menu of this computer.'))
+      : soft(t('When it is installed, you find Toastable in the folder “Applications” of your account. Pull it into the Dock if you want it there.')),
     use === 'always' || use === 'public' ? soft(t('It starts when somebody signs in, not already when the computer is switched on. After installing, the app says what helps.')) : null,
   ];
 }
@@ -35,14 +35,14 @@ export async function switches(context: Context): Promise<Html[]> {
   const starts = startsByItself(context);
   return [
     h('h2', {}, t('On this computer')),
-    isForeign(context) ? h('div', { class: 'card' }, h('h3', {}, t('Start when I sign in')), say(foreignText()), soft(t('Open ShareTable yourself each time, or ask whoever looks after this computer.')))
+    isForeign(context) ? h('div', { class: 'card' }, h('h3', {}, t('Start when I sign in')), say(foreignText()), soft(t('Open Toastable yourself each time, or ask whoever looks after this computer.')))
       : theSwitch('autostart', starts, t('Start when I sign in'),
-      starts ? t('If you switch this off, nobody can work with ShareTable after the next start of this computer until somebody starts it here. Automations and backups wait, too.')
-        : t('It is off: after the next start of this computer nobody can work with ShareTable until somebody starts it here. Automations and backups wait, too.'),
+      starts ? t('If you switch this off, nobody can work with Toastable after the next start of this computer until somebody starts it here. Automations and backups wait, too.')
+        : t('It is off: after the next start of this computer nobody can work with Toastable until somebody starts it here. Automations and backups wait, too.'),
       ' ', h('a', { href: 'always-on' }, t('Is this computer always on?'))),
     computer.desktop === 'icon'
-      ? theSwitch('desktop', await computer.hasDesktopIcon(place), t('ShareTable on the desktop'), t('It opens this window, the same as in the menu.'))
-      : h('div', { class: 'card' }, h('h3', {}, t('ShareTable in the Dock')), soft(t('Only you can put it there: open its folder and pull it into the Dock.')), form('desktop', buttons(button(t('Show me the app'))))),
+      ? theSwitch('desktop', await computer.hasDesktopIcon(place), t('Toastable on the desktop'), t('It opens this window, the same as in the menu.'))
+      : h('div', { class: 'card' }, h('h3', {}, t('Toastable in the Dock')), soft(t('Only you can put it there: open its folder and pull it into the Dock.')), form('desktop', buttons(button(t('Show me the app'))))),
   ];
 }
 
@@ -55,7 +55,7 @@ async function setAutostart(context: Context, isWished: boolean): Promise<string
   const isRunning = place.isRunning;
   try {
     const other = isWished ? installedElsewhere({ place, system }, name) : null;
-    if (other !== null) return t('Another ShareTable is started under the same name: {folder}', { folder: other });
+    if (other !== null) return t('Another Toastable is started under the same name: {folder}', { folder: other });
     if (isForeign(context)) return foreignText();
     if (isWished) system.register(name, place.command); else system.switchOff(name);
   } catch (error) { return messageOf(error); }
@@ -81,20 +81,20 @@ const switched = (set: (context: Context, isWished: boolean) => Promise<string |
 
 const HELPS: Readonly<Record<System['kind'], (name: string) => (Html | null)[]>> = {
   windows: (name) => [
-    say(t('Sign in once after each start, then lock the screen with the Windows key and L. ShareTable goes on behind it.')),
+    say(t('Sign in once after each start, then lock the screen with the Windows key and L. Toastable goes on behind it.')),
     say(t('Whoever looks after this computer can also let it start before anybody signs in. That needs an administrator: in the Task Scheduler of Windows, the task is called “{name}”.', { name })),
   ],
   mac: () => [
-    say(t('Sign in once after each start, then lock the screen. ShareTable goes on behind it.')),
+    say(t('Sign in once after each start, then lock the screen. Toastable goes on behind it.')),
     say(t('A Mac can also sign in by itself: System Settings, “Users & Groups”. Then everybody who switches it on is in your account. It doesn’t work together with FileVault.')),
   ],
   linux: () => [
-    say(t('Type this once in a terminal. From then on ShareTable runs from the moment the computer is on, also while nobody is signed in. Some computers ask for an administrator.')),
+    say(t('Type this once in a terminal. From then on Toastable runs from the moment the computer is on, also while nobody is signed in. Some computers ask for an administrator.')),
     toCopy('linger', t('For the terminal'), `loginctl enable-linger ${userInfo().username}`), // no text
   ],
 };
 const alwaysOnPage = ({ system, place }: Context): Page => ({ title: t('If this computer is always on'), body: [
-  say(t('ShareTable starts when somebody signs in to this account, not already when the computer is switched on. After a start at night, for example for an update, it waits for that.')),
+  say(t('Toastable starts when somebody signs in to this account, not already when the computer is switched on. After a start at night, for example for an update, it waits for that.')),
   h('h2', {}, t('What helps')),
   ...HELPS[system.kind](place.settings.name).filter((part) => part !== null),
   buttons(goTo('home', t('Back'), true)),

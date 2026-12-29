@@ -1,5 +1,5 @@
-import { MANIFEST_FILE } from '@sharetable/shared';
-import type { ExtensionFiles, ExtensionManifest, FieldType } from '@sharetable/shared';
+import { MANIFEST_FILE } from '@toastable/shared';
+import type { ExtensionFiles, ExtensionManifest, FieldType } from '@toastable/shared';
 import { FIELD_NAMES } from '../../../fields/fieldTypes.ts';
 
 type Needs = ExtensionManifest['needs'];

@@ -1,9 +1,9 @@
 import { expect, it, vi } from 'vitest';
-import { newId } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
 import { translate } from '../../src/data/extensions/kit.ts';
 
 const kit = vi.hoisted(() => ({ running: 0, most: 0, order: [] as string[] }));
-vi.mock('@sharetable/extension-kit/translate', () => ({
+vi.mock('@toastable/extension-kit/translate', () => ({
   translate: async ([file]: { path: string }[]) => {
     kit.running += 1;
     kit.most = Math.max(kit.most, kit.running);

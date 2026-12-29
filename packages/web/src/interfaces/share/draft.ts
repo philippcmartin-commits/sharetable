@@ -1,4 +1,4 @@
-import type { BodyOf, CoveredTable, FilterGroup, Id, SharingAnswer } from '@sharetable/shared';
+import type { BodyOf, CoveredTable, FilterGroup, Id, SharingAnswer } from '@toastable/shared';
 import { grantPrincipalFromOption } from '../../access/principals.ts';
 
 /** What a client is to see of a table. '' and missing: nobody has said it yet. */

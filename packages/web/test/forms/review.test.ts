@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BaseDescription, FormField, TableDescription } from '@sharetable/shared';
+import type { BaseDescription, FormField, TableDescription } from '@toastable/shared';
 import { byLink, newQuestion, problemOf } from '../../src/forms/build/questions.ts';
 import { Filling } from '../../src/forms/fill/Filling.ts';
 import { firstAnswer, readAnswer } from '../../src/forms/fill/answers.ts';

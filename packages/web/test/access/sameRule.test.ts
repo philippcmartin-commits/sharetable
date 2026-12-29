@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { AccessAnswer, Id } from '@sharetable/shared';
+import type { AccessAnswer, Id } from '@toastable/shared';
 import { fieldRuleLike, recordRuleLike } from '../../src/access/sameRule.ts';
 
 const ben = { type: 'user', id: 'usrBen' as Id<'user'> } as const;

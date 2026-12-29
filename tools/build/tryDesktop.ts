@@ -19,9 +19,9 @@ if (process.env['GITHUB_ACTIONS'] !== 'true') throw new Error('This changes the 
 const [given] = process.argv.slice(2);
 if (given === undefined) throw new Error('Say which folder: node tools/build/tryDesktop.ts <folder>');
 
-const NAME = 'ShareTableTry';
+const NAME = 'ToastableTry';
 const [system, computer] = process.platform === 'win32' ? [windows, windowsComputer()] : process.platform === 'darwin' ? [mac, macComputer()] : [linux, linuxComputer()];
-const here = mkdtempSync(join(tmpdir(), 'sharetable-desktop-'));
+const here = mkdtempSync(join(tmpdir(), 'toastable-desktop-'));
 const [place, data, port] = [new Place(join(here, 'program')), join(here, 'data'), await freePort()];
 const program = join(resolve(given), 'program');
 const manage = (...args: string[]): void => {
@@ -63,7 +63,7 @@ try {
   assert.equal(spawnSync(`"${place.command}" remove`, { shell: true, stdio: 'inherit' }).status, 0, 'It is removed');
   assert.equal(await computer.hasDesktopIcon(place), false, 'Removing takes the icon away');
   if (hasDesktop) console.log('The icon on the desktop: made and taken away');
-  assert(existsSync(join(data, 'sharetable.db')), 'The tables stay');
+  assert(existsSync(join(data, 'toastable.db')), 'The tables stay');
 } finally {
   // What fails here must not hide what failed above.
   try {

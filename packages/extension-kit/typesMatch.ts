@@ -1,4 +1,4 @@
-import type * as Said from '@sharetable/extension';
+import type * as Said from '@toastable/extension';
 import type * as Real from './src/api/index.ts';
 
 /** Compares names and what comes back. What goes in is tried by the example (`example`), which is compiled against what is said. */

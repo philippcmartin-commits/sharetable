@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PageSummary } from '@sharetable/shared';
+import type { PageSummary } from '@toastable/shared';
 import { measureFields, sumFields } from '../../../src/interfaces/build/new/fitting.ts';
 import { newItem, suggestPage, viewsFor } from '../../../src/interfaces/build/new/suggest.ts';
 import type { SuggestedType } from '../../../src/interfaces/build/new/suggest.ts';

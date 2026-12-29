@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { t } from '@sharetable/shared';
-import type { DashboardItem, PageView } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DashboardItem, PageView } from '@toastable/shared';
 import { Loading } from '../../parts/Loading.tsx';
 import { useMedia } from '../../parts/useMedia.ts';
 import { useOpenTable } from '../../view/useOpenTable.ts';

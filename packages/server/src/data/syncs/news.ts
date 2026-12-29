@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { Id, SyncNews } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { Id, SyncNews } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Gate } from '../gate.ts';
 import { prepared } from '../memory/statements.ts';

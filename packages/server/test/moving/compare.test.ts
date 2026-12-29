@@ -1,5 +1,5 @@
-import { newId } from '@sharetable/shared';
-import type { ComparedField, Id } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { ComparedField, Id } from '@toastable/shared';
 import { expect, it } from 'vitest';
 import { likenessOf } from '../../src/data/moving/unpack/compare.ts';
 import { office } from '../automationApi/office.ts';
@@ -29,7 +29,7 @@ it('the report counts what differs and shows ten of them', async () => {
   const field = (id: string, title: string, type: string, options: object, compare?: true) => ({ id, name: title, type, options, ...(compare ? { compare } : {}) });
   const table = newId('table');
   const folder = written({
-    format: 'sharetable-parcel', version: 1, from: { program: 'By hand', id: null, readAt: NOW }, base: { name: 'Compared', timeZone: 'UTC' }, people: [], automations: [], interfaces: [], left: [],
+    format: 'toastable-parcel', version: 1, from: { program: 'By hand', id: null, readAt: NOW }, base: { name: 'Compared', timeZone: 'UTC' }, people: [], automations: [], interfaces: [], left: [],
     tables: [{ id: table, name: 'Things', primaryFieldId: name, views: [], records: 40, fields: [
       field(name, 'Name', 'text', {}), field(number, 'Number', 'number', { precision: 3, allowNegative: false }), field(double, 'Double', 'formula', { formula: `{${number}} * 2` }, true), field(quiet, 'Quiet', 'formula', { formula: '1' }),
     ] }],
@@ -59,7 +59,7 @@ it('a result that is missing was empty there, and linked records are compared by
   const field = (id: string, title: string, type: string, options: object, compare = false) => ({ id, name: title, type, options, compare });
   const toItself = { tableId, reverseFieldId: null, side: 'from' };
   const folder = written({
-    format: 'sharetable-parcel', version: 1, from: { program: 'By hand', id: null, readAt: NOW }, base: { name: 'Lookups', timeZone: 'UTC' }, people: [], automations: [], interfaces: [], left: [],
+    format: 'toastable-parcel', version: 1, from: { program: 'By hand', id: null, readAt: NOW }, base: { name: 'Lookups', timeZone: 'UTC' }, people: [], automations: [], interfaces: [], left: [],
     tables: [
       { id: tableId, name: 'Things', primaryFieldId: name, views: [], records: 2, fields: [field(name, 'Name', 'text', {}), field(target, 'Friends', 'link', toItself)] },
       { id: viaId, name: 'Via', primaryFieldId: fixed, views: [], records: 3, fields: [

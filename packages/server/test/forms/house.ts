@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { newId } from '@sharetable/shared';
-import type { FilterGroup, FormConfig, FormField, FormView, Id, Operand, Operator } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { FilterGroup, FormConfig, FormField, FormView, Id, Operand, Operator } from '@toastable/shared';
 import { PASSWORD } from '../accounts/world.ts';
 import type { Reply } from '../app/client.ts';
 import { office } from '../automationApi/office.ts';

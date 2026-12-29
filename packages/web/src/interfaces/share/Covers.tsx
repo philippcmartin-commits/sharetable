@@ -1,5 +1,5 @@
-import { list, t } from '@sharetable/shared';
-import type { CoveredTable, Id } from '@sharetable/shared';
+import { list, t } from '@toastable/shared';
+import type { CoveredTable, Id } from '@toastable/shared';
 import styles from './Share.module.css';
 
 export const tableName = ({ name }: CoveredTable): string => name ?? t('A table that you can’t see yourself');

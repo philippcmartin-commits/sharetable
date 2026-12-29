@@ -1,4 +1,4 @@
-import type { SharingRouteName } from '@sharetable/shared';
+import type { SharingRouteName } from '@toastable/shared';
 import type { Things } from './cast.ts';
 import { everyRoute, inBase } from './matrix.ts';
 import type { Case } from './matrix.ts';

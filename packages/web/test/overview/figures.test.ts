@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { newId } from '@sharetable/shared';
-import type { OverviewActivity, OverviewBase } from '@sharetable/shared';
+import { newId } from '@toastable/shared';
+import type { OverviewActivity, OverviewBase } from '@toastable/shared';
 import { busiest, daysText, daysUntil, largestFirst, sorted, sortedBy, spanText, sumOf, trashText } from '../../src/overview/figures.ts';
 import type { SortKey } from '../../src/overview/figures.ts';
 

@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { Id, Said } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { Id, Said } from '@toastable/shared';
 import { asValue, SaidError } from '../../../language/said.ts';
 import type { PlannedField } from '../fields/planned.ts';
 import type { PlannedTable } from '../plan.ts';

@@ -20,7 +20,7 @@ it('shows its own window in Edge or Chrome where they are, and else in the usual
   expect(on('darwin', 'Google Chrome').slice(0, 2)).toEqual(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', `--app=${URL_HERE}`]);
   expect(on('darwin')).toEqual(['/usr/bin/open', URL_HERE]);
 });
-it('opens ShareTable in an ordinary tab: in the usual browser, or in the one that was chosen as long as it is there', () => {
+it('opens Toastable in an ordinary tab: in the usual browser, or in the one that was chosen as long as it is there', () => {
   // Whatever else is on the computer.
   expect(tabCommand(URL_HERE, null, everything('win32'))).toEqual(USUAL);
   expect(tabCommand(URL_HERE, 'firefox', machine('win32', 'firefox.exe', 'msedge.exe'))).toEqual(['C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe', URL_HERE]);

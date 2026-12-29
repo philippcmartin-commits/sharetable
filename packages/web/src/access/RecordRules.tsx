@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { AccessAnswer, BaseDescription, FilterGroup, Id, PeopleAnswer, RoleSummary } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AccessAnswer, BaseDescription, FilterGroup, Id, PeopleAnswer, RoleSummary } from '@toastable/shared';
 import { Sure } from '../parts/Sure.tsx';
 import { FormError } from '../parts/FormError.tsx';
 import { call } from '../api/call.ts';

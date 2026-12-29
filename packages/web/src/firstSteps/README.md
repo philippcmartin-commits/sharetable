@@ -1,6 +1,6 @@
 # firstSteps
 
-The page `/first-steps?for=me|others|always`: leads whoever has just made a new ShareTable through the first settings. It comes after the first account (`../account/NewAccount.tsx`), and later from "Users and settings". The installer opens it too.
+The page `/first-steps?for=me|others|always`: leads whoever has just made a new Toastable through the first settings. It comes after the first account (`../account/NewAccount.tsx`), and later from "Users and settings". The installer opens it too.
 
 - `FirstSteps.tsx` the question what this computer is, the list of steps, and the step in the address. "Leave out" only goes on, nothing is stored.
 - `steps.ts` which steps there are for which computer, and whether each is open, begun or done, only by what the server answers.

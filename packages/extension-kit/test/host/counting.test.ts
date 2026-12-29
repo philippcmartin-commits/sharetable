@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { FRAME_LIMITS } from '@sharetable/shared';
+import { FRAME_LIMITS } from '@toastable/shared';
 import { counterOf } from '../../src/host/counting.ts';
 
 test('messages, letters and opened records each have a limit, and begin again with the next window', () => {

@@ -1,5 +1,5 @@
 import { setImmediate } from 'node:timers/promises';
-import type { ChangeSync, CreateSync, CreatedSync, Id, LinkedSyncNames, LinkSyncNames, SyncLogPage, SyncOffer, SyncReason, SyncView } from '@sharetable/shared';
+import type { ChangeSync, CreateSync, CreatedSync, Id, LinkedSyncNames, LinkSyncNames, SyncLogPage, SyncOffer, SyncReason, SyncView } from '@toastable/shared';
 import { apart } from '../data/automations/progress.ts';
 import { restorePause } from '../data/backups/installation.ts';
 import type { Gate } from '../data/gate.ts';

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 import { javascriptLanguage } from '@codemirror/lang-javascript';
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 import { completion } from './completion.ts';
 import { problemMarks, wrongMark } from './marks.ts';
 import { openEditor } from './openEditor.ts';

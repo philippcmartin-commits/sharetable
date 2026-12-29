@@ -1,4 +1,4 @@
-import type { Id, LiveDoor } from '@sharetable/shared';
+import type { Id, LiveDoor } from '@toastable/shared';
 
 /** One page of an interface as the way to its records (decision 017). `item`: a number, chart or list on a dashboard. */
 interface PageDoor { baseId: Id<'base'>; interfaceId: Id<'interface'>; pageId: Id<'page'>; item: number | null; /** As it is being built. */ isDraft: boolean }

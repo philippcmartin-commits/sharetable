@@ -1,4 +1,4 @@
-import { t } from '@sharetable/shared';
+import { t } from '@toastable/shared';
 
 /** The colours that people can give to things, with their names. The values are in tokens.css. */
 export const HUES = [

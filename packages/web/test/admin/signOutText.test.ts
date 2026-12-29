@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Id } from '@sharetable/shared';
+import type { Id } from '@toastable/shared';
 import { memberChanges } from '../../src/admin/memberChanges.ts';
 import { signOutText } from '../../src/admin/signOutText.ts';
 

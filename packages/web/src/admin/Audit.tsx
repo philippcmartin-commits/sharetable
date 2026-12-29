@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { AuditPage, AuditRow, Id, UserView } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { AuditPage, AuditRow, Id, UserView } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { Button } from '../parts/Button.tsx';
 import { Empty, Failed, Loading } from '../parts/Loading.tsx';

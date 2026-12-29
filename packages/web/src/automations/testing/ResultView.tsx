@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { t } from '@sharetable/shared';
-import type { DraftStep } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { DraftStep } from '@toastable/shared';
 import { Select } from '../../parts/Select.tsx';
 import { useStore } from '../../state/store.ts';
 import { may } from '../../structure/rights.ts';

@@ -1,5 +1,5 @@
-import { rulePrincipalSchema } from '@sharetable/shared';
-import type { DependencyItem, FieldAccess, Id } from '@sharetable/shared';
+import { rulePrincipalSchema } from '@toastable/shared';
+import type { DependencyItem, FieldAccess, Id } from '@toastable/shared';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';
 import { tableOf } from './fields.ts';

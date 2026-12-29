@@ -1,5 +1,5 @@
-import { GOING_BACK, fieldsInFilter } from '@sharetable/shared';
-import type { FilterGroup, Id, SyncOfferLink, SyncHow, SyncLack, SyncOffer } from '@sharetable/shared';
+import { GOING_BACK, fieldsInFilter } from '@toastable/shared';
+import type { FilterGroup, Id, SyncOfferLink, SyncHow, SyncLack, SyncOffer } from '@toastable/shared';
 import type { BaseSchema, LinkField } from '../memory/schema.ts';
 import type { RecordStore } from '../records/store.ts';
 import { isReadable, isReadableInFull, limitsOn, readInFull, seesAllRecords } from '../structure/reach.ts';
@@ -123,6 +123,8 @@ export function offerOf(store: RecordStore, holder: Holder, source: End, intoBas
     const limits = limitsOn(store.db, found);
     return isManager && (limits.fields || limits.tables);
   };
+  const lacks = [...lacksInSource(holder, source), ...lacksInCopy(holder, intoBase)];
+  const copy = store.memory.schema(intoBase);
   return {
     fields: (schema.tables.get(source.tableId)?.fields ?? []).filter((field) => (access.fields.get(field.id) ?? 'hidden') !== 'hidden').map((field) => {
       const found = shape(field.id);
@@ -134,7 +136,8 @@ export function offerOf(store: RecordStore, holder: Holder, source: End, intoBas
         isLimited: isLimited(field.id), ...(field.type === 'link' ? { link: linkFor(store, holder, source, intoBase, field) } : {}),
       };
     }),
+    zones: copy && lacks.length === 0 ? { source: schema.timeZone, copy: copy.timeZone } : null,
     isLimited: isManager && limitsOn(store.db, { fields: new Set(), tables: new Set([source.tableId]) }).tables,
-    missing: [...lacksInSource(holder, source), ...lacksInCopy(holder, intoBase)], missingFor: lacksForChanges(holder, source),
+    missing: lacks, missingFor: lacksForChanges(holder, source),
   };
 }

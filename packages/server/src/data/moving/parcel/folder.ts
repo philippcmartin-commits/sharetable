@@ -1,8 +1,8 @@
 import { createReadStream } from 'node:fs';
 import { lstat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { PARCEL_LIMITS } from '@sharetable/shared';
-import type { Id } from '@sharetable/shared';
+import { PARCEL_LIMITS } from '@toastable/shared';
+import type { Id } from '@toastable/shared';
 import { linesOf } from './lines.ts';
 import { BrokenParcel } from './source.ts';
 import type { ParcelSource } from './source.ts';

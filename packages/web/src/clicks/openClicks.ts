@@ -1,11 +1,12 @@
-import { t } from '@sharetable/shared';
-import type { FieldDescription, Id } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { ApiRecord, FieldDescription, Id } from '@toastable/shared';
 import { call } from '../api/call.ts';
 import { say } from '../parts/Toasts.tsx';
 import { doorIn, isBehindPage } from '../api/door.ts';
 import { homeOf } from '../state/homes.ts';
 import { Clicks } from './Clicks.ts';
 import type { ButtonPlace, ClickServer } from './Clicks.ts';
+import { openingOf, openNow } from './opening.ts';
 import { pageButtonIn } from './pageButtons.ts';
 
 /** A button of the page itself, and not a field of its table. It has a way of its own on the server. */
@@ -39,9 +40,11 @@ export function whyNot(field: FieldDescription): string | null {
   return home.table.permissions.includes('record.update') ? null : t('You need the right to change records to use this button.');
 }
 /** Also for the keyboard, where the cell and not the button has the focus. */
-export function press(field: FieldDescription, recordId: string): void {
+export function press(field: FieldDescription, record: Pick<ApiRecord, 'id' | 'fields' | 'buttons'>): void {
+  const opening = openingOf(field, record);
+  if (opening) { if ('href' in opening) openNow(opening); else say(opening.why); return; }
   const home = homeOf(field);
   const why = whyNot(field);
   if (why !== null || !home) { say(why ?? t('This button is gone.')); return; }
-  void clicks.click({ baseId: home.base.id, tableId: home.table.id, recordId: recordId as Id<'record'>, fieldId: field.id });
+  void clicks.click({ baseId: home.base.id, tableId: home.table.id, recordId: record.id as Id<'record'>, fieldId: field.id });
 }

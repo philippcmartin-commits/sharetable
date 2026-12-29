@@ -1,5 +1,5 @@
-import { phrase } from '@sharetable/shared';
-import type { AccessService, Id, MovingInRouteName } from '@sharetable/shared';
+import { phrase } from '@toastable/shared';
+import type { AccessService, Id, MovingInRouteName } from '@toastable/shared';
 import { knownInWorkspace } from '../access/people.ts';
 import type { AccessStore } from '../data/access/store.ts';
 import type { Moving } from '../data/moving/moving.ts';

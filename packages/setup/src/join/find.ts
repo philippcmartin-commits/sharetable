@@ -6,8 +6,8 @@ import type { JoinLink } from '../../../shared/src/api/joinLink.ts';
 import { askServer } from './ask.ts';
 import { judgeAuthority } from './authority.ts';
 
-/** Answers everybody, and only a ShareTable answers like this. */
-const IS_SHARETABLE = '/api/v1/setup';
+/** Answers everybody, and only a Toastable answers like this. */
+const IS_TOASTABLE = '/api/v1/setup';
 
 /** What stands behind a link, found out before anything of this computer is changed. */
 export interface Found {
@@ -17,11 +17,11 @@ export interface Found {
 interface Authority { /** Exactly the certificate whose fingerprint is in the link. */ pem: string; /** SHA-256 in 64 small digits. */ fingerprint: string; name: string; names: readonly string[] }
 /**
  * `notFound`: nobody answers. `otherCertificate`: somebody does, but with another certificate than the link says. `notAllowed`: the right one, and it could vouch for more than
- * it should. `notTrusted`: the certificate of the server doesn't fit. `noShareTable`: something else answers.
+ * it should. `notTrusted`: the certificate of the server doesn't fit. `noToastable`: something else answers.
  */
-export type Failure = 'notFound' | 'otherCertificate' | 'notAllowed' | 'notTrusted' | 'noShareTable';
+export type Failure = 'notFound' | 'otherCertificate' | 'notAllowed' | 'notTrusted' | 'noToastable';
 /** Worse news first, when several addresses fail in different ways. */
-const TELLING: readonly Failure[] = ['notAllowed', 'otherCertificate', 'notTrusted', 'noShareTable', 'notFound'];
+const TELLING: readonly Failure[] = ['notAllowed', 'otherCertificate', 'notTrusted', 'noToastable', 'notFound'];
 
 export interface Options { now?: () => Date; answerMs?: number; ownNetworks?: readonly string[] }
 
@@ -31,7 +31,7 @@ export async function findServer(link: JoinLink, options: Options = {}): Promise
   const failures: Failure[] = [];
   for (const origin of origins) {
     const authority = link.fingerprint === null ? null : await authorityAt(origin, link.fingerprint, options);
-    const failure = typeof authority === 'string' ? authority : await isShareTable(origin, authority?.pem ?? null, options);
+    const failure = typeof authority === 'string' ? authority : await isToastable(origin, authority?.pem ?? null, options);
     if (typeof authority !== 'string' && failure === null) return { origin, others: origins.filter((one) => one !== origin), authority };
     if (failure) failures.push(failure);
   }
@@ -43,7 +43,7 @@ const worst = (failures: readonly Failure[]): Failure => TELLING.find((one) => f
 export async function reachServer({ origin, others, authority }: Pick<Found, 'origin' | 'others'> & { authority: string | null }, options: Options = {}): Promise<{ origin: string } | Failure> {
   const failures: Failure[] = [];
   for (const one of [origin, ...others]) {
-    const failure = await isShareTable(one, authority, options);
+    const failure = await isToastable(one, authority, options);
     if (failure === null) return { origin: one };
     failures.push(failure);
   }
@@ -53,20 +53,20 @@ export async function reachServer({ origin, others, authority }: Pick<Found, 'or
 async function authorityAt(origin: string, fingerprint: string, { now = () => new Date(), ownNetworks = networksHere(), ...limits }: Options): Promise<Authority | Failure> {
   const answer = await askServer(origin, JOIN_CERTIFICATE, null, limits);
   if (answer.is !== 'answer') return 'notFound';
-  if (answer.status !== 200) return 'noShareTable';
+  if (answer.status !== 200) return 'noToastable';
   let certificate: X509Certificate;
-  try { certificate = new X509Certificate(answer.text); } catch { return 'noShareTable'; }
+  try { certificate = new X509Certificate(answer.text); } catch { return 'noToastable'; }
   const found = certificate.fingerprint256.replaceAll(':', '').toLowerCase();
   if (found !== fingerprint) return 'otherCertificate';
   // What is handed on is written new from the bytes that were compared, so nothing that stood around it comes along.
   try { return { ...judgeAuthority(certificate, now(), ownNetworks), pem: certificate.toString(), fingerprint: found }; } catch { return 'notAllowed'; }
 }
-async function isShareTable(origin: string, authority: string | null, { answerMs }: Options): Promise<Failure | null> {
+async function isToastable(origin: string, authority: string | null, { answerMs }: Options): Promise<Failure | null> {
   // An authority of a company may only be known to the system.
   const authorities = authority ?? [...getCACertificates('default'), ...getCACertificates('system')].join('\n');
-  const answer = await askServer(origin, IS_SHARETABLE, authorities, answerMs === undefined ? {} : { answerMs });
+  const answer = await askServer(origin, IS_TOASTABLE, authorities, answerMs === undefined ? {} : { answerMs });
   if (answer.is !== 'answer') return answer.is === 'notReached' ? 'notFound' : 'notTrusted';
-  try { return answer.status === 200 && typeof (JSON.parse(answer.text) as { needed?: unknown } | null)?.needed === 'boolean' ? null : 'noShareTable'; } catch { return 'noShareTable'; }
+  try { return answer.status === 200 && typeof (JSON.parse(answer.text) as { needed?: unknown } | null)?.needed === 'boolean' ? null : 'noToastable'; } catch { return 'noToastable'; }
 }
 
 /** The names of the network that this computer belongs to, as in a company. An authority that could speak for all of it is refused. */

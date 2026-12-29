@@ -1,4 +1,4 @@
-import type { Condition, FilterGroup, Group, Id, TableDescription, ViewConfig, ViewDescription } from '@sharetable/shared';
+import type { Condition, FilterGroup, Group, Id, TableDescription, ViewConfig, ViewDescription } from '@toastable/shared';
 import { pageButtonIn } from '../clicks/pageButtons.ts';
 import { isWritable } from '../fields/fieldTypes.ts';
 import type { ListAsk } from './TableData.ts';

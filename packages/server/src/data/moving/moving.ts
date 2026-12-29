@@ -1,5 +1,5 @@
-import { AppError, newId, phrase, toldLeft } from '@sharetable/shared';
-import type { ArrivalReport, Id, LeftOut, MoveProblem, MoveState, Parcel, SavedField, SnapshotReason, SnapshotSummary } from '@sharetable/shared';
+import { AppError, newId, phrase, toldLeft } from '@toastable/shared';
+import type { ArrivalReport, Id, LeftOut, MoveProblem, MoveState, Parcel, SavedField, SnapshotReason, SnapshotSummary } from '@toastable/shared';
 import { dayOf } from '../../time/zones.ts';
 import { inTransaction } from '../../db/open.ts';
 import type { FileFolder } from '../files/folder.ts';
@@ -278,7 +278,7 @@ export class Moving {
     for (const one of unsettledTables(db)) await settleResults(this.#parts.store, one, () => undefined);
     // Files are copied before a row names them. Only those that are newer than the work can be from it.
     if (began !== null) {
-      const known = (name: string): boolean => prepared(db, 'SELECT 1 FROM attachments WHERE storage_name = ?1 UNION ALL SELECT 1 FROM snapshot_files WHERE storage_name = ?1').get(name) !== undefined;
+      const known = (name: string): boolean => ['attachments', 'pictures', 'snapshot_files'].some((table) => prepared(db, `SELECT 1 FROM ${table} WHERE storage_name = ?`).get(name));
       for await (const name of files.names()) if (!known(name)) await files.removeNew(name, Date.parse(began));
     }
     await snapshots.removeStrays((id) => isSnapshot(db, id));

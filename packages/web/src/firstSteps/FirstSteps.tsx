@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { t } from '@sharetable/shared';
-import type { AwakeState, BackupsAnswer, NetworkAnswer } from '@sharetable/shared';
+import { t } from '@toastable/shared';
+import type { AwakeState, BackupsAnswer, NetworkAnswer } from '@toastable/shared';
 import { useBackups } from '../admin/useBackups.ts';
 import { useNetwork } from '../admin/useNetwork.ts';
 import { call } from '../api/call.ts';
@@ -25,7 +25,7 @@ import styles from './FirstSteps.module.css';
 type At = Extract<Place, { page: 'firstSteps' }>;
 interface First { network: NetworkAnswer; backups: BackupsAnswer; awake: AwakeState }
 
-/** Leads whoever has just made a new ShareTable through the first settings. Everything here can also be found under "Users and settings". */
+/** Leads whoever has just made a new Toastable through the first settings. Everything here can also be found under "Users and settings". */
 export default function FirstSteps({ place, mayManageUsers }: { place: At; mayManageUsers: boolean }) {
   return (
     <div className={styles['page']}>
@@ -38,7 +38,7 @@ function Choose() {
   return (
     <section className={styles['step']} aria-label={t('What is this computer?')}>
       <h2>{t('What is this computer?')}</h2>
-      <p>{t('The one that ShareTable runs on. Which steps follow depends on it.')}</p>
+      <p>{t('The one that Toastable runs on. Which steps follow depends on it.')}</p>
       <ul className={styles['purposes']}>
         {PURPOSES.map((purpose) => (
           <li key={purpose}><Go to={{ page: 'firstSteps', purpose, step: null, secret: '' }}><strong>{PURPOSE_TEXTS[purpose].title}</strong><span>{PURPOSE_TEXTS[purpose].text}</span></Go></li>

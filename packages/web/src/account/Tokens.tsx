@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { locale, t } from '@sharetable/shared';
-import type { TokenView } from '@sharetable/shared';
+import { locale, t } from '@toastable/shared';
+import type { TokenView } from '@toastable/shared';
 import { callsText, programText } from '../admin/aiTexts.ts';
 import { AiHint } from '../admin/AiHint.tsx';
 import { call } from '../api/call.ts';

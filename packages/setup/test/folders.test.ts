@@ -49,7 +49,7 @@ it('refuses a file, a disk that is not there, and a folder that this account may
 });
 
 const job = (place: Place, system: System) => ({ place, system, release: release('1.0.0', 'good'), say: () => {}, warn: () => {} });
-it('leaves a ShareTable in another folder its task, and leads there', async () => {
+it('leaves a Toastable in another folder its task, and leads there', async () => {
   const { place, settings } = newPlace();
   const first = madeUpSystem(place);
   await install(job(place, first), { ...settings, port: 4394 }, { autostart: true });
@@ -67,11 +67,11 @@ it('leaves a ShareTable in another folder its task, and leads there', async () =
     await expect(install(job(usual, system), { ...settings, data: join(folder(), 'data'), port: 4395 }, { autostart: true })).rejects.toMatchObject({ why: 'elsewhere' });
     writeFileSync(lost, text);
   }
-  // Another name is another ShareTable, and a task whose program is gone is in nobody's way.
+  // Another name is another Toastable, and a task whose program is gone is in nobody's way.
   expect(placeToUse(system, 'Other').folder).toBe(usual.folder);
-  expect(installedElsewhere({ place: usual, system: { ...system, registeredAt: () => join(folder(), 'gone', 'ShareTable.cmd') } }, 'Test')).toBeNull();
+  expect(installedElsewhere({ place: usual, system: { ...system, registeredAt: () => join(folder(), 'gone', 'Toastable.cmd') } }, 'Test')).toBeNull();
   // Windows doesn't say every letter. Then nobody can look, so it counts.
-  expect(installedElsewhere({ place: usual, system: { ...system, registeredAt: () => `${parse(usual.folder).root}Zo?\\ShareTable.cmd` } }, 'Test')).not.toBeNull();
+  expect(installedElsewhere({ place: usual, system: { ...system, registeredAt: () => `${parse(usual.folder).root}Zo?\\Toastable.cmd` } }, 'Test')).not.toBeNull();
   await stop(place);
 });
 it('copies tables that are there before it goes on with them, and never drops such a copy', async () => {
