@@ -24,22 +24,27 @@ jobs:
       # Chrome is part of these computers, except for Linux on ARM.
       - run: node tools/check-all.ts
         if: matrix.os != 'ubuntu-24.04-arm'
+        timeout-minutes: 85
       - run: node node_modules/vitest/vitest.mjs run
         if: matrix.os == 'ubuntu-24.04-arm'
-      # The program as it is installed, with the newest Node 26.
+      # The program as it is installed, with the newest Node 26. Also after a check that failed: whether it can be installed is a question of its own.
       - run: node tools/build/release.ts --out release
+        id: release
+        if: ${{ !cancelled() }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: "Toastable-${{ matrix.os }}", path: release, retention-days: 7 }
       # The one file to double-click, which the line above made beside the folder. Never tried on Mac and Linux before this runs.
       - run: node tools/build/trySetup.ts ${{ runner.os == 'Windows' && 'Toastable-Setup.exe' || runner.os == 'macOS' && 'Toastable.dmg' || matrix.os == 'ubuntu-24.04-arm' && 'Toastable-Setup-arm64.run' || 'Toastable-Setup.run' }}
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
       # Installs, damages and repairs for real, with systemd or launchd and the menu. Never on a computer that somebody uses.
       - run: node tools/build/tryRepair.ts release
-        if: runner.os != 'Windows'
+        if: ${{ !cancelled() && steps.release.outcome == 'success' && runner.os != 'Windows' }}
       # Switches the start with the computer off and on while the server runs, and makes the icon on the desktop. Also with the real tasks of Windows.
       - run: node tools/build/tryDesktop.ts release
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
       # Prepares this computer as a rented server, with Caddy in front.
       - run: node tools/build/tryServer.ts ${{ matrix.os == 'ubuntu-24.04-arm' && 'Toastable-Setup-arm64.run' || 'Toastable-Setup.run' }}
-        if: runner.os == 'Linux'
+        if: ${{ !cancelled() && steps.release.outcome == 'success' && runner.os == 'Linux' }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: "Toastable-Setup-${{ matrix.os }}"

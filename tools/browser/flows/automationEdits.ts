@@ -48,7 +48,7 @@ export const automationEdits: Flow = {
     await until(() => inFocus(page), (now) => now.startsWith('2 Find records'), 'The focus stays on it');
     await page.keyboard.press('Delete');
     await until(kinds, (now) => now === 'updateRecord', 'Delete removes the step');
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
     await until(kinds, (now) => now === 'updateRecord,findRecords', 'Control and Z bring it back');
 
     // Somebody else is faster. Nothing is overwritten until it is clear what counts.

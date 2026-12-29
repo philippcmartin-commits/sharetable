@@ -62,7 +62,7 @@ export const interfaceReader: Flow = {
     await until(read, (fields) => JSON.stringify(fields[stage.fieldId('Files')] ?? null).includes('plan.txt'), 'The file was not saved');
     await panel(page).getByRole('tab', { name: 'Comments' }).click();
     await panel(page).getByLabel('Write a comment').fill('When do we begin?');
-    await page.keyboard.press('Control+Enter');
+    await page.keyboard.press('ControlOrMeta+Enter');
     await panel(page).getByRole('listitem').filter({ hasText: 'When do we begin?' }).first().waitFor();
     const { comments } = await ada.send<{ comments: { id: string; text: string; author: { name: string } }[] }>('GET', `${stage.projectsApi}/records/${recordId}/comments`);
     assert.deepEqual(comments.map(({ text, author }) => [text, author.name]), [['When do we begin?', 'Cem Arslan']]);

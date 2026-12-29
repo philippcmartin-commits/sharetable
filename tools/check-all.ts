@@ -24,20 +24,25 @@ const checks: Record<string, string> = {
   holes: `${node} tools/check-holes.ts`,
 };
 
+/** Takes the longest, so each of its lines is shown when it comes. */
+const SHOWN_LIVE = 'flows';
 const started = Date.now();
 interface Result { name: string; ok: boolean; output: string; ms: number }
 const run = ([name, command]: [string, string]): Promise<Result> => new Promise((resolve) => {
   const child = spawn(command, { cwd: root, shell: true });
   let output = '';
-  child.stdout.on('data', (data) => { output += data; });
-  child.stderr.on('data', (data) => { output += data; });
+  const hear = (data: Buffer): void => { output += data; if (name === SHOWN_LIVE) process.stdout.write(data); };
+  child.stdout.on('data', hear);
+  child.stderr.on('data', hear);
   child.on('close', (code) => resolve({ name, ok: code === 0, output, ms: Date.now() - started }));
 });
-const results = await Promise.all(Object.entries(checks).map(run));
-// Afterwards and alone, because a browser on a busy computer is late with everything.
-results.push(await run(['flows', `${node} tools/check-flows.ts`]));
-for (const { name, ok, output, ms } of results) {
+/** At once and not at the end: where the time runs out, what is known by then is there to read. */
+function tell({ name, ok, output, ms }: Result): Result {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} (${(ms / 1000).toFixed(1)} s)`);
-  if (!ok || /^(size|borders|unused|docs|licences|holes|web|flows):/.test(output)) console.log(output.trim().replace(/^/gm, '     '));
+  if (name !== SHOWN_LIVE && (!ok || /^(size|borders|unused|docs|licences|holes|web):/.test(output))) console.log(output.trim().replace(/^/gm, '     '));
+  return { name, ok, output, ms };
 }
+const results = await Promise.all(Object.entries(checks).map(async (one) => tell(await run(one))));
+// Afterwards and alone, because a browser on a busy computer is late with everything.
+results.push(tell(await run(['flows', `${node} tools/check-flows.ts`])));
 if (results.some((result) => !result.ok)) process.exitCode = 1;

@@ -59,7 +59,7 @@ export const automationRuns: Flow = {
     await settings(page).getByRole('heading', { name: 'Change a record' }).waitFor();
     const budget = settings(page).getByRole('textbox', { name: 'Budget', exact: true });
     await budget.click();
-    await page.keyboard.press('Control+a');
+    await page.keyboard.press('ControlOrMeta+a');
     await page.keyboard.type('400');
     await saved(page);
     await page.getByRole('button', { name: 'Publish', exact: true }).click();

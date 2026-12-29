@@ -129,8 +129,8 @@ async function undoAllTheWay(stage: Stage, page: Page): Promise<void> {
   await page.getByRole('columnheader', { name: 'City' }).waitFor();
   await page.getByRole('link', { name: 'Projects', exact: true }).click();
   await cell(page, 8, TITLE).click();
-  for (const text of ['Two', 'One', before]) { await page.keyboard.press('Control+z'); await isSaved(stage, record?.id, 'Title', text); }
-  for (const text of ['One', 'Two', 'Three']) { await page.keyboard.press('Control+y'); await isSaved(stage, record?.id, 'Title', text); }
+  for (const text of ['Two', 'One', before]) { await page.keyboard.press('ControlOrMeta+z'); await isSaved(stage, record?.id, 'Title', text); }
+  for (const text of ['One', 'Two', 'Three']) { await page.keyboard.press('ControlOrMeta+y'); await isSaved(stage, record?.id, 'Title', text); }
 }
 /** Finding 5: the server fails in the middle of undo. */
 async function undoInPieces(stage: Stage, page: Page): Promise<void> {
@@ -138,15 +138,15 @@ async function undoInPieces(stage: Stage, page: Page): Promise<void> {
   const budgets = async (): Promise<unknown[]> => (await stage.records()).slice(0, 100).map(({ fields }) => fields[stage.fieldId('Budget')]);
   await page.evaluate(`navigator.clipboard.writeText(${JSON.stringify(Array.from({ length: 100 }, (_, at) => `1.${String(at).padStart(3, '0')},25 €`).join('\n'))})`);
   await cell(page, 0, BUDGET).click();
-  await page.keyboard.press('Control+v');
+  await page.keyboard.press('ControlOrMeta+v');
   await until(budgets, (now) => now[99] === 1099.25 && now[0] === 1000.25, 'A column of another program is read as it is written there');
   let patches = 0;
   await page.route(RECORDS, (route) => { if (route.request().method() === 'PATCH' && ++patches === 2) void route.abort(); else void route.continue(); });
-  await page.keyboard.press('Control+z');
+  await page.keyboard.press('ControlOrMeta+z');
   await page.getByText('is only taken back for 50 of 100 records').waitFor();
   assert.deepEqual((await budgets()).map((now, at) => now === before[at]), before.map((_, at) => at < 50));
   await page.unroute(RECORDS);
-  await page.keyboard.press('Control+z');
+  await page.keyboard.press('ControlOrMeta+z');
   await until(budgets, (now) => JSON.stringify(now) === JSON.stringify(before), 'The second undo takes the rest back');
 }
 /** Finding 11: the server can't be reached while something is saved. */

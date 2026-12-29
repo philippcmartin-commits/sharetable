@@ -50,8 +50,8 @@ export const interfaceEdits: Flow = {
     await page.mouse.move(wide.x + wide.width - 6, chart.y + chart.height + 4, { steps: 6 });
     await page.mouse.up();
     await until(async () => (await items())[3], (now) => now?.width === 12 && now.height === 'medium', 'Pulling at the corner makes it wider');
-    await page.keyboard.press('Control+z');
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
+    await page.keyboard.press('ControlOrMeta+z');
     await until(titles, (now) => now === BEFORE, 'Two steps back');
     assert.equal((await items())[3]?.width, 6);
 
@@ -68,7 +68,7 @@ export const interfaceEdits: Flow = {
     await tabTo(page, /^All of them$|^Back to the settings of the page$/);
     // Its title is the first field of its settings.
     for (let presses = 0; presses < 4 && await page.evaluate('document.activeElement.tagName') !== 'INPUT'; presses += 1) await page.keyboard.press('Tab');
-    await page.keyboard.press('Control+A');
+    await page.keyboard.press('ControlOrMeta+A');
     await page.keyboard.type('All of them');
     await until(titles, (now) => now === `${BEFORE},All of them`, 'It has a name');
     await page.locator('#page-settings').focus();
@@ -83,7 +83,7 @@ export const interfaceEdits: Flow = {
     await until(async () => (await items())[4]?.height, (now) => now === 'medium', 'And higher');
     await page.keyboard.press('Delete');
     await until(titles, (now) => now === BEFORE, 'Delete takes it away');
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
     await until(async () => (await items())[4], (now) => now?.title === 'All of them' && now.width === 4, 'And Control and Z bring it back');
     assert.deepEqual((await ada.send<{ config: { items: Item[] } }>('GET', path)).config, published, 'Readers have what was published, all the time');
 
@@ -107,7 +107,7 @@ export const interfaceEdits: Flow = {
     assert.equal(await said(), 'From the first', 'The second one overwrites nothing');
     await other.getByRole('button', { name: 'Take their version' }).click();
     await until(() => about(other).inputValue(), (now) => now === 'From the first', 'Theirs is shown');
-    await other.locator('body').press('Control+z');
+    await other.locator('body').press('ControlOrMeta+z');
     await until(said, (now) => now === 'From the second', 'The own one is one step back');
     await until(() => about(page).inputValue(), (now) => now === 'From the second', 'The first window shows it by itself');
 

@@ -50,7 +50,7 @@ export const defaults: Flow = {
 
     // The line for a new record is below the last one.
     await cell(page, 0, 0).click();
-    await page.keyboard.press('Control+End');
+    await page.keyboard.press('ControlOrMeta+End');
     await page.getByRole('button', { name: 'New record' }).first().click();
     const made = await until(newest, (fields) => fields[status]?.name === 'Planned', 'The new record begins with an option');
     assert.deepEqual([made[hours], made[lead]?.name], [7.5, 'Ada Lund']);

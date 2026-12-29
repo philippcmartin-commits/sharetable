@@ -33,9 +33,9 @@ export const linkEditing: Flow = {
     await page.keyboard.type('Typed without an account');
     await page.keyboard.press('Enter');
     await until(() => valueOf(stage, first, title), (now) => now === 'Typed without an account', 'What a stranger typed is saved');
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
     await until(() => valueOf(stage, first, title), (now) => now !== 'Typed without an account', 'A stranger takes back what they did');
-    await page.keyboard.press('Control+y');
+    await page.keyboard.press('ControlOrMeta+y');
     await until(() => valueOf(stage, first, title), (now) => now === 'Typed without an account', 'And does it again');
     await atTheSameTime(stage, page, first);
     await chooseClient(stage, page, first);
@@ -96,7 +96,7 @@ async function share(page: Page): Promise<string> {
 async function atTheSameTime(stage: Stage, page: Page, id: string): Promise<void> {
   const title = stage.fieldId('Title');
   await cell(page, 0, 0).dblclick();
-  await page.keyboard.press('Control+a');
+  await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('From outside');
   await stage.site.ada.send('PATCH', `${stage.projectsApi}/records`, { records: [{ id, fields: { [title]: 'From inside' } }] });
   await page.keyboard.press('Enter');
@@ -153,7 +153,7 @@ async function onPhone(stage: Stage, address: string, id: string): Promise<void>
 async function switchOff(stage: Stage, own: Page, page: Page, id: string): Promise<void> {
   const title = stage.fieldId('Title');
   await page.getByText('Meadow calendar 40').click();
-  await page.keyboard.press('Control+Home');
+  await page.keyboard.press('ControlOrMeta+Home');
   await page.evaluate('document.dispatchEvent(new Event("visibilitychange"))');
   await page.getByText('From a phone').first().waitFor();
   await cell(page, 0, 0).click();

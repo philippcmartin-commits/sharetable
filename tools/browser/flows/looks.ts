@@ -119,12 +119,12 @@ async function hideNavigation(page: Page, address: string, reader: Page): Promis
 async function onlyThisPage(page: Page): Promise<void> {
   const sidebar = page.locator('#sidebar');
   await page.locator('#main').focus();
-  await page.keyboard.press('Control+b');
+  await page.keyboard.press('ControlOrMeta+b');
   await sidebar.waitFor({ state: 'detached' });
   await page.reload();
   await page.getByRole('button', { name: 'Show sidebar' }).waitFor();
   assert.equal(await sidebar.count(), 0, 'The sidebar is forgotten');
-  await page.keyboard.press('Control+b');
+  await page.keyboard.press('ControlOrMeta+b');
   await sidebar.waitFor();
   await sidebar.getByRole('button', { name: ADA.name }).click();
   await page.getByRole('menuitem', { name: 'Only this page' }).click();

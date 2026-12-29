@@ -52,7 +52,7 @@ async function whileItIsSent(page: Page): Promise<void> {
   await page.route('**/comments', async (route) => { if (route.request().method() === 'POST') await wait; await route.continue(); });
   const field = panel(page).getByLabel('Write a comment');
   await field.fill('First part.');
-  await page.keyboard.press('Control+Enter');
+  await page.keyboard.press('ControlOrMeta+Enter');
   await field.pressSequentially(' And more');
   go();
   await panel(page).getByRole('article').getByText('First part.').waitFor();
@@ -71,10 +71,10 @@ async function lostAnswer(stage: Stage, page: Page, place: string): Promise<void
   await page.route('**/comments', async (route) => { if (route.request().method() === 'POST') { await route.fetch(); await route.abort(); } else await route.continue(); });
   const field = panel(page).getByLabel('Write a comment');
   await field.fill('Only once');
-  await page.keyboard.press('Control+Enter');
+  await page.keyboard.press('ControlOrMeta+Enter');
   await panel(page).getByRole('alert').first().waitFor();
   await page.unroute('**/comments');
-  await field.press('Control+Enter');
+  await field.press('ControlOrMeta+Enter');
   await until(() => field.inputValue(), (now) => now === '', 'The second try works');
   assert.equal((await texts(stage, place)).filter(({ text }) => text === 'Only once').length, 1);
 }
@@ -89,7 +89,7 @@ async function whileSomeoneResolves(stage: Stage, page: Page, place: string): Pr
   await stage.site.ben.send('PUT', `${place}/comments/${comment?.id}/resolved`, { resolved: true });
   await panel(page).getByRole('button', { name: 'Open again' }).waitFor();
   assert.equal(await field.inputValue(), 'Only once, but better');
-  await field.press('Control+Enter');
+  await field.press('ControlOrMeta+Enter');
   await panel(page).getByText('Resolved by Ben Okoye').waitFor();
   await until(() => texts(stage, place), (all) => all.some(({ text }) => text === 'Only once, but better'), 'The change is saved');
 }

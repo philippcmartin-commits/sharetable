@@ -29,12 +29,12 @@ async function duplicate(stage: Stage, page: Page): Promise<void> {
   const copies = (await stage.records()).filter(({ fields }) => fields[stage.fieldId('Title')] === title);
   assert.equal(copies.length, 2);
   for (const name of ['Status', 'Budget', 'Client']) assert.deepEqual(copies[1]?.fields[stage.fieldId(name)], copies[0]?.fields[stage.fieldId(name)], name);
-  await page.keyboard.press('Control+z');
+  await page.keyboard.press('ControlOrMeta+z');
   await rows(page, 60);
 }
 async function fromTheCell(stage: Stage, page: Page): Promise<void> {
   // The last record was in sight.
-  await page.keyboard.press('Control+Home');
+  await page.keyboard.press('ControlOrMeta+Home');
   await cell(page, 0, 3).click();
   await page.keyboard.press('Enter');
   await page.keyboard.type('Nova Press');
@@ -46,7 +46,7 @@ async function fromTheCell(stage: Stage, page: Page): Promise<void> {
   const made = async (): Promise<number> => (await stage.site.ada.send<{ records: unknown[] }>('POST', clients, { search: 'Nova Press' })).records.length;
   assert.equal(await made(), 1);
   // Record and link are one step.
-  await page.keyboard.press('Control+z');
+  await page.keyboard.press('ControlOrMeta+z');
   await until(() => cell(page, 0, 3).innerText(), (text) => text !== 'Nova Press', 'The link is as before');
   // The record goes with a request of its own, after the link.
   await until(made, (count) => count === 0, 'The new record is gone too');
@@ -88,9 +88,9 @@ async function ticked(page: Page): Promise<void> {
   await until(() => page.evaluate("document.activeElement.getAttribute('role')"), (role) => role === 'grid', 'The grid has the focus again');
   await shows(cell(page, 60, 0), titles[0] ?? '');
   await shows(cell(page, 61, 0), titles[1] ?? '');
-  await page.keyboard.press('Control+z');
+  await page.keyboard.press('ControlOrMeta+z');
   await rows(page, 60);
-  await page.keyboard.press('Control+Home');
+  await page.keyboard.press('ControlOrMeta+Home');
   await cell(page, 1, 0).click();
   await page.keyboard.press('Shift+Space');
   await bar.getByRole('button', { name: 'All', exact: true }).click();
@@ -100,11 +100,11 @@ async function ticked(page: Page): Promise<void> {
   await page.keyboard.press('Shift+Space');
   await bar.getByRole('button', { name: 'Delete' }).click();
   await rows(page, 59);
-  await page.keyboard.press('Control+z');
+  await page.keyboard.press('ControlOrMeta+z');
   await rows(page, 60);
 }
 async function comments(stage: Stage, page: Page): Promise<void> {
-  await page.keyboard.press('Control+Home');
+  await page.keyboard.press('ControlOrMeta+Home');
   const mark = page.locator('[data-comments]');
   assert.equal(await mark.count(), 0);
   const first = (await stage.records())[0]?.id ?? '';

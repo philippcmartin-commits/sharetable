@@ -26,7 +26,7 @@ export const interfaceNews: Flow = {
 
     // Somebody writes: it is said, and what they write stays.
     await cell(page, 0, 0).dblclick();
-    await page.keyboard.press('Control+A');
+    await page.keyboard.press('ControlOrMeta+A');
     await page.keyboard.type('Half a sent');
     await change(pages.projects, { description: 'A third one.' });
     await page.getByText('This page was changed meanwhile.').waitFor();

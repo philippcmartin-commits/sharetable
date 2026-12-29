@@ -51,7 +51,7 @@ export const boards: Flow = {
     await drag(page, card, other);
     await until(stackOf, (is) => is === wanted, `The card should be in ${wanted}`);
     await page.locator(`[data-stack][aria-label^="${wanted}"] [data-record="${made.id}"] [data-open]`).focus();
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
     await until(stackOf, (is) => is === 'Planned', 'Undo brings the card back');
 
     await page.goto(await viewOf(stage, 'Calendar', { type: 'calendar', startFieldId: start, endFieldId: end }));
@@ -59,7 +59,7 @@ export const boards: Flow = {
     await drag(page, card, cell(page, tenth + 7 * DAY));
     await until(days, (is) => is === `${text(tenth + 7 * DAY)} ${text(tenth + 8 * DAY)}`, 'Start and end should be a week later');
     await cell(page, tenth + 7 * DAY).locator(`[data-record="${made.id}"] [data-open]`).focus();
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
     await until(days, (is) => is === `${text(tenth)} ${text(tenth + DAY)}`, 'Undo brings both dates back');
     await cell(page, tenth).locator(`[data-record="${made.id}"]`).waitFor();
 

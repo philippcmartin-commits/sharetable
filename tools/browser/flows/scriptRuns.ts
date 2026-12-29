@@ -19,7 +19,7 @@ output.set('price', price);`;
 /** Everything in the window is replaced. Deleted first: Chromium tries to give text that replaces other text its style, and the CSP refuses that. */
 async function rewrite(page: Page, text: string): Promise<void> {
   await page.getByRole('textbox', { name: /^Code of the script/ }).focus();
-  for (const key of ['Control+a', 'Delete']) await page.keyboard.press(key);
+  for (const key of ['ControlOrMeta+a', 'Delete']) await page.keyboard.press(key);
   await page.keyboard.insertText(text);
 }
 async function test(page: Page): Promise<void> {

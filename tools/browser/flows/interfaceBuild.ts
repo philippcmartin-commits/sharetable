@@ -64,7 +64,7 @@ export const interfaceBuild: Flow = {
     await page.getByRole('columnheader', { name: /Price/ }).waitFor({ state: 'detached' });
     await (await group(page, 'Layout')).getByRole('combobox', { name: 'Show the records as' }).selectOption('kanban');
     await page.getByRole('region', { name: /Asked/ }).or(page.getByText('Asked', { exact: true })).first().waitFor();
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
     await shows(cell(page, 0, 0), 'Lakeside');
     await (await group(page, 'Opened record')).getByRole('button', { name: 'Make a page for it' }).click();
     await page.getByText('"One of Bookings" opens for a record now.').waitFor();

@@ -41,7 +41,7 @@ export const keys: Flow = {
     await page.getByRole('gridcell', { name: 'Early bird sings' }).click({ button: 'right' });
     await item('Delete record').click();
     await until(() => grid.getAttribute('aria-rowcount'), (count) => count === '131', 'The new record is gone again');
-    await page.keyboard.press('Control+Home');
+    await page.keyboard.press('ControlOrMeta+Home');
     // The rows at the top may have to be fetched again.
     await until(() => cell(page, 3, 0).innerText(), (text) => text !== '', 'The first rows are there again');
     assert.equal(await cell(page, 3, 0).innerText(), before, 'The cell that was chosen before is as it was');
@@ -76,7 +76,7 @@ export const keys: Flow = {
     await grid.evaluate((one) => { one.scrollTop = 3000; });
     await cell(page, 90, 1).waitFor();
     assert.equal(await active(), 'cell-0-1');
-    await page.keyboard.press('Control+Home');
+    await page.keyboard.press('ControlOrMeta+Home');
 
     await page.keyboard.press('Space');
     const id = page.url().split('/').at(-1)?.split('?')[0] ?? '';

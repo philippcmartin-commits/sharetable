@@ -115,6 +115,11 @@ const FLOWS: Record<string, Flow> = {
   whatsNew, sso, mailLinks, guidedSetup, cookiesBlocked, otherBrowser, errorReport, desktopApp,
 };
 const AT_ONCE = 3;
+/** One that hangs doesn't hold up the others, and after so many problems something bigger is wrong than one way. */
+const LONGEST_MS = 8 * 60_000;
+const MOST_FAILED = 20;
+let failed = 0;
+let hangs = false;
 const folder = mkdtempSync(join(tmpdir(), 'toastable-flows-'));
 const app = join(folder, 'app');
 const isBuilt = process.argv.includes('--built');
@@ -137,6 +142,17 @@ async function siteFor(records: number, name: string, launch: Launch): Promise<S
   return { ...running, data, workspaceId: '', baseId: '', tables: {} as Site['tables'], fields: new Map(), benId: '', ada: nobody, ben: nobody };
 }
 async function play(browser: Browser, key: string, flow: Flow): Promise<void> {
+  if (failed >= MOST_FAILED) { problems.push(`${key}: not tried any more`); return; }
+  const before = problems.length;
+  const { promise: tooLong, resolve } = Promise.withResolvers<true>();
+  const timer = setTimeout(() => { resolve(true); }, LONGEST_MS);
+  if (await Promise.race([tooLong, playIt(browser, key, flow)]) === true) { hangs = true; problems.push(`${key}: ${flow.name}. Not at its end after ${LONGEST_MS / 60_000} minutes`); }
+  clearTimeout(timer);
+  if (problems.length === before) return;
+  failed += 1;
+  console.log(`flows: ${key} FAILED\n${problems.slice(before).join('\n')}`);
+}
+async function playIt(browser: Browser, key: string, flow: Flow): Promise<void> {
   const began = Date.now();
   const beside = await flow.beside?.();
   const site = await siteFor(flow.records, key, beside ? fromSource(web, beside.options) : launch);
@@ -165,3 +181,4 @@ try {
   } finally { await browser.close(); }
 } finally { if (existsSync(folder)) rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
 report('flows', problems, `${chosen.length} ways through the app`);
+if (hangs) process.exit(1);

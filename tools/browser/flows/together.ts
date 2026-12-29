@@ -20,7 +20,7 @@ export const together: Flow = {
     await ada.keyboard.type('is this right?');
     const unread = async (): Promise<number> => Number(/, (\d+) unread/.exec(await ben.getByRole('button', { name: /^Notifications/ }).getAttribute('aria-label') ?? '')?.[1] ?? 0);
     const before = await unread();
-    await ada.keyboard.press('Control+Enter');
+    await ada.keyboard.press('ControlOrMeta+Enter');
     await until(unread, (now) => now === before + 1, 'The number at the bell goes up by one');
     await ben.getByRole('button', { name: /^Notifications/ }).click();
     await ben.getByText('@Ben Okoye is this right?').click();
@@ -28,7 +28,7 @@ export const together: Flow = {
     await until(unread, (now) => now === before, 'Opening it marks it as read');
     await panel(ben).getByRole('button', { name: 'Reply' }).click();
     await ben.keyboard.type('Yes.');
-    await ben.keyboard.press('Control+Enter');
+    await ben.keyboard.press('ControlOrMeta+Enter');
     await panel(ada).getByRole('article').getByText('Yes.').waitFor();
   },
 };

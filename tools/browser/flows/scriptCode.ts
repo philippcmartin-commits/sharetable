@@ -61,7 +61,7 @@ export const scriptCode: Flow = {
     await page.keyboard.type('Budgte');
     await until(() => view.locator('.cm-lintRange-error').allInnerTexts(), (now) => now.join('') === '\'Budgte\'', 'The wrong name is marked');
     await view.getByRole('button', { name: '1 problem' }).waitFor();
-    await page.keyboard.press('Control+Shift+M');
+    await page.keyboard.press('ControlOrMeta+Shift+M');
     await view.getByText('The table "Projects" has no field "Budgte". Did you mean "Budget"?').first().waitFor();
     await page.keyboard.press('c');
     await view.getByText('No problems found').waitFor();
@@ -85,7 +85,7 @@ export const scriptCode: Flow = {
     await isInCode();
     await page.keyboard.type('\n');
     await until(() => view.locator('.cm-wrongLine').count(), (now) => now === 0, 'Whoever changes the line has seen it');
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
 
     // The first Escape only lets Tab out of the code, the second one closes the window.
     await page.keyboard.press('Escape');
@@ -99,9 +99,9 @@ export const scriptCode: Flow = {
     await saved(page);
     assert.equal(await code(), SCRIPT);
     // One "Undo" of the automation takes back everything that was written in the window.
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
     await until(code, (now) => now === '', 'The step is empty again');
-    await page.keyboard.press('Control+y');
+    await page.keyboard.press('ControlOrMeta+y');
     await until(code, (now) => now === SCRIPT, 'And the script is back');
 
     // On a phone the three parts are behind each other.

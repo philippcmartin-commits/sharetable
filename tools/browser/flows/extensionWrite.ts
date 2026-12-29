@@ -36,7 +36,7 @@ const ANSWER = `Here you are.\n\n**extension.json**\n\n\`\`\`json\n${manifest()}
 
 const code = (page: Page) => page.getByRole('textbox', { name: /^Code of / });
 /** Everything in the editor, new. Deleted first: if the browser itself replaces several lines, it adds a style that the policy of the page refuses. */
-async function rewrite(page: Page, text: string): Promise<void> { for (const key of ['Control+a', 'Delete']) await page.keyboard.press(key); await page.keyboard.insertText(text); }
+async function rewrite(page: Page, text: string): Promise<void> { for (const key of ['ControlOrMeta+a', 'Delete']) await page.keyboard.press(key); await page.keyboard.insertText(text); }
 const inPreview = (page: Page): FrameLocator => page.getByRole('region', { name: 'Preview' }).frameLocator('iframe');
 const publishVersion = async (page: Page, note: string): Promise<string> => {
   await until(() => page.getByRole('region', { name: 'Console' }).getByRole('status').innerText(), (now) => now === 'No problems found.', 'The code is right');

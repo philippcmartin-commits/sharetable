@@ -87,7 +87,7 @@ export const timeZones: Flow = {
     await ada.goto(`${url}/${showroom}/${early.tableId}`);
     await cell(ada, 0, 1).dblclick();
     await ada.getByText('New York', { exact: true }).waitFor();
-    await ada.keyboard.press('Control+a');
+    await ada.keyboard.press('ControlOrMeta+a');
     await ada.keyboard.type('14/12/2026 16:30');
     await ada.keyboard.press('Enter');
     await until(async () => (await stage.records())[0]?.fields[meeting], (now) => now === '2026-12-14T21:30:00.000Z', 'The moment reaches the source');

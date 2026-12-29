@@ -148,7 +148,8 @@ it.skipIf(onWindows)('and the file is made like that (Windows has no such rights
   expect(statSync(fileIn(folder)).mode & 0o777).toBe(0o600);
 });
 
-describe.skipIf(!onWindows)('Windows itself (skipped on systems without DPAPI)', { timeout: 60_000 }, () => {
+// Each step starts PowerShell. A busy computer of GitHub needs half a minute for one start.
+describe.skipIf(!onWindows)('Windows itself (skipped on systems without DPAPI)', { timeout: 180_000 }, () => {
   it('closes the key for this account, opens it again, and refuses what was changed', () => {
     const key = randomBytes(32);
     const closed = windowsProtection.protect(key);
