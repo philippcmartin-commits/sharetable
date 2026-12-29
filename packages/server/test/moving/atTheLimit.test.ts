@@ -6,6 +6,8 @@ import { snapshotOffice } from './snapshotOffice.ts';
 import { craft } from './zip/craft.ts';
 
 const DAY = 86_400_000;
+/** Ten seconds on a usual computer. On the busy ones of GitHub with Windows it took 1 to more than 5 minutes. */
+const LONGEST_MS = 600_000;
 
 it('a table in the trash gets its last snapshot, also when the base would have too many fields with it', async () => {
   const s = await snapshotOffice();
@@ -52,4 +54,4 @@ it('a base that came in with as many fields as allowed can be used, and a snapsh
   const taken = await s.finished('ada', await s.must('ada', 'POST', `/bases/${baseId}/snapshots`, { name: 'S' }));
   expect(taken.status).toBe('ready');
   expect((await s.finished('ada', await s.must('ada', 'POST', `/bases/${baseId}/snapshots/${taken.snapshotId}/restore`, {}))).status).toBe('ready');
-}, 300_000);
+}, LONGEST_MS);
