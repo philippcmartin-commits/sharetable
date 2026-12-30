@@ -10,7 +10,7 @@ As of the first version. If you find that something here is no longer true, chan
 
 ## Never tried
 
-- **Linux and Mac by a person, Docker, a real rented server.** The GitHub workflow in `.github/workflows` runs on both systems. Linux passes everything, also prepared as a rented server on GitHub's computer. The Mac installs, repairs and starts; in its last complete run, just before 0.6.1, one test and one of 84 ways through the app failed. Both are repaired in 0.6.1, which no Mac has checked yet. The page of the workflow shows how it stands now. Nobody has worked with Toastable on these systems yet. On a Mac with an Intel processor scripts don't work, because `isolated-vm` has no ready-made file for it.
+- **Linux and Mac by a person, Docker, a real rented server.** The GitHub workflow in `.github/workflows` runs on both systems. For 0.6.1 both pass everything, Linux also prepared as a rented server on GitHub's computer. The page of the workflow shows how it stands now. Nobody has worked with Toastable on these systems yet. On a Mac with an Intel processor scripts don't work, because `isolated-vm` has no ready-made file for it.
 - **Real servers of Airtable and Baserow.** The imports were tried against imitations. How Airtable describes automations, and finer behaviour of its formulas, is partly guessed (`packages/server/src/moving/airtable/README.md`, `packages/server/src/moving/baserow/assumptions.ts`).
 - **The real Cloudflare.** The address on the internet was tried with a stand-in for its program.
 - **The real GitHub.** Looking for newer versions was tried with a server that stands in for it. There is no release on GitHub yet that it could find.
