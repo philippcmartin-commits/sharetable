@@ -16,6 +16,7 @@ Pieces that every screen uses. Look here before you build a new one.
 - `Loading.tsx` `Loading`, `Failed` with "try again", `Empty` for a place with nothing in it yet.
 - `Say.tsx` a sentence of the app with a link or a bold word in it, in every language.
 - `RichText.tsx` formatted text to be read, with `linksBelow` for text from elsewhere and `RichBlocks` for a text whose marks were read already. Which marks there are stands in `packages/shared/src/model/marks.ts`.
+- `macMenuKey.ts` Shift+F10 on a Mac, where browsers open no menu for it.
 - `copyText.ts` copying to the clipboard, and selecting the text where that isn't possible.
 - `saveFile.ts` saving a text or an address of the server as a file, with a name that every system takes.
 - `When.tsx` how long ago something was; `Day` for a day without a time.

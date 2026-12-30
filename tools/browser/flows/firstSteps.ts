@@ -165,7 +165,8 @@ async function theRest(page: Page): Promise<void> {
 }
 /** On a phone, in the browser. Nothing of the secret may go anywhere. */
 async function joining(stage: Stage, link: JoinLink): Promise<void> {
-  const page = await stage.page(PHONE, { ignoreHTTPSErrors: true });
+  // Said, because it is another page on a Mac, see below.
+  const page = await stage.page(PHONE, { ignoreHTTPSErrors: true, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' });
   const sent: string[] = [];
   page.on('request', (request) => { sent.push([request.url().split('#')[0], JSON.stringify(request.headers()), request.postData() ?? ''].join(' ')); });
   const origin = link.origin.replace('studio-pc', 'localhost');

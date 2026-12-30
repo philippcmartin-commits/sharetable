@@ -9,6 +9,7 @@ import { Front } from '../account/Front.tsx';
 import { Button } from '../parts/Button.tsx';
 import { Loading } from '../parts/Loading.tsx';
 import { Toasts } from '../parts/Toasts.tsx';
+import { macMenuKey } from '../parts/macMenuKey.ts';
 import { FaultBoundary } from '../reports/FaultBoundary.tsx';
 import { Returned } from '../sso/Returned.tsx';
 import { goTo, usePlace } from '../state/place.ts';
@@ -29,6 +30,7 @@ function Everything() {
   // About one sign-in, so it is gone after it.
   const [note, setNote] = useState(signInNote.read);
   useEffect(() => { void loadSession(); return followBrowser(hearTabs); }, []);
+  useEffect(macMenuKey, []);
   useEffect(() => { if (session.state === 'signedIn') { signInNote.remove(); setNote(''); } }, [session.state]);
   const onReset = (): void => { const saved = t('Your new password is saved. Sign in with it.'); signInNote.leave(saved); setNote(saved); };
   // These links work whoever is signed in.

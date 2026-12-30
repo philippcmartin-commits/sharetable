@@ -99,7 +99,7 @@ describe('which folders may be chosen', () => {
     writeFileSync(file, 'x');
     const wrong: [string, RegExp][] = [
       ['\\\\server\\share', /drive letter/], ['//server/share', /drive letter/], ['\\\\?\\C:\\Windows', /drive letter/], ['\\\\.\\C:\\', /drive letter/], ['backups', /whole path/], ['./x', /whole path/], ['', /./],
-      [join(s.target, 'nowhere'), /no such folder/], [file, /no such folder/], [s.folder, /outside/], [join(s.folder, 'logs'), /outside/], [s.folder.toUpperCase(), process.platform === 'win32' ? /outside/ : /no such/],
+      [join(s.target, 'nowhere'), /no such folder/], [file, /no such folder/], [s.folder, /outside/], [join(s.folder, 'logs'), /outside/], [s.folder.toUpperCase(), process.platform === 'linux' ? /no such/ : /outside/],
       [join(s.target, '..', s.folder.split(/[\\/]/).at(-1) ?? '', 'logs'), /outside/], [PROGRAM, /outside/], [join(PROGRAM, 'packages'), /outside/],
     ];
     for (const [path, words] of wrong) {

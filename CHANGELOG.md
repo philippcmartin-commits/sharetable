@@ -6,6 +6,12 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 
 ## Not released yet
 
+### Fixed
+
+- On a Mac, Shift+F10 opens the menu of a cell without a mouse.
+- On a Mac, a folder of the data can't be chosen for backups by writing its name in capitals.
+- Connections to other servers no longer fail on a busy computer when one of their addresses answers slowly.
+
 ## 0.6.0 (2026-12-29)
 
 ### New

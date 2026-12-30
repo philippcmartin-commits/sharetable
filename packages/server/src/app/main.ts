@@ -1,4 +1,5 @@
 import { writeSync } from 'node:fs';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { parseArgs } from 'node:util';
 import { COMMANDS } from './commands.ts';
 import { openDataFolder } from './dataFolder.ts';
@@ -34,6 +35,8 @@ Stop the server before you use one of the commands with an email address.`;
 async function main(): Promise<void> {
   // On Linux and Mac no other account may read what this program writes: the database, attachments, logs, backups. Windows goes by the rights of the folder.
   process.umask(0o077);
+  // Of the addresses of a server Node gives each a quarter of a second. On a busy computer, or far away, that is too short even for one that answers.
+  setDefaultAutoSelectFamilyAttemptTimeout(3000);
   const { values, positionals: [command = 'start', what] } = parseArgs({
     allowPositionals: true, options: { data: { type: 'string' }, port: { type: 'string' }, help: { type: 'boolean' }, version: { type: 'boolean' }, 'door-port': { type: 'string' }, from: { type: 'string' }, before: { type: 'string' } },
   });

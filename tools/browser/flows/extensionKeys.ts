@@ -71,7 +71,13 @@ export const extensionKeys: Flow = {
   async run() {
     const [app, browser] = await Promise.all([stand('real'), chromium.launch({ channel: CHANNEL, args: ['--mute-audio'] })]);
     const own = (page: Page) => page.locator('#own');
-    const trying = (work: string, run: (trap: Trap) => Promise<void>): Promise<void> => withTrap(browser, app.url, work, run);
+    /** On a busy computer the trap sometimes never gets to grab. Then nothing was heard and nothing tried, so it is tried again. What was heard is never excused. */
+    const trying = async (work: string, run: (trap: Trap) => Promise<void>, more = 2): Promise<void> => {
+      try { await withTrap(browser, app.url, work, run); } catch (error) {
+        if (more === 0 || !String(error).includes(`It is ${JSON.stringify('["",null]')}`)) throw error;
+        await trying(work, run, more - 1);
+      }
+    };
     try {
       await trying(GRABS, async (trap) => {
         await own(trap.page).click();

@@ -1,4 +1,5 @@
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -114,6 +115,8 @@ const FLOWS: Record<string, Flow> = {
   fieldDependencies, languages, tokens,
   whatsNew, sso, mailLinks, guidedSetup, cookiesBlocked, otherBrowser, errorReport, desktopApp,
 };
+// Servers and ways share one process, which can be busy for longer than the quarter of a second that Node gives an address.
+setDefaultAutoSelectFamilyAttemptTimeout(9000);
 const AT_ONCE = 3;
 /** One that hangs doesn't hold up the others, and after so many problems something bigger is wrong than one way. */
 const LONGEST_MS = 8 * 60_000;
@@ -143,26 +146,30 @@ async function siteFor(records: number, name: string, launch: Launch): Promise<S
 }
 async function play(browser: Browser, key: string, flow: Flow): Promise<void> {
   if (failed >= MOST_FAILED) { problems.push(`${key}: not tried any more`); return; }
-  const before = problems.length;
-  const { promise: tooLong, resolve } = Promise.withResolvers<true>();
-  const timer = setTimeout(() => { resolve(true); }, LONGEST_MS);
-  if (await Promise.race([tooLong, playIt(browser, key, flow)]) === true) { hangs = true; problems.push(`${key}: ${flow.name}. Not at its end after ${LONGEST_MS / 60_000} minutes`); }
+  const { promise: tooLong, resolve } = Promise.withResolvers<string[]>();
+  const timer = setTimeout(() => { hangs = true; resolve([`${key}: ${flow.name}. Not at its end after ${LONGEST_MS / 60_000} minutes`]); }, LONGEST_MS);
+  // Also what goes wrong before and after the way itself, such as a server that doesn't start.
+  const own = playIt(browser, key, flow).catch((error: unknown) => [`${key}: ${error instanceof Error ? error.stack ?? error.message : String(error)}`]);
+  const found = await Promise.race([tooLong, own]);
   clearTimeout(timer);
-  if (problems.length === before) return;
+  if (found.length === 0) return;
+  problems.push(...found);
   failed += 1;
-  console.log(`flows: ${key} FAILED\n${problems.slice(before).join('\n')}`);
+  console.log(`flows: ${key} FAILED\n${found.join('\n')}`);
 }
-async function playIt(browser: Browser, key: string, flow: Flow): Promise<void> {
+/** What is wrong with it. */
+async function playIt(browser: Browser, key: string, flow: Flow): Promise<string[]> {
   const began = Date.now();
   const beside = await flow.beside?.();
   const site = await siteFor(flow.records, key, beside ? fromSource(web, beside.options) : launch);
   const stage = new Stage(browser, site, web, isOlder);
   try {
     await flow.run(stage);
-    problems.push(...stage.problems.map((problem) => `${key}: ${problem}`));
-    console.log(`flows: ${key}, ${flow.name} (${((Date.now() - began) / 1000).toFixed(1)} s)`);
+    const found = stage.problems.map((problem) => `${key}: ${problem}`);
+    if (found.length === 0) console.log(`flows: ${key}, ${flow.name} (${((Date.now() - began) / 1000).toFixed(1)} s)`);
+    return found;
   } catch (error) {
-    problems.push(`${key}: ${flow.name}. ${error instanceof Error ? error.stack?.split('\n').filter((line) => !line.includes('node_modules')).slice(0, 9).join('\n') : String(error)}`, ...await stage.state(), ...stage.problems.map((problem) => `${key}: ${problem}`));
+    return [`${key}: ${flow.name}. ${error instanceof Error ? error.stack?.split('\n').filter((line) => !line.includes('node_modules')).slice(0, 9).join('\n') : String(error)}`, ...await stage.state(), ...stage.problems.map((problem) => `${key}: ${problem}`)];
   } finally { await stage.close(); await site.stop(); await beside?.stop(); }
 }
 

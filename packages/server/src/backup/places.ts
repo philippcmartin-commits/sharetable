@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { realpath } from 'node:fs';
 import { open, rm, stat, statfs } from 'node:fs/promises';
-import { isAbsolute, join, parse, relative, resolve } from 'node:path';
+import { dirname, isAbsolute, join, parse, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { AppError, phrase } from '@toastable/shared';
 import type { Said } from '@toastable/shared';
@@ -12,10 +12,21 @@ const realPath = promisify(realpath);
 const isElsewhere = (path: string): boolean => /^[\\/]{2}/.test(path);
 const isInside = (path: string, folder: string): boolean => { const way = relative(folder, path); return way === '' || (!/^\.\.([\\/]|$)/.test(way) && !isAbsolute(way)); };
 
+/** What the disk calls the folder. A Mac takes a name in capitals for the same folder and hands it back as it was typed, so names alone don't tell. */
+const identityOf = async (path: string): Promise<string | null> => stat(path, { bigint: true }).then(({ dev, ino }) => `${dev} ${ino}`, () => null);
+async function withParents(path: string): Promise<Set<string | null>> {
+  const found = new Set<string | null>();
+  for (let at = path; ; at = dirname(at)) { found.add(await identityOf(at)); if (dirname(at) === at) return found; }
+}
+
 /** Asked again before each backup: a link in the way can lead somewhere else than on the day when the folder was chosen. */
 export async function leadsInto(path: string, closed: readonly string[]): Promise<boolean> {
   const real = await realPath(path).catch(() => resolve(path));
-  for (const folder of closed) if (isInside(real, await realPath(folder).catch(() => resolve(folder)))) return true;
+  const above = await withParents(real);
+  for (const folder of closed) {
+    const identity = await identityOf(folder);
+    if (isInside(real, await realPath(folder).catch(() => resolve(folder))) || (identity !== null && above.has(identity))) return true;
+  }
   return false;
 }
 
