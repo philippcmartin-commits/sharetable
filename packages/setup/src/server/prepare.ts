@@ -35,7 +35,7 @@ export async function prepareServer(server: Server, { host, port, isOwnCertifica
   if (!server.isRoot) throw new Error('This prepares the whole server, so its administrator has to do it. Put "sudo" in front of the command.');
   if ((await run('systemctl', ['--version'])).code !== 0) throw new Error('This server has no systemd, which starts Toastable with the computer. docs/guides/on-a-server.md says how it works by hand.');
   const [isThere, isCaddyThere] = [await hasAccount(run), await hasCaddy(run)];
-  if (!isCaddyThere) for (const door of [80, 443]) if (!await server.isFree(door)) throw new Error(otherProgram(door, port));
+  if (!isCaddyThere) for (const door of [80, 443]) await needFree(server, door, port);
 
   say(plan({ host, port, isThere, isCaddyThere }));
   const seen = await server.leadsTo(host);
@@ -99,7 +99,15 @@ This prepares this server, so that people open Toastable at https://${host}
   4. Lines for this address in the settings of Caddy, which hands everything to Toastable at 127.0.0.1:${port}
   5. If a firewall of this system is on: let in 80 and 443
 `;
-const otherProgram = (door: number, port: number): string => `Another program on this server uses port ${door}, maybe nginx or Apache. Nothing was changed.
+/** Asked twice, because a program can hold a port for a moment only. */
+async function needFree({ isFree, wait, run }: Server, door: number, port: number): Promise<void> {
+  if (await isFree(door)) return;
+  await wait(3000);
+  if (await isFree(door)) return;
+  const name = /\(\("([^"]+)"/.exec((await run('ss', ['-Hltnp', `sport = :${door}`])).said)?.[1];
+  throw new Error(otherProgram(door, port, name ?? 'maybe nginx or Apache'));
+}
+const otherProgram = (door: number, port: number, name: string): string => `Another program on this server uses port ${door}, ${name}. Nothing was changed.
 Install Toastable for an account of its own with install.sh, and let that program pass the address on to 127.0.0.1:${port}. docs/guides/on-a-server.md has the lines for nginx.`;
 const notHere = (host: string, seen: readonly string[], own: readonly string[]): string => `Careful: ${seen.length === 0 ? `${host} leads nowhere yet` : `${host} leads to ${seen.join(', ')}`}, and this server has ${own.join(', ')}.
 Until it leads here, there is no certificate and nobody gets in. Add an entry "A" for it where your domain is managed. If your provider

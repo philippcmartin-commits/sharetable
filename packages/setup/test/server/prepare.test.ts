@@ -25,6 +25,7 @@ function madeUp({ root = true, account = false, caddy = false, package: hasPacka
     if (line === 'dnf --version' || line === 'firewall-cmd --state') return bad();
     if (line.includes('apt-get install')) { hasCaddy = hasPackage; return hasPackage ? good() : bad('no such package'); }
     if (line.startsWith('caddy validate')) return accepts ? good() : bad('ambiguous site definition');
+    if (line.startsWith('ss ')) return good('LISTEN 0 511 *:80 *:* users:(("lighttpd",pid=812,fd=4))');
     if (line === 'ufw status') return ufw ? good('Status: active\n') : good('Status: inactive');
     if (line.endsWith('show-environment')) { starts += 1; return starts < 3 ? bad('Failed to connect to bus') : good(); }
     if (line.endsWith('manage.js install')) return install === '' ? good() : bad(install);
@@ -75,7 +76,7 @@ it('changes nothing without a yes, without the administrator, or where another p
   expect(no.text()).toMatch(/leads nowhere yet[\s\S]*Nothing was changed/);
   const [person, taken] = [madeUp({ root: false }), madeUp({ free: false })];
   await expect(prepareServer(person.server, WISH)).rejects.toThrow('sudo');
-  await expect(prepareServer(taken.server, WISH)).rejects.toThrow('Another program on this server uses port 80');
+  await expect(prepareServer(taken.server, WISH)).rejects.toThrow('Another program on this server uses port 80, lighttpd.');
   for (const { asked, files } of [no, person, taken]) expect([changing(asked), files()]).toEqual([[], []]);
 });
 it('gives Caddy its old settings back if it doesn’t accept the new ones', async () => {

@@ -16,7 +16,7 @@ import { TypeAhead } from './typeAhead.ts';
 import type { BlockWork } from './useBlock.ts';
 
 interface Tools {
-  table: TableDescription; data: TableData; changes: Changes; config: GridConfig; columns: readonly Column[]; block: BlockWork; isEditing: boolean; active: Spot | null;
+  table: TableDescription; data: TableData; changes: Changes; config: GridConfig; columns: readonly Column[]; block: BlockWork; isEditing: boolean; /** Of the grid. */ focus: () => void; active: Spot | null;
   /** What was edited last may move again. */ letGo: () => void;
   select: (next: Selection) => void; /** The selection goes with this record. */ stayWith: (id: string) => void; show: (spot: Spot) => void; begin: (spot: Spot, start: string | null) => void;
 }
@@ -47,7 +47,9 @@ export function useNewRecords(tools: Tools) {
     add(into: ListGroup | null): void {
       ahead.wait();
       let isPlaced = false;
-      const { table, data, changes, config, block } = latest.current;
+      const { table, data, changes, config, block, isEditing, focus } = latest.current;
+      // At once, because the button that was clicked would swallow what is typed until the record is here, and take a space for another click.
+      if (!isEditing) focus();
       const { head } = data.state.get();
       const values = into && head?.groups ? groupPath(head.groups, into).map((one, index) => ({ fieldId: config.group[index]?.fieldId as Id<'field'>, value: one.value })) : [];
       void block.run(async () => {

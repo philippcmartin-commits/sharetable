@@ -101,7 +101,7 @@ export function Grid({ base, table, data, changes, config, isSearched = false, h
     press(field, record);
     return true;
   };
-  const { ahead, add, duplicate } = useNewRecords({ table, data, changes, config, columns, block, isEditing: editing !== null, active, letGo, select, stayWith, show, begin });
+  const { ahead, add, duplicate } = useNewRecords({ table, data, changes, config, columns, block, isEditing: editing !== null, focus, active, letGo, select, stayWith, show, begin });
   useAdder(data, mayCreate ? () => { add(null); } : null);
   const remove = (ids: readonly string[]): void => { void block.run(async () => { await block.remove(ids); letGo(); checked.clear(); }); };
   /** Of the records with a tick, or of the one that was clicked. */

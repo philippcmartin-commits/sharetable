@@ -128,5 +128,6 @@
   "A lookup shows nothing of a field that has become a button. Time zones that can't be displayed are refused.": "Une recherche ne montre rien d’un champ devenu un bouton. Les fuseaux horaires impossibles à afficher sont refusés.",
   "On a Mac, Shift+F10 opens the menu of a cell without a mouse.": "Sur un Mac, Maj+F10 ouvre le menu d’une cellule sans souris.",
   "On a Mac, a folder of the data can't be chosen for backups by writing its name in capitals.": "Sur un Mac, un dossier des données ne peut plus être choisi pour les sauvegardes en écrivant son nom en majuscules.",
-  "Connections to other servers no longer fail on a busy computer when one of their addresses answers slowly.": "Les connexions à d’autres serveurs n’échouent plus sur un ordinateur occupé quand l’une de leurs adresses répond lentement."
+  "Connections to other servers no longer fail on a busy computer when one of their addresses answers slowly.": "Les connexions à d’autres serveurs n’échouent plus sur un ordinateur occupé quand l’une de leurs adresses répond lentement.",
+  "What you type right after a click on \"New record\" goes into the new record, also when it takes a moment to arrive.": "Ce que vous tapez juste après un clic sur « Nouvel enregistrement » va dans le nouvel enregistrement, même s’il met un moment à arriver."
 }

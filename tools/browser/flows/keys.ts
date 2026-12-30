@@ -37,7 +37,15 @@ export const keys: Flow = {
     await page.locator('[data-editor]').waitFor();
     await page.keyboard.type(' sings');
     await page.keyboard.press('Enter');
+    // The same with the mouse. The button that was clicked must not get it.
+    await page.getByRole('button', { name: 'New record' }).first().click();
+    await page.keyboard.type('A quick fox');
+    await page.locator('[data-editor]').waitFor();
+    await page.keyboard.press('Enter');
     await page.unroute(address);
+    await page.getByRole('gridcell', { name: 'A quick fox' }).click({ button: 'right' });
+    await item('Delete record').click();
+    await until(() => grid.getAttribute('aria-rowcount'), (count) => count === '132', 'Only one was made, and it is gone again');
     await page.getByRole('gridcell', { name: 'Early bird sings' }).click({ button: 'right' });
     await item('Delete record').click();
     await until(() => grid.getAttribute('aria-rowcount'), (count) => count === '131', 'The new record is gone again');
