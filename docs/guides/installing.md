@@ -2,7 +2,7 @@
 
 Toastable runs on one computer. Everybody else only needs a browser. You need Windows 10 or 11, Linux or a Mac with Apple's own chip, 1 GB of free space and no administrator rights. Only letting others through the firewall needs them.
 
-> Linux and Mac were written without such a computer at hand. Nobody has tried them yet.
+> Linux and Mac were written without such a computer at hand. GitHub's computers install, repair and start Toastable there, but no person has tried it yet.
 
 ## With questions, in a window
 

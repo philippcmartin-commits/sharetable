@@ -13,7 +13,7 @@ Toastable is a program that runs on **your** computer and stores your tables the
 
 Is there no such file, but a lot of folders called `packages`, `docs` and `tools`? Then you have the source. Ask your AI: *"Follow docs/developers/setup-for-ai.md and make me the setup file."*
 
-Mac or Linux? There is a setup file for them, too, but nobody has tried it on a real one yet. See `docs/guides/installing.md`.
+Mac or Linux? There is a setup file for them, too, but so far only GitHub's computers have tried it, no person. See `docs/guides/installing.md`.
 
 ## Step 1: install
 

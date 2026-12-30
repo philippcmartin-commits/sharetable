@@ -7,7 +7,9 @@
 
 A database for teams that runs on your own computer: tables, views, forms, pages, automations and scripts, with rights down to the single field. One program and one folder with the data. No cloud, no account with anybody, no fee per person.
 
-> Until 0.5.0 it was called ShareTable. This is a young project. Read [what is not there or not tried](#what-is-not-there-or-not-tried) before you put important data into it, and set up backups first.
+> **An open experiment, and not everything is tested yet.** About 10,000 automatic tests and more than 80 ways through the app in a real browser pass on Windows, and the tests also run on Linux and Mac. But nobody has worked with it day by day yet, and some parts have never met the real thing, such as signing in with Microsoft or Google. Try it with data you can afford to lose, set up backups, and read [what is not there or not tried](#what-is-not-there-or-not-tried).
+
+Until 0.5.0 it was called ShareTable.
 
 ## What it does
 
@@ -70,7 +72,7 @@ The code is meant to be changed, by people and by coding agents:
 
 ## What is not there or not tried
 
-- **Tried on Windows only.** Linux, Mac, Docker and rented servers are prepared and described, but nobody has run them yet.
+- **Used by people on Windows only.** On Linux and Mac, GitHub's computers install it, repair it, start it and run the tests. Linux passes all of it, also set up as a rented server. On the Mac one test and one way through the app failed in the last complete run; both are repaired since, but no Mac has confirmed it yet. Docker was never tried.
 - Made for a team, not for thousands of people: tried with ten people at once and 50,000 records in a table. A table of 50,000 records works, but changing something that all of them show makes everyone wait for a few seconds.
 - Signing in with Microsoft, Google, Okta, Keycloak or Authentik is built and [described](docs/developers/sso.md), but nobody has tried it with a real one. No SAML.
 - No webhooks, no triggers from outside.
