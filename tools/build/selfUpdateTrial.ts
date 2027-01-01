@@ -89,7 +89,8 @@ async function press(ada: Client, version: string): Promise<{ seconds: number; a
 /** `folder`: whose program is asked. An installed one knows its own place. */
 const manage = (folder: string, ...args: string[]): void => {
   const { status, stdout, stderr } = spawnSync(join(folder, process.platform === 'win32' ? 'node.exe' : 'node'), [join(folder, 'manage.js'), ...args], { encoding: 'utf8', windowsHide: true, timeout: 180_000 });
-  if (status !== 0) throw new Error(`${args[0]}: ${stderr || stdout}`);
+  // With 77 the launcher of Windows deletes what the running program held. Here the whole folder goes.
+  if (status !== 0 && !(status === 77 && args[0] === 'remove')) throw new Error(`${args[0]}: ${stderr || stdout}`);
 };
 /** A new version that hangs, and then all programs end at once, as in a power cut. Afterwards the system, or whoever is there, starts Toastable again. */
 async function pullThePlug(ada: Client, version: string): Promise<void> {

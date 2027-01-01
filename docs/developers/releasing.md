@@ -37,8 +37,8 @@ Beside the folder lies the one file to double-click, with the same program in it
 | System | File | Made with |
 |---|---|---|
 | Windows | `Toastable-Setup.exe` | `packages/setup/windows`, by the compiler that every Windows has |
-| Mac | `Toastable.dmg` | `tools/build/unixSetup.ts`. **Never tried** |
-| Linux | `Toastable-Setup.run`, and `Toastable-Setup-arm64.run` for ARM processors | the same. **Never tried** on a Linux |
+| Mac | `Toastable.dmg` | `tools/build/unixSetup.ts`. Tried by the workflow only |
+| Linux | `Toastable-Setup.run`, and `Toastable-Setup-arm64.run` for ARM processors | the same. Tried by the workflow only |
 
 ```bash
 node tools/build/trySetup.ts dist/Toastable-Setup.exe

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cell, shows, until } from '../stage.ts';
+import { cell, paste, shows, until } from '../stage.ts';
 import type { Flow } from '../stage.ts';
 
 export const editing: Flow = {
@@ -19,13 +19,12 @@ export const editing: Flow = {
     await shows(cell(page, 3, 0), 'Typed anew');
 
     // From the last row on, so one record is changed and 199 are new. One text has a line break and quotes; a field of one line makes a space of the break.
-    await page.evaluate(`navigator.clipboard.writeText(${JSON.stringify(Array.from({ length: 200 }, (_, at) => (at === 1 ? '"Two\nlines and ""quotes"""' : `Pasted ${at}`)).join('\n'))})`);
     await page.keyboard.press('ControlOrMeta+End');
     await cell(page, 119, 0).waitFor({ state: 'attached' }).catch(() => {});
     await cell(page, 119, 0).click({ timeout: 3000 }).catch(async () => { await page.keyboard.press('Home'); });
     const count = async (): Promise<number> => Number(await page.getByRole('grid').getAttribute('aria-rowcount'));
     const rows = await count();
-    await page.keyboard.press('ControlOrMeta+v');
+    await paste(page, Array.from({ length: 200 }, (_, at) => (at === 1 ? '"Two\nlines and ""quotes"""' : `Pasted ${at}`)).join('\n'));
     const more = page.getByRole('dialog').getByRole('button').last();
     await until(async () => await more.isVisible() || await count() > rows, (hasBegun) => hasBegun, 'Pasting asks something or begins');
     if (await more.isVisible().catch(() => false)) await more.click();

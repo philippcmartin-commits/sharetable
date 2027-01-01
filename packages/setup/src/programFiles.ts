@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { chmodSync, closeSync, copyFileSync, cpSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
-import { flushFolder } from './place.ts';
+import { flushFolder, soon } from './place.ts';
 import type { Place } from './place.ts';
 import { Refusal } from './refusal.ts';
 import type { System } from './systems/system.ts';
@@ -25,6 +25,15 @@ export function whyNotRunning(node: string, folder: string, version: string): st
 }
 /** Only Windows needs the right to write for it. Elsewhere that right does harm: Linux refuses it for a program that runs, and a Mac may no longer trust one. */
 const isWindows = process.platform === 'win32';
+/** A program that looks for viruses can hold a new file for a moment. If it holds it longer, Windows writes it by itself soon after, and nobody has to be refused for that. */
+function flush(path: string): void {
+  let file: number;
+  try { file = soon(() => openSync(path, isWindows ? 'r+' : 'r'), 200); } catch (error) {
+    if (isWindows && (error as NodeJS.ErrnoException).code === 'EBUSY') return;
+    throw error;
+  }
+  try { fsyncSync(file); } finally { closeSync(file); }
+}
 /** Until this is done, a power cut can leave files with nothing in them, though their names are there. */
 export function flushAll(folder: string): void {
   flushFolder(folder);
@@ -36,8 +45,7 @@ export function flushAll(folder: string): void {
       const { mode } = statSync(path);
       if ((mode & 0o200) === 0) chmodSync(path, mode | 0o200);
     }
-    const file = openSync(path, isWindows ? 'r+' : 'r');
-    try { fsyncSync(file); } finally { closeSync(file); }
+    flush(path);
   }
 }
 export const doesNotRun = (reason: string): Refusal => new Refusal('doesNotRun', `This version doesn't run on this computer. ${reason} Nothing was changed.`.replace('  ', ' '));

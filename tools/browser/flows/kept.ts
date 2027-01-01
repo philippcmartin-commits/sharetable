@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page, Route } from 'playwright-core';
-import { cell, panel, shows, until } from '../stage.ts';
+import { cell, panel, paste, shows, until } from '../stage.ts';
 import type { Flow, Stage } from '../stage.ts';
 
 const LIST = '**/records/list';
@@ -136,9 +136,8 @@ async function undoAllTheWay(stage: Stage, page: Page): Promise<void> {
 async function undoInPieces(stage: Stage, page: Page): Promise<void> {
   const before = (await stage.records()).slice(0, 100).map(({ fields }) => fields[stage.fieldId('Budget')]);
   const budgets = async (): Promise<unknown[]> => (await stage.records()).slice(0, 100).map(({ fields }) => fields[stage.fieldId('Budget')]);
-  await page.evaluate(`navigator.clipboard.writeText(${JSON.stringify(Array.from({ length: 100 }, (_, at) => `1.${String(at).padStart(3, '0')},25 €`).join('\n'))})`);
   await cell(page, 0, BUDGET).click();
-  await page.keyboard.press('ControlOrMeta+v');
+  await paste(page, Array.from({ length: 100 }, (_, at) => `1.${String(at).padStart(3, '0')},25 €`).join('\n'));
   await until(budgets, (now) => now[99] === 1099.25 && now[0] === 1000.25, 'A column of another program is read as it is written there');
   let patches = 0;
   await page.route(RECORDS, (route) => { if (route.request().method() === 'PATCH' && ++patches === 2) void route.abort(); else void route.continue(); });

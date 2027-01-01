@@ -101,5 +101,10 @@ export async function until<T>(look: () => Promise<T>, isSo: (value: T) => boole
   throw new Error(`${what}. It is ${JSON.stringify(last)?.slice(0, 300)}`);
 }
 export const shows = (place: Locator, text: string): Promise<string> => until(() => place.innerText(), (now) => now.trim() === text, `Expected ${JSON.stringify(text)}`);
+/** All windows of the browser have one clipboard, and other flows use it at the same time. So the text goes there at the last moment, and only pasting follows. */
+export async function paste(page: Page, text: string): Promise<void> {
+  await until(async () => { await page.evaluate(`navigator.clipboard.writeText(${JSON.stringify(text)})`); return page.evaluate<string>('navigator.clipboard.readText()'); }, (now) => now.replaceAll('\r\n', '\n') === text, 'The text is on the clipboard');
+  await page.keyboard.press('ControlOrMeta+v');
+}
 /** Nothing may stick out at the side of a small screen. */
 export async function fits(page: Page): Promise<void> { assert.equal(await page.evaluate('document.documentElement.scrollWidth - innerWidth'), 0, 'The page is wider than the screen'); }

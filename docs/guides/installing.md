@@ -31,7 +31,7 @@ Afterwards **Toastable** is in the start menu, and on the desktop if you leave t
 | Linux | A unit of systemd for your account | `loginctl enable-linger <your user name>`, once. Then it runs without anybody signed in | On the desktop, where `xdg-user-dir` says it is. GNOME shows none without an extension, and some desktops ask once whether you trust it |
 | Mac | launchd | Sign in once and lock the screen, or let the Mac sign in by itself, which doesn't work with FileVault | Only you can put it into the Dock: pull it there from "Applications" in your user folder |
 
-> Never tried on a real Linux or Mac. On Windows, switching a real task off while it runs was not tried either; if that ever ended Toastable, the app would start it again.
+> On Linux and Mac only GitHub's computers have tried this, and no person yet. On Windows, switching a real task off while it runs was not tried either; if that ever ended Toastable, the app would start it again.
 
 **Repairing it:** if Toastable no longer starts or a part of it is missing, open the setup file of the **same version** again and choose **Repair**. It
 
@@ -47,7 +47,7 @@ If the settings are lost, it asks for the folder of your tables. Whether Toastab
 | Linux | If the unit of systemd is lost but was switched on, it is made again. One that is switched off stays so. It can't look into the firewall |
 | Mac | A damaged file for launchd is made again, one that is switched off stays so. If that file is gone, it asks. The Mac itself asks about its firewall |
 
-Repairing was never tried on a real Linux or Mac.
+On Linux and Mac only GitHub's computers have tried to repair, and no person yet.
 
 **If your tables are missing or damaged,** Toastable doesn't start, because it would look as if you had none. If they are on a disk that isn't connected yet, it waits five minutes for it. Then open **Toastable** in the start menu: it asks where the tables are, or shows how to bring back a backup. It only begins with empty tables if you choose that. A copy in `before-update` isn't taken as it is: copy it to another place first.
 

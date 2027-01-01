@@ -85,8 +85,10 @@ export const keys: Flow = {
     await cell(page, 90, 1).waitFor();
     assert.equal(await active(), 'cell-0-1');
     await page.keyboard.press('ControlOrMeta+Home');
+    await cell(page, 0, 1).waitFor();
 
     await page.keyboard.press('Space');
+    await panel(page).waitFor();
     const id = page.url().split('/').at(-1)?.split('?')[0] ?? '';
     const names = async (): Promise<string> => ((await stage.site.ada.send<{ fields: Record<string, { filename: string }[] | null> }>('GET', `${stage.projectsApi}/records/${id}`)).fields[stage.fieldId('Files')] ?? []).map(({ filename }) => filename).join();
     await panel(page).locator('input[type=file]').setInputFiles(['a', 'b'].map((name) => ({ name: `${name}.txt`, mimeType: 'text/plain', buffer: Buffer.from(name) })));
