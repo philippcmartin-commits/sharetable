@@ -6,7 +6,7 @@ Toastable runs on one computer. Everybody else only needs a browser. You need Wi
 
 ## With questions, in a window
 
-1. Double-click `Toastable-Setup.exe`. On a Mac open `Toastable.dmg` and then Toastable in it. On Linux: `sh Toastable-Setup.run`, or `Toastable-Setup-arm64.run` with an ARM processor such as in a Raspberry Pi.
+1. Download the file for your system from the [newest release](https://github.com/philippcmartin-commits/toastable/releases/latest), and double-click `Toastable-Setup.exe`. On a Mac open `Toastable.dmg` and then Toastable in it. On Linux: `sh Toastable-Setup.run`, or `Toastable-Setup-arm64.run` with an ARM processor such as in a Raspberry Pi.
 2. Windows says that it doesn't know the publisher, because the file isn't signed by a company: **More info**, **Run anyway**. A Mac says the same: **System Settings**, **Privacy & Security**, **Open Anyway**.
 3. A window asks what you want.
 

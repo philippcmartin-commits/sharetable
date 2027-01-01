@@ -113,8 +113,12 @@ export const extensionWrite: Flow = {
     await tables.getByRole('combobox', { name: 'Ready' }).selectOption({ label: 'Approved' });
     await page.getByRole('button', { name: 'Tables', exact: true }).click();
     await inPreview(page).getByRole('heading', { name: 'Hello, 6 jobs' }).waitFor();
-    await inPreview(page).getByRole('button', { name: /^Finish/ }).first().click();
-    await inPreview(page).getByText('This place does not let the extension update records').waitFor();
+    // Closing the tables can start the preview anew, and a click just before that is lost with it.
+    const refusal = inPreview(page).getByText('This place does not let the extension update records');
+    await until(async () => {
+      if (!await refusal.isVisible()) await inPreview(page).getByRole('button', { name: /^Finish/ }).first().click();
+      return refusal.waitFor({ timeout: 3000 }).then(() => true, () => false);
+    }, (isThere) => isThere, 'The preview says that it may not write');
     assert.equal(await ready(), before, 'The preview changes nothing by itself');
     await page.getByRole('combobox', { name: 'Colours of the preview' }).selectOption('dark');
     await until(() => inPreview(page).locator('html').evaluate((element) => (element as unknown as { className: string }).className), (now) => now.includes('dark'), 'The preview is dark');

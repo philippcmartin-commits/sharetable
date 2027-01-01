@@ -9,9 +9,9 @@ Toastable is a program that runs on **your** computer and stores your tables the
 ## What you need
 
 - A Windows computer (10 or 11) with 1 GB of free space.
-- The file **`Toastable-Setup.exe`**.
+- The file **`Toastable-Setup.exe`**. [Download it here](https://github.com/philippcmartin-commits/toastable/releases/latest/download/Toastable-Setup.exe).
 
-Is there no such file, but a lot of folders called `packages`, `docs` and `tools`? Then you have the source. Ask your AI: *"Follow docs/developers/setup-for-ai.md and make me the setup file."*
+Do you have a lot of folders called `packages`, `docs` and `tools` instead? That is the source. You can download the file above, or ask your AI: *"Follow docs/developers/setup-for-ai.md and make me the setup file."*
 
 Mac or Linux? There is a setup file for them, too, but so far only GitHub's computers have tried it, no person. See `docs/guides/installing.md`.
 

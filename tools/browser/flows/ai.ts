@@ -88,24 +88,30 @@ async function openDoor(stage: Stage, page: Page): Promise<void> {
   await page.keyboard.press('Space');
 
   // The server can't be reached: nothing may look as if it had been saved.
-  await page.route('**/ai/settings', (route) => route.abort());
+  // One way in between for all of this: taking one away and putting in the next leaves a moment without any, and then it is saved.
+  let answer: 'none' | 'question' | 'real' = 'none';
+  const question = { status: 403, json: { error: { code: 'passwordNeeded', message: 'Enter your password again.', path: [] } } };
+  await page.route('**/ai/settings', async (route) => {
+    if (answer === 'none') return route.abort();
+    if (answer === 'real') return route.continue();
+    answer = 'real';
+    return route.fulfill(question);
+  });
   await page.keyboard.press('Enter');
   await page.getByRole('alert').getByText('The server cannot be reached.').waitFor();
   await page.getByText('Not saved yet.').waitFor();
   assert.equal(await page.getByText(/^Saved\./).count(), 0);
-  await page.unroute('**/ai/settings');
 
   // Ada has only just signed in, so the question for the password is put on the way. Without it nothing is saved either.
   const password = page.getByRole('dialog', { name: 'Enter your password again' });
-  const question = { status: 403, json: { error: { code: 'passwordNeeded', message: 'Enter your password again.', path: [] } } };
-  await page.route('**/ai/settings', (route) => route.fulfill(question), { times: 1 });
+  answer = 'question';
   await page.keyboard.press('Enter');
   await password.waitFor();
   await page.keyboard.press('Escape');
   await password.waitFor({ state: 'detached' });
   await page.getByText('Not saved yet.').waitFor();
   assert.equal((await settings(stage)).isOn, false);
-  await page.route('**/ai/settings', (route) => route.fulfill(question), { times: 1 });
+  answer = 'question';
   await reach(publish);
   await page.keyboard.press('Enter');
   await password.waitFor();
