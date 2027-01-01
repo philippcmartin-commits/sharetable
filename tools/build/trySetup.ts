@@ -80,7 +80,7 @@ try {
     const handed = readFileSync(join(folder, 'tab.txt'), 'utf8').trim();
     assert(!handed.includes('#') && !handed.includes('setup'), 'What it gives to a browser');
     assert.match((await fetch(handed, { redirect: 'manual' })).headers.get('location') ?? '', new RegExp(`^http://localhost:${port}/setup\\?for=me#.`));
-    assert.deepEqual(await answers(), { needed: true });
+    assert.deepEqual(await answers(), { needed: true, canLook: true });
     say('made a Toastable that answers');
   });
   manage('stop');
@@ -88,7 +88,7 @@ try {
   for (const file of [join(versionNow(), 'server.js'), join(program, process.platform === 'win32' ? 'Toastable.cmd' : 'toastable'), join(program, 'current')]) rmSync(file);
   await session([['repair', {}]], '/repaired"', async (page) => {
     for (const one of ['The program files were missing or damaged', 'What starts Toastable was missing', 'which version runs', String(port)]) assert((await page('repaired')).includes(one), `The last page says "${one}"`);
-    assert.deepEqual(await answers(), { needed: true });
+    assert.deepEqual(await answers(), { needed: true, canLook: true });
     const [copy = ''] = readdirSync(join(tables, 'before-update')).filter((name) => name.startsWith('repair-'));
     assert.equal(hashOf(join(tables, 'before-update', copy, 'toastable.db')), was, 'The copy is the tables as they were');
     say('repaired it');

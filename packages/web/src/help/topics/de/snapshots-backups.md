@@ -10,10 +10,10 @@ Die Seite **Snapshots** einer Base listet sie auf. **Snapshot machen** fragt nac
 
 ## Sicherungen
 
-**Sicherungen**, in den Einstellungen der Installation, kopiert einmal am Tag alles: Bases, Dateien, Personen und Einstellungen. Die Kopien gehen in Ordner, die du auswählst, auch auf ein zweites Laufwerk oder einen Stick. **Ordner wählen …** zeigt die Laufwerke des Computers, auf dem Toastable läuft, und dort kannst du auch einen neuen Ordner anlegen. Eine Kopie zählt erst, wenn sie geöffnet und geprüft wurde; nach drei Tagen ohne gute Kopie warnt die Seite.
+**Sicherungen**, in den Einstellungen der Installation, kopiert einmal am Tag alles: Bases, Dateien, Personen und Einstellungen. Die Kopien gehen in Ordner, die du auswählst, auch auf ein zweites Laufwerk oder einen Stick. **Ordner wählen …** zeigt die Laufwerke und legt auch einen neuen Ordner an. Eine Kopie zählt erst, wenn sie geöffnet und geprüft wurde; nach drei Tagen ohne gute Kopie warnt die Seite.
 
 Mit einem Passwort ist jede Kopie verschlüsselt. Das Passwort ist nirgends gespeichert, also schreib es woanders auf: Ohne es kann niemand eine Kopie öffnen. Ohne Passwort kann alles lesen, wer an den Ordner kommt, und die Geheimnisse der Installation fehlen in der Kopie, müssen nach dem Wiederherstellen also neu eingegeben werden. **Jetzt sichern** macht sofort eine Kopie. **Aufbewahrung in Tagen** und die Uhrzeit stehen auf derselben Seite. Ist der Computer dann aus, entsteht die Kopie, sobald er wieder an ist.
 
 Zurückgeholt wird eine Sicherung an dem Computer, auf dem Toastable läuft, mit dem Befehl `restore --from` und dem Ordner, nie im Browser. Was vorher da war, bleibt daneben. Alle müssen sich neu anmelden, und nichts startet von selbst, bis jemand sagt, dass es mit dieser Kopie weitergeht. Probiere es einmal auf einem anderen Computer aus, damit du weißt, dass es klappt.
 
-<!-- from 8304adab82b7 -->
+<!-- from 39c7ae18ee8b -->

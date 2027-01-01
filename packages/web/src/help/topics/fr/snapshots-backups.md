@@ -10,10 +10,10 @@ La page **Instantanés** d’une base en donne la liste. **Prendre un instantan�
 
 ## Sauvegardes
 
-**Sauvegardes**, dans les paramètres de l’installation, copie tout une fois par jour : bases, fichiers, personnes et paramètres. Les copies vont dans les dossiers que vous choisissez, même sur un second disque ou une clé USB. **Choisir un dossier …** montre les disques de l’ordinateur où Toastable fonctionne, et vous pouvez aussi y créer un nouveau dossier. Une copie ne compte qu’une fois ouverte et vérifiée ; la page avertit après trois jours sans copie valide.
+**Sauvegardes**, dans les paramètres de l’installation, copie tout une fois par jour : bases, fichiers, personnes et paramètres. Les copies vont dans les dossiers que vous choisissez, même sur un second disque ou une clé USB. **Choisir un dossier …** montre les disques et peut créer un nouveau dossier. Une copie ne compte qu’une fois ouverte et vérifiée ; la page avertit après trois jours sans copie valide.
 
 Avec un mot de passe, chaque copie est chiffrée. Le mot de passe n’est enregistré nulle part, alors notez-le ailleurs : sans lui, personne ne peut ouvrir une copie. Sans mot de passe, toute personne qui accède au dossier peut tout lire, et les secrets de l’installation sont laissés de côté ; il faut donc les saisir à nouveau après une restauration. **Sauvegarder maintenant** fait aussitôt une copie. **Jours à conserver** et l’heure se règlent sur la même page. Si l’ordinateur est éteint à cette heure-là, la copie est faite quand il est rallumé.
 
 Une sauvegarde se restaure sur l’ordinateur où tourne Toastable, avec la commande `restore --from` et le dossier, jamais dans le navigateur. Ce qui s’y trouvait reste à côté. Tout le monde doit se reconnecter, et rien ne démarre tout seul tant que personne n’a dit que c’est avec cette copie qu’il faut continuer. Essayez une fois sur un autre ordinateur, pour savoir que cela fonctionne.
 
-<!-- from 8304adab82b7 -->
+<!-- from 39c7ae18ee8b -->

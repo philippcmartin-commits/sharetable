@@ -26,6 +26,9 @@ class Trouble extends Error {
   constructor(kind: InstallTrouble, said = '') { super(said); this.kind = kind; }
 }
 
+/** Also over a slow line. Somebody in between who sends a byte now and then could keep the button busy for ever. */
+const LONGEST_LOAD_MS = 60 * 60_000;
+
 /**
  * Downloads a version and hands it to the program that keeps this server running (decision 040). It checks the signature and the content, so that people hear at once what is
  * wrong, but that is no protection: the other program checks everything again and believes nothing that is said here.
@@ -59,7 +62,7 @@ export class Installing {
 
   async #bring(version: string): Promise<void> {
     const { project, keys, addresses: { files, web }, installer, system = `${process.platform}-${process.arch}` } = this.#options;
-    const client = new WebClient({ ...web, limits: { patienceSeconds: PATIENCE_SECONDS, ...web.limits }, perSecond: 1, signal: this.#ended.signal });
+    const client = new WebClient({ ...web, limits: { patienceSeconds: PATIENCE_SECONDS, ...web.limits }, perSecond: 1, signal: AbortSignal.any([this.#ended.signal, AbortSignal.timeout(LONGEST_LOAD_MS)]) });
     const at = (file: string): string => `${files}/${project.owner}/${project.name}/releases/download/v${version}/${file}`;
     rmSync(installer.folder, { recursive: true, force: true });
     mkdirSync(installer.folder, { recursive: true });

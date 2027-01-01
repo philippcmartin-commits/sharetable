@@ -11,12 +11,17 @@ const CHANCES = 2;
 export class Trials {
   readonly #place: Place;
   #failures = 0;
-  constructor(place: Place) { this.#place = place; }
+  /** `isBelow`: the version from before is there and watches. */
+  readonly #isBelow: boolean;
+  constructor(place: Place, isBelow = false) { this.#place = place; this.#isBelow = isBelow; }
 
   /** At every start, before the server. */
   resume(): void {
     const { trial, current, outcome } = this.#place;
     if (trial?.step === 'back') this.back(trial.reason ?? 'The update was cut off');
+    // It has passed, and only the rest wasn't written down any more.
+    else if (trial?.isWatched && trial.to === current) this.passed();
+    else if (trial?.isWatched) { if (!this.#isBelow) this.back('The update was cut off'); }
     // Cut off before the new version was chosen: nothing has changed yet.
     else if (trial && trial.to !== current) this.#place.trial = null;
     // Cut off after it had passed: people have worked with it since, so it never goes back.
@@ -27,6 +32,8 @@ export class Trials {
   passed(): [string, string] | null {
     const { trial } = this.#place;
     if (!trial) return null;
+    // With this it is decided.
+    if (trial.isWatched) this.#place.current = trial.to;
     this.#place.outcome = { from: trial.from, to: trial.to, ok: true, at: new Date().toISOString() };
     this.#place.trial = null;
     return [trial.to, trial.from];

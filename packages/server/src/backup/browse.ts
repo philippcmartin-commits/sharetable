@@ -1,5 +1,5 @@
 import { mkdirSync } from 'node:fs';
-import { opendir, stat } from 'node:fs/promises';
+import { opendir, realpath, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, parse, resolve } from 'node:path';
 import { AppError, phrase } from '@toastable/shared';
@@ -21,7 +21,7 @@ const byName = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base'
 export async function listFolders(given: string | null, data: string): Promise<FolderList> {
   const own = await lookAt(data);
   if (given === null) return { path: null, above: null, folders: await beginnings(own), hasMore: false };
-  const path = placeIn(given);
+  const path = await placeIn(given);
   const folders: FolderPlace[] = [];
   let hasMore = false;
   try {
@@ -38,7 +38,7 @@ export async function listFolders(given: string | null, data: string): Promise<F
 
 /** Checks the name and the folder above. What comes back makes it, at once, so that it can be one with its entry in the audit log. */
 export async function newFolder(given: string, name: string): Promise<{ path: string; make(): void }> {
-  const path = placeIn(given);
+  const path = await placeIn(given);
   const isPossible = !/[\\/:*?"<>|]|[. ]$|^\.+$/.test(name) && !/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(name);
   if (!isPossible) throw new AppError('invalidValue', phrase('A folder can\'t have this name.'), { path: ['name'] });
   try { if (!(await stat(path)).isDirectory()) throw new Error('not a folder'); } catch (error) { throw refusal(error); }
@@ -52,10 +52,13 @@ export async function newFolder(given: string, name: string): Promise<{ path: st
   };
 }
 
-/** Only below a disk of this computer. The address of another one would make Windows introduce itself there. */
-function placeIn(given: string): string {
+/** Only below a disk, or a network drive that somebody has connected here. The address of another computer would make Windows introduce itself there. */
+async function placeIn(given: string): Promise<string> {
   if (/^[\\/]{2}/.test(given) || !isAbsolute(given) || (isWindows && !/^[A-Za-z]:[\\/]/.test(given))) throw new AppError('invalidValue', phrase('There is no such folder on the computer that Toastable runs on.'));
-  return resolve(given);
+  const path = resolve(given);
+  // A link in the way may lead to another computer all the same.
+  if (isWindows && /^[\\/]{2}/.test(await realpath(path).catch((error: unknown) => { throw refusal(error); }))) throw new AppError('invalidValue', phrase('A folder on another computer needs a drive letter. Connect it as a drive first.'));
+  return path;
 }
 function refusal(error: unknown, isNew = false): AppError {
   const code = (error as NodeJS.ErrnoException).code ?? '';

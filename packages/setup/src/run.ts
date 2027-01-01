@@ -5,7 +5,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { BRINGS_UPDATES, LAST_UPDATE, PARENT_LISTENS } from '../../server/src/app/parent.ts';
 import type { ArrivedMessage, CopiesMessage, DoorMessage, NotUpdatedMessage, RunningMessage, UpdateMessage } from '../../server/src/app/parent.ts';
 import { bringDownloaded, downloadsOf } from './arriving/arrive.ts';
-import { choose, closeWindow, dropOlder } from './install.ts';
+import { closeWindow, dropOlder, tryOut, writeCommand } from './install.ts';
 import type { Place, State } from './place.ts';
 import { messageOf } from './refusal.ts';
 import { finishSwap } from './restore.ts';
@@ -29,8 +29,10 @@ const BETWEEN_ARRIVALS_MS = 3000;
 const LOG_BYTES = 1_000_000;
 /** The end of what the server said, for somebody who asks why it doesn't run. */
 const SAID_LENGTH = 2000;
+/** A big database can take minutes to change. Longer than others wait for it, so that only one of them decides. */
+const LONGEST_TRIAL_MS = 20 * 60_000;
 
-interface RunOptions { /** How long a new version has to run before it stays. */ wellMs?: number; patienceMs?: number; signal?: AbortSignal;
+interface RunOptions { /** How long a new version has to run before it stays. */ wellMs?: number; longestTrialMs?: number; patienceMs?: number; signal?: AbortSignal;
   /** With it, this can put another version in place while it runs. */ system?: System; /** Below another keeper, which starts the next one. */ isBelow?: boolean }
 /** `busy`: that is already being done. `next`: another version has to go on, and its own keeper starts it. */
 export type Ending = 'busy' | 'ended' | 'next';
@@ -50,14 +52,14 @@ class Told {
 }
 
 /** Keeps the server running until somebody asks for the end, the tables are gone or damaged, or another version has to go on. */
-export async function run(place: Place, { wellMs = 10_000, patienceMs = PATIENCE_MS, signal, system, isBelow = false }: RunOptions = {}): Promise<Ending> {
+export async function run(place: Place, { wellMs = 10_000, longestTrialMs = LONGEST_TRIAL_MS, patienceMs = PATIENCE_MS, signal, system, isBelow = false }: RunOptions = {}): Promise<Ending> {
   const lock = place.lock();
   if (!lock) return 'busy';
   const tunnel = new TunnelKeeper(place, (text) => { note(place, text); });
   try {
     place.forgetStop();
     const told = new Told(place);
-    const trials = new Trials(place);
+    const trials = new Trials(place, isBelow);
     let problem = '';
     const isOver = (): boolean => place.isAskedToStop || signal?.aborted === true;
     for (let rest = FIRST_PAUSE_MS; !isOver();) {
@@ -73,19 +75,22 @@ export async function run(place: Place, { wellMs = 10_000, patienceMs = PATIENCE
       // The new version did that, and there is a copy. Without one the next look says so.
       if (troubleWith(place) !== null) { trials.back(problem || 'The tables were damaged'); if (isBelow) return 'next'; continue; }
       const began = Date.now();
-      const life: Life = { place, told, isOver, wellMs, trials, tunnel, isBelow, system: system ?? null, coming: null };
+      const life: Life = { place, told, isOver, wellMs, longestTrialMs, trials, tunnel, isBelow, system: system ?? null, coming: null, preparing: null, isOverdue: false };
       problem = await serveOnce(life);
+      // It holds the lock for everybody else who wants to change something.
+      await life.preparing;
       const { coming } = life;
       if (isOver()) { coming?.release(); break; }
       if (coming && system) {
         const from = place.current ?? '';
-        try { choose({ place, system }, from, coming.version); return 'next'; } catch (error) {
+        try { tryOut(place, from, coming.version); return 'next'; } catch (error) {
           note(place, `The update was not begun. ${messageOf(error)}`);
           place.outcome = { from, to: coming.version, ok: false, at: new Date().toISOString(), reason: messageOf(error) };
         } finally { coming.release(); }
         continue;
       }
       note(place, `The server ended. ${problem}`);
+      if (life.isOverdue) { trials.back('The new version never got ready'); continue; }
       if (trials.failed(problem)) { if (isBelow) return 'next'; rest = FIRST_PAUSE_MS; continue; }
       if (Date.now() - began > STABLE_MS) rest = FIRST_PAUSE_MS;
       told.say({ ...stateNow(place, 'waiting'), problem });
@@ -97,7 +102,7 @@ export async function run(place: Place, { wellMs = 10_000, patienceMs = PATIENCE
     return 'ended';
   } finally { await tunnel.end(); lock.release(); }
 }
-const stateNow = (place: Place, phase: State['phase']): State => ({ phase, version: place.current ?? '', at: new Date().toISOString() });
+const stateNow = (place: Place, phase: State['phase']): State => ({ phase, version: place.now ?? '', at: new Date().toISOString() });
 
 /** A disk may come a little later than the person. Its folder is never made in its place. */
 async function waitForTables(place: Place, told: Told, isOver: () => boolean, patienceMs: number): Promise<Lack | null> {
@@ -111,6 +116,8 @@ async function waitForTables(place: Place, told: Told, isOver: () => boolean, pa
 
 interface Life {
   place: Place; told: Told; isOver: () => boolean; wellMs: number; trials: Trials; tunnel: TunnelKeeper; isBelow: boolean; system: System | null; /** Another version is ready, so this life ends. */ coming: Coming | null;
+  preparing: Promise<void> | null;
+  longestTrialMs: number; /** A new version that never got ready. */ isOverdue: boolean;
 }
 /** Puts the version beside the others that an admin has asked for. Throws if that isn't possible, and then nothing has changed. */
 async function prepare(place: Place, version: string): Promise<Coming> {
@@ -125,7 +132,7 @@ async function prepare(place: Place, version: string): Promise<Coming> {
 async function serveOnce(life: Life): Promise<string> {
   const { place, told, wellMs, trials, tunnel, isBelow, system } = life;
   const isOver = (): boolean => life.isOver() || life.coming !== null;
-  const version = place.current;
+  const version = place.now;
   if (!version) throw new Error(`${place.folder} doesn't say which version runs`);
   const { data, port, keyFile } = place.settings;
   told.say(stateNow(place, 'starting'));
@@ -159,7 +166,7 @@ async function serveOnce(life: Life): Promise<string> {
       if (!system || isPreparing) return;
       isPreparing = true;
       const answer = (reason: string): void => { const no: NotUpdatedMessage = { type: 'notUpdated', version: news.version, reason }; if (child.connected) child.send(no, () => {}); };
-      prepare(place, news.version).then((coming) => { life.coming = coming; }, (error: unknown) => { note(place, `No update. ${messageOf(error)}`); answer(messageOf(error)); }).finally(() => { isPreparing = false; });
+      life.preparing = prepare(place, news.version).then((coming) => { life.coming = coming; }, (error: unknown) => { note(place, `No update. ${messageOf(error)}`); answer(messageOf(error)); }).finally(() => { isPreparing = false; });
       return;
     }
     // Written in the rounds below.
@@ -176,6 +183,7 @@ async function serveOnce(life: Life): Promise<string> {
   child.on('error', (error) => { ended ??= error.message; });
   child.on('close', (code) => { ended ??= said.trim() || `It ended with the code ${code}`; });
 
+  const began = Date.now();
   let askedAt = 0;
   while (ended === null) {
     if (askedAt === 0 && isOver()) {
@@ -183,6 +191,8 @@ async function serveOnce(life: Life): Promise<string> {
       if (child.connected) child.send('stop', () => {}); else child.kill();
     }
     if (askedAt > 0 && Date.now() - askedAt > LONGEST_STOP_MS) child.kill('SIGKILL');
+    // Whoever installs waits less long. This is for when nobody does any more, after a power cut.
+    if (!isBelow && !life.isOverdue && runningSince === 0 && trials.isOn && Date.now() - began > life.longestTrialMs) { life.isOverdue = true; child.kill('SIGKILL'); }
     told.again();
     // Only beside a server that answers: until then nobody has to come in.
     if (runningSince > 0 && askedAt === 0) tunnel.look(door?.internet);
@@ -191,7 +201,11 @@ async function serveOnce(life: Life): Promise<string> {
     if (hasNews && Date.now() - arrivedLast >= BETWEEN_ARRIVALS_MS) { [hasNews, arrivedLast] = [false, Date.now()]; writeDown(); }
     // Until it works: the app may be reading the old one just now, and nobody says it a second time.
     if (copies && hasKept(place, copies)) copies = null;
-    if (runningSince > 0 && Date.now() - runningSince >= wellMs) attempt(() => { const needed = trials.passed(); if (needed && isBelow) dropOlder(place, needed); });
+    if (runningSince > 0 && Date.now() - runningSince >= wellMs) attempt(() => {
+      if (isBelow && system && trials.isOn) attempt(() => { writeCommand(place, system, version); });
+      const needed = trials.passed();
+      if (needed && isBelow) dropOlder(place, needed);
+    });
     await pause(Math.min(LOOK_MS, wellMs));
   }
   // Its port is free now, for anybody.

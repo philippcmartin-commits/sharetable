@@ -7,9 +7,9 @@ import { copyBeforeInstall, copyBeforeUpdate } from './dataCopy.ts';
 import { makeDataFolder, makeOwn, needGoodFolders, notEmpty } from './folders.ts';
 import { keepRecords, lookAt, settingsFor } from './found.ts';
 import type { Answer } from './found.ts';
-import { Place, isVersion } from './place.ts';
+import { Place, flushFolder, isVersion } from './place.ts';
 import type { Settings, State } from './place.ts';
-import { doesNotRun, whyNotRunning } from './programFiles.ts';
+import { doesNotRun, flushAll, whyNotRunning } from './programFiles.ts';
 import { Refusal, messageOf } from './refusal.ts';
 import type { Trouble } from './refusal.ts';
 import { isSameCommand, isStillThere } from './systems/system.ts';
@@ -174,6 +174,13 @@ export function choose({ place, system }: Pick<Job, 'place' | 'system'>, from: s
   place.current = to;
 }
 
+/** The same for an update by a click: the version that runs now will watch the new one, and stays the one that is started until that has passed. */
+export function tryOut(place: Place, from: string, to: string): void {
+  const copy = copyBeforeUpdate(place.settings.data, from);
+  place.outcome = null;
+  place.trial = { from, to, copy, step: 'trying', isWatched: true };
+}
+
 /** Starts it and waits until it runs and no update is open any more. */
 export async function startAndWait({ place, system, signOfLifeMs = SIGN_OF_LIFE_MS }: Pick<Job, 'place' | 'system' | 'signOfLifeMs'>): Promise<State> {
   const { name, data } = place.settings;
@@ -274,8 +281,10 @@ function bring(place: Place, release: string, version: string): void {
   rmSync(arriving, { recursive: true, force: true });
   mkdirSync(place.versions, { recursive: true });
   cpSync(release, arriving, { recursive: true });
+  flushAll(arriving);
   rmSync(folder, { recursive: true, force: true, maxRetries: 5 });
   renameSync(arriving, folder);
+  flushFolder(place.versions);
   const reason = whyNotRunning(place.node(version), folder, version);
   if (reason === null) return;
   rmSync(folder, { recursive: true, force: true, maxRetries: 5 });

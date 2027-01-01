@@ -21,6 +21,7 @@
     "release": "node tools/build/release.ts",
     "notes": "node tools/build/notes.ts",
     "update-trial": "node tools/build/updateTrial.ts",
+    "other-packs": "node tools/build/packs.ts",
     "self-update-trial": "node tools/build/selfUpdateTrial.ts",
     "try-setup": "node tools/build/trySetup.ts",
     "try-repair": "node tools/build/tryRepair.ts",

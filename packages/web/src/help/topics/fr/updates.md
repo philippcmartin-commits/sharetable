@@ -14,10 +14,10 @@ La requête ne dit rien de vous, de vos données ni de votre installation, mais 
 
 ## Mettre à jour
 
-Rien n’est installé tout seul. Appuyez sur **Passer à la version …** et saisissez votre mot de passe. Toastable télécharge la version, vérifie qu’elle est signée par les auteurs de Toastable et copie la base de données. Puis il s’arrête environ une demi-minute. Personne ne peut travailler pendant ce temps, prévenez donc les autres avant. La page revient d’elle-même avec la nouvelle version. Si celle-ci ne fonctionne pas, la version précédente revient avec toutes les données, et la page dit pourquoi.
+Rien n’est installé tout seul. Appuyez sur **Mettre à jour** et saisissez votre mot de passe. Toastable télécharge la version, vérifie qu’elle est signée par les auteurs de Toastable et copie la base de données. Puis il s’arrête environ une demi-minute. Personne ne peut travailler pendant ce temps, prévenez donc les autres avant. La page revient d’elle-même avec la nouvelle version. Si celle-ci ne fonctionne pas, la version précédente revient avec toutes les données, et la page dit pourquoi.
 
 Si le bouton manque, votre Toastable ne peut pas le faire lui-même, par exemple dans un conteneur. Ouvrez alors la page de la version, téléchargez le fichier d’installation pour votre système et lancez-le.
 
 Le premier démarrage d’une nouvelle version peut modifier la base de données. Ensuite, il n’y a plus de retour à une version plus ancienne, sauf avec la copie ou une sauvegarde d’avant, voir *Instantanés et sauvegardes*.
 
-<!-- from 57e4072acb57 -->
+<!-- from f148de5a1934 -->

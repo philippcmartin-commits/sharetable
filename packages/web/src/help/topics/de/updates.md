@@ -14,10 +14,10 @@ Die Anfrage sagt nichts über dich, deine Daten oder deine Installation, aber Gi
 
 ## Aktualisieren
 
-Von selbst wird nichts installiert. Drück auf **Auf Version … aktualisieren** und gib dein Passwort ein. Toastable lädt die Version herunter, prüft, ob sie von den Machern von Toastable signiert ist, und kopiert die Datenbank. Dann hält es etwa eine halbe Minute an. In dieser Zeit kann niemand arbeiten, sag es also vorher den anderen. Die Seite kommt von selbst mit der neuen Version wieder. Läuft die nicht, kommt die Version von vorher mit allen Daten zurück, und die Seite sagt, warum.
+Von selbst wird nichts installiert. Drück auf **Aktualisieren** und gib dein Passwort ein. Toastable lädt die Version herunter, prüft, ob sie von den Machern von Toastable signiert ist, und kopiert die Datenbank. Dann hält es etwa eine halbe Minute an. In dieser Zeit kann niemand arbeiten, sag es also vorher den anderen. Die Seite kommt von selbst mit der neuen Version wieder. Läuft die nicht, kommt die Version von vorher mit allen Daten zurück, und die Seite sagt, warum.
 
 Fehlt der Knopf, kann dein Toastable das nicht selbst, zum Beispiel in einem Container. Öffne dann die Seite der Version, lade die Setup-Datei für dein System herunter und starte sie.
 
 Der erste Start einer neuen Version kann die Datenbank ändern. Danach führt kein Weg zurück zu einer älteren Version, außer mit der Kopie oder einer Sicherung von vorher, siehe *Snapshots und Sicherungen*.
 
-<!-- from 57e4072acb57 -->
+<!-- from f148de5a1934 -->

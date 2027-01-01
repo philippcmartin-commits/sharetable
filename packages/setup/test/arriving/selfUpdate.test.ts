@@ -25,7 +25,7 @@ async function installed({ wellMs = 300, signOfLifeMs, below }: { wellMs?: numbe
     over = run(place, { wellMs, signal: end.signal, system }).then(async (ending) => (ending !== 'next' ? ending : keepNext(place, {
       signal: end.signal, ...(signOfLifeMs ? { signOfLifeMs } : {}), ...below,
       start: below?.start ?? (() => {
-        starts.push(place.current ?? '');
+        starts.push(place.now ?? '');
         const own = new AbortController();
         return { ended: run(place, { wellMs, signal: own.signal, system, isBelow: true }).then((code) => (code === 'next' ? NEXT : 0)), askToStop: () => { own.abort(); }, kill: () => { own.abort(); } };
       }),
@@ -69,7 +69,7 @@ test('a keeper that gives no sign of life is ended, and the version before comes
   const { place: made, update, database, over } = await installed({
     signOfLifeMs: 600, below: {
       start: (at) => {
-        const version = at.current ?? '';
+        const version = at.now ?? '';
         if (version === '1.0.0') return { ended: run(at, { wellMs: 100, isBelow: true, signal: AbortSignal.timeout(4000) }).then(() => 0), askToStop: () => {}, kill: () => {} };
         let end: (code: number) => void = () => {};
         return { ended: new Promise<number>((resolve) => { end = resolve; }), askToStop: () => {}, kill: () => { kills.push(version); end(1); } };

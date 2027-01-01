@@ -14,7 +14,7 @@ The request says nothing about you, your data or your installation, but GitHub s
 
 ## Updating
 
-Nothing is installed by itself. Press **Update to version …** and enter your password. Toastable downloads the version, checks that it is signed by whoever makes Toastable, and copies the database. Then it stops for about half a minute. Nobody can work in that time, so tell the others before. The page comes back by itself with the new version. If that one doesn't run, the version from before comes back with all data, and the page says why.
+Nothing is installed by itself. Press **Update** and enter your password. Toastable downloads the version, checks that it is signed by whoever makes Toastable, and copies the database. Then it stops for about half a minute. Nobody can work in that time, so tell the others before. The page comes back by itself with the new version. If that one doesn't run, the version from before comes back with all data, and the page says why.
 
 If the button is missing, your Toastable can't do that by itself, for example in a container. Then open the page of the version, download the setup file for your system and start it.
 

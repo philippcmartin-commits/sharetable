@@ -91,6 +91,27 @@ const manage = (folder: string, ...args: string[]): void => {
   const { status, stdout, stderr } = spawnSync(join(folder, process.platform === 'win32' ? 'node.exe' : 'node'), [join(folder, 'manage.js'), ...args], { encoding: 'utf8', windowsHide: true, timeout: 180_000 });
   if (status !== 0) throw new Error(`${args[0]}: ${stderr || stdout}`);
 };
+/** A new version that hangs, and then all programs end at once, as in a power cut. Afterwards the system, or whoever is there, starts Toastable again. */
+async function pullThePlug(ada: Client, version: string): Promise<void> {
+  const list = join(here, 'numbers');
+  const write = `(await import("node:fs")).appendFileSync(${JSON.stringify(list)}, process.pid + " " + process.ppid + "\\n");`;
+  publish(version, (folder) => {
+    for (const [file, when, more] of [['manage.js', 'run', ''], ['server.js', 'start', 'await new Promise(() => { setInterval(() => {}, 1000); });']] as const) {
+      writeFileSync(join(folder, file), `if (process.argv[2] === "${when}") { ${write} ${more} }\n${readFileSync(join(folder, file), 'utf8')}`);
+    }
+  });
+  await ada.send('POST', '/updates/look', {});
+  await ada.send('POST', '/updates/install', { version });
+  const lines = (): string[] => (existsSync(list) ? readFileSync(list, 'utf8').trim().split('\n') : []);
+  for (let i = 0; i < 600 && lines().length < 2; i += 1) await pause(200);
+  assert.equal(lines().length, 2, 'The new keeper and its server have begun');
+  assert.deepEqual([place.current, place.now, place.trial?.step], [after(2), version, 'trying']);
+  // Only numbers that these copies have written themselves: the keeper above, the one below it, and the server.
+  const [above, below, server] = [lines()[0]?.split(' ')[1], ...lines().map((line) => line.split(' ')[0])].map(Number);
+  for (const number of [above, below, server]) if (number !== undefined && number > 1) try { process.kill(number, 'SIGKILL'); } catch { /* It has ended with the one above. */ }
+  await pause(1500);
+  if (!place.isRunning) manage(place.version(after(2)), 'start');
+}
 const decided = async (): Promise<void> => { for (let i = 0; i < 300 && (place.trial !== null || place.outcome === null); i += 1) await pause(200); assert.equal(place.trial, null); };
 
 try {
@@ -130,7 +151,10 @@ try {
   await pause(1500);
   manage(place.version(after(2)), 'start');
   assert.deepEqual([place.state?.phase, place.state?.version, await isThere()], ['running', after(2), true]);
-  console.log(`selfUpdate: ok, ${before} to ${after(1)} and ${after(2)} in ${took.join(' and ')} seconds, and back from ${after(3)}, which doesn't run${isRegistered ? ', started by the system' : ''}`);
+  await pullThePlug(ada, after(4));
+  for (let i = 0; i < 600 && !(place.trial === null && place.outcome?.to === after(4) && place.state?.phase === 'running' && place.isRunning); i += 1) await pause(200);
+  assert.deepEqual([place.current, place.state?.version, place.outcome?.ok, place.outcome?.reason, await isThere()], [after(2), after(2), false, 'The update was cut off', true]);
+  console.log(`selfUpdate: ok, ${before} to ${after(1)} and ${after(2)} in ${took.join(' and ')} seconds, and back from ${after(3)}, which doesn't run, and from ${after(4)}, where the power went${isRegistered ? ', started by the system' : ''}`);
 } catch (error) {
   for (const log of [place.log, join(data, 'logs', 'server.log')]) if (existsSync(log)) console.error(readFileSync(log, 'utf8').split('\n').slice(-25).join('\n'));
   throw error;

@@ -68,15 +68,22 @@ To change it, put the new public key beside the old one in `updateKeys` and publ
 Once, when the project becomes public: in the settings of the repository on GitHub, under **Advanced Security**, enable **Private vulnerability reporting**. GitHub only offers it for public repositories. [SECURITY.md](../../SECURITY.md#reporting-a-security-hole) sends people there, and without it the button is missing.
 
 1. A commit and a tag `v0.3.0` on `main`. The tag has exactly this form, or the app of nobody finds the version.
-2. The setup file and the pack (`Toastable-0.3.0-win32-x64.pack`) for each system. `release.ts` makes both on each system; those for Linux and Mac are made by the workflow. Look into what comes from there before you sign it: all files but Node, `isolated-vm` and the starter are the same on every system.
-3. The signed file for all packs together, on the computer with the key, and the text for the release with the SHA-256 sums:
+2. The setup file for each system. `release.ts` makes it on each system; those for Linux and Mac come from the workflow, which has tried them too.
+3. The packs for updates by a click, all of them **on the computer with the key**. `release.ts` makes the one for the system there. For the others, take the archives of Node for Linux and Mac from nodejs.org, of the version that the workflow has used, and the list `SHASUMS256.txt` beside them:
+
+   ```bash
+   node tools/build/packs.ts --sums SHASUMS256.txt --tried <folder with the packs of the workflow> node-v26.9.0-linux-x64.tar.gz node-v26.9.0-linux-arm64.tar.gz node-v26.9.0-darwin-arm64.tar.gz
+   ```
+
+   It says whether they are the same as those that the workflow has tried. **Never sign a pack that GitHub has built**: whoever gets into the account there could have changed it.
+4. The signed file for all packs together, and the text for the release with the SHA-256 sums:
 
    ```bash
    node tools/build/signRelease.ts dist/Toastable-0.3.0-win32-x64.pack dist/Toastable-0.3.0-linux-x64.pack
    node tools/build/notes.ts 0.3.0 dist/Toastable-Setup.exe dist/Toastable-Setup.run > notes.md
    ```
-4. A release on GitHub for the tag, with this text, the setup files, the packs and `Toastable-update.json`. Make it as a draft, and publish it when all files are there: from then on people get it. Leave the heading "Security" as it is: the app marks a version with it as a security repair. A draft or a pre-release is never announced.
-5. For repairs of an older line: a branch `0.3` from its last tag. The repair is made on `main` first and taken over with `git cherry-pick -x`.
+5. A release on GitHub for the tag, with this text, the setup files, the packs and `Toastable-update.json`. Make it as a draft, and publish it when all files are there: from then on people get it. Leave the heading "Security" as it is: the app marks a version with it as a security repair. A draft or a pre-release is never announced.
+6. For repairs of an older line: a branch `0.3` from its last tag. The repair is made on `main` first and taken over with `git cherry-pick -x`.
 
 What was published is never replaced. A mistake gets the next number.
 

@@ -21,8 +21,11 @@ export interface State {
 }
 /** How people on the internet get in, through a tunnel of Cloudflare. `host`: what they type. `name`: of the tunnel, as Cloudflare lists it. */
 interface Way { host: string; id: string; name: string; program: string; port: number }
-/** An update that isn't decided yet. `back`: it failed, and the old state is being put back. */
-interface Trial { from: string; to: string; copy: string; step: 'trying' | 'back'; /** Why it goes back, if that is known. */ reason?: string }
+/**
+ * An update that isn't decided yet. `back`: it failed, and the old state is being put back. `isWatched`: the version from before watches the new one, and
+ * `current` names the old one until the new one has proven itself. So whatever cuts that off, the next start is one of the old version, and it puts everything back.
+ */
+interface Trial { from: string; to: string; copy: string; step: 'trying' | 'back'; isWatched?: true; /** Why it goes back, if that is known. */ reason?: string }
 /** A restored backup that takes the place of the data. Written once it is whole, so whatever is cut off after that is only finished. */
 interface Swap { restored: string; before: string }
 /** How the last update ended. */
@@ -39,7 +42,8 @@ export class Place {
   /** What a person or the system starts. It never changes with a version. */
   get command(): string { return join(this.folder, isWindows ? 'Toastable.cmd' : 'toastable'); }
   /** The same as `command run`, without the file in between. */
-  get direct(): [string, ...string[]] { const version = this.current ?? ''; return [this.node(version), join(this.version(version), 'manage.js'), 'run']; }
+  get direct(): [string, ...string[]] { return this.directOf(this.current ?? ''); }
+  directOf(version: string): [string, ...string[]] { return [this.node(version), join(this.version(version), 'manage.js'), 'run']; }
   get log(): string { return join(this.folder, 'program.log'); }
   /** All of it that isn't a version, to remove it by name and never more. */
   static readonly FILES = [
@@ -68,6 +72,8 @@ export class Place {
   forgetSettings(): void { for (const name of [...TRACES, 'settings.json', 'untried', 'begin']) rmSync(join(this.folder, name), { force: true }); }
   get current(): string | null { const text = read(join(this.folder, 'current'))?.trim(); return text && isVersion(text) ? text : null; }
   set current(version: string) { writeWhole(join(this.folder, 'current'), `${version}\n`); }
+  /** The one that runs just now: another one than `current` only while it is watched. */
+  get now(): string | null { const { trial } = this; return trial?.isWatched && trial.step === 'trying' ? trial.to : this.current; }
   get settings(): Settings {
     const settings = this.settingsFound;
     if (!settings) throw new Error(`${this.folder} has no settings.json that can be read, so it isn't clear where the data is. The setup file can repair that.`);
@@ -172,8 +178,8 @@ const HELD = new Set(['EPERM', 'EBUSY', 'EACCES']);
 const PATIENCE_MS = 1000;
 const AGAIN_MS = 20;
 /** Nothing else happens meanwhile, so only for a moment. */
-function soon<T>(work: () => T): T {
-  for (const until = Date.now() + PATIENCE_MS; ;) {
+export function soon<T>(work: () => T, patienceMs = PATIENCE_MS): T {
+  for (const until = Date.now() + patienceMs; ;) {
     try { return work(); } catch (error) { if (!HELD.has((error as { code?: string }).code ?? '') || Date.now() > until) throw error; }
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, AGAIN_MS);
   }

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs';
+import { closeSync, cpSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { flushFolder } from './place.ts';
@@ -17,7 +17,20 @@ const beforeOf = (version: string): string => `${version}.before`;
 /** Whether a program runs on this computer at all. null: it does, or else what Windows or another system says. */
 export function whyNotRunning(node: string, folder: string, version: string): string | null {
   const { status, stdout, error } = spawnSync(node, [join(folder, 'server.js'), '--version'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 });
-  return status === 0 && stdout.trim() === `Toastable ${version}` ? null : error?.message ?? '';
+  if (status !== 0 || stdout.trim() !== `Toastable ${version}`) return error?.message ?? '';
+  // What keeps it running is a program of its own, and without it nothing else could put things right.
+  const keeper = spawnSync(node, [join(folder, 'manage.js'), '--help'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 });
+  return keeper.status === 0 ? null : (keeper.error?.message ?? keeper.stderr).trim().slice(-300);
+}
+/** Until this is done, a power cut can leave files with nothing in them, though their names are there. */
+export function flushAll(folder: string): void {
+  flushFolder(folder);
+  for (const one of readdirSync(folder, { recursive: true, withFileTypes: true })) {
+    const path = join(one.parentPath, one.name);
+    if (one.isDirectory()) { flushFolder(path); continue; }
+    const file = openSync(path, 'r+');
+    try { fsyncSync(file); } finally { closeSync(file); }
+  }
 }
 export const doesNotRun = (reason: string): Refusal => new Refusal('doesNotRun', `This version doesn't run on this computer. ${reason} Nothing was changed.`.replace('  ', ' '));
 
@@ -42,6 +55,7 @@ export function bringBeside(place: Place, release: string, version: string): voi
   rmSync(arriving, { recursive: true, force: true, maxRetries: 5 });
   mkdirSync(place.versions, { recursive: true });
   cpSync(release, arriving, { recursive: true });
+  flushAll(arriving);
   const reason = whyNotRunning(place.node(arrivingOf(version)), arriving, version);
   if (reason === null) return;
   rmSync(arriving, { recursive: true, force: true, maxRetries: 5 });
