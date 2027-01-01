@@ -197,6 +197,7 @@ export const ADDRESSES: { readonly [N in RouteName]: `${(typeof ROUTES)[N]['meth
   readOverview: 'GET /api/v1/overview',
   readNews: 'GET /api/v1/whats-new',
   readUpdates: 'GET /api/v1/updates',
+  installUpdate: 'POST /api/v1/updates/install',
   lookForUpdates: 'POST /api/v1/updates/look',
   readStatus: 'GET /api/v1/status',
   readNetwork: 'GET /api/v1/network',
@@ -228,6 +229,8 @@ export const ADDRESSES: { readonly [N in RouteName]: `${(typeof ROUTES)[N]['meth
   listMailLog: 'GET /api/v1/mail-server/log',
   readBackups: 'GET /api/v1/backups',
   updateBackups: 'PATCH /api/v1/backups',
+  listFolders: 'POST /api/v1/backups/folders',
+  makeFolder: 'POST /api/v1/backups/folders/new',
   takeBackup: 'POST /api/v1/backups/take',
   endRestorePause: 'POST /api/v1/backups/end-restore-pause',
 

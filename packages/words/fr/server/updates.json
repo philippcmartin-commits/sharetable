@@ -1,4 +1,7 @@
 {
+  "An update is being installed already.": "Une mise à jour est déjà en cours d’installation.",
   "This copy of Toastable doesn't say where the project lies.": "Cette copie de Toastable ne dit pas où se trouve le projet.",
-  "Looking for newer versions is switched off.": "La recherche de versions plus récentes est désactivée."
+  "Looking for newer versions is switched off.": "La recherche de versions plus récentes est désactivée.",
+  "This copy of Toastable can't install a newer version by itself.": "Cette copie de Toastable ne peut pas installer elle-même une version plus récente.",
+  "This version isn't known here. Look for newer versions first.": "Cette version n’est pas connue ici. Recherchez d’abord les versions plus récentes."
 }

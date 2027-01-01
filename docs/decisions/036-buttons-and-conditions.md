@@ -4,6 +4,19 @@
 
 A button starts an automation, opens an address, or on a page opens another page of the interface. One button does one thing.
 
+Since 0.7.0 a button of a page can also change its record, delete it or copy its link, ask before that, and be there only for some records (`packages/shared/src/model/pageButtons.ts`):
+
+- What it writes stands in the published page. A click carries nothing but the button and the record, so nobody can write another value with it.
+- It may write into fields that the page doesn't let readers change. Everything else still counts: the role on the interface needs `record.update` or `record.delete`, rules about fields and records hold, and whoever publishes needs these rights themselves. Fields filled by a sync are refused.
+- The condition is checked by the server for each click. That is different from "show only if" of a field, which is about looks.
+- Links to other records and attachments can't be written by a button, because the page would have to say which records somebody may reach.
+- What it writes is looked at again with each click, because the field may have become another kind since. What doesn't fit any more, or names an option or a person that is gone, is refused, the button leaves the page, and the builder is told.
+- A person that it writes has to be known to whoever publishes, not to whoever clicks.
+- The rights and the page are read after the table is loaded, so what was taken away in that moment counts.
+- Readers get no word about a button that their role or a rule keeps from them, and no address of one that isn't there for the record.
+- Undo doesn't take a click back. Most people who click couldn't write the field by hand, so the undo of the browser, which writes like a hand, would fail for them. The history has the change.
+- Buttons on a dashboard have no record. They open a page or an address.
+
 **The address is worked out by a formula, not put together in the browser.** So it can use everything formulas can, and the server says what is wrong with it.
 
 - It has to begin with https://, http://, mailto: or tel:. Anything else becomes an error in the cell and is never sent as an address, so no text in a record can become a script. A new tab knows nothing of ours (`noopener`, `noreferrer`).

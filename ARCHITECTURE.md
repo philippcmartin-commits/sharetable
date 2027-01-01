@@ -63,6 +63,7 @@ browser ── HTTP + WebSocket ──► http / live ──► data (the one ga
 | 037 | [Looks](docs/decisions/037-looks.md) | Colours, logos and pictures of forms, interfaces and bases, and which files may be one |
 | 038 | [On a rented server](docs/decisions/038-on-a-server.md) | One command that prepares a Linux server, and why the setup only shows the way |
 | 039 | [The name](docs/decisions/039-the-name.md) | Why ShareTable became Toastable, and what stays readable under the old name |
+| 040 | [Updates by a click](docs/decisions/040-updates-by-a-click.md) | What is signed and with which key, who checks it, and how a version replaces the one that runs |
 
 ## Who may import what
 

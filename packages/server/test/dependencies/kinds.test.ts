@@ -79,7 +79,7 @@ describe('used by', () => {
   });
   it('pages: every place on them, and whether that is published', async () => {
     const [a, b, c] = [await fresh('P a'), await fresh('P b'), await fresh('P c', 'singleSelect', { options: [{ id: newId('option'), name: 'A', color: 'blue' }] })];
-    const listed = list(source(w.tasks, [a, { fieldId: b, shown: false }, c], { filter: when(b, 'gt', 1) }), { userFilters: [c], layout: { as: 'kanban', stackFieldId: c, coverFieldId: null } });
+    const listed = list(source(w.tasks, [a, { fieldId: b, shown: false }, c], { filter: when(b, 'gt', 1), rows: [[a, c], [b]] }), { userFilters: [c], layout: { as: 'kanban', stackFieldId: c, coverFieldId: null } });
     const id = await w.page(listed, 'List');
     const measured = { source: source(w.tasks, [{ fieldId: a, shown: false }, { fieldId: c, shown: false }]), measure: { how: 'sum', fieldId: a } };
     await w.draft(dashboard({ kind: 'number', ...measured }, { kind: 'chart', ...measured, shape: 'bar', groupBy: c, splitBy: c, interval: null }), 'ada', 'Numbers');

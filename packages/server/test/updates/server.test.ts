@@ -92,11 +92,11 @@ it('says where error reports go, until an admin switches that off, and never to 
 it('looks for a newer version only once it is switched on, and remembers it over a restart', async () => {
   const data = dataFolder();
   const github = await web((_, response) => { sendJson(response, [{ tag_name: 'v0.2.1', draft: false, prerelease: false, published_at: '2027-02-01T10:00:00Z', body: '### Security\n\n- A hole' }]); });
-  const addresses = { api: github.url, web: { hosts: [`127.0.0.1:${github.port}`], allowed: [{ host: '127.0.0.1', port: github.port }] } };
+  const addresses = { api: github.url, files: github.url, web: { hosts: [`127.0.0.1:${github.port}`], allowed: [{ host: '127.0.0.1', port: github.port }] } };
   const updates = installed(data, { manifest: { version: '0.2.0', repository: 'invented/table' }, addresses });
   const running = await startIn(data, { updates });
   const { ada } = await firstAdmin(running);
-  expect(await must(ada, 'GET', '/updates')).toEqual({ isPossible: true, isOn: false, installed: '0.2.0', project: 'https://github.com/invented/table', lookedAt: null, isFailed: false, newer: [] });
+  expect(await must(ada, 'GET', '/updates')).toEqual({ isPossible: true, isOn: false, installed: '0.2.0', project: 'https://github.com/invented/table', lookedAt: null, isFailed: false, newer: [], install: null });
   await running.parts.updates.round();
   expect([(await ada.send('POST', '/updates/look', {})).code, github.seen.length]).toEqual(['conflict', 0]);
   await must(ada, 'PATCH', '/settings', { askForUpdates: true });
@@ -115,6 +115,36 @@ it('looks for a newer version only once it is switched on, and remembers it over
   await must(back, 'POST', '/session', { email: 'ada@example.com', password: PASSWORD });
   expect(await must(back, 'GET', '/updates')).toMatchObject({ newer: [{ version: '0.2.1' }] });
   expect(github.seen).toHaveLength(1);
+});
+
+it('installs only a version that is known, for an admin who has just entered the password', async () => {
+  const data = dataFolder();
+  const github = await web((request, response) => {
+    if (request.path.startsWith('/repos/')) sendJson(response, [{ tag_name: 'v0.2.1', draft: false, prerelease: false, body: '' }]); else { response.statusCode = 404; response.end(); }
+  });
+  const addresses = { api: github.url, files: github.url, web: { hosts: [`127.0.0.1:${github.port}`], allowed: [{ host: '127.0.0.1', port: github.port }] } };
+  const installer = { folder: join(data, 'download'), failed: null, ask: () => true, whenRefused: () => {} };
+  const time = { ms: Date.parse('2027-03-01T08:00:00Z') };
+  const running = await startIn(data, { clock: () => time.ms, updates: installed(data, { manifest: { version: '0.2.0', repository: 'invented/table', updateKeys: ['A'.repeat(43)] }, addresses, installer }) });
+  // Before there is an admin it says that this can be chosen, and afterwards nothing of it.
+  const setup = async (): Promise<unknown> => (await (await fetch(`${running.url}/api/v1/setup`)).json());
+  expect(await setup()).toEqual({ needed: true, canLook: true });
+  const { ada } = await firstAdmin(running);
+  expect(await setup()).toEqual({ needed: false });
+  const install = (version: string) => ada.send('POST', '/updates/install', { version });
+  expect((await install('0.2.1')).code).toBe('conflict');
+  await must(ada, 'PATCH', '/settings', { askForUpdates: true });
+  await must(ada, 'POST', '/updates/look', {});
+  expect([(await install('0.2.2')).code, (await install('0.2.0')).code, (await install('../0.2.1')).code]).toEqual(['conflict', 'conflict', 'invalidRequest']);
+  time.ms += 11 * 60_000;
+  expect((await install('0.2.1')).code).toBe('passwordNeeded');
+  expect(github.seen.filter(({ path }) => !path.startsWith('/repos/'))).toEqual([]);
+  await must(ada, 'POST', '/session/confirm', { password: PASSWORD });
+  expect((await must(ada, 'POST', '/updates/install', { version: '0.2.1' })).install).toMatchObject({ doing: { version: '0.2.1', step: 'loading' } });
+  for (let i = 0; i < 200 && (await must(ada, 'GET', '/updates')).install.doing; i += 1) await new Promise((done) => { setTimeout(done, 10); });
+  expect((await must(ada, 'GET', '/updates')).install).toMatchObject({ doing: null, failed: { version: '0.2.1', trouble: 'notLoaded' } });
+  const written = running.parts.store.db.prepare("SELECT details FROM audit_log WHERE action = 'installUpdate'").all().map(({ details }) => String(details));
+  expect(written.at(-1)).toContain('0.2.1');
 });
 
 it('a copy without a project asks nobody, whatever the setting says', async () => {

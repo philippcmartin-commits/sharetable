@@ -6,6 +6,5 @@ export { createLink, listLinks, removeLink, updateLink } from './links.ts';
 export type { LinkContext } from './links.ts';
 export { readForm, searchFormChoices, submitForm, uploadForForm } from './people.ts';
 export type { FormContext } from './people.ts';
-export { checkedCell } from './plan.ts';
-export { lackingForForm, needFixedValues } from './publishing.ts';
+export { lackingForForm, needFixedValues, seesFixedValues } from './publishing.ts';
 export { LinkUploads } from './uploads.ts';

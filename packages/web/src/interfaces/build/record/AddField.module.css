@@ -1,0 +1,16 @@
+.between { position: relative; display: grid; place-items: center; width: 100%; height: 100%; color: var(--on-accent); opacity: 0; transition: opacity 120ms; }
+/* A line over the whole width, and the plus on it. */
+.between::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: calc(50% - 1px); height: 2px; border-radius: 1px; background: var(--accent); }
+.between svg { position: relative; box-sizing: content-box; padding: 3px; border-radius: 50%; background: var(--accent); }
+.between:hover, .between:focus-visible, .between[aria-expanded='true'] { opacity: 1; }
+/* Without a pointer that can rest on it nobody would find it. */
+@media (hover: none) { .between { opacity: 0.55; } }
+.panel { display: grid; width: 17rem; max-width: 100%; }
+.panel input { min-height: var(--control); margin: var(--s2); padding: 0 var(--s2); border: 1px solid var(--line-control); border-radius: var(--round); background: var(--surface); }
+.panel ul { max-height: min(20rem, 50vh); padding: 0 var(--s1) var(--s1); overflow: auto; }
+.panel li button { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: 2rem; padding: 0 var(--s2); border-radius: var(--round); text-align: start; }
+.panel li button:hover, .panel li button:focus-visible { background: var(--hover); }
+.panel li svg { flex: none; color: var(--ink-soft); }
+.panel li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hint { max-width: 17rem; padding: var(--s2) var(--s3); color: var(--ink-soft); font-size: var(--text-s); }
+.panel ul + .hint, .hint + .hint { border-top: 1px solid var(--line); }

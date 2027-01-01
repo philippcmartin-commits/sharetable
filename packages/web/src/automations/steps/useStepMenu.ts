@@ -1,5 +1,6 @@
 import { t } from '@toastable/shared';
 import type { AutomationDraft, DraftStep } from '@toastable/shared';
+import { sayWithUndo } from '../../drafts/sayWithUndo.ts';
 import type { MenuItem } from '../../parts/Menu.tsx';
 import { say } from '../../parts/Toasts.tsx';
 import { copyStep } from '../draft/newStep.ts';
@@ -37,7 +38,8 @@ export function useStepMenu() {
     if (chosen !== null && chosen !== 'trigger' && !findStep(open.draft, chosen)) choose(null);
     // Its card had the focus, or the menu on it.
     requestAnimationFrame(() => { if (document.activeElement === document.body) document.querySelector<HTMLElement>(`[data-card="${above ?? 'trigger'}"]`)?.focus(); });
-    say(t('"{name}" was deleted.', { name: nameOf(step) }), { topic: 'step', ...(isForGood ? {} : { action: { label: t('Undo'), run: () => { open.undo(); } } }) });
+    const text = t('"{name}" was deleted.', { name: nameOf(step) });
+    if (isForGood) say(text, { topic: 'step' }); else sayWithUndo(text, open, { topic: 'step' });
   };
   const copy = (step: DraftStep): void => {
     const own = mine(step);

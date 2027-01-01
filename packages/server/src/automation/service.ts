@@ -3,7 +3,7 @@ import type { BodyOf, Id, RunSettings } from '@toastable/shared';
 import { alertedBy } from '../data/automations/alerts.ts';
 import { removeOldRuns, removeOldVersions } from '../data/automations/cleanUp.ts';
 import { click, clickOnPage, runOfClick } from '../data/automations/clicks.ts';
-import type { ButtonPlace, PageButton } from '../data/automations/clicks.ts';
+import type { ButtonPlace, StartingButton } from '../data/automations/clicks.ts';
 import type { Building } from '../data/automations/definitions.ts';
 import { hasLive, newestRun, pausedAutomations, runsAfter } from '../data/automations/fresh.ts';
 import type { FreshRun } from '../data/automations/fresh.ts';
@@ -161,7 +161,7 @@ export class AutomationService {
   }
 
   /** Resolves when the click has become a run, which doesn't wait for the run itself. */
-  async click(gate: Gate, place: ButtonPlace, button: Id<'field'> | PageButton): Promise<Id<'run'>> {
+  async click(gate: Gate, place: ButtonPlace, button: Id<'field'> | StartingButton): Promise<Id<'run'>> {
     const { store, limits } = this.#options;
     await store.memory.ready(place.tableId);
     const clicked = typeof button === 'string' ? click(store, gate, place, button, limits()) : clickOnPage(store, gate, place, button, limits());

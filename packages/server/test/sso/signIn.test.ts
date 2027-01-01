@@ -52,6 +52,7 @@ describe('signing in with a provider', () => {
     const { before, who } = await connected(s);
     const secret = fromBase32((await must(before, 'POST', '/me/totp')).secret);
     const code = (steps = 0): string => totpCode(secret, stepAt(new Date(s.now())) + steps);
+    s.toNewCode();
     await must(before, 'PUT', '/me/totp', { code: code(-1) });
     expect((await s.finish(who, EVE)).code).toBe('secondFactorNeeded');
     expect(await whoIs(who)).toBe('nobody');

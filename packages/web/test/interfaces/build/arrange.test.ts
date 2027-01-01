@@ -1,19 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { dropPlace, heightAt, heightBeside, moved, placeAfterDrop, widthAt, widthIn, scaleFor } from '../../../src/interfaces/build/dashboard/arrange.ts';
-
-/** Two in the first line, one over the whole second one. */
-const boxes = [{ left: 0, top: 0, right: 100, bottom: 50 }, { left: 110, top: 0, right: 210, bottom: 80 }, { left: 0, top: 90, right: 210, bottom: 200 }];
+import { heightAt, heightBeside, moved, widthAt, widthIn, scaleFor } from '../../../src/interfaces/build/dashboard/arrange.ts';
 
 describe('moving', () => {
   it('to a place, and never beyond the ends', () => {
     expect([moved(['a', 'b', 'c'], 0, 2), moved(['a', 'b', 'c'], 2, 0), moved(['a', 'b', 'c'], 1, 9), moved(['a', 'b', 'c'], 0, -1)].map((all) => all.join(''))).toEqual(['bca', 'cab', 'acb', 'abc']);
-  });
-  it('lets go before the one whose left half is below the pointer, or behind it', () => {
-    expect([[10, 10], [90, 10], [190, 10], [10, 150], [190, 150], [50, 500]].map(([x = 0, y = 0]) => dropPlace(boxes, x, y))).toEqual([0, 1, 2, 2, 3, 3]);
-  });
-  it('counts the place without the one that moves', () => {
-    const drop = (from: number, between: number): string => moved(['a', 'b', 'c'], from, placeAfterDrop(from, between)).join('');
-    expect([drop(0, 0), drop(0, 1), drop(0, 2), drop(0, 3), drop(2, 0), drop(2, 2)]).toEqual(['abc', 'abc', 'bac', 'bca', 'cab', 'abc']);
   });
 });
 describe('sizes', () => {

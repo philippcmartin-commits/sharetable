@@ -14,6 +14,11 @@ describe('a new page', () => {
     expect(firstWish(base, 'gone')).toMatchObject({ kind: 'list', tableId: 'jobs' });
     expect(firstWish({ ...base, tables: [] })).toMatchObject({ kind: 'overview', tableId: null });
   });
+  it('can be empty, also without a table', () => {
+    const wish = { ...firstWish({ ...base, tables: [] }), kind: 'empty' } as const;
+    expect(pageFor(wish, { ...base, tables: [] }, [])).toEqual({ name: 'Page', draft: { type: 'dashboard', description: '', items: [] } });
+    expect(nameFor(wish, base, ['Page'])).toBe('Page 2');
+  });
   it('has a name that nobody has, until somebody writes one', () => {
     const wish = firstWish(base);
     expect(nameFor(wish, base, ['jobs', 'Jobs 2'])).toBe('Jobs 3');

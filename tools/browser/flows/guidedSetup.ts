@@ -112,6 +112,7 @@ export const guidedSetup: Flow = {
       assert.equal(await first.ended(), 0);
       await tab.getByLabel('Email').fill('cleo@example.com');
       for (const field of await tab.locator('input[type=password]').all()) await field.fill('nine slow trains at dusk');
+      await tab.getByRole('checkbox', { name: 'Tell me when there is a newer version' }).uncheck();
       await tab.locator('button[type=submit]').click();
       await until(async () => (await fetch(`http://localhost:${port}/api/v1/setup`)).json() as Promise<{ needed: boolean }>, ({ needed }) => !needed, 'There is an admin');
       assert(existsSync(join(folder, 'My tables', 'toastable.db')));

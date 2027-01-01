@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
+import { generateKeyPairSync, sign } from 'node:crypto';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Page } from 'playwright-core';
+import type { Locator, Page } from 'playwright-core';
+import { toSign } from '../../../packages/server/src/updates/signed.ts';
+import { signedRelease } from '../../build/signRelease.ts';
 import { Client } from '../client.ts';
 import { addDemoInterface } from '../interfaceData.ts';
 import { fits, until } from '../stage.ts';
@@ -19,6 +22,14 @@ const CHANGES = `# Top\n\n## Not released yet\n\n### New\n\n- A secret plan\n\n#
 const NOTES = `### Security\n\n- Another hole. <img src=x onerror=alert(1)> [Read more](${PROJECT}/pull/7) [Click here](https://evil.example/)\n`;
 const asked: string[] = [];
 let isGone = false;
+/** Says that it will do it, and never stops the server of this walk. */
+const wanted: string[] = [];
+const pair = generateKeyPairSync('ed25519');
+const PACK = Buffer.from('a whole program');
+const SIGNED = signedRelease('0.2.1', [{ system: 'win32-x64', content: PACK }], (content) => sign(null, toSign(content), pair.privateKey).toString('base64url'));
+const PLACE = '/invented/table/releases/download/v0.2.1/';
+let refuse: (version: string, said: string) => void = () => {};
+let hasPack = false;
 
 export const whatsNew: Flow = {
   name: 'after an update a dot leads to what is new, an admin looks for a newer version, and whoever has only an interface hears nothing of all that', records: 10, sourceOnly: true,
@@ -30,14 +41,17 @@ export const whatsNew: Flow = {
     const github = createServer((request, response) => {
       asked.push(request.url ?? '');
       if (isGone) { response.destroy(); return; }
+      if (request.url?.startsWith(PLACE)) { response.statusCode = hasPack ? 200 : 404; response.end(request.url.endsWith('.pack') ? PACK : SIGNED); return; }
       response.setHeader('content-type', 'application/json');
       response.end(JSON.stringify([{ tag_name: 'v0.2.1', draft: false, prerelease: false, published_at: '2027-02-01T10:00:00Z', body: NOTES }, { tag_name: 'v0.2.0', draft: false, prerelease: false, body: '' }]));
     });
     await new Promise<void>((resolve) => { github.listen(0, '127.0.0.1', resolve); });
     const { port } = github.address() as AddressInfo;
-    const addresses = { api: `http://127.0.0.1:${port}`, web: { hosts: [`127.0.0.1:${port}`], allowed: [{ host: '127.0.0.1', port }] } };
+    const addresses = { api: `http://127.0.0.1:${port}`, files: `http://127.0.0.1:${port}`, web: { hosts: [`127.0.0.1:${port}`], allowed: [{ host: '127.0.0.1', port }] } };
+    const installer = { folder: join(folder, 'download'), failed: null, ask: (version: string) => { wanted.push(version); return true; }, whenRefused: (tell: typeof refuse) => { refuse = tell; } };
+    const manifest = { version: '0.2.0', repository: 'github:invented/table', updateKeys: [pair.publicKey.export({ format: 'jwk' })['x']] };
     return {
-      options: { updates: { changelog, isBuilt: true, manifest: { version: '0.2.0', repository: 'github:invented/table' }, addresses } },
+      options: { updates: { changelog, isBuilt: true, manifest, addresses, installer, system: 'win32-x64' } },
       stop: async () => { github.closeAllConnections(); await new Promise((resolve) => { github.close(resolve); }); rmSync(folder, { recursive: true, force: true }); },
     };
   },
@@ -87,6 +101,7 @@ async function newerVersions(stage: Stage, page: Page): Promise<void> {
   await newer.getByText('<img src=x onerror=alert(1)>').waitFor();
   assert.deepEqual(await Promise.all((await newer.getByRole('link').all()).map((link) => link.getAttribute('href'))), [`${PROJECT}/pull/7`, `${PROJECT}/releases/tag/v0.2.1`], 'Links lead to the project alone');
   assert.equal(await newer.locator('img').count(), 0);
+  await install(page, section);
   // Nobody answers any more: no window, no lost knowledge.
   isGone = true;
   await section.getByRole('button', { name: 'Look now' }).click();
@@ -101,6 +116,34 @@ async function newerVersions(stage: Stage, page: Page): Promise<void> {
   await section.getByRole('button', { name: 'Stop looking' }).click();
   await section.getByText('Off. Nobody is told').waitFor();
   assert.equal(await newer.count(), 0);
+}
+
+/** What the page says on the way. That it really happens is tried with the real programs (`tools/build/selfUpdateTrial.ts`). */
+async function install(page: Page, section: Locator): Promise<void> {
+  const button = section.getByRole('button', { name: 'Update to version 0.2.1' });
+  const press = async (): Promise<void> => {
+    await button.click();
+    const sure = page.getByRole('dialog', { name: 'Update to version 0.2.1?' });
+    await sure.getByText('nobody can work in that time').waitFor();
+    await sure.getByRole('button', { name: 'Update', exact: true }).click();
+  };
+  await press();
+  await section.getByText('Version 0.2.1 was not installed. It could not be downloaded.').waitFor();
+  await section.getByText('The version from before goes on, with all data.').waitFor();
+  assert.deepEqual(wanted, []);
+  hasPack = true;
+  await press();
+  await section.getByText('Version 0.2.1 is being installed.').waitFor();
+  await section.getByRole('progressbar', { name: 'Installing version 0.2.1' }).waitFor();
+  assert.deepEqual([wanted, await button.count()], [['0.2.1'], 0]);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await fits(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  refuse('0.2.1', 'made to fail');
+  await section.getByText('The new version didn’t run here.').waitFor();
+  await section.getByText('Details').click();
+  await section.getByText('made to fail').waitFor();
+  await button.waitFor();
 }
 
 async function others(stage: Stage): Promise<void> {

@@ -9,7 +9,7 @@ export interface ButtonPlace { baseId: Id<'base'>; tableId: Id<'table'>; recordI
 /** `sent`: the server hasn't answered yet. `already`: the click before is still running, or was only a moment ago. */
 export type Shown = 'sent' | ClickState['status'] | 'already';
 /** The requests this needs, so tests can stand in for the server. */
-export interface ClickServer { click(place: ButtonPlace): Promise<Id<'run'>>; read(place: ButtonPlace, runId: Id<'run'>): Promise<ClickState> }
+export interface ClickServer { /** null: it is done already. */ click(place: ButtonPlace): Promise<Id<'run'> | null>; read(place: ButtonPlace, runId: Id<'run'>): Promise<ClickState> }
 const FIRST_MS = 250;
 const MOST_MS = 2000;
 /** How long a button shows how it went. */ export const STAYS_MS = 4000;
@@ -30,6 +30,7 @@ export class Clicks {
     this.#show(key, 'sent');
     try {
       const runId = await this.#server.click(place);
+      if (runId === null) { this.#end(key, 'done'); return; }
       this.#show(key, 'waiting');
       this.#later(key, FIRST_MS, () => { void this.#follow(place, runId, FIRST_MS); });
     } catch (error) {

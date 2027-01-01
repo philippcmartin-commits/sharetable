@@ -1,4 +1,9 @@
 {
+  "The record goes to the trash, and somebody who works in the base can bring it back.": "L’enregistrement va dans la corbeille. Quelqu’un qui travaille dans la base peut le récupérer.",
+  "“{name}” does this for the record you clicked.": "« {name} » s’applique à l’enregistrement sur lequel vous avez cliqué.",
+  "Are you sure?": "Voulez-vous continuer ?",
+  "Delete": "Supprimer",
+  "Yes, go on": "Oui, continuer",
   "Something went wrong.": "Une erreur s’est produite.",
   "Waiting": "En attente",
   "Running": "En cours",
@@ -11,6 +16,7 @@
   "Buttons work when the page is published.": "Les boutons fonctionnent une fois la page publiée.",
   "This button can't be used on this page.": "Ce bouton ne peut pas être utilisé sur cette page.",
   "You need the right to change records to use this button.": "Pour utiliser ce bouton, il vous faut le droit de modifier des enregistrements.",
+  "The link is copied.": "Le lien est copié.",
   "There is nothing to open in this record.": "Il n’y a rien à ouvrir dans cet enregistrement.",
   "This address can't be opened.": "Cette adresse ne peut pas être ouverte."
 }

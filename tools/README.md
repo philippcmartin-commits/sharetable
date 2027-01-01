@@ -22,6 +22,8 @@ What checks, builds and tries Toastable. Start each with `node tools/<file>`; no
 |---|---|
 | `program.ts`, `licences.ts` | The program as it is installed, with the licence texts |
 | `release.ts` | What people download. Setup files: `windowsSetup.ts`, `unixSetup.ts` |
+| `signingKey.ts`, `signRelease.ts` | The key that releases are signed with, and the signed file of a release (decision 040) |
+| `selfUpdateTrial.ts` | Lets an installed Toastable update itself, twice and to one that doesn't run |
 | `trySetup.ts`, `updateTrial.ts` | Tries a setup file, and an update from an older version |
 | `tryRepair.ts` | Installs, damages and repairs for real, only on a Linux or Mac of GitHub |
 | `tryDesktop.ts` | Switches the start with the computer off and on, and makes the icon on the desktop, only on a computer of GitHub |
@@ -38,4 +40,4 @@ What checks, builds and tries Toastable. Start each with `node tools/<file>`; no
 | `formPage.ts`, `help.ts` | The page of a form, the help |
 | `englishOnly.ts` | What stays English, with reasons |
 
-`browser` has the flows and a server with invented data, `load` the test with ten people, `look/icons.ts` draws the icons.
+`browser` has the flows and a server with invented data, `load` the test with ten people, `look/icons.ts` draws the icons, the smallest ones with `look/smallMark.ts`.

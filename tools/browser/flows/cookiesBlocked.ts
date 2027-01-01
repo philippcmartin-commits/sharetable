@@ -48,6 +48,7 @@ export const cookiesBlocked: Flow = {
       await page.getByLabel('Your name').fill('Cleo Marsh');
       await page.getByLabel('Email').fill('cleo@example.com');
       for (const field of await page.locator('input[type=password]').all()) await field.fill('nine slow trains at dusk');
+      await page.getByRole('checkbox', { name: 'Tell me when there is a newer version' }).uncheck();
       await page.getByRole('button', { name: 'Create account' }).click();
       await page.getByRole('heading', { name: 'First steps' }).waitFor();
       await page.reload();

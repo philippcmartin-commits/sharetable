@@ -50,6 +50,14 @@ describe('for people of the base', () => {
     const { body } = await h.submit('ada', id, { [h.name]: 'Fixed' });
     expect(cells(body.recordId)[h.hours]).toBe(1);
   });
+  it('but never the ID of an option after its field has become a text', async () => {
+    const { id: kind } = await h.must('ada', 'POST', `${h.table}/fields`, { name: 'Kind', type: 'singleSelect', options: { options: [{ id: newId('option'), name: 'Small', color: 'blue' }] } });
+    const option = JSON.parse(String(h.db.prepare('SELECT options FROM fields WHERE id = ?').get(kind)?.['options'])) as { options: { id: string }[] };
+    const id = await h.form('view', [ask(h.name), ask(kind, { asked: false, defaultValue: option.options[0]?.id })]);
+    await h.must('ada', 'PATCH', `${h.table}/fields/${kind}`, { field: { type: 'text', options: {} }, acceptLoss: true });
+    const { status, body } = await h.submit('ada', id, { [h.name]: 'Later' });
+    expect([status, cells(body.recordId)[kind] ?? null]).toEqual([200, null]);
+  });
 });
 
 describe('by link', () => {

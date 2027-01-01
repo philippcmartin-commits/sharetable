@@ -13,7 +13,7 @@ As of the first version. If you find that something here is no longer true, chan
 - **Linux and Mac by a person, Docker, a real rented server.** The GitHub workflow in `.github/workflows` runs on both systems. For 0.6.1 both pass everything, Linux also prepared as a rented server on GitHub's computer. The page of the workflow shows how it stands now. Nobody has worked with Toastable on these systems yet. On a Mac with an Intel processor scripts don't work, because `isolated-vm` has no ready-made file for it.
 - **Real servers of Airtable and Baserow.** The imports were tried against imitations. How Airtable describes automations, and finer behaviour of its formulas, is partly guessed (`packages/server/src/moving/airtable/README.md`, `packages/server/src/moving/baserow/assumptions.ts`).
 - **The real Cloudflare.** The address on the internet was tried with a stand-in for its program.
-- **The real GitHub.** Looking for newer versions was tried with a server that stands in for it. There is no release on GitHub yet that it could find.
+- **Updates by a click** in an installation that has run for long. They were tried with the real programs and a server that stands in for GitHub (`tools/build/selfUpdateTrial.ts`). A container and a Toastable that runs from the source have no button: there the image or the source is renewed.
 - **A real provider for signing in** (Microsoft, Google, Okta, Keycloak, Authentik). It was tried with an invented one, and the steps in `docs/developers/sso.md` were not checked at any of them.
 - **A real program with an AI** connected to the MCP server. It follows the protocol as described; there is no OAuth yet.
 - **A real second device** in the network, and the certificate in the trust store of a phone or another computer.
@@ -37,6 +37,7 @@ As of the first version. If you find that something here is no longer true, chan
 
 ## Missing or half done
 
+- Going back from 0.7.0 to an older version: pages with fields beside each other, or with the new buttons, can't be read there. Bring back the copy from before the update.
 - Records: a value that somebody adds between "this would be lost" and "Save anyway" is lost too.
 - Exporting as CSV "as shown": without separators for thousands, because a spreadsheet program doesn't read them everywhere. Which sign Excel expects between columns depends on the region of its computer, not on the language here.
 - Notifications: whoever gets access by joining a group, or by an invite with groups, isn't told of it there. News of access don't go out as mails.

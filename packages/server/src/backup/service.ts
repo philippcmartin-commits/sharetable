@@ -1,5 +1,5 @@
 import { AppError, phrase } from '@toastable/shared';
-import type { BackupFolder, BackupsAnswer, BackupsInput, Id } from '@toastable/shared';
+import type { BackupFolder, BackupsAnswer, BackupsInput, FolderList, Id } from '@toastable/shared';
 import { recorded } from '../accounts/audit.ts';
 import { callerId } from '../accounts/context.ts';
 import type { Accounts, Caller } from '../accounts/context.ts';
@@ -12,6 +12,7 @@ import type { StoredFolder, StoredSet } from '../data/backups/settings.ts';
 import { afterSnapshot } from '../data/backups/snapshot.ts';
 import { dropWarnings, setWarnings, warnedOf, warnedPeople, warningsFor } from '../data/backups/warnings.ts';
 import type { RecordStore } from '../data/records/store.ts';
+import { listFolders, newFolder } from './browse.ts';
 import { isDue } from './due.ts';
 import { newKeyFile } from './keyFile.ts';
 import { checkFolder, isOtherDisk, leadsInto, lookAt } from './places.ts';
@@ -73,6 +74,17 @@ export class Backups {
   async read(caller: Caller): Promise<BackupsAnswer> {
     requirePermission(this.#parts.accounts, caller, 'settings.manage');
     return this.#answer(caller);
+  }
+
+  async folders(caller: Caller, path: string | null): Promise<FolderList> {
+    requirePermission(this.#parts.accounts, caller, 'settings.manage');
+    return listFolders(path, this.#parts.data);
+  }
+  async newFolder(watched: () => Accounts, caller: Caller, { path, name }: { path: string; name: string }): Promise<FolderList> {
+    requirePermission(this.#parts.accounts, caller, 'settings.manage');
+    const made = await newFolder(path, name);
+    recorded(watched(), { userId: callerId(caller), action: 'makeFolder', address: caller.address }, (note) => { note({ path: made.path }); made.make(); });
+    return listFolders(made.path, this.#parts.data);
   }
 
   /** `watched`: tells the HTTP layer that there is an audit entry. Called right before it, so that a refusal before that is written by the HTTP layer. */

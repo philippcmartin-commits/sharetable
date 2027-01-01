@@ -2,5 +2,6 @@
   "taking their version": "Andere Version übernehmen",
   "The last changes of \"{name}\" could not be saved.": "Die letzten Änderungen an „{name}“ ließen sich nicht speichern.",
   "Save mine anyway": "Meine Version trotzdem speichern",
-  "\"{name}\" is saved as you left it.": "„{name}“ ist so gespeichert, wie du es verlassen hast."
+  "\"{name}\" is saved as you left it.": "„{name}“ ist so gespeichert, wie du es verlassen hast.",
+  "Undo": "Rückgängig"
 }

@@ -1,4 +1,4 @@
-import { AppError, ROUTES } from '@toastable/shared';
+import { AppError, asField, ROUTES } from '@toastable/shared';
 import type { ApiRecord, Field, Id, ReadCell, StoredCell, StoredRecord } from '@toastable/shared';
 import { readCell } from '../cells/read.ts';
 import { doorQuery } from '../gate.ts';
@@ -7,8 +7,10 @@ import type { Eyes } from './eyes.ts';
 
 /** A record as this person gets it, with every asked field, empty ones as null. The caller has checked that the row is visible. */
 export function apiRecord(eyes: Eyes, record: StoredRecord, columns: readonly Field[], names: boolean): ApiRecord {
-  const buttons = eyes.addresses(record);
   const hides = eyes.hides(record);
+  const addresses = eyes.addresses(record);
+  // The address of a button that isn't there could tell what a field says that nobody sees here.
+  const buttons = addresses && hides ? Object.fromEntries(Object.entries(addresses).filter(([id]) => !hides.includes(asField(id)))) : addresses;
   const withheld = eyes.withheld(record);
   return {
     id: record.id, number: record.number, revision: record.revision, createdAt: record.createdAt,

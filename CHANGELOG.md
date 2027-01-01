@@ -6,6 +6,38 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 
 ## Not released yet
 
+## 0.8.0 (2027-01-01)
+
+### New
+
+- Toastable updates itself when you press a button. In the admin area, on the page "This server", choose "Update to version …". It downloads the version from the project's page on GitHub, copies the database, and comes back after about half a minute. If the new version doesn't run, the one from before comes back with all data. This works on Windows, Linux and Mac, and begins with the update after this one.
+- Whoever makes the first account can choose right there to hear about newer versions.
+- Folders for backups can be chosen from a list, with the disks of the computer and how much is free on them, and a new one can be made there. Until now the path had to be typed.
+
+### Security
+
+- An update by a click is installed only if it is signed by whoever makes Toastable and nothing in it was changed on the way.
+
+## 0.7.0 (2027-01-01)
+
+### New
+
+- A button on a page can change its record, delete it or copy its link. It can ask first, have a colour, and be there only for records that fit your conditions. Rights and rules still count for each click.
+- "Make one for this button" creates the automation that a button starts, right where you choose what it does.
+- Buttons on dashboards open a page, a form or an address.
+- Drag numbers, charts, lists, texts and buttons onto a dashboard and see where they will stand. What is there moves by its title, and a finger works too.
+- A new page can begin empty: it shows a canvas, and you drag onto it what you need.
+- The fields of an open record on a page can stand beside each other, up to four in a row. While you build the page, drag them where you want them, choose one to set when it is shown and whether it can be changed, and add or take off fields right there.
+
+### Changed
+
+- The sign of Toastable is sharp in the taskbar and other small places.
+
+### Fixed
+
+- A form that fills in an option by itself no longer writes its internal ID after the field has become a text.
+- "Undo" in a message takes back only what the message says. It goes away as soon as you change something else.
+
 ## 0.6.1 (2026-12-29)
 
 ### Fixed

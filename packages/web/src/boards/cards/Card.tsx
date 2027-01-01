@@ -28,8 +28,8 @@ export const Card = memo(function Card({ record, look, isStop = false, isPending
   if (record === null) return <div className={names(styles['card'], styles['gone'])}>{t('This record was deleted or is out of sight now.')}</div>;
   const cover = coverOf(look.coverFieldId, record.fields);
   const shown = new Set(filled(look.fields, record.fields));
-  // A button has no value, and is there all the same.
-  const fields = look.fields.filter((one) => one.look.as === 'button' || shown.has(one));
+  // A button has no value, and is there all the same, if its condition fits.
+  const fields = look.fields.filter((one) => (one.look.as === 'button' ? !record.hides?.includes(one.field.id) : shown.has(one)));
   const name = look.nameOf(record.fields);
   return (
     <article className={names(styles['card'], isPending && styles['pending'], isFaded && styles['faded'])} data-record={record.id} data-hue={recordColor(look, record)}>

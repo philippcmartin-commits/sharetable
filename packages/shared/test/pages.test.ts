@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { doorSchema, formProblem, newId, pageConfigSchema, sourcesIn, viewConfigSchema } from '../src/index.ts';
+import { doorSchema, formProblem, newId, pageConfigSchema, rowsOf, sourcesIn, viewConfigSchema } from '../src/index.ts';
 import type { FormField } from '../src/index.ts';
 
 const [a, b, c] = [newId('field'), newId('field'), newId('field')];
@@ -29,6 +29,25 @@ describe('a list on a page', () => {
   it('has each field once', () => {
     const twice = { ...source({ [a]: true }), fields: [a, a].map((fieldId) => ({ fieldId, shown: true, editable: false })) };
     expect(pageConfigSchema.safeParse({ type: 'record', source: twice, buttons: [] }).success).toBe(false);
+  });
+});
+
+describe('the rows of an open record', () => {
+  const rows = (...all: unknown[]) => pageConfigSchema.safeParse({ type: 'record', buttons: [], source: source({ [a]: true, [b]: true, [c]: false }, { rows: all }) });
+  const [d, e] = [newId('field'), newId('field')];
+  it('name fields of the page, each once and not more than four beside each other', () => {
+    expect(rows([a, b], [c]).success).toBe(true);
+    for (const wrong of [[[a, a]], [[a], [b, a]], [[d]], [[]], [a], [[a, b, c, d, e]]]) expect(rows(...wrong).success, JSON.stringify(wrong)).toBe(false);
+  });
+  it('are not there at all where nothing was said', () => {
+    const page = pageConfigSchema.parse({ type: 'record', buttons: [], source: source({ [a]: true }) });
+    expect(JSON.stringify(page)).not.toContain('rows');
+  });
+  it('close up without a field, and say nothing when none is left', () => {
+    const cut = { rows: [[a, b], [b], [c]] };
+    expect(rowsOf(cut, (id) => id !== b)).toEqual({ rows: [[a], [c]] });
+    expect(rowsOf(cut, () => false)).toEqual({});
+    expect(rowsOf({}, () => true)).toEqual({});
   });
 });
 

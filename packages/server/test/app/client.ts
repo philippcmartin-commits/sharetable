@@ -15,7 +15,7 @@ afterAll(async () => { for (const end of ends.reverse()) await end(); });
 
 /** No test may ever ask the real one. The list of hosts is empty, so every request ends before a name is looked up. */
 export const NO_AIRTABLE: Addresses = { api: 'https://nowhere.invalid/v0', mcp: 'https://nowhere.invalid/mcp', loginHosts: [], web: { hosts: [] } };
-export const NO_GITHUB: UpdateAddresses = { api: 'https://nowhere.invalid', web: { hosts: [] } };
+export const NO_GITHUB: UpdateAddresses = { api: 'https://nowhere.invalid', files: 'https://nowhere.invalid', web: { hosts: [] } };
 
 export function dataFolder(): string {
   const folder = mkdtempSync(join(tmpdir(), 'toastable-app-'));

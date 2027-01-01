@@ -26,7 +26,7 @@ export const pageButtons: Flow = {
     await buttons.getByRole('button', { name: 'Add a button' }).click();
     const second = buttons.getByRole('region', { name: 'Button 2' });
     await second.getByLabel('Text on the button').fill('Whole project');
-    await second.getByLabel('A click').selectOption({ label: 'opens a page of this interface' });
+    await second.getByLabel('A click').selectOption({ label: 'opens a page of this interface, or a form' });
     await second.getByLabel('Opens').selectOption({ label: 'Project' });
     await isSaved(page);
     const said = await publish(page);

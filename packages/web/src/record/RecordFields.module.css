@@ -2,3 +2,13 @@
 .fields summary { width: max-content; max-width: 100%; padding: var(--s1) var(--s2); border-radius: var(--round); color: var(--ink-soft); font-weight: 500; cursor: pointer; }
 .fields summary:hover { background: var(--hover); }
 .fields details .fields { margin-top: var(--s3); }
+/* Up to four beside each other, in equal widths. Where a row has no room its fields stand below each other, and four first two by two. */
+.rows { container-type: inline-size; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); }
+.rows > * { grid-column: 1 / -1; min-width: 0; }
+.rows > [data-beside='2'] { grid-column: span 6; }
+.rows > [data-beside='3'] { grid-column: span 4; }
+.rows > [data-beside='4'] { grid-column: span 3; }
+@container (max-width: 34rem) { .rows > [data-beside='4'] { grid-column: span 6; } }
+@container (max-width: 24rem) { .rows > [data-beside='3'] { grid-column: 1 / -1; } }
+@container (max-width: 17rem) { .rows > [data-beside='2'], .rows > [data-beside='4'] { grid-column: 1 / -1; } }
+@media (max-width: 699px) { .rows > [data-beside] { grid-column: 1 / -1; } }

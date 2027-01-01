@@ -89,6 +89,7 @@ const newList = (table: TableDescription, fields: readonly Id<'field'>[]): ListI
 /** One more thing for a dashboard. It begins with something that can be drawn at once. null: this table has nothing for it. */
 export function newItem(kind: DashboardItem['kind'], table: TableDescription | null, base: Base): DashboardItem | null {
   if (kind === 'text') return { kind, title: '', width: 6, height: 'low', text: t('Write something here.') };
+  if (kind === 'button') return { kind, title: t('Open'), width: 3, height: 'low', pageId: null, address: '' };
   if (!table) return null;
   if (kind === 'number') return { kind, title: table.name, width: 3, height: 'low', source: sourceOf(table.id, []), measure: COUNT };
   if (kind === 'list') return newList(table, fieldsLike(table, viewsFor(table)[0] ?? null));

@@ -4,7 +4,7 @@ An interface is built on top of a base. Whoever may change a page sees **Edit pa
 
 The middle shows the page as readers see it. Around it: the pages of the interface in the sidebar, the settings of the page or of the chosen part on the right, and above the page how it stands, **Undo**, and **Publish**.
 
-In the sidebar of the base, interfaces are put in order by dragging or with the menu beside each.
+In the sidebar of the base you put interfaces in order by dragging or with their menu.
 
 ## Drafts
 
@@ -14,7 +14,9 @@ Every change goes into a draft that is saved by itself, and can be undone while 
 
 ## Kinds of pages
 
-A new page starts with a question of what it is for, and a suggestion is made of the answer. The kinds: **list** (grid, kanban, calendar, gallery), **record**, **dashboard**, **form**, **overview**, and **extension**, see *Extensions*. On a dashboard you add parts, move them and change their size; numbers and charts are worked out on the server from the settings of the part.
+A new page starts with a question of what it is for, and a suggestion is made of the answer. The kinds: **list** (grid, kanban, calendar, gallery), **record**, **dashboard**, **form**, **overview**, and **extension**, see *Extensions*. **Empty page** is a dashboard with nothing on it.
+
+How to put things on a dashboard and in their place: *Arranging pages*. Numbers and charts are worked out on the server.
 
 A field that a page uses without showing it is named beside it, because a reader can find it out from the order and the colours. A deleted field or table never breaks a page: what needs it is left out or says one sentence, and a filter that lost a field matches nothing — it never becomes wider.
 

@@ -3,9 +3,11 @@ import type { BaseDescription, Id, PageConfig } from '@toastable/shared';
 import { sameContent } from '../../../drafts/sameContent.ts';
 import { besideName, givenBy, namerIn, partsIn, tableName } from './given.ts';
 import type { Given } from './given.ts';
+import type { Part } from '../draft/used.ts';
 
 type Base = Pick<BaseDescription, 'tables'>;
-const NOTHING: Omit<Given, 'tableId'> = { seen: [], unseen: new Map(), editable: [], records: 'some', creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [], addresses: [], beside: [] };
+const NOTHING: Omit<Given, 'tableId'> = { seen: [], unseen: new Map(), editable: [], records: 'some', creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [], addresses: [],
+  writing: [], removing: [], beside: [] };
 const without = <T>(all: readonly T[], others: readonly T[]): T[] => all.filter((one) => !others.includes(one));
 
 /** What is different for readers once this is published. The first lines are about what they see and may do. */
@@ -16,8 +18,9 @@ export function changesFor(before: PageConfig, after: PageConfig, base: Base): s
   const lines = tables.flatMap((tableId) => inTable(tableId, old.find((one) => one.tableId === tableId), now.find((one) => one.tableId === tableId), base));
   if (before.type !== after.type) return [...lines, t('It is another kind of page.')];
   if (before.type === 'dashboard' && after.type === 'dashboard') lines.push(...onDashboard(before.items, after.items));
-  const conditions = (config: PageConfig): unknown => partsIn(config).map(({ source }) => [source.tableId, source.filter]);
-  if (partsIn(before).length === partsIn(after).length && !sameContent(conditions(before), conditions(after))) lines.push(t('Other conditions decide which records are there.'));
+  const pairs = pairsOf(partsIn(before), partsIn(after)).map(([one, other]) => [one.source, other.source] as const);
+  if (pairs.some(([one, other]) => !sameContent([one.tableId, one.filter], [other.tableId, other.filter]))) lines.push(t('Other conditions decide which records are there.'));
+  if (pairs.some(([one, other]) => !sameContent([one.tableId, one.rows], [other.tableId, other.rows]))) lines.push(t('In an open record the fields stand in another place.'));
   lines.push(...inFields(before, after, base), ...inShowing(before, after, base));
   if (before.description !== after.description) lines.push(t('The description is another one.'));
   if ('layout' in before && 'layout' in after && !sameContent([before.layout, before.color], [after.layout, after.color])) lines.push(t('The records look different.'));
@@ -37,6 +40,21 @@ export function changesFor(before: PageConfig, after: PageConfig, base: Base): s
     if (!sameContent(before.pageIds, after.pageIds)) lines.push(t('It leads to other pages.'));
   }
   return lines.length > 0 ? lines : [t('Something else is different, such as the order, a text or a chart.')];
+}
+/** Each part beside what it was before, also when only their order is another one. They have no ID, so the most alike belong together. None if some came or went: other lines say that. */
+function pairsOf(before: readonly Part[], after: readonly Part[]): [Part, Part][] {
+  if (before.length !== after.length) return [];
+  const [left, open, pairs] = [[...before], [...after], [] as [Part, Part][]];
+  const nameOf = (part: Part): unknown => ['title' in part ? [part.kind, part.title] : part.type, part.source.tableId];
+  const alike: ((a: Part, b: Part) => boolean)[] = [sameContent, (a, b) => sameContent(nameOf(a), nameOf(b)), (a, b) => a.source.tableId === b.source.tableId, () => true];
+  for (const isAlike of alike) {
+    for (const part of [...open]) {
+      const at = left.findIndex((other) => isAlike(other, part));
+      const [found] = at < 0 ? [] : left.splice(at, 1);
+      if (found) { pairs.push([found, part]); open.splice(open.indexOf(part), 1); }
+    }
+  }
+  return pairs;
 }
 function inTable(tableId: Id<'table'>, before: Given | undefined, after: Given | undefined, base: Base): string[] {
   const nameOf = namerIn(base, tableId);
@@ -105,7 +123,7 @@ function fieldsOf(config: PageConfig): Map<string, SetField> {
   return all;
 }
 type Items = Extract<PageConfig, { type: 'dashboard' }>['items'];
-const UNNAMED: Readonly<Record<Items[number]['kind'], string>> = { number: t('a number'), chart: t('a chart'), list: t('a list'), text: t('a text') };
+const UNNAMED: Readonly<Record<Items[number]['kind'], string>> = { number: t('a number'), chart: t('a chart'), list: t('a list'), text: t('a text'), button: t('a button') };
 function onDashboard(before: Items, after: Items): string[] {
   const titles = (items: Items): string[] => items.map(({ title, kind }) => title.trim() || UNNAMED[kind]);
   const left = titles(before);

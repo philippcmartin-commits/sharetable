@@ -95,9 +95,9 @@ export function refusal(work: () => void): Said | null {
 /** Without what leads to a page, an automation or an extension that is not there. */
 function onlyKnown(making: Making, page: PageConfig, known: ReadonlySet<string>): PageConfig {
   const source = (one: PageSource): PageSource => ({ ...one, detailPageId: one.detailPageId && known.has(one.detailPageId) ? one.detailPageId : null });
-  const item = (one: DashboardItem): DashboardItem => (one.kind === 'text' ? one : { ...one, source: source(one.source) });
+  const item = (one: DashboardItem): DashboardItem => (one.kind === 'button' ? { ...one, pageId: one.pageId && known.has(one.pageId) ? one.pageId : null } : one.kind === 'text' ? one : { ...one, source: source(one.source) });
   switch (page.type) {
-    case 'list': case 'record': return { ...page, source: source(page.source), buttons: buttonsOf(page).filter(({ automationId, pageId, address }) => address !== undefined || known.has(automationId ?? pageId ?? '')) };
+    case 'list': case 'record': return { ...page, source: source(page.source), buttons: buttonsOf(page).filter(({ automationId, pageId }) => { const to = automationId ?? pageId; return to === undefined || known.has(to); }) };
     case 'dashboard': return { ...page, items: page.items.map(item) };
     case 'overview': return { ...page, pageIds: page.pageIds.filter((id) => known.has(id)) };
     case 'form': return page;

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { t, tCount } from '@toastable/shared';
-import type { BackupFolder } from '@toastable/shared';
+import type { BackupFolder, FolderList } from '@toastable/shared';
 import { messageOf } from '../api/ApiError.ts';
+import { call } from '../api/call.ts';
 import { sizeText } from '../files/fileKinds.ts';
 import { Button, IconButton } from '../parts/Button.tsx';
 import { FormError } from '../parts/FormError.tsx';
@@ -10,6 +11,7 @@ import { TextField } from '../parts/TextField.tsx';
 import { say } from '../parts/Toasts.tsx';
 import { When } from '../parts/When.tsx';
 import { useSubmit } from '../parts/useSubmit.ts';
+import { FolderPicker } from './FolderPicker.tsx';
 import { PROBLEMS, missingText } from './backupTexts.ts';
 import styles from './Backups.module.css';
 
@@ -26,6 +28,8 @@ export function BackupFolders({ folders, onChange }: { folders: readonly BackupF
     await onChange([...paths, wanted]);
     setPath('');
   });
+  const [begin, setBegin] = useState<FolderList | null>(null);
+  const looking = useSubmit(async () => { setBegin(await call('listFolders', { body: { path: null } })); });
   const remove = (gone: string): void => {
     const failed = (reason: unknown): void => { say(messageOf(reason), { bad: true }); };
     onChange(paths.filter((one) => one !== gone)).then(() => {
@@ -40,11 +44,15 @@ export function BackupFolders({ folders, onChange }: { folders: readonly BackupF
       {folders.length < MOST && (
         <form className={styles['add']} noValidate onSubmit={(event) => { event.preventDefault(); submit(); }}>
           <TextField label={folders.length === 0 ? t('Folder') : t('Another folder')} value={path} onChange={setPath} autoComplete="off" spellCheck={false}
-            hint={t('The whole path on the computer that Toastable runs on, for example E:\\Backups. The folder has to be there already.')} error={errorAt('folders')} />
-          <Button type="submit" busy={busy} disabled={wanted === ''}>{t('Add')}</Button>
-          <FormError>{error}</FormError>
+            hint={t('The whole path on the computer that Toastable runs on, for example E:\\Backups. Or choose it below.')} error={errorAt('folders')} />
+          <div className={styles['actions']}>
+            <Button look={wanted === '' ? 'main' : 'plain'} busy={looking.busy} onClick={looking.submit}>{t('Choose a folder …')}</Button>
+            <Button type="submit" busy={busy} disabled={wanted === ''}>{t('Add')}</Button>
+          </div>
+          <FormError>{error ?? looking.error}</FormError>
         </form>
       )}
+      {begin && <FolderPicker begin={begin} onChoose={(chosen) => onChange([...paths, chosen])} onClose={() => { setBegin(null); }} />}
     </section>
   );
 }

@@ -7,7 +7,7 @@ For whoever publishes Toastable, or builds an own version for others.
 1. All checks pass on a quiet computer, from a fresh copy of the repository: `node tools/check-all.ts`, also with `node tools/check-flows.ts --older`.
 2. `node tools/load/ten.ts --records 50000`.
 3. An AI that knows nothing else follows [Setting up, for an AI](setup-for-ai.md) on an empty folder.
-4. An update from the version before, with data in it: `node tools/build/updateTrial.ts <folder of the old one, or its tag>`. It installs the old version in a temp folder, fills it with invented data, installs this one over it, compares every cell, and deletes everything again. It makes no task and touches nothing installed.
+4. An update by a click: `node tools/build/selfUpdateTrial.ts <folder that release.ts made>`. And one from the version before, with data in it: `node tools/build/updateTrial.ts <folder of the old one, or its tag>`. It installs the old version in a temp folder, fills it with invented data, installs this one over it, compares every cell, and deletes everything again. It makes no task and touches nothing installed.
 5. `docs/known-limits.md` and `SECURITY.md` are still true.
 
 ## The number
@@ -19,6 +19,8 @@ In [CHANGELOG.md](../../CHANGELOG.md) "Not released yet" becomes the number with
 If the version brings steps of the database, `packages/server/test/db/releasedSteps.test.ts` gets a line for it. From then on nobody can change them by mistake.
 
 `repository` in the same `package.json` says where the project lies on GitHub, for example `github:owner/name`. Only with it can admins switch on that Toastable looks for newer versions there. **Set it once the project is public**, and before the first release that people should hear about.
+
+`updateKeys` beside it are the public keys for updates by a click ([decision 040](../decisions/040-updates-by-a-click.md)). An installation takes only what is signed with one of the keys that came with its own version. An own version for others needs a key of its own there, and its own `repository`.
 
 `bugs.email` beside it is the address that error reports are written to. It gets into the built program and can be read by everybody who has it. If it is missing, nobody is offered to send a report. Try the link once with a real mail program before you publish a new address.
 
@@ -46,22 +48,35 @@ starts that file, answers its questions, asks the Toastable that it made, damage
 
 `tools/build/tryRepair.ts` installs, damages and repairs for real, with systemd or launchd. It only runs on a computer of GitHub (`check.yml`), because it changes the one it runs on. `tools/build/tryDesktop.ts` does the same for the start with the computer, switched off and on while the server runs, and for the icon on the desktop, on Windows as well.
 
-None of the files is signed. Windows and Mac warn about that. A signature costs money each year, and whoever publishes decides. `packages/setup/windows/Toastable.ico` is drawn by `node tools/look/icons.ts`.
+None of these files has a signature that Windows or a Mac knows, and both warn about that. A signature costs money each year, and whoever publishes decides. `packages/setup/windows/Toastable.ico` is drawn by `node tools/look/icons.ts`.
 
 `node tools/build/program.ts` makes only the program, and `node tools/check-flows.ts --built begin scriptRuns` tries it.
+
+## The key for updates
+
+```bash
+node tools/build/signingKey.ts create
+node tools/build/signingKey.ts copy <file on another disk>
+```
+
+The first line makes the key once, in `.toastable-signing` in the folder of your account, and prints its public half for `updateKeys`. On Windows only that account can open it. The second makes a copy behind a password that you type. **Without the key and the copy, no installation takes an update by a click any more.** Never put the key into the repository, into a secret of GitHub, or into a build on another computer: then whoever gets into the account there could send a version to everybody.
+
+To change it, put the new public key beside the old one in `updateKeys` and publish that version, signed with the old key. The version after it can be signed with the new one.
 
 ## Publishing
 
 Once, when the project becomes public: in the settings of the repository on GitHub, under **Advanced Security**, enable **Private vulnerability reporting**. GitHub only offers it for public repositories. [SECURITY.md](../../SECURITY.md#reporting-a-security-hole) sends people there, and without it the button is missing.
 
 1. A commit and a tag `v0.3.0` on `main`. The tag has exactly this form, or the app of nobody finds the version.
-2. The setup file for each system, the folder as a ZIP file, and the text for the release with their SHA-256 sums:
+2. The setup file and the pack (`Toastable-0.3.0-win32-x64.pack`) for each system. `release.ts` makes both on each system; those for Linux and Mac are made by the workflow. Look into what comes from there before you sign it: all files but Node, `isolated-vm` and the starter are the same on every system.
+3. The signed file for all packs together, on the computer with the key, and the text for the release with the SHA-256 sums:
 
    ```bash
-   node tools/build/notes.ts 0.3.0 Toastable-0.3.0-win32-x64.zip Toastable-0.3.0-linux-x64.zip Toastable-Setup.exe > notes.md
+   node tools/build/signRelease.ts dist/Toastable-0.3.0-win32-x64.pack dist/Toastable-0.3.0-linux-x64.pack
+   node tools/build/notes.ts 0.3.0 dist/Toastable-Setup.exe dist/Toastable-Setup.run > notes.md
    ```
-3. A release on GitHub for the tag, with this text and the files. Leave the heading "Security" as it is: the app marks a version with it as a security repair. A draft or a pre-release is never announced.
-4. For repairs of an older line: a branch `0.3` from its last tag. The repair is made on `main` first and taken over with `git cherry-pick -x`.
+4. A release on GitHub for the tag, with this text, the setup files, the packs and `Toastable-update.json`. Make it as a draft, and publish it when all files are there: from then on people get it. Leave the heading "Security" as it is: the app marks a version with it as a security repair. A draft or a pre-release is never announced.
+5. For repairs of an older line: a branch `0.3` from its last tag. The repair is made on `main` first and taken over with `git cherry-pick -x`.
 
 What was published is never replaced. A mistake gets the next number.
 

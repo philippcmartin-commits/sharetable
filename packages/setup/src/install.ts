@@ -141,11 +141,7 @@ async function exchange({ place, system, release, say, signOfLifeMs }: Job): Pro
   if (!lock) throw new Error('Toastable was started again meanwhile. Nothing was changed.');
   try {
     say('Copying the database');
-    const copy = undecided?.copy ?? copyBeforeUpdate(data, from);
-    place.outcome = null;
-    place.trial = { from, to, copy, step: 'trying' };
-    writeCommand(place, system, to);
-    place.current = to;
+    choose({ place, system }, from, to, undecided?.copy);
   } catch (error) {
     lock.release();
     if (wasRunning) system.start(name, place.command, place.direct);
@@ -161,12 +157,21 @@ async function exchange({ place, system, release, say, signOfLifeMs }: Job): Pro
   });
   const outcome = place.outcome as Place['outcome'];
   if (!outcome?.ok) {
-    rmSync(place.version(to), { recursive: true, force: true, maxRetries: 5 });
+    // It may still be what keeps the old one running.
+    dropOlder(place, [from]);
     throw new Refusal('wentBack', `Version ${to} did not start, so ${from} runs again and the data is as before. The reason was: ${outcome?.reason ?? 'unknown'}`);
   }
   // The one from before stays, everything older goes.
   dropOlder(place, [to, from]);
   return state;
+}
+
+/** From here on it is a trial, and the next start is that of the new version. Nothing may run. */
+export function choose({ place, system }: Pick<Job, 'place' | 'system'>, from: string, to: string, copy = copyBeforeUpdate(place.settings.data, from)): void {
+  place.outcome = null;
+  place.trial = { from, to, copy, step: 'trying' };
+  writeCommand(place, system, to);
+  place.current = to;
 }
 
 /** Starts it and waits until it runs and no update is open any more. */
@@ -239,7 +244,7 @@ export const remove = (place: Place, system: System): Promise<void> => alone(pla
 });
 
 /** What can't be deleted because it is open goes with the next update. */
-function dropOlder(place: Place, keep: readonly string[]): void {
+export function dropOlder(place: Place, keep: readonly string[]): void {
   for (const old of readdirSync(place.versions)) if (!keep.includes(old)) try { rmSync(join(place.versions, old), { recursive: true, force: true, maxRetries: 5 }); } catch { /* The app of that version is still open. */ }
 }
 export function needSpace(place: Place): void {

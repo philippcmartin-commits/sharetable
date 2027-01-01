@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { buttonInField } from '@toastable/shared';
 import type { FilterGroup, PageSource, PageView } from '@toastable/shared';
 import { doorIn } from '../../src/api/door.ts';
-import { pageButtonIn } from '../../src/clicks/pageButtons.ts';
 import { PLAIN, tableOnPage } from '../../src/interfaces/records/pageRecords.ts';
 import type { Looks } from '../../src/interfaces/records/pageRecords.ts';
 import { askFor } from '../../src/table/viewConfig.ts';
@@ -39,7 +39,7 @@ describe('a page as a table', () => {
   it('shows buttons of the page like fields, but never asks for them', () => {
     const made = make(source([['fldName']]), { buttons: [{ id: 'b1', label: 'Send', automationId: 'wflA' as never }] });
     const button = made.table.fields[1];
-    expect([button?.type, button?.name, pageButtonIn(button?.id ?? '')]).toEqual(['button', 'Send', 'b1']);
+    expect([button?.type, button?.name, buttonInField(button?.id ?? '')]).toEqual(['button', 'Send', 'b1']);
     expect(asked(made).fields).toEqual(['fldName']);
   });
 });

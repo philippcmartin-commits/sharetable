@@ -56,6 +56,8 @@ Start it with `node`, not `pnpm`: pnpm would use the Node it was installed with.
 | `node tools/build/release.ts` | What people download: the program with this Node and a file to install it, and beside it one file to double-click. For tests install with `--to`, `--data`, `--port` and `--no-autostart`, all in a temp folder |
 | `node tools/build/trySetup.ts <file>` | Tries the setup file that `release.ts` made beside the folder, such as `dist/Toastable-Setup.exe`, in a temp folder and without a window |
 | `node tools/build/updateTrial.ts <older version>` | Installs an older version in a temp folder, fills it, updates it to this one and compares the data. A folder, commit or tag |
+| `node tools/build/selfUpdateTrial.ts <folder>` | Lets the folder that `release.ts` made update itself, twice and to a version that doesn't run, with a server that stands in for GitHub |
+| `node tools/build/signRelease.ts <packs>` | Signs the packs of a release, with the key of `signingKey.ts`. Only for whoever publishes |
 | `node tools/build/notes.ts <version> [files]` | The text for a release out of `CHANGELOG.md`, with SHA-256 sums |
 | `node tools/look/icons.ts` | Draws the icons for home screens again, after a change to `mark.svg` |
 | `node tools/load/ten.ts` | Ten people work in one base for a minute. Fails if an edit is lost or a change takes over a second to reach the others. Needs a quiet computer, see `tools/load/README.md` |

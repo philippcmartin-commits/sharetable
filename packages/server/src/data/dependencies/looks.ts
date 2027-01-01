@@ -1,4 +1,4 @@
-import { isId } from '@toastable/shared';
+import { hasRecords, isId } from '@toastable/shared';
 import type { ExtensionRole, ExtensionUse, FormConfig, FormRole, LookRole, PageConfig, PageRole, PageSource, ViewConfig } from '@toastable/shared';
 import { Roles } from './roles.ts';
 
@@ -37,7 +37,7 @@ export function rolesInPage(page: PageConfig): Roles<PageRole> {
     case 'extension': for (const { source, fields } of page.sources) { inSource(roles, source); roles.add('extension', ...Object.values(fields).flat()); } break;
     case 'dashboard':
       for (const item of page.items) {
-        if (item.kind === 'text') continue;
+        if (!hasRecords(item)) continue;
         inSource(roles, item.source);
         if (item.kind === 'list') inLooks(roles, item); else roles.add('measure', item.measure.fieldId);
         if (item.kind === 'chart') roles.add('chartGroup', item.groupBy).add('chartSplit', item.splitBy);
@@ -50,7 +50,7 @@ function inSource(roles: Roles<PageRole>, { filter, sort, fields }: PageSource):
   for (const { fieldId, shown, linkChoices, showIf } of fields) roles.add(shown ? 'shown' : 'unseen', fieldId).filter('choices', linkChoices).filter('showing', showIf);
 }
 function inButtons(roles: Roles<PageRole>, buttons: Extract<PageConfig, { type: 'list' }>['buttons']): void {
-  for (const { address } of buttons) roles.add('button', ...(address?.formula.match(/fld\w+/g) ?? []).flatMap((id) => (isId('field', id) ? [id] : [])));
+  for (const { address, set = [], showIf } of buttons) roles.filter('showing', showIf).add('button', ...set.map(({ fieldId }) => fieldId), ...(address?.formula.match(/fld\w+/g) ?? []).flatMap((id) => (isId('field', id) ? [id] : [])));
 }
 function inLooks(roles: Roles<PageRole>, { layout, color }: Pick<Extract<PageConfig, { type: 'list' }>, 'layout' | 'color'>): void {
   inColor(roles, color);

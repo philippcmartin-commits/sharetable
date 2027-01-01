@@ -35,6 +35,8 @@
   "Setup code": "Code de configuration",
   "The server shows it in its window when it starts.": "Le serveur l’affiche dans sa fenêtre au démarrage.",
   "Your name": "Votre nom",
+  "Tell me when there is a newer version": "M’avertir quand il y a une version plus récente",
+  "Once a day, Toastable asks the page of the project on GitHub, which sees the internet address of this computer. Nothing is installed until you press Update.": "Une fois par jour, Toastable interroge la page du projet sur GitHub, qui voit alors l’adresse internet de cet ordinateur. Rien n’est installé tant que vous n’appuyez pas sur « Mettre à jour ».",
   "Create account": "Créer le compte",
   "This invite doesn't work": "Cette invitation ne fonctionne pas",
   "It was used already, withdrawn or is too old. Ask for a new one.": "Elle a déjà été utilisée, a été retirée ou est trop ancienne. Demandez-en une nouvelle.",

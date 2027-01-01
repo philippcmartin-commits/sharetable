@@ -72,6 +72,7 @@ export async function site(rules: Partial<SsoProviderInput> = {}) {
   }
   return {
     other, folder, running, url, db, accounts, ada, providerId, inputFor, there, wait: (ms: number) => { ahead += ms; }, now,
+    /** To the beginning of a code of an authenticator app. The one before it is still right then, and doesn't become too old between two lines of a test. */ toNewCode: () => { ahead += 30_000 - now() % 30_000; },
     adaId: db.prepare('SELECT id FROM users').get()?.['id'] as Id<'user'>,
     /** `there`, and what the page asks for then. */
     async finish(who: Browser, member: Member, path?: string, body?: object, provider?: InventedProvider): Promise<Reply> {

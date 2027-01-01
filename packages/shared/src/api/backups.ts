@@ -15,6 +15,14 @@ export const updateBackupsSchema = z.strictObject({
   /** How many daily copies stay in each folder. */ keep: z.int().min(2).max(365).optional(),
   /** The full hour at which the daily copy begins, by the clock of the server. One that was missed is made up for. */ hour: z.int().min(0).max(23).optional(),
 });
+/** Looking for a folder on the computer that Toastable runs on. Only names of folders, never of files. `path` null: its disks. */
+export const listFoldersSchema = z.strictObject({ path: folder.nullable() });
+export const makeFolderSchema = z.strictObject({ path: folder, name: z.string().trim().min(1).max(120).regex(/^\P{Cc}*$/u, phrase('No control characters')) });
+export interface FolderPlace {
+  name: string; path: string; /** `home`: that of the account Toastable runs in. */ kind: 'disk' | 'home' | 'folder';
+  /** Only of disks and the home folder. */ freeBytes: number | null; /** Its disk is the one with the tables. */ hasData: boolean;
+}
+export interface FolderList { /** null: the disks. */ path: string | null; above: string | null; folders: FolderPlace[]; hasMore: boolean }
 export type BackupsInput = z.infer<typeof updateBackupsSchema>;
 
 /**

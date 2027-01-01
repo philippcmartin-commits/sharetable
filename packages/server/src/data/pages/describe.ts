@@ -7,6 +7,7 @@ import { storedVersions, usedVersion } from '../extensions/stored.ts';
 import { personOf } from '../automations/stored.ts';
 import type { Gate } from '../gate.ts';
 import type { BaseSchema } from '../memory/schema.ts';
+import { fitsWritten } from '../records/defaults.ts';
 import { describeContent, opensBase, seenBy } from '../structure/describe.ts';
 import { missing } from '../structure/request.ts';
 import { addressProblem, shownAddresses } from './addresses.ts';
@@ -74,7 +75,11 @@ export function readPage(request: PageRequest, { interfaceId, pageId }: PagePlac
   const published = new Set(storedPages(db, interfaceId).flatMap((one) => (one.published === null ? [] : [one.id])));
   const config = cutForReader(page, {
     access: (item, tableId) => (gates.get(item) ?? request.gate).table(tableId), field: (id) => schema.fields.get(id), isPublished: (id) => published.has(id),
-    works: (on, { automationId, address }) => (automationId ? buttonState(db, baseId, on.source.tableId, automationId) === 'works' : address !== undefined && addressProblem(on, address.formula, (id) => schema.fields.get(id)) === null),
+    works: (on, { automationId, address, set }) => {
+      if (automationId) return buttonState(db, baseId, on.source.tableId, automationId) === 'works';
+      if (set) return set.every(({ fieldId, to }) => { const field = schema.fields.get(fieldId); return field !== undefined && fitsWritten(db, field, to); });
+      return address !== undefined && addressProblem(on, address.formula, (id) => schema.fields.get(id)) === null;
+    },
   });
   const shown = parts.filter(({ item }) => config.type !== 'dashboard' || item === null || config.items[item]?.kind !== 'text');
   return {

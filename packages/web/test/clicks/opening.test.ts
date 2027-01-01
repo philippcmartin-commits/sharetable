@@ -1,7 +1,8 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import type { BaseDescription, FieldDescription, Id } from '@toastable/shared';
 import { behindPage } from '../../src/api/door.ts';
 import { buttonField } from '../../src/clicks/pageButtons.ts';
+import { clicks, press } from '../../src/clicks/openClicks.ts';
 import { linkTo, openingOf } from '../../src/clicks/opening.ts';
 import { settle } from '../../src/state/homes.ts';
 import { fieldsRead } from '../../src/interfaces/build/draft/addressFields.ts';
@@ -43,4 +44,18 @@ it('finds the fields that a formula reads, however they are written', () => {
   const read = (formula: string) => fieldsRead(formula, fields).map((id) => fields.find((field) => field.id === id)?.name);
   expect(read('IF({city name}, "x{Code}" & Name, \'{Code}\' & {Braces \\}})')).toEqual(['City name', 'Name', 'Braces }']);
   expect([read('"https://example.com/" & {fld2}'), read('{Nowhere} & {Na'), read('')]).toEqual([['Code'], [], []]);
+});
+it('does nothing in a cell where its condition hides it, also with the Enter key', () => {
+  const opened = vi.fn();
+  vi.stubGlobal('document', { createElement: () => ({ click: opened }) });
+  const sent = vi.spyOn(clicks, 'click').mockResolvedValue();
+  const [look, set] = [buttonField('tblB', { id: 'look', label: 'Look', address: { formula: '', timeZone: 'UTC' } }), buttonField('tblB', { id: 'set', label: 'Set', set: [] })];
+  settle({ id: behindPage({ baseId: 'appA', interfaceId: 'itfA', pageId: 'pagB', item: null, isDraft: false }), tables: [{ id: 'tblB', fields: [look, set] }] } as unknown as BaseDescription);
+  const one = { id: 'recA' as Id<'record'>, fields: {}, buttons: { look: 'https://example.com/7' } };
+  for (const field of [look, set]) press(field, { ...one, hides: [look.id, set.id] });
+  expect([opened.mock.calls.length, sent.mock.calls.length]).toEqual([0, 0]);
+  for (const field of [look, set]) press(field, { ...one, hides: [] });
+  expect([opened.mock.calls.length, sent.mock.calls.length]).toEqual([1, 1]);
+  vi.unstubAllGlobals();
+  sent.mockRestore();
 });

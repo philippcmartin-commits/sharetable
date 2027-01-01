@@ -1,10 +1,11 @@
 {
   "name": "toastable",
-  "version": "0.6.1",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "repository": "github:philippcmartin-commits/toastable",
+  "updateKeys": ["VCJ0HvQnhEp1Ugi5X7QEU5GIG0CfooTKzQqn3N74HXQ"],
   "bugs": {
     "email": "philipp@philippchristoph.fyi"
   },
@@ -20,6 +21,7 @@
     "release": "node tools/build/release.ts",
     "notes": "node tools/build/notes.ts",
     "update-trial": "node tools/build/updateTrial.ts",
+    "self-update-trial": "node tools/build/selfUpdateTrial.ts",
     "try-setup": "node tools/build/trySetup.ts",
     "try-repair": "node tools/build/tryRepair.ts",
     "try-desktop": "node tools/build/tryDesktop.ts",

@@ -1,35 +1,39 @@
-import { useState } from 'react';
 import { t } from '@toastable/shared';
-import type { DashboardItem, TableDescription } from '@toastable/shared';
 import { Button } from '../../../parts/Button.tsx';
+import { Icon } from '../../../parts/Icon.tsx';
 import type { IconName } from '../../../parts/Icon.tsx';
-import { Menu } from '../../../parts/Menu.tsx';
-import { useBuilding } from '../building.ts';
-import { newItem } from '../new/suggest.ts';
-import { partsIn } from '../publish/given.ts';
 import { ITEMS_MOST } from './arrange.ts';
-import styles from './ItemTools.module.css';
+import type { Dragging, Kind } from './useDragging.ts';
+import styles from './AddItem.module.css';
 
-const KINDS: readonly (readonly [DashboardItem['kind'], string, IconName])[] = [['number', t('Number'), 'number'], ['chart', t('Chart'), 'chart'], ['list', t('List'), 'rows'], ['text', t('Text'), 'text']];
-/** Puts something on the dashboard. With several tables it asks which one is meant. */
-export function AddItem({ onAdd }: { onAdd: (item: DashboardItem) => void }) {
-  const { base, config } = useBuilding();
-  const [asking, setAsking] = useState<{ anchor: Element; kind: DashboardItem['kind'] } | null>(null);
-  const isFull = config.type === 'dashboard' && config.items.length >= ITEMS_MOST;
-  const add = (kind: DashboardItem['kind'], table: TableDescription | null): void => { const item = newItem(kind, table, base); if (item) onAdd(item); };
-  // The tables that are on the page already come first.
-  const used = new Set(partsIn(config).map(({ source }) => source.tableId));
-  const tables = base.tables.toSorted((a, b) => Number(used.has(b.id)) - Number(used.has(a.id)));
+/** What can be put on a dashboard. Everything that adds something goes through this list. */
+export const KINDS: readonly (readonly [Kind, string, IconName])[] = [['number', t('Number'), 'number'], ['chart', t('Chart'), 'chart'], ['list', t('List'), 'rows'], ['text', t('Text'), 'text'],
+  ['button', t('Button'), 'button']];
+
+/** Above the page: each is dragged to its place, or clicked, and then it stands behind the others. */
+export function AddItem({ dragging: { isFull, canAdd, asks, onAdd, onNew } }: { dragging: Dragging }) {
   return (
     <div role="group" aria-label={t('Add to the dashboard')} className={styles['add']}>
       <span>{t('Add')}</span>
       {KINDS.map(([kind, label, icon]) => (
-        <Button key={kind} icon={icon} disabled={isFull || (kind !== 'text' && tables.length === 0)} aria-haspopup={kind !== 'text' && tables.length > 1 ? 'menu' : undefined}
-          onClick={({ currentTarget }) => { if (kind === 'text' || tables.length < 2) add(kind, tables[0] ?? null); else setAsking({ anchor: currentTarget, kind }); }}>{label}</Button>
+        <Button key={kind} icon={icon} disabled={!canAdd(kind)} aria-haspopup={asks(kind) ? 'menu' : undefined} title={t('Drag it onto the page, or click it.')} onPointerDown={onNew(kind)}
+          onClick={({ currentTarget }) => { onAdd(kind, currentTarget); }}>{label}</Button>
       ))}
       {isFull && <span>{t('A dashboard has room for {most} things.', { most: ITEMS_MOST })}</span>}
-      {asking && <Menu anchor={asking.anchor} label={t('Of which table')} onClose={() => { setAsking(null); }} items={tables.map((table) => (
-        { label: table.name, icon: 'table', onSelect: () => { add(asking.kind, table); }, why: newItem(asking.kind, table, base) ? undefined : t('It has no field that makes groups.') }))} />}
     </div>
+  );
+}
+/** In place of a dashboard with nothing on it. While something is dragged only the canvas is left of it, and that stays, because a finger may still be on one of the tiles. */
+export function BlankPage({ dragging: { held, canAdd, asks, onAdd, onNew } }: { dragging: Dragging }) {
+  return (
+    <section aria-labelledby="blank-page" className={styles['blank']} data-dragging={held !== null || undefined}>
+      <h2 id="blank-page">{t('Drag something here, or click it above')}</h2>
+      <div className={styles['tiles']}>
+        {KINDS.map(([kind, label, icon]) => (
+          <button key={kind} type="button" disabled={!canAdd(kind)} aria-haspopup={asks(kind) ? 'menu' : undefined} onPointerDown={onNew(kind)} onClick={({ currentTarget }) => { onAdd(kind, currentTarget); }}>
+            <Icon name={icon} /><span>{label}</span></button>
+        ))}
+      </div>
+    </section>
   );
 }

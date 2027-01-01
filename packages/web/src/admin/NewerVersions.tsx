@@ -9,14 +9,16 @@ import { Say } from '../parts/Say.tsx';
 import { say } from '../parts/Toasts.tsx';
 import { Day, When } from '../parts/When.tsx';
 import { useLoad } from '../parts/useLoad.ts';
+import { InstallUpdate } from './InstallUpdate.tsx';
 import styles from './Server.module.css';
 
-/** Whether there is a newer version. Nothing at all if this copy doesn't say where the project lies. It never downloads or starts anything. */
+/** Whether there is a newer version. Nothing at all if this copy doesn't say where the project lies. Nothing comes without a click. */
 export function NewerVersions() {
   const { data, reload } = useLoad<UpdatesAnswer>('updates', () => call('readUpdates'));
   const [isBusy, setBusy] = useState(false);
   if (!data?.isPossible) return null;
-  const { isOn, installed, project, lookedAt, isFailed, newer } = data;
+  const { isOn, installed, project, lookedAt, isFailed, newer, install } = data;
+  const newest = newer[0]?.version;
   const run = async (work: () => Promise<unknown>): Promise<void> => {
     setBusy(true);
     try { await work(); } catch (error) { say(messageOf(error), { bad: true }); }
@@ -36,7 +38,8 @@ export function NewerVersions() {
         {isOn && lookedAt === null && <p>{isFailed ? t('Nobody has answered so far. Toastable tries again by itself.') : t('Nobody has looked yet.')}</p>}
       </div>
       {newer.map((one) => <Newer key={one.version} one={one} project={project} />)}
-      {newer.length > 0 && <p>
+      {newest !== undefined && install && <InstallUpdate state={install} newest={newest} reload={reload} />}
+      {newest !== undefined && !install && <p>
         {t('To update, open the page of the version, download the folder for your system, unpack it, and start the installer in it as you did the first time.')}{' '}
         {t('It copies the database first, and goes back to this version if the new one doesn’t start.')}
       </p>}

@@ -22,7 +22,7 @@ export interface State {
 /** How people on the internet get in, through a tunnel of Cloudflare. `host`: what they type. `name`: of the tunnel, as Cloudflare lists it. */
 interface Way { host: string; id: string; name: string; program: string; port: number }
 /** An update that isn't decided yet. `back`: it failed, and the old state is being put back. */
-interface Trial { from: string; to: string; copy: string; step: 'trying' | 'back' }
+interface Trial { from: string; to: string; copy: string; step: 'trying' | 'back'; /** Why it goes back, if that is known. */ reason?: string }
 /** A restored backup that takes the place of the data. Written once it is whole, so whatever is cut off after that is only finished. */
 interface Swap { restored: string; before: string }
 /** How the last update ended. */

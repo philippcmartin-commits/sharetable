@@ -22,3 +22,5 @@
 .newer summary { cursor: pointer; }
 .newer details > div { padding-top: var(--s2); }
 .newer > a { justify-self: start; }
+.said { margin: var(--s2) 0 0; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-s); }
+.group progress { width: 100%; accent-color: var(--accent); }

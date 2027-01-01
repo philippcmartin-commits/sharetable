@@ -2,7 +2,7 @@ import { AppError, fieldsInFilter, phrase } from '@toastable/shared';
 import type { Id, PageConfig, Permission, Said } from '@toastable/shared';
 import { inARow } from '../../language/said.ts';
 import { usedVersion } from '../extensions/stored.ts';
-import { lackingForForm, needFixedValues } from '../forms/index.ts';
+import { lackingForForm, needFixedValues, seesFixedValues } from '../forms/index.ts';
 import { needOwnPictures } from '../looks/rows.ts';
 import { prepared } from '../memory/statements.ts';
 import type { BaseSchema } from '../memory/schema.ts';
@@ -125,7 +125,10 @@ export function publishRefusal(request: Rights, page: PageConfig): { message: Sa
     if (lacks.length > 0) return { message: phrase('You cannot publish this page, because in the table “{name}” you cannot {lacks}', { name: table.name, lacks: inARow(lacks) }), path: ['draft', ...part.path] };
   }
   const lacking = page.type === 'form' ? looking(request, (stage) => lackingForForm(stage, request.gate, { tableId: page.tableId, form: page })) : null;
-  return lacking === null ? null : { message: lacking, path: ['draft', 'fields'] };
+  if (lacking !== null) return { message: lacking, path: ['draft', 'fields'] };
+  const written = buttonsOf(page).flatMap(({ set = [] }) => set.flatMap(({ fieldId, to }) => (to?.is === 'value' ? [{ fieldId, value: to.value }] : [])));
+  const seesPeople = written.length === 0 || looking(request, (stage) => seesFixedValues(stage, request.gate, written));
+  return seesPeople ? null : { message: phrase('A button writes a person that you cannot see, so you cannot publish it'), path: ['draft', 'buttons'] };
 }
 function lackingFor({ gate }: Rights, schema: BaseSchema, part: Part): Said[] {
   const access = gate.table(part.tableId);

@@ -20,6 +20,7 @@ Every change of a record. Start at `write.ts` (what others call) and `store.ts` 
 | `options.ts` | Adds missing select options |
 | `revisions.ts` | `ifRevision` |
 | `links.ts` | `setLinks`, the one function that changes who is linked to whom |
+| `button.ts` | Whether the condition of a button of a page fits a record |
 | `trash.ts` | Links when records go to the trash and come back |
 | `order.ts` | Keeps links the person can't see in their place |
 | `modified.ts` | "Last modified" of records and watching fields |

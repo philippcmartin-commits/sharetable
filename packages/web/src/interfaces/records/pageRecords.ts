@@ -9,7 +9,7 @@ type ListPage = Extract<PageConfig, { type: 'list' }>;
 export type Looks = Pick<ListPage, 'layout' | 'color'>;
 type Buttons = ListPage['buttons'];
 /** The records behind one place of a page, described like a table with one view of it. So everything that shows records in a base shows them here. */
-export interface PageTable { base: BaseDescription; table: TableDescription; view: ViewDescription; config: ListConfig }
+export interface PageTable { base: BaseDescription; table: TableDescription; view: ViewDescription; config: ListConfig; /** Which fields stand beside each other in an open record. */ rows: PageSource['rows'] }
 interface Wanted {
   page: Pick<PageView, 'id' | 'interfaceId' | 'baseId' | 'timeZone' | 'parts'> & { revision?: string }; isDraft: boolean; /** Place on a dashboard, else null. */ item: number | null;
   /** For screen readers, and to remember how somebody looks at it. */ name: string; source: PageSource; looks: Looks; buttons?: Buttons; /** What the reader has chosen on top of the page. */ own?: FilterGroup | null;
@@ -49,7 +49,7 @@ export function tableOnPage({ page, isDraft, item, name, source, looks: { layout
   // Editors and buttons only get a field, and find the door by it.
   settle(base);
   return {
-    base, table, config: { ...saved, filter: bothFilters(filter, own) },
+    base, table, rows: source.rows, config: { ...saved, filter: bothFilters(filter, own) },
     // Another revision: the server finds or orders the records in another way now, though the same is asked. Locked, so whatever somebody does to the columns is for this visit only.
     view: { id: pageViewId(page.id, item), name, personal: false, locked: true, revision: page.revision ?? JSON.stringify([source.filter, source.sort]), state: 'complete', config: saved },
   };

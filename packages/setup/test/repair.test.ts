@@ -39,7 +39,8 @@ function installed({ version = '1.0.0', behaviour = 'quiet', given = release(ver
   const system = { ...base, startsItself: () => autostart, register: (name: string) => { registered.push(name); } };
   const job: Job = { place, system, release: given, say: () => {}, warn: (trouble) => { said.push(trouble); }, signOfLifeMs: 5000 };
   const menu: string[] = [];
-  const wish = { name: 'Test', port: 4300, autostart: false, answerMs: 1500, addToMenu: () => { menu.push('menu'); return Promise.resolve(); } };
+  // Not the usual port: a real Toastable of whoever runs the tests may be there.
+  const wish = { name: 'Test', port: ++port, autostart: false, answerMs: 1500, addToMenu: () => { menu.push('menu'); return Promise.resolve(); } };
   /** Everything in the folder of the tables that was there before. */
   const tables = (): string[] => [textOf(data), ...['toastable.db-wal', 'encryption.key', 'attachments/a'].map((name) => readFileSync(join(data, name), 'utf8'))];
   return { place, data, settings, job, wish, said, registered, menu, tables, put, broken: (name: string) => join(place.version(version), name) };
@@ -87,8 +88,8 @@ describe('the tables are never at risk', () => {
   const lose = {
     missing: (place: Place) => { rmSync(join(place.folder, 'settings.json')); },
     unreadable: (place: Place) => { writeFileSync(join(place.folder, 'settings.json'), '{"data": "C:\\\\Us'); },
-    'without a folder': (place: Place) => { writeFileSync(join(place.folder, 'settings.json'), '{"port": 4300, "name": "Test"}'); },
-    'with half a path': (place: Place) => { writeFileSync(join(place.folder, 'settings.json'), '{"data": "tables", "port": 4300, "name": "Test"}'); },
+    'without a folder': (place: Place) => { writeFileSync(join(place.folder, 'settings.json'), '{"port": 24099, "name": "Test"}'); },
+    'with half a path': (place: Place) => { writeFileSync(join(place.folder, 'settings.json'), '{"data": "tables", "port": 24099, "name": "Test"}'); },
   };
   it.each(Object.entries(lose))('settings that are %s: it asks, and until then nothing changes', async (_, damage) => {
     const { place, data, settings, job, wish, tables } = installed();

@@ -3,8 +3,8 @@ import type { Field, FormQuestion, FormView, Id, QuestionField, StoredCell } fro
 import type { Gate } from '../gate.ts';
 import { nameOf } from '../memory/names.ts';
 import type { Reading } from '../memory/stage.ts';
+import { checkedCell } from '../records/defaults.ts';
 import { hasChoices, isOffered } from './choices.ts';
-import { checkedCell } from './plan.ts';
 import type { Plan, Question } from './plan.ts';
 
 export interface FileLimits { mostBytes: number; most: number }

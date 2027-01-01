@@ -4,7 +4,7 @@ import type { Id } from '../model/ids.ts';
 import type { AccessAnswer, InstallationGrantEntry, PeopleAnswer, RoleSummary, WorkspaceAccessAnswer } from './access.ts';
 import type { AiConnection, AiSettingsAnswer } from './ai.ts';
 import type { AuditPage, CsrfToken, GroupView, InvitesAnswer, NewInvite, NewLink, SessionInfo, SessionView, TokenView, UserView } from './accounts.ts';
-import type { AutomationSummary, AutomationView, ClickState, RunList, RunStarted, RunView } from './automations.ts';
+import type { AutomationSummary, AutomationView, ClickState, RunList, PageClicked, RunStarted, RunView } from './automations.ts';
 import type { CommentPage, CommentVersions, ReadComment, SavedComment } from './comments.ts';
 import type { ExportStarted, ExportState } from './exports.ts';
 import type { ExtensionCode, ExtensionDraft, ExtensionList, ExtensionPlaceView, ExtensionPreview, ExtensionVersionFiles, ExtensionVersionSummary, UsableExtension, UsableVersions } from './extensions.ts';
@@ -12,7 +12,7 @@ import type { FieldDependencies } from './dependencies.ts';
 import type { FormChoices, FormFile, FormLinkView, FormSent, FormView, NewFormLink, OpenForm } from './forms.ts';
 import type { AirtableBases, AirtableLook } from './airtable.ts';
 import type { ListAnswer } from './lists.ts';
-import type { BackupsAnswer } from './backups.ts';
+import type { BackupsAnswer, FolderList } from './backups.ts';
 import type { MailLogPage, MailServerAnswer, TestMailAnswer } from './mail.ts';
 import type { ArrivalReport, MoveState, SnapshotSummary } from './moving.ts';
 import type { BaserowLook } from './baserow.ts';
@@ -50,7 +50,8 @@ type Made<K extends 'workspace' | 'base' | 'view' | 'group' | 'grant' | 'rule' |
 
 /** What each route answers when it works. The handlers and the app are both checked against it. Errors are in `errors.ts`. */
 interface Answers {
-  setupState: { needed: boolean }; setup: CsrfToken; signIn: CsrfToken; session: SessionInfo & CsrfToken; confirmPassword: CsrfToken; signOut: Done;
+  setupState: { needed: boolean; /** Whether this copy knows where newer versions are. Only said as long as there is no admin. */ canLook?: true };
+  setup: CsrfToken; signIn: CsrfToken; session: SessionInfo & CsrfToken; confirmPassword: CsrfToken; signOut: Done;
   inviteInfo: { email: string; /** The interface it leads into, by name. */ to: string | null; /** Then only this account can take it. */ hasAccount: boolean };
   acceptInvite: CsrfToken; takeInvite: Done; resetPassword: Done; askNewPassword: Done; changePassword: CsrfToken;
   startTotp: { secret: string; link: string }; finishTotp: CsrfToken & { recoveryCodes: string[] }; removeTotp: Done;
@@ -100,7 +101,7 @@ interface Answers {
   readSharing: SharingAnswer; planSharing: PlanAnswer; previewSharing: Done; shareInterface: Shared;
   listInterfaces: { interfaces: InterfaceSummary[] }; createInterface: Made<'interface'>; updateInterface: Done; removeInterface: Done;
   readPage: PageView; readPageDraft: PageDraft; createPage: PageDraft; updatePage: PageDraft; duplicatePage: PageDraft; removePage: Done; planPublishing: PublishPlan; publishPage: PageDraft; unpublishPage: PageDraft;
-  readItem: ItemAnswer; searchPageChoices: PageChoices; clickPageButton: RunStarted; readPageClick: ClickState;
+  readItem: ItemAnswer; searchPageChoices: PageChoices; clickPageButton: PageClicked; readPageClick: ClickState;
   readPageCode: ExtensionCode;
   listExtensions: ExtensionList; createExtension: ExtensionDraft; addExtensionFile: ExtensionDraft; readExtension: ExtensionDraft; updateExtension: ExtensionDraft; draftFromVersion: ExtensionDraft; previewExtension: ExtensionPreview;
   publishExtension: ExtensionDraft; listExtensionVersions: { versions: ExtensionVersionSummary[] }; readExtensionVersion: ExtensionVersionFiles; saveExtensionFile: FileDownload; removeExtension: Done; restoreExtension: Done;
@@ -115,7 +116,7 @@ interface Answers {
   viewChange: SharedChange; viewCreate: SharedChange; viewDelete: Done; viewChoices: SharedChoices; viewPicture: FileDownload; viewFile: FileDownload;
 
   readOverview: OverviewAnswer;
-  readNews: NewsAnswer; readUpdates: UpdatesAnswer; lookForUpdates: UpdatesAnswer;
+  readNews: NewsAnswer; readUpdates: UpdatesAnswer; lookForUpdates: UpdatesAnswer; installUpdate: UpdatesAnswer;
   readStatus: StatusAnswer; readNetwork: NetworkAnswer; setNetwork: NetworkAnswer;
   readAiSettings: AiSettingsAnswer; updateAiSettings: AiSettingsAnswer; listAiConnections: { connections: AiConnection[] }; readBaseInstructions: { text: string; revision: string }; setBaseInstructions: Done;
   listSnapshots: { snapshots: SnapshotSummary[] }; takeSnapshot: MoveState; restoreSnapshot: MoveState; duplicateBase: MoveState; removeSnapshot: Done; readArrivalReport: ArrivalReport;
@@ -128,7 +129,7 @@ interface Answers {
   lookAtBaserow: BaserowLook; startBaserow: MoveState; listImportAddresses: AllowedAddresses; setImportAddresses: AllowedAddresses;
 
   readMailServer: MailServerAnswer; setMailServer: MailServerAnswer; removeMailServer: Done; sendTestMail: TestMailAnswer; listMailLog: MailLogPage;
-  readBackups: BackupsAnswer; updateBackups: BackupsAnswer; takeBackup: BackupsAnswer; endRestorePause: BackupsAnswer;
+  readBackups: BackupsAnswer; updateBackups: BackupsAnswer; listFolders: FolderList; makeFolder: FolderList; takeBackup: BackupsAnswer; endRestorePause: BackupsAnswer;
 }
 /** Doesn't compile if a route has no answer above. */
 export type AnswerOf<N extends RouteName> = Answers[N];

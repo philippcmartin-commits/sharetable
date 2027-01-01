@@ -126,11 +126,15 @@ export async function fullBase() {
 
   const shown = [name, of('number'), of('singleSelect'), of('date'), of('until'), of('attachment'), { fieldId: of('link'), editable: true, linkChoices: when(s.name, 'isNotEmpty') }];
   const button = [{ id: 'go', label: 'Go', automationId: automations['clicked'] }];
-  const detail = await s.page({ type: 'record', source: source(things, shown, { allowComments: true }), buttons: button }, 'One thing');
+  const acting = [
+    { id: 'paint', label: 'Paint', color: 'red', set: [{ fieldId: of('singleSelect'), to: { is: 'value', value: red.id } }, { fieldId: of('date'), to: { is: 'now' } }], asks: { title: 'Sure?', text: '', yes: '' }, showIf: when(of('singleSelect'), 'isNot', red.id) },
+    { id: 'drop', label: 'Drop', removes: true }, { id: 'copy', label: 'Copy', copiesLink: true },
+  ];
+  const detail = await s.page({ type: 'record', source: source(things, shown, { allowComments: true, rows: [[of('date'), of('until'), of('link')], [name]] }), buttons: button }, 'One thing');
   const more = (extra: object = {}) => source(things, shown, { detailPageId: detail, filter: when(of('singleSelect'), 'is', red.id), ...extra });
   const chart = { kind: 'chart', shape: 'bar', groupBy: of('date'), splitBy: of('singleSelect'), interval: 'month', order: 'group', source: source(things, shown), measure: { how: 'sum', fieldId: of('number') } };
   const pages = [detail,
-    await s.page(list(more({ allowCreate: true }), { buttons: [...button, { id: 'look', label: 'Look', address: { formula: `"https://example.com/" & {${name}}`, timeZone: 'Europe/Berlin' } }, { id: 'open', label: 'Open', pageId: detail }], userFilters: [of('singleSelect')], color: { by: 'option', fieldId: of('singleSelect') } }), 'List'),
+    await s.page(list(more({ allowCreate: true }), { buttons: [...button, { id: 'look', label: 'Look', address: { formula: `"https://example.com/" & {${name}}`, timeZone: 'Europe/Berlin' } }, { id: 'open', label: 'Open', pageId: detail }, ...acting], userFilters: [of('singleSelect')], color: { by: 'option', fieldId: of('singleSelect') } }), 'List'),
     await s.page(list(more(), { layout: { as: 'kanban', stackFieldId: of('singleSelect'), coverFieldId: of('attachment') } }), 'Board'),
     await s.page(list(more(), { layout: { as: 'calendar', startFieldId: of('date'), endFieldId: of('until') } }), 'Calendar'),
     await s.page(list(more(), { layout: { as: 'gallery', coverFieldId: null } }), 'Gallery'),

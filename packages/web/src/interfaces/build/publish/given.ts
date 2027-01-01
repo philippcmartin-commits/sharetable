@@ -1,4 +1,4 @@
-import { list, t } from '@toastable/shared';
+import { hasRecords, list, t } from '@toastable/shared';
 import type { BaseDescription, Id, PageConfig, PageSummary } from '@toastable/shared';
 import { conditionsIn } from '../../../table/viewConfig.ts';
 import { usesOf } from '../draft/used.ts';
@@ -12,20 +12,22 @@ export interface Given {
   /** `some`: only those that fit conditions, at every place of the page. */ records: 'all' | 'some'; creates: boolean; deletes: boolean; comments: boolean;
   /** Link fields in which other records can be chosen. */ chosen: FieldId[]; /** Only sent in, nothing is read. */ asked: FieldId[]; /** Written by a form without asking. */ filledIn: FieldId[];
   /** What stands on them. Each starts an automation, with the rights of whoever published that. */ buttons: string[]; /** Those that open an address. */ addresses: string[];
+  /** What each of the others writes. */ writing: { label: string; fieldIds: FieldId[] }[]; /** Those that delete the record. */ removing: string[];
   /** What a form shows beside the names in a link field. */ beside: { fieldId: FieldId; shows: FieldId }[];
 }
 export const partsIn = (config: PageConfig): Part[] => {
   if (config.type === 'list' || config.type === 'record') return [config];
   // For whoever looks at the page it is as if they saw the records themselves: what the extension gets, they can see.
   if (config.type === 'extension') return config.sources.map(({ source }) => ({ type: 'record', description: '', source, buttons: [] }));
-  return config.type === 'dashboard' ? config.items.flatMap((item) => (item.kind === 'text' ? [] : [item])) : [];
+  return config.type === 'dashboard' ? config.items.flatMap((item) => (hasRecords(item) ? [item] : [])) : [];
 };
 const add = <T>(all: T[], ...more: readonly T[]): void => { for (const one of more) if (!all.includes(one)) all.push(one); };
 
 export function givenBy(config: PageConfig): Given[] {
   const found = new Map<Id<'table'>, Given>();
   const at = (tableId: Id<'table'>, records: Given['records']): Given => {
-    const known = found.get(tableId) ?? { tableId, seen: [], unseen: new Map(), editable: [], records, creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [], addresses: [], beside: [] };
+    const known = found.get(tableId) ?? { tableId, seen: [], unseen: new Map(), editable: [], records, creates: false, deletes: false, comments: false, chosen: [], asked: [], filledIn: [], buttons: [], addresses: [],
+      writing: [], removing: [], beside: [] };
     found.set(tableId, known);
     return known;
   };
@@ -44,6 +46,8 @@ export function givenBy(config: PageConfig): Given[] {
     given.creates ||= source.allowCreate; given.deletes ||= source.allowDelete; given.comments ||= source.allowComments;
     if (!('buttons' in part)) continue;
     add(given.buttons, ...part.buttons.filter(({ automationId }) => automationId).map(({ label }) => label));
+    given.writing.push(...part.buttons.flatMap(({ label, set }) => (set ? [{ label, fieldIds: set.map(({ fieldId }) => fieldId) }] : [])));
+    add(given.removing, ...part.buttons.filter(({ removes }) => removes).map(({ label }) => label));
     add(given.addresses, ...part.buttons.filter(({ address }) => address).map(({ label }) => label));
   }
   if (config.type === 'form') {
@@ -101,16 +105,18 @@ export function givenWords(given: Given, base: Base): string[] {
   for (const { fieldId, shows } of given.beside) lines.push(t('In {name}, they also read “{other}” beside the names.', { name: nameOf(fieldId), other: besideName(base, given.tableId, fieldId, shows) }));
   const may = [given.creates && given.asked.length === 0 && t('add records'), given.deletes && t('delete records'), given.comments && t('read and write comments')].filter((one) => one !== false);
   if (may.length > 0) lines.push(t('They can {rights}.', { rights: list(may) }));
-  const { buttons, addresses } = given;
+  const { buttons, addresses, writing, removing } = given;
   const quoted = (all: readonly string[]) => ({ labels: list(all.map((label) => t('“{name}”', { name: label }))) });
   const labels = quoted(buttons);
   if (buttons.length > 0) lines.push(buttons.length === 1 ? t('They can press {labels}. It starts an automation with the record.', labels) : t('They can press {labels}. Each starts an automation with the record.', labels));
+  for (const { label, fieldIds } of writing) lines.push(t('They can press “{name}”. It writes what is set here into {fields}, also if they can\'t change that otherwise.', { name: label, fields: names(fieldIds) }));
+  if (removing.length > 0) lines.push(t('They can delete the record with {labels}, if their role allows that.', quoted(removing)));
   if (addresses.length > 0) lines.push(t('With {labels} they open an address that is worked out for each record. They can read it.', quoted(addresses)));
   return lines;
 }
 /** Whether somebody could change something at all. What the page allows still needs a role that allows it. */
 export const givesChanges = (config: PageConfig): boolean => 
-  givenBy(config).some(({ editable, creates, deletes, comments, buttons }) => editable.length > 0 || creates || deletes || comments || buttons.length > 0);
+  givenBy(config).some(({ editable, creates, deletes, comments, buttons, writing, removing }) => editable.length + buttons.length + writing.length + removing.length > 0 || creates || deletes || comments);
 /** An overview hands out no records. */
 export function overviewWords({ text, pageIds }: Extract<PageConfig, { type: 'overview' }>, others: readonly PageSummary[]): string[] {
   const open = others.filter(({ id, building }) => pageIds.includes(id) && building?.isPublished !== false).map(({ name }) => name);
@@ -118,6 +124,7 @@ export function overviewWords({ text, pageIds }: Extract<PageConfig, { type: 'ov
 }
 /** Pages that this one leads to and that readers can't open yet. */
 export function closedPages(config: PageConfig, others: readonly PageSummary[]): PageSummary[] {
-  const ids = config.type === 'overview' ? config.pageIds : partsIn(config).flatMap((part) => [part.source.detailPageId, ...('buttons' in part ? part.buttons.map(({ pageId }) => pageId ?? null) : [])]);
+  const led = config.type === 'dashboard' ? config.items.map((item) => (item.kind === 'button' ? item.pageId : null)) : [];
+  const ids = config.type === 'overview' ? config.pageIds : [...led, ...partsIn(config).flatMap((part) => [part.source.detailPageId, ...('buttons' in part ? part.buttons.map(({ pageId }) => pageId ?? null) : [])])];
   return others.filter(({ id, building }) => ids.includes(id) && building?.isPublished === false);
 }

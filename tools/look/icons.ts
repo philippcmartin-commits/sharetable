@@ -2,16 +2,17 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { root } from '../files.ts';
+import { smallMark } from './smallMark.ts';
 
-/** Draws the icons for home screens and for the programs on Windows from `mark.svg` and `mark-small.svg`. Only needed when one of them changes: `node tools/look/icons.ts`. */
-const [mark, small] = ['mark', 'mark-small'].map((name) => readFileSync(join(root, `packages/web/src/look/${name}.svg`), 'utf8')) as [string, string];
+/** Draws the icons for home screens and for the programs on Windows from `mark.svg`, the small ones from `smallMark.ts`. Only needed when one of them changes: `node tools/look/icons.ts`. */
+const mark = readFileSync(join(root, 'packages/web/src/look/mark.svg'), 'utf8');
 const ICONS = [
   { file: 'icon-192.png', size: 192, whole: false }, { file: 'icon-512.png', size: 512, whole: false },
   // Systems cut these into their own shape, so the colour goes to the edge.
   { file: 'icon-maskable-512.png', size: 512, whole: true }, { file: 'apple-touch-icon.png', size: 180, whole: true },
 ];
-/** In one file, because Windows shows it small and large. */
-const WINDOWS = [16, 20, 24, 32, 48, 64, 256];
+/** In one file, because Windows shows it small and large. 16, 24, 32 and 48 for a screen at 100 %, and what becomes of them at 125, 150, 175 and 200 %: a size that is missing is made from another one, and looks washed out. */
+const WINDOWS = [16, 20, 24, 28, 30, 32, 36, 40, 42, 48, 56, 60, 64, 72, 80, 96, 128, 256];
 
 /** The form of an `.ico`: a list that says where each picture lies, then the pictures. */
 function windowsIcon(pictures: { size: number; png: Buffer }[]): Buffer {
@@ -47,6 +48,6 @@ try {
     writeFileSync(join(root, 'packages/web/public', file), await draw(drawn, size, !whole));
   }
   const pictures: { size: number; png: Buffer }[] = [];
-  for (const size of WINDOWS) pictures.push({ size, png: await draw(size < 32 ? small : mark, size, true) });
+  for (const size of WINDOWS) pictures.push({ size, png: await draw(size < 64 ? smallMark(size) : mark, size, true) });
   writeFileSync(join(root, 'packages/setup/windows/Toastable.ico'), windowsIcon(pictures));
 } finally { await browser.close(); }

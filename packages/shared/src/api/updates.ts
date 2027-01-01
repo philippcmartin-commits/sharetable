@@ -21,12 +21,24 @@ export interface NewerVersion {
   version: string; date: string | null; /** Repairs something that others could abuse. */ isSecurity: boolean; /** Only repairs, for the line that runs: 0.3.1 for 0.3.0. */ isRepair: boolean;
   text: string; /** Its page. */ address: string;
 }
+/**
+ * Why a version was not installed. `notLoaded`: the download failed. `notSigned`: it isn't from whoever makes this program, or was changed on the way.
+ * `notForThisSystem`: the release has nothing for it. `notTaken`: it didn't run here, or the program that keeps the server running didn't want it.
+ */
+export type InstallTrouble = 'notLoaded' | 'notSigned' | 'notForThisSystem' | 'notTaken';
+/** Installing by a click (decision 040). In all cases of `failed` the version from before runs on with the same data. */
+export interface InstallState {
+  doing: { version: string; /** `installing`: the server stops in a moment. */ step: 'loading' | 'installing'; /** Of the download, 0 to 1. */ part: number } | null;
+  failed: { version: string; trouble: InstallTrouble; /** In English, for whoever looks into it. */ said: string } | null;
+}
+export const installUpdateSchema = z.strictObject({ version: z.string().regex(/^\d{1,5}\.\d{1,5}\.\d{1,5}$/) });
+
 /** Looking for newer versions. `isPossible` false: this copy doesn't say where the project lies, so nobody is ever asked. */
 export type UpdatesAnswer = { isPossible: false } | {
   isPossible: true; /** Setting `askForUpdates`. */ isOn: boolean;
   installed: string; /** The page of the project. Links in `NewerVersion.text` count only below it. */ project: string;
   /** The last look that worked. */ lookedAt: string | null; /** The last one didn't work. */ isFailed: boolean;
-  /** The newest first. Empty while it is off. */ newer: NewerVersion[];
+  /** The newest first. Empty while it is off. */ newer: NewerVersion[]; /** null: this copy can't install one by itself, for example in a container or from the source. */ install: InstallState | null;
 };
 
 /** What the server remembers of its last look, whatever comes out of it. */

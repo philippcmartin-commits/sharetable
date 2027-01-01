@@ -1,0 +1,8 @@
+/* Beside the pointer, so that the place below it is seen. */
+.card { position: fixed; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; z-index: 20; display: flex; align-items: center; gap: var(--s2); max-width: 16rem; padding: var(--s2) var(--s3); border: 1px solid var(--accent);
+  border-radius: var(--round); background: var(--raised); box-shadow: var(--shadow); font-weight: 500; pointer-events: none; }
+.card span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card svg { flex: none; color: var(--accent-text); }
+/* Above a finger, which hides what is below it. */
+.card[data-touch] { inset-block-start: -4.5rem; inset-inline-start: -2rem; }
+.placeholder { display: grid; place-items: center; border: 2px dashed var(--accent); border-radius: var(--round-l); background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }

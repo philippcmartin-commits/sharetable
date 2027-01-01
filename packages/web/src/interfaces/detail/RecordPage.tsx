@@ -27,9 +27,9 @@ export function RecordPage({ page, config, isDraft }: { page: PageView; config: 
     </>
   );
 }
-function One({ records: { base, table, config }, ...opened }: { records: PageTable } & Pick<Parameters<typeof RecordPanel>[0], 'recordId' | 'onOpen' | 'onClose'>) {
+function One({ records: { base, table, config, rows }, ...opened }: { records: PageTable } & Pick<Parameters<typeof RecordPanel>[0], 'recordId' | 'onOpen' | 'onClose'>) {
   const store = useRecordStore(base.id, table.id);
-  return store && <Suspense fallback={<Loading />}><RecordPanel base={base} table={table} shown={config.fields} data={store.data} changes={store.changes} hasUndo isWhole {...opened} /></Suspense>;
+  return store && <Suspense fallback={<Loading />}><RecordPanel base={base} table={table} shown={config.fields} rows={rows} data={store.data} changes={store.changes} hasUndo isWhole {...opened} /></Suspense>;
 }
 function Choosing({ page, description, records }: { page: PageView; description: string; records: PageTable }) {
   const { go } = usePageWay();

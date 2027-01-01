@@ -1,5 +1,5 @@
-import { isId, t } from '@toastable/shared';
-import type { ApiRecord, Field, FieldDescription, Id, PageConfig, PagePart, PageSource, PageView, ReadCell, SharedPage, SharedRow } from '@toastable/shared';
+import { isId, rowsOf, t } from '@toastable/shared';
+import type { ApiRecord, DashboardItem, Field, FieldDescription, Id, PageConfig, PagePart, PageSource, PageView, ReadCell, SharedPage, SharedRow } from '@toastable/shared';
 
 /*
  * Whether something can be changed here comes from the gate, in the settings and the fields that `readPage` answers with. Nothing of that is decided here.
@@ -18,19 +18,22 @@ export function cutPage({ baseId: _baseId, interfaceId: _interfaceId, ...page }:
   return { ...page, problems, config: cutConfig(page.config, isLinked, buttons), parts: page.parts.map((part) => cutPart(part, used.get(part.item) ?? new Map())) };
 }
 function cutConfig(config: PageConfig, isLinked: Cutting['isLinked'], buttons: ReadonlySet<Id<'field'>>): PageConfig {
-  const cut = (source: PageSource): PageSource => ({
+  const cut = ({ rows, ...source }: PageSource): PageSource => ({
     // Each record says by itself what a condition hides. Which conditions there are is nobody's business here.
-    ...source, filter: null, fields: source.fields.filter(({ fieldId }) => !buttons.has(fieldId)).map(({ showIf: _showIf, ...field }) => field),
+    ...source, ...rowsOf({ rows }, (id) => !buttons.has(id)), filter: null, fields: source.fields.filter(({ fieldId }) => !buttons.has(fieldId)).map(({ showIf: _showIf, ...field }) => field),
     allowComments: false, detailPageId: source.detailPageId && isLinked(source.detailPageId) ? source.detailPageId : null,
   });
   switch (config.type) {
     case 'overview': return { ...config, pageIds: config.pageIds.filter(isLinked) };
     case 'form': return { ...config, fields: [] };
     case 'record': case 'list': return { ...config, source: cut(config.source), buttons: [] };
-    case 'dashboard': return { ...config, items: config.items.map((item) => (item.kind === 'text' ? item : { ...item, source: cut(item.source) })) };
+    case 'dashboard': return { ...config, items: config.items.map((item) => (item.kind === 'button' ? cutLeading(item, isLinked) : item.kind === 'text' ? item : { ...item, source: cut(item.source) })) };
     case 'extension': return { ...config, sources: config.sources.map((one) => ({ ...one, source: cut(one.source) })) };
   }
 }
+/** An address is for everybody. A page has to be open by the same link. */
+const cutLeading = (item: Extract<DashboardItem, { kind: 'button' }>, isLinked: Cutting['isLinked']): DashboardItem =>
+  (item.pageId === null || isLinked(item.pageId) ? item : { kind: 'text', title: '', width: item.width, height: item.height, text: '' });
 const cutPart = ({ item, table }: PagePart, used: OptionIds): PagePart => ({
   item, unseen: [], table: {
     ...table, name: '', description: '', views: [], fields: table.fields.filter(({ type }) => type !== 'button').map(({ incomplete: _incomplete, default: _default, shows, ...field }): FieldDescription => {

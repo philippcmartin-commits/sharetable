@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { FIELD_OPTIONS, automationDefinitionSchema, extensionUseSchema, newId, pageConfigSchema, viewConfigSchema } from '@toastable/shared';
+import { FIELD_OPTIONS, automationDefinitionSchema, extensionUseSchema, newId, pageConfigSchema, sourcesIn, viewConfigSchema } from '@toastable/shared';
 import type { ExtensionUse, Field, Id, PageConfig, ViewConfig } from '@toastable/shared';
 import { automationUses } from '../../src/data/dependencies/automations.ts';
 import { webOf } from '../../src/data/dependencies/fields.ts';
@@ -44,8 +44,10 @@ it('every place for a field in a view, except a column that is merely shown', ()
   expect(forgotten(samplesOf(viewConfigSchema) as ViewConfig[], rolesInView, columns)).toEqual([]);
 });
 it('every place for a field on a page and in an extension', () => {
-  expect(forgotten(samplesOf(pageConfigSchema) as PageConfig[], rolesInPage)).toEqual([]);
-  expect(forgotten(samplesOf(extensionUseSchema) as ExtensionUse[], rolesInExtension)).toEqual([]);
+  // Where a field stands in an open record is no second use: a page is refused if it isn't in the list of fields too, and there it is known.
+  const inRows = (sources: readonly { rows?: string[][] | undefined }[]): string[] => sources.flatMap(({ rows = [] }) => rows.flat());
+  expect(forgotten(samplesOf(pageConfigSchema) as PageConfig[], rolesInPage, (page) => inRows(sourcesIn(page).map(({ source }) => source)))).toEqual([]);
+  expect(forgotten(samplesOf(extensionUseSchema) as ExtensionUse[], rolesInExtension, ({ sources }) => inRows(sources.map(({ source }) => source)))).toEqual([]);
 });
 it('every place for a field in the settings of another field', () => {
   const rolesIn = (content: Pick<Field, 'type' | 'options'>) => {

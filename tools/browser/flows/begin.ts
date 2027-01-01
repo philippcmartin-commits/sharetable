@@ -10,6 +10,10 @@ export const begin: Flow = {
     await page.getByLabel('Your name').fill('Cleo Marsh');
     await page.getByLabel('Email').fill('cleo@example.com');
     for (const field of await page.locator('input[type=password]').all()) await field.fill('nine slow trains at dusk');
+    const looks = page.getByRole('checkbox', { name: 'Tell me when there is a newer version' });
+    assert(await looks.isChecked(), 'Whoever begins is told of newer versions, unless they don’t want it');
+    // No test asks the real GitHub.
+    await looks.uncheck();
     await page.locator('button[type=submit]').click();
     // What comes there is in `firstSteps.ts`.
     await page.getByRole('heading', { name: 'First steps' }).waitFor();

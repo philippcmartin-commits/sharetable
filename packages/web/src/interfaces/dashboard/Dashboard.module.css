@@ -1,5 +1,8 @@
 .scroll { flex: 1; min-width: 0; padding: var(--s4); background: var(--ground); overflow: auto; container: dashboard / inline-size; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); }
+/* With nothing on it, what is dragged stands above the empty canvas. */
+.scroll[data-blank] { position: relative; }
+.scroll[data-blank] > .grid { position: absolute; inset: var(--s4) var(--s4) auto; }
 /* The window of a record stands in it as if it weren't there. */
 .host { display: contents; }
-@media (max-width: 599px) { .scroll { padding: var(--s2); } .grid { gap: var(--s2); } }
+@media (max-width: 599px) { .scroll { padding: var(--s2); } .grid { gap: var(--s2); } .scroll[data-blank] > .grid { inset: var(--s2) var(--s2) auto; } }

@@ -69,6 +69,8 @@ export interface RunView extends RunSummary {
 }
 export const mailToMeSchema = z.strictObject({ /** Of the step, as in `RunStep`. */ path: z.string().min(1).max(500) });
 export interface RunStarted { runId: Id<'run'> }
+/** null: the button started no automation, and what it does is done. */
+export interface PageClicked { runId: Id<'run'> | null }
 /** For the button that was clicked, until it is over. The person learns nothing else about the run. */
 export interface ClickState { status: 'waiting' | 'running' | 'done' | 'failed' }
 /** Automations of a base that failed, for its Owners in the inbox. One line for each automation, until it is read. */

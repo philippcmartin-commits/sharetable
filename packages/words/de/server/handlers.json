@@ -13,6 +13,7 @@
   "Your role in this base does not allow you to export": "Mit deiner Rolle in dieser Base kannst du nichts exportieren",
   "Only people have notifications": "Nur Personen haben Benachrichtigungen",
   "The overview is only for yourself, not while you look as somebody else": "Die Übersicht ist nur für dich selbst, nicht solange du mit den Augen einer anderen Person siehst",
+  "The page was changed at this moment. Try again": "Die Seite wurde in diesem Moment geändert. Versuch es noch einmal",
   "With an API token only records can be restored, as \"ids\"": "Mit einem API-Token lassen sich nur Datensätze wiederherstellen, als \"ids\"",
   "Please enter your password again": "Bitte gib dein Passwort noch einmal ein",
   "Too many requests. Try again later.": "Zu viele Anfragen. Versuch es später noch einmal."

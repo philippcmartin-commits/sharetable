@@ -13,6 +13,7 @@ import { goTo } from '../state/place.ts';
 import type { Place, Purpose } from '../state/place.ts';
 import { sessionBegun } from '../state/session.ts';
 import { Front } from './Front.tsx';
+import styles from './Front.module.css';
 import { FormError } from '../parts/FormError.tsx';
 import { InviteForAccount } from './InviteForAccount.tsx';
 
@@ -25,7 +26,14 @@ export function Setup({ secret, purpose }: { secret: string; purpose: Purpose | 
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
-  const { busy, submit, error, errorAt } = useSubmit(async () => { await call('setup', { body: { code: code.trim(), email, name, password } }); await done({ page: 'firstSteps', purpose, step: null, secret: '' }); });
+  const canLook = useLoad('setup', () => call('setupState')).data?.canLook === true;
+  const [looks, setLooks] = useState(true);
+  const { busy, submit, error, errorAt } = useSubmit(async () => {
+    await call('setup', { body: { code: code.trim(), email, name, password } });
+    // The account is there. That one can be switched on later as well.
+    if (canLook && looks) await call('updateSettings', { body: { askForUpdates: true } }).catch(() => {});
+    await done({ page: 'firstSteps', purpose, step: null, secret: '' });
+  });
   return (
     <Front title={t('Set up Toastable')} below={t('This account can manage users and settings. You can give others the same rights later.')}>
       <form onSubmit={(event) => { event.preventDefault(); submit(); }}>
@@ -33,6 +41,14 @@ export function Setup({ secret, purpose }: { secret: string; purpose: Purpose | 
         <TextField label={t('Your name')} autoComplete="name" required autoFocus={Boolean(secret)} value={name} onChange={setName} error={errorAt('name')} />
         <TextField label={t('Email')} type="email" autoComplete="username" required value={email} onChange={setEmail} error={errorAt('email')} />
         <TextField label={t('Password')} type="password" autoComplete="new-password" required hint={PASSWORD_HINT} value={password} onChange={setPassword} error={errorAt('password')} />
+        {canLook && (
+          <label className={styles['choice']}>
+            <input type="checkbox" checked={looks} aria-describedby="looks" onChange={({ target }) => { setLooks(target.checked); }} />
+            <span>{t('Tell me when there is a newer version')}<small id="looks">
+              {t('Once a day, Toastable asks the page of the project on GitHub, which sees the internet address of this computer. Nothing is installed until you press Update.')}
+            </small></span>
+          </label>
+        )}
         <FormError>{error}</FormError>
         <Button look="main" type="submit" busy={busy} wide>{t('Create account')}</Button>
       </form>

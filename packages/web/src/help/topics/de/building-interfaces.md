@@ -14,7 +14,9 @@ Jede Änderung geht in einen Entwurf, der sich von selbst speichert und sich rü
 
 ## Arten von Seiten
 
-Eine neue Seite beginnt mit der Frage, wofür sie ist, und aus der Antwort entsteht ein Vorschlag. Die Arten: **Liste** (Raster, Board, Kalender, Galerie), **Datensatz**, **Dashboard**, **Formular**, **Übersicht** und **Erweiterung**, siehe *Erweiterungen*. Auf einem Dashboard fügst du Teile hinzu, verschiebst sie und änderst ihre Größe; Zahlen und Diagramme berechnet der Server aus den Einstellungen des Teils.
+Eine neue Seite beginnt mit der Frage, wofür sie ist, und aus der Antwort entsteht ein Vorschlag. Die Arten: **Liste** (Raster, Board, Kalender, Galerie), **Datensatz**, **Dashboard**, **Formular**, **Übersicht** und **Erweiterung**, siehe *Erweiterungen*. **Leere Seite** ist ein Dashboard, auf dem noch nichts steht.
+
+Wie du etwas auf ein Dashboard und an seinen Platz bringst: *Seiten anordnen*. Zahlen und Diagramme berechnet der Server.
 
 Ein Feld, das eine Seite verwendet, ohne es zu zeigen, steht mit Namen daneben, denn aus der Reihenfolge und den Farben lässt es sich erraten. Ein gelöschtes Feld oder eine gelöschte Tabelle macht eine Seite nie kaputt: Was sie braucht, fällt weg oder sagt einen Satz, und ein Filter, der ein Feld verloren hat, findet nichts — er zeigt nie mehr als vorher.
 
@@ -22,4 +24,4 @@ Ein Feld, das eine Seite verwendet, ohne es zu zeigen, steht mit Namen daneben, 
 
 **Teilen** über der Seite gibt das Interface an andere weiter, auch an Kunden, die nur ihre eigenen Datensätze sehen, und macht Links für Personen ohne Konto. Siehe *Ein Interface teilen* und *Interfaces per Link*. Unter den Seiten kannst du es aus der Sicht von jemandem ansehen, der es schon hat, und ihm ein Bild geben.
 
-<!-- from 95a00a9d342f -->
+<!-- from a1257c493453 -->

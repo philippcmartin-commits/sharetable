@@ -54,7 +54,7 @@ async function used() {
   if (!made.ok) throw new Error(`${made.status} ${answer}`);
   await stop(place);
   const job: Job = { place, system: madeUpSystem(place), release, say: () => {}, warn: () => {}, signOfLifeMs: 15_000 };
-  return { place, data, job, wish: { name: 'Test', port: 4300, autostart: false, addToMenu: () => Promise.resolve() } };
+  return { place, data, job, wish: { name: 'Test', port: ++port, autostart: false, addToMenu: () => Promise.resolve() } };
 }
 
 describe('looking at the tables', () => {

@@ -24,6 +24,12 @@ describe('the list of fields follows what is used', () => {
     expect(shownIn(page)).toBe('title state files client (hours) (due) (budget)');
     expect(refusals(page)).toEqual([]);
   });
+  it('takes in what a button writes and its condition, and lets a button go on without a field that is taken away', () => {
+    const page = settled(listPage(source(['title']), { buttons: [{ id: 'a', label: 'Finish', set: [{ fieldId: 'state', to: null }, { fieldId: 'due', to: { is: 'now' } }], showIf: when('hours') }] }));
+    expect(shownIn(page)).toBe('title (state) (due) (hours)');
+    const without = withoutField(page as Part, 'due' as never) as unknown as { buttons: { set: { fieldId: string }[] }[] };
+    expect(without.buttons[0]?.set.map(({ fieldId }) => fieldId)).toEqual(['state']);
+  });
   it('shows a field that was only used before, as soon as the page shows it by its layout', () => {
     expect(shownIn(settled(listPage(source([{ fieldId: 'state', shown: false }, 'title']), { layout: { as: 'kanban', stackFieldId: 'state', coverFieldId: null } })))).toBe('state title');
   });
@@ -35,6 +41,13 @@ describe('the list of fields follows what is used', () => {
       fieldId: 'hours' } })));
     expect([shownIn(page, 1), shownIn(page, 2)]).toEqual(['(budget)', 'title (hours) (due) (state)']);
     expect(refusals(page)).toEqual([]);
+  });
+  it('takes a field out of the rows of an open record with it, and leaves the rest where it is', () => {
+    const rows = [['title', 'notes'], ['hours'], ['due', 'state']];
+    const page = settled(listPage(source(['title', { fieldId: 'notes', shown: false }, { fieldId: 'hours', shown: false }, 'due', 'state'], { rows, filter: when('hours') })));
+    expect((page as unknown as { source: { rows: unknown } }).source.rows).toEqual([['title'], ['due', 'state']]);
+    expect(settled(page)).toBe(page);
+    expect(JSON.stringify(settled(listPage(source([{ fieldId: 'notes', shown: false }, 'due'], { rows: [['notes']] }))))).not.toContain('rows');
   });
   it('keeps the same page if nothing is missing, so that nothing is saved for it', () => {
     const page = settled(everything);
@@ -107,6 +120,11 @@ describe('what is drawn while building', () => {
   it('texts and sizes at once', () => {
     const next = withPart(withPart(saved, 0, { title: 'All jobs', width: 7 }), 1, { height: 'high' });
     expect(drawn(next)).toBe(next);
+  });
+  it('the places of fields in an open record at once, because no other records are needed for them', () => {
+    const list = listPage(source(['title', 'state']));
+    const next = withPart(list, null, { source: { ...list.source, rows: [['state', 'title']] } });
+    expect(shownPage({ config: list, revision: '4', parts: [] } as never, next).config).toBe(next);
   });
   it('another order or other numbers only once they are saved, so no chart has the numbers of another', () => {
     expect(drawn({ ...saved, items: saved.items.toReversed() })).toBe(saved);

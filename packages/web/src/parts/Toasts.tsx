@@ -13,11 +13,12 @@ const toasts = createStore<readonly Toast[]>([]);
 let last = 0;
 const drop = (id: number): void => { toasts.set((all) => all.filter((toast) => toast.id !== id)); };
 
-/** A short message at the bottom. Errors stay until someone closes them. A message with the same topic replaces the one before. */
-export function say(text: string, { bad = false, stays = bad, action, topic }: { bad?: boolean; stays?: boolean; action?: Toast['action']; topic?: string } = {}): void {
+/** A short message at the bottom. Errors stay until someone closes them. A message with the same topic replaces the one before. Gives back what takes it away. */
+export function say(text: string, { bad = false, stays = bad, action, topic }: { bad?: boolean; stays?: boolean; action?: Toast['action']; topic?: string } = {}): () => void {
   const id = ++last;
   toasts.set((all) => [...all.filter((toast) => toast.text !== text && (topic === undefined || toast.topic !== topic)).slice(-3), { id, text, bad, topic, action }]);
   if (!stays) setTimeout(() => { drop(id); }, action ? 12_000 : 5000);
+  return () => { drop(id); };
 }
 /** What was done, and what follows from it. That stays until someone closes it. */
 export function sayWith(done: string, warnings: readonly string[]): void {

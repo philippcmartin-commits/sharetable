@@ -14,6 +14,7 @@ Installs Toastable, keeps it running, updates it and takes it away again, with c
 | `src/refusal.ts` | Why something wasn't done, and what went wrong without stopping the rest |
 | `src/serverCommand.ts` | Restarting, and commands of the server that need the data for themselves, such as a new password |
 | `src/run.ts` | Keeps the server running: starts it again after a crash, with longer and longer pauses |
+| `src/arriving` | A version that Toastable has downloaded by itself: checked, unpacked, put in place |
 | `src/trial.ts` | An update is a trial until the new version ran for ten seconds; otherwise the old one comes back |
 | `src/restore.ts` | A backup in place of the data: restored beside it, then the two folders change places |
 | `src/dataCopy.ts` | The copy of the database before an update or an installation over tables that are there, and putting it back |

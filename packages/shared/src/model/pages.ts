@@ -1,10 +1,11 @@
 import { z } from 'zod';
-import { timeZoneSchema } from './dates.ts';
 import { idSchema } from './ids.ts';
 import type { Id } from './ids.ts';
 import { extensionShape, extensionUseProblems } from './extensionPlaces.ts';
 import { fieldsInFilter } from './filters.ts';
 import { fieldsInForm, formProblem, formShape } from './forms.ts';
+import { fieldsInButtons, pageButtonSchema } from './pageButtons.ts';
+import { hasRecords } from './pageItems.ts';
 import { decidesNothing, pageSourceSchema, sourceProblems } from './pageSources.ts';
 import type { PageSource } from './pageSources.ts';
 import { colorRuleSchema, fieldsInColor } from './views.ts';
@@ -13,13 +14,6 @@ import { phrase } from '../language/speech.ts';
 import type { Said } from '../language/speech.ts';
 
 const fieldId = idSchema('field');
-/** Does one thing with the record that is open or the row it stands in. */
-const pageButtonSchema = z.strictObject({
-  id: z.string().min(1).max(40), label: z.string().min(1).max(60),
-  /** Its trigger is a button. */ automationId: idSchema('automation').optional(),
-  /** Worked out for each record, like a button field. Its fields are in the list of the page. */ address: z.strictObject({ formula: z.string().max(20_000), timeZone: timeZoneSchema }).optional(),
-  /** Of the same interface. */ pageId: idSchema('page').optional(),
-}).refine(({ automationId, address, pageId }) => [automationId, address, pageId].filter(Boolean).length === 1, phrase('A button starts an automation, opens an address or opens a page, and only one of these'));
 const buttons = z.array(pageButtonSchema).max(20);
 
 /** How a list looks. */
@@ -44,6 +38,8 @@ const dashboardItemSchema = z.discriminatedUnion('kind', [
   }).refine(({ shape, splitBy }) => splitBy === null || (shape !== 'pie' && shape !== 'donut'), phrase('A pie has one ring, so it cannot be split')),
   z.strictObject({ kind: z.literal('list'), ...place, source: pageSourceSchema, ...looks }),
   z.strictObject({ kind: z.literal('text'), ...place, text: z.string().max(20_000) }),
+  /** Its text is the title. It leads to a page of this interface, for example to a form, or out of it. None of the two: nobody has chosen yet. */
+  z.strictObject({ kind: z.literal('button'), ...place, color: z.string().max(30).optional(), pageId: idSchema('page').nullable().default(null), address: z.string().max(2000).default('') }),
 ]);
 
 /** Above every page: what it is for. */
@@ -71,9 +67,9 @@ function seenInLayout(layout: Looks['layout']): (Id<'field'> | null)[] {
 export const pageConfigSchema = pageShape.superRefine((page, ctx) => {
   const say = (problem: Said): void => { ctx.addIssue({ code: 'custom', ...refusal(problem) }); };
   const need = (...asked: Parameters<typeof sourceProblems>): void => { for (const problem of sourceProblems(...asked)) say(problem); };
-  if (page.type === 'record') need(page.source, []);
+  if (page.type === 'record') need(page.source, fieldsInButtons(page.buttons));
   // Trying out values in a filter would reveal a field that is not shown.
-  if (page.type === 'list') need(page.source, fieldsInColor(page.color), [...seenInLayout(page.layout), ...page.userFilters]);
+  if (page.type === 'list') need(page.source, [...fieldsInColor(page.color), ...fieldsInButtons(page.buttons)], [...seenInLayout(page.layout), ...page.userFilters]);
   if (page.type === 'form') { const problem = formProblem(page.fields); if (problem) say(problem); }
   if (page.type === 'extension') for (const problem of extensionUseProblems(page)) say(problem);
   if (page.type !== 'dashboard') return;
@@ -86,12 +82,14 @@ export const pageConfigSchema = pageShape.superRefine((page, ctx) => {
 });
 export type PageConfig = z.infer<typeof pageConfigSchema>;
 export type DashboardItem = z.infer<typeof dashboardItemSchema>;
+/** Everything on a dashboard that draws on records. */
+export type ItemWithRecords = Extract<DashboardItem, { source: unknown }>;
 
 /** The parts of a page that draw on records, each with its place on a dashboard or among the tables of an extension. Forms only take records in. */
 export function sourcesIn(page: PageConfig): { item: number | null; source: PageSource }[] {
   if (page.type === 'extension') return page.sources.map(({ source }, item) => ({ item, source }));
   if (page.type === 'list' || page.type === 'record') return [{ item: null, source: page.source }];
-  return page.type === 'dashboard' ? page.items.flatMap((one, item) => (one.kind === 'text' ? [] : [{ item, source: one.source }])) : [];
+  return page.type === 'dashboard' ? page.items.flatMap((one, item) => (hasRecords(one) ? [{ item, source: one.source }] : [])) : [];
 }
 /** Per table, every field a page reads. Whoever saves the page must be able to read all of them. */
 export function fieldsInPage(page: PageConfig): { tableId: Id<'table'>; fields: Set<Id<'field'>>; linked: Map<Id<'field'>, Set<Id<'field'>>> }[] {

@@ -1,0 +1,16 @@
+.add { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.add > span { color: var(--ink-soft); }
+/* A finger on them drags. There is nothing to scroll here. */
+.add button:enabled, .tiles button:enabled { cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none; }
+.add button:enabled:active, .tiles button:enabled:active { cursor: grabbing; }
+.blank { display: grid; align-content: center; justify-items: center; gap: var(--s5); min-height: 100%; padding: var(--s5) var(--s4); border: 1px dashed var(--line-control); border-radius: var(--round-l);
+  background: radial-gradient(circle, var(--line-control) 1px, transparent 1.5px) center / 1.5rem 1.5rem; }
+.blank h2 { padding: var(--s1) var(--s3); border-radius: var(--round); background: var(--ground); font-size: var(--text-xl); text-align: center; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--s3); width: min(100%, 40rem); }
+.tiles button { display: grid; justify-items: center; gap: var(--s2); padding: var(--s5) var(--s3); border: 1px solid var(--line-control); border-radius: var(--round-l);
+  background: var(--surface); font-size: var(--text-l); font-weight: 500; }
+.tiles button:enabled:hover { border-color: var(--accent); background: var(--hover); }
+.tiles button:disabled { opacity: 0.5; }
+.tiles svg { width: 1.75rem; height: 1.75rem; color: var(--accent-text); }
+.blank[data-dragging] { border-color: var(--accent); }
+.blank[data-dragging] > * { opacity: 0; }

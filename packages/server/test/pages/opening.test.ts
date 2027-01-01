@@ -93,7 +93,7 @@ describe('a button of a page that opens another page', () => {
   it('takes a page of this interface only, and does one thing', async () => {
     const made = (button: object) => o.send('ada', 'POST', `${o.inPortal}/pages`, { name: 'Page', draft: config(button) });
     await refused(made({ id: 'go', label: 'Open', pageId: newId('page') }), 'invalidValue', 'does not exist');
-    for (const both of [{ id: 'go', label: 'Open' }, { ...opens(SEARCH), pageId: newId('page') }]) expect((await made(both)).body.error.message).toContain('only one of these');
+    for (const both of [{ id: 'go', label: 'Open' }, { ...opens(SEARCH), pageId: newId('page') }]) expect((await made(both)).body.error.message).toContain('does one thing');
   });
 });
 it('buttons that start automations are as before', async () => {

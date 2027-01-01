@@ -1,4 +1,4 @@
-import { AppError } from '@toastable/shared';
+import { AppError, isIdAsText, takesDefault, takesMaker, takesNow } from '@toastable/shared';
 import type { Field, FieldDefault, Id, StoredCell } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import { dayOf } from '../../time/zones.ts';
@@ -18,6 +18,23 @@ export function standingDefault(db: Database, field: Field, stored: FieldDefault
   const left = all.filter((id) => hasAccount(db, id));
   if (left.length === all.length) return stored;
   return left.length > 0 ? { is: 'value', value: left } : undefined;
+}
+
+/** undefined: the value doesn't fit the field. */
+export function checkedCell(field: Field, value: unknown): StoredCell | undefined {
+  if (isIdAsText(field, value)) return undefined;
+  try { return validateCell(field, value); } catch (error) {
+    if (error instanceof AppError) return undefined;
+    throw error;
+  }
+}
+/** Whether a button can write this into the field as it is now. The field may have changed its type since, and an option or a person may be gone. */
+export function fitsWritten(db: Database, field: Field, to: FieldDefault | null): boolean {
+  if (!takesDefault(field.type)) return false;
+  if (to === null) return true;
+  if (to.is !== 'value') return to.is === 'now' ? takesNow(field.type) : takesMaker(field.type);
+  const standing = standingDefault(db, field, to);
+  return standing?.is === 'value' && (checkedCell(field, standing.value) ?? null) !== null;
 }
 
 /** What a default value means for a record that is made now. null: nothing. `maker` null: no person makes it. */

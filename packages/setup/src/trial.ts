@@ -16,18 +16,20 @@ export class Trials {
   /** At every start, before the server. */
   resume(): void {
     const { trial, current, outcome } = this.#place;
-    if (trial?.step === 'back') this.back('The update was cut off');
+    if (trial?.step === 'back') this.back(trial.reason ?? 'The update was cut off');
     // Cut off before the new version was chosen: nothing has changed yet.
     else if (trial && trial.to !== current) this.#place.trial = null;
     // Cut off after it had passed: people have worked with it since, so it never goes back.
     else if (trial && outcome?.ok && outcome.to === trial.to) this.#place.trial = null;
   }
   get isOn(): boolean { return this.#place.trial !== null; }
-  passed(): void {
+  /** The two versions that are still needed then. null: there was no trial. */
+  passed(): [string, string] | null {
     const { trial } = this.#place;
-    if (!trial) return;
+    if (!trial) return null;
     this.#place.outcome = { from: trial.from, to: trial.to, ok: true, at: new Date().toISOString() };
     this.#place.trial = null;
+    return [trial.to, trial.from];
   }
   /** true: the old version is back. */
   failed(reason: string): boolean {

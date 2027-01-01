@@ -108,7 +108,7 @@ export interface WireOptions {
   /** Tests take a fixed one. */ serverZone?: string;
   /** For tests: how other programs are read. */ reading?: WebParts;
   /** Tests have an Airtable of their own, and must never ask the real one. */ airtable?: Addresses;
-  /** For tests: another version, project and GitHub than the real ones. */ updates?: UpdateSource;
+  /** What can install a newer version. For tests also another version, project and GitHub than the real ones. */ updates?: UpdateSource;
   /** For tests: an invented provider with its certificate. */ sso?: AskOptions;
   /** For tests: another program than the real runner, and how it is treated. */
   scripts?: Partial<Pick<ScriptsOptions, 'command' | 'network' | 'startMs' | 'idleMs' | 'priority'>>;
@@ -215,7 +215,8 @@ export function wire({ folder, clock, log, passwords = passwordHasher(), address
     ai: { settings: () => currentAiSettings(accounts), tokenName: (id) => accounts.data.tokens.nameOf(id), used: (token, use) => { noteAiUse(accounts, token, use); } },
     ports: { access, ...accountPorts(accounts), baseOf: (id) => store.memory.baseOf(id), ...pagePlaces(db), log: (entry) => { log({ ...entry }); }, now: clock },
     handlers: {
-      ...tellingLive(accountHandlers(accounts, versions.installedFor, linksByMail, joinLink), { check: () => { live.check(); }, accessChanged: () => { backups.accessChanged(); live.accessChanged(); } }, () => { awake?.refresh(); }),
+      ...tellingLive(accountHandlers(accounts, versions.installedFor, linksByMail, joinLink, updates.answer.isPossible),
+        { check: () => { live.check(); }, accessChanged: () => { backups.accessChanged(); live.accessChanged(); } }, () => { awake?.refresh(); }),
       ...tellingLive(ssoHandlers({ accounts, clock, address, ask: more.sso ?? {}, onProblem: (provider, problem) => { log({ at: now().toISOString(), job: 'sso', provider, problem }); } }),
         { check: () => { live.check(); }, accessChanged: () => { live.accessChanged(); } }, () => {}),
       ...accessHandlers({ accounts, store: accessStore, changes, accessChanged: () => { backups.accessChanged(); live.accessChanged(); } }),

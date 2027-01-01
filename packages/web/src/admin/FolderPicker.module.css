@@ -1,0 +1,15 @@
+.where { overflow-wrap: anywhere; }
+.where code { font-weight: 500; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.tools:empty { display: none; }
+.new { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--s2); }
+.new > div { width: 100%; }
+.small { color: var(--ink-soft); font-size: var(--text-s); }
+.list { max-height: 45vh; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--round); }
+.list li + li { border-top: 1px solid var(--line); }
+.place { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); width: 100%; min-height: 2.75rem; padding: var(--s2) var(--s3); }
+.place { border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.place span { min-width: 0; overflow-wrap: anywhere; }
+.place small { color: var(--ink-soft); font-size: var(--text-s); }
+.place:hover { background: var(--accent-soft); }
+.place:focus-visible { outline-offset: -2px; }

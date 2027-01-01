@@ -20,7 +20,7 @@ export function prepareSetup(context: Accounts): string | null {
   });
 }
 
-export const setupState = (context: Accounts): { needed: boolean } => ({ needed: isOpen(context) });
+export const setupState = (context: Accounts, canLook = false): { needed: boolean; canLook?: true } => (isOpen(context) ? { needed: true, ...(canLook ? { canLook } : {}) } : { needed: false });
 
 interface Setup { code: string; email: string; name: string; password: string; address: string; device?: string | null }
 /** Creates the first user, who may manage users and settings. Afterwards it answers like a route that does not exist. */

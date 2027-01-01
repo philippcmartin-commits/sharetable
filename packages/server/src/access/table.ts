@@ -1,4 +1,4 @@
-import { NEVER_BY_LINK, READ_ONLY_TYPES, fieldsInFilter } from '@toastable/shared';
+import { NEVER_BY_LINK, buttonInField, READ_ONLY_TYPES, fieldsInFilter } from '@toastable/shared';
 import type { Door, Field, FieldAccess, FilterGroup, Id, Permission, ScopedPermission, TableAccess } from '@toastable/shared';
 import type { AccessField } from '../data/access/rows.ts';
 import type { SyncLimits } from '../data/syncs/limits.ts';
@@ -56,6 +56,7 @@ function withSync(limits: SyncLimits | null, access: TableAccess): TableAccess {
   return {
     ...access, permissions: new Set([...access.permissions].filter((permission) => !taken.has(permission))),
     fields: new Map([...access.fields].map(([id, one]) => [id, limits.fields.get(id) === false ? lessOpen(one, 'readOnly') : one])),
+    ...(access.doorActs ? { doorActs: { writes: new Set([...access.doorActs.writes].filter((id) => limits.fields.get(id) !== false)), deletes: access.doorActs.deletes && limits.mayDelete } } : {}),
   };
 }
 
@@ -156,15 +157,25 @@ function throughPage(reader: Reader, who: Who, door: PageDoor, tableId: Id<'tabl
   const sees = (id: Id<'field'>): boolean => (fields.get(id) ?? 'hidden') !== 'hidden';
   // A published page decides by all its fields. In a draft and for strangers only by those that the page may work with for them.
   const works = (id: Id<'field'>): boolean => (page.draft || who.link ? sees(id) || doorFields.has(id) : fields.has(id));
-  const doorShowing = source.showing.filter(({ fieldId }) => sees(fieldId)).flatMap(({ fieldId, filter }) => {
+  // A button writes what the page says, but nothing that a rule or the role closes for this person.
+  const mayWrite = (id: Id<'field'>): boolean => may('record.update') && fields.has(id) && fieldAccessIn(sight, id) === 'editable';
+  const [given, closed] = [source.acts.filter((act) => (act.deletes ? may('record.delete') : act.writes.every(mayWrite))), new Set<Id<'field'>>()];
+  // Whoever doesn't get a button doesn't learn either that some records would have it. In a draft all of them are there to look at.
+  if (!page.draft) for (const act of source.acts) if (!given.includes(act)) closed.add(act.place);
+  const doorShowing = source.showing.filter(({ fieldId }) => !closed.has(fieldId)).filter(({ fieldId }) => sees(fieldId) || buttonInField(fieldId) !== null).flatMap(({ fieldId, filter }) => {
     const named = [...fieldsInFilter(filter)];
-    if (who.link) return [{ fieldId, filter: named.every(works) ? filter : null }];
+    if (who.link) return buttonInField(fieldId) !== null ? [] : [{ fieldId, filter: named.every(works) ? filter : null }];
+    // Whether a button is there is always decided here, because clicking it asks the same.
+    if (buttonInField(fieldId) !== null) return named.every(works) ? [{ fieldId, filter }] : [{ fieldId, filter: null }];
     return named.every(sees) || !named.every(works) ? [] : [{ fieldId, filter }];
   });
+  const writes = new Set(given.flatMap((act) => act.writes));
+  const doorActs = page.draft || who.link ? null : { writes, deletes: given.some((act) => act.deletes) };
   const doorButtons = page.draft || who.link ? [] : source.buttons;
   return {
     tableId, permissions, fields, doorFields, recordFilters: source.read ? records : [], doorFilter: source.filter, doorSort, linkChoices,
-    ...(doorButtons.length > 0 ? { doorButtons } : {}), ...(doorShowing.length > 0 ? { doorShowing, ...(who.link ? { withholds: true as const } : {}) } : {}), ...(source.comment && !who.link ? {} : { withoutComments: true }),
+    ...(doorButtons.length > 0 ? { doorButtons } : {}), ...(doorActs && (writes.size > 0 || doorActs.deletes) ? { doorActs } : {}),
+    ...(doorShowing.length > 0 ? { doorShowing, ...(who.link ? { withholds: true as const } : {}) } : {}), ...(source.comment && !who.link ? {} : { withoutComments: true }),
   };
 }
 function readsAll(reader: Reader, who: Who, { options }: AccessField, filter: FilterGroup | null): boolean {

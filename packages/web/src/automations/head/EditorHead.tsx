@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { t } from '@toastable/shared';
+import { sayWithUndo } from '../../drafts/sayWithUndo.ts';
 import { Button, IconButton } from '../../parts/Button.tsx';
 import { MenuButton } from '../../parts/Menu.tsx';
 import type { MenuItem } from '../../parts/Menu.tsx';
@@ -35,7 +36,7 @@ export function EditorHead({ name, menu, back, isTesting, onMissing }: { name: s
     { label: t('Back to the published version'), icon: 'history', why: live === null ? t('It was never published.') : hasChanges ? undefined : t('There are no changes.'), onSelect: () => {
       if (!live) return;
       open.change({ trigger: live.trigger, steps: live.steps as typeof open.draft.steps }, t('going back to the published version'));
-      say(t('This is the published version again.'), { action: { label: t('Undo'), run: () => { open.undo(); } } });
+      sayWithUndo(t('This is the published version again.'), open);
     } },
     { label: t('Runs at the same time'), icon: 'repeat', onSelect: () => { setAsking(true); } },
     ...menu,

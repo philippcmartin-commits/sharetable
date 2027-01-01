@@ -2,9 +2,12 @@
 .item > h2 { padding: var(--s3) var(--s4) 0; font-size: var(--text-m); font-weight: 600; overflow-wrap: anywhere; }
 .item > h2 button { width: 100%; text-align: start; }
 .item[data-picked] { border-color: var(--accent); outline: 2px solid var(--accent); }
-.item[data-drop]::before { content: ''; position: absolute; inset-block: 0; width: 4px; border-radius: 2px; background: var(--accent); }
-.item[data-drop='before']::before { inset-inline-start: 0; }
-.item[data-drop='behind']::before { inset-inline-end: 0; }
+/* It can be dragged by its title. A finger still scrolls there, unless it rests first. */
+.item > h2:has(> button) { cursor: grab; user-select: none; -webkit-touch-callout: none; }
+.item > h2 > button { cursor: inherit; }
+/* While it is dragged, its frame stands where it would be let go. Its content stays there unseen, because the pointer is held by it. */
+.item[data-lifted] { border: 2px dashed var(--accent); outline: 0; background: var(--accent-soft); }
+.item[data-lifted] > * { opacity: 0; }
 .inside { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--s2) var(--s4) var(--s4); }
 /* Charts and numbers fill the room that they get, so everything but text needs a height. */
 .item[data-height='low'] { height: 10.5rem; }
@@ -15,7 +18,12 @@
 .item[data-kind='list'] { min-height: 16.5rem; }
 .item[data-kind='list'] > h2 { padding-bottom: var(--s2); }
 .item[data-kind='list'] > .inside { padding: 0; border-top: 1px solid var(--line); }
-.item[data-kind='text'] { height: auto; }
+.item[data-kind='text'], .item[data-kind='button'] { height: auto; }
+.item[data-kind='button'] { justify-content: center; }
+.item[data-kind='button'] > .inside { padding: var(--s3); }
+/* As wide as its place, so that several stand in a row like tiles. */
+.lead { justify-content: center; width: 100%; height: auto; min-height: 2.75rem; font-size: var(--text-m); }
+.lead > span { white-space: normal; }
 .text { overflow-wrap: anywhere; }
 .problem { color: var(--ink-soft); }
 @container dashboard (max-width: 62rem) { .item { grid-column: span var(--half); } }

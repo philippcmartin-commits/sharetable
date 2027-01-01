@@ -5,11 +5,12 @@ import { Button, IconButton } from '../../../parts/Button.tsx';
 import { MenuButton } from '../../../parts/Menu.tsx';
 import type { MenuItem } from '../../../parts/Menu.tsx';
 import { say, tell } from '../../../parts/Toasts.tsx';
+import { sayWithUndo } from '../../../drafts/sayWithUndo.ts';
 import { goTo, interfacePlace } from '../../../state/place.ts';
 import { askPage } from '../../askPage.ts';
 import { ShareButton } from '../../share/ShareButton.tsx';
 import { mayShare } from '../../share/rights.ts';
-import { useBuilding } from '../building.ts';
+import { focusSettings, useBuilding } from '../building.ts';
 import { pageMenu } from '../pages/pageMenu.ts';
 import { PublishDialog } from '../publish/PublishDialog.tsx';
 import styles from './Head.module.css';
@@ -36,7 +37,7 @@ export function BuilderHead({ isPanelOpen, onPanel, isPreview, onPreview }: Prop
     { label: t('Back to the published version'), icon: 'history', why: published === null ? t('It isn\'t published.') : hasChanges ? undefined : t('There are no changes.'), onSelect: () => {
       if (!published) return;
       open.edit(() => published, t('going back to the published version'));
-      say(t('This is the published version again.'), { action: { label: t('Undo'), run: () => { open.undo(); } } });
+      sayWithUndo(t('This is the published version again.'), open, { onUndone: focusSettings });
     } },
     ...pageMenu(base.id, inside, summary, { isPublished: view.isPublished }),
   ];

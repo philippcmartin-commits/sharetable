@@ -2,7 +2,7 @@
 
 # Routes
 
-304 routes. Every address begins with `/api/v1`. What a request and an answer look like stands in `packages/shared/src/api`; for the tables of one base, ask `readOpenApi`.
+307 routes. Every address begins with `/api/v1`. What a request and an answer look like stands in `packages/shared/src/api`; for the tables of one base, ask `readOpenApi`.
 
 "token": an API token may use it, for reading or writing. Without that word only a signed-in person can. "password again": the password was entered within the last ten minutes. "pages": also works through a page of an interface (decision 017).
 
@@ -225,6 +225,8 @@
 | `setBaseInstructions` | PUT `/bases/:baseId/ai-instructions` | Change that | access.manage | audit log |
 | `readBackups` | GET `/backups` | Where copies of the whole installation go, and how the last ones went | settings.manage |  |
 | `updateBackups` | PATCH `/backups` | Change folders, password, time and number of the daily copies | settings.manage | password again, audit log |
+| `listFolders` | POST `/backups/folders` | The folders in a folder of the computer that Toastable runs on, to choose one for backups. Names only | settings.manage | password again |
+| `makeFolder` | POST `/backups/folders/new` | Make a folder for backups on the computer that Toastable runs on | settings.manage | password again, audit log |
 | `takeBackup` | POST `/backups/take` | Begin a copy into every folder now | settings.manage | audit log |
 | `endRestorePause` | POST `/backups/end-restore-pause` | After restoring a copy: let automations, emails and backups begin again | settings.manage | password again, audit log |
 | `listSnapshots` | GET `/bases/:baseId/snapshots` | Snapshots of a base, newest first | access.manage; also: sight of every table, field and record |  |
@@ -288,6 +290,7 @@
 | `readNews` | GET `/whats-new` | What each version brought, and which one runs | signed in: only for somebody with a role on a workspace, a base or a table, or who manages users or settings; with interfaces alone it isn't there |  |
 | `readUpdates` | GET `/updates` | Newer versions, as far as they are known. Asks nobody | settings.manage |  |
 | `lookForUpdates` | POST `/updates/look` | Ask the page of the project now whether there is a newer version. Only while the setting for it is on | settings.manage |  |
+| `installUpdate` | POST `/updates/install` | Download a newer version, check its signature and put it in place. The server stops for about half a minute; the data is copied first | settings.manage | password again, audit log |
 | `readSharing` | GET `/bases/:baseId/interfaces/:interfaceId/sharing` | Who has an interface and through what, what clients see of each table, and open invites for whoever may invite | access.manage; also: the same on the interface itself, and nobody gets a right the user does not have |  |
 | `planSharing` | POST `/bases/:baseId/interfaces/:interfaceId/sharing/plan` | Which tables somebody would see whole, in part or not at all; changes nothing | access.manage; also: the same on the interface itself, and nobody gets a right the user does not have |  |
 | `previewSharing` | POST `/bases/:baseId/interfaces/:interfaceId/sharing/preview` | See the interface as somebody who gets this, before anybody has it; reading only | access.manage; also: the same on the interface itself, and nobody gets a right the user does not have | password again, audit log |

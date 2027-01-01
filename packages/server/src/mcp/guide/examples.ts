@@ -46,7 +46,7 @@ export const PAGES = {
     source: { tableId: 'tblA', filter: FILTER, fields: ['fldA', { fieldId: 'fldStatus', editable: true }], allowCreate: true },
     layout: { as: 'kanban', stackFieldId: 'fldStatus', coverFieldId: null }, userFilters: ['fldStatus'],
   },
-  record: { type: 'record', source: { tableId: 'tblA', fields: ['fldA', 'fldDate'], allowComments: true } },
+  record: { type: 'record', source: { tableId: 'tblA', fields: ['fldA', 'fldDate', 'fldStatus'], rows: ['fldA', ['fldStatus', 'fldDate']], allowComments: true } },
   dashboard: {
     type: 'dashboard', items: [
       { kind: 'number', title: 'Hours', width: 3, height: 'low', source: { tableId: 'tblA', fields: [{ fieldId: 'fldNumber', shown: false }] }, measure: { how: 'sum', fieldId: 'fldNumber' } },

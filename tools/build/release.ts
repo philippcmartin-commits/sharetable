@@ -1,6 +1,8 @@
 import { chmodSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { packName } from '../../packages/server/src/updates/signed.ts';
+import { packed } from '../../packages/setup/src/arriving/pack.ts';
 import { readProject, root } from '../files.ts';
 import { buildProgram, thisSystem } from './program.ts';
 import { buildLinuxSetup, buildMacImage, linuxSetupName } from './unixSetup.ts';
@@ -46,9 +48,16 @@ function buildSetup(folder: string, version: string): string {
   return out;
 }
 
+/** What an installed Toastable downloads to update itself. `signRelease.ts` signs the packs of all systems together. */
+function buildPack(folder: string, version: string): string {
+  const out = join(dirname(resolve(folder)), packName(version, thisSystem()));
+  writeFileSync(out, packed(join(folder, 'program')));
+  return out;
+}
+
 if (import.meta.main) {
   const version = projectVersion();
   const { values } = parseArgs({ options: { out: { type: 'string', default: join(root, `dist/Toastable-${version}-${thisSystem()}`) } } });
   await buildRelease(values.out);
-  console.log(`Built in ${values.out}, with Node ${process.versions.node}\nIn one file: ${buildSetup(values.out, version)}`);
+  console.log(`Built in ${values.out}, with Node ${process.versions.node}\nIn one file: ${buildSetup(values.out, version)}\nFor updates by a click: ${buildPack(values.out, version)}`);
 }

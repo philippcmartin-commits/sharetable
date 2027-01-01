@@ -15,7 +15,7 @@ Looking at an interface by link, without an account (decision 031), and changing
 | `links.ts` | For people: listing, making, changing and deleting links, and the link to try it out |
 | `preview.ts` | In words what everybody with the link can read |
 | `readable.ts` | Which fields can be read at each place of a page, by which it only sorts or filters, and the tables behind them |
-| `fingerprint.ts` | What decides which values a page shows: its settings, everything its fields draw on, and the rules for everyone |
+| `fingerprint.ts` | What decides which values a page shows: its settings without the places of fields, everything its fields draw on, and the rules for everyone |
 | `approvals.ts` | Around every change of tables, fields, pages and rules: whether pages stay in their links |
 | `known.ts` | Settings and fingerprint of a page, remembered for one state of tables, rules and text |
 | `untilWritten.ts` | An answer that holds until anything is written into the database |

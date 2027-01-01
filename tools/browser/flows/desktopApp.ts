@@ -65,6 +65,7 @@ export const desktopApp: Flow = {
       await first.getByLabel('Your name').fill('Cleo Marsh');
       await first.getByLabel('Email').fill(EMAIL);
       for (const field of await first.locator('input[type=password]').all()) await field.fill(OLD);
+      await first.getByRole('checkbox', { name: 'Tell me when there is a newer version' }).uncheck();
       await first.locator('button[type=submit]').click();
       await until(async () => (await fetch(`${url}/api/v1/setup`)).json() as Promise<{ needed: boolean }>, ({ needed }) => !needed, 'There is an admin');
       await first.close();

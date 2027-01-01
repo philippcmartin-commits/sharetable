@@ -5,6 +5,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { Known, usualAppFolder } from './app/known.ts';
+import { IS_BELOW, NEXT, keepNext } from './arriving/keepNext.ts';
 import { linkFrom, openApp, openElsewhere, openWindow } from './app/open.ts';
 import { rehearsal } from './app/rehearsal.ts';
 import { lookAt } from './found.ts';
@@ -181,8 +182,13 @@ async function main(): Promise<number> {
     case 'run': {
       const end = new AbortController();
       for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.on(signal, () => { end.abort(); });
-      if (!(await run(place, { signal: end.signal }))) say('Toastable is running already');
-      return 0;
+      const isBelow = process.env[IS_BELOW] === '1';
+      // Nobody else would end this one if the keeper above it is gone.
+      if (isBelow) { process.on('disconnect', () => { end.abort(); }); process.channel?.unref(); }
+      const ending = await run(place, { signal: end.signal, system, isBelow });
+      if (ending === 'busy') say('Toastable is running already');
+      if (ending !== 'next') return 0;
+      return isBelow ? NEXT : await keepNext(place, { signal: end.signal });
     }
     case 'start':
       if (values.data !== undefined) { describe(await goOnWith({ place, system, say, warn }, answer)); return 0; }

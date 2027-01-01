@@ -5,6 +5,7 @@ import type { Gate } from '../gate.ts';
 import type { Stage } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';
 import type { Row } from '../memory/statements.ts';
+import { needButton } from '../records/button.ts';
 import { writeAttached } from '../records/attached.ts';
 import { openRequest } from '../records/request.ts';
 import type { WriteRequest } from '../records/request.ts';
@@ -15,19 +16,20 @@ import { storedAutomation } from './stored.ts';
 
 export interface ButtonPlace { baseId: Id<'base'>; tableId: Id<'table'>; recordId: Id<'record'> }
 /** A button of a page, as its published settings have it. The gate is the one through this page. */
-export interface PageButton { pageId: Id<'page'>; automationId: Id<'automation'> }
+export interface StartingButton { pageId: Id<'page'>; buttonId: string; automationId: Id<'automation'> }
 type Limits = Pick<RunSettings, 'clickPauseSeconds'>;
 /** An accepted click. Its run is added when the matcher reads the event. */
 interface Clicked { automationId: Id<'automation'>; seq: number }
 const refuse = (message: Said): never => { throw new AppError('conflict', message, { path: ['fieldId'] }); };
 
-interface Button { needed: Permission; placeId: Id<'field'> | Id<'page'>; find(request: WriteRequest): Id<'automation'> | null }
+interface Button { needed: Permission; /** On a page: its ID there, because its condition counts. */ buttonId?: string; placeId: Id<'field'> | Id<'page'>; find(request: WriteRequest): Id<'automation'> | null }
 /** Rights, the pause and the event are one transaction, so of two clicks at once only one is accepted. */
 function accept(store: RecordStore, gate: Gate, { baseId, tableId, recordId }: ButtonPlace, button: Button, { clickPauseSeconds }: Limits): Clicked {
-  const { needed, placeId, find } = button;
+  const { needed, placeId, buttonId, find } = button;
   const automationId = writeAttached(store, gate, tableId, (stage) => {
     const request = openRequest(stage, gate, tableId, [needed]);
-    visibleRecord(request, recordId, ['recordId']);
+    const record = visibleRecord(request, recordId, ['recordId']);
+    if (buttonId !== undefined) needButton(request, record, buttonId);
     const id = startable(stage, baseId, tableId, find(request));
     refuseWhileBusy(stage, recordId, id, clickPauseSeconds * 1000);
     stage.signals.push({ kind: 'buttonClicked', tableId, recordId, subject: { automationId: id, placeId } });
@@ -49,8 +51,8 @@ export function click(store: RecordStore, gate: Gate, place: ButtonPlace, fieldI
   return accept(store, gate, place, { needed: 'record.update', placeId: fieldId, find }, limits);
 }
 /** Whoever sees the record on the page may click: whoever published the page could change records themselves, and decided what the button does. */
-export const clickOnPage = (store: RecordStore, gate: Gate, place: ButtonPlace, { pageId, automationId }: PageButton, limits: Limits): Clicked =>
-  accept(store, gate, place, { needed: 'record.read', placeId: pageId, find: () => automationId }, limits);
+export const clickOnPage = (store: RecordStore, gate: Gate, place: ButtonPlace, { pageId, buttonId, automationId }: StartingButton, limits: Limits): Clicked =>
+  accept(store, gate, place, { needed: 'record.read', placeId: pageId, buttonId, find: () => automationId }, limits);
 /** The name of the automation stays unsaid: whoever clicks learns nothing about it. */
 function startable({ db }: Stage, baseId: Id<'base'>, tableId: Id<'table'>, id: Id<'automation'> | null): Id<'automation'> {
   const isThere = id !== null && prepared(db, 'SELECT 1 FROM automations WHERE id = ? AND base_id = ? AND deleted_at IS NULL').get(id, baseId);

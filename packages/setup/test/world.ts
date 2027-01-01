@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { afterEach } from 'vitest';
 import { Place } from '../src/place.ts';
 import { run } from '../src/run.ts';
+import type { Ending } from '../src/run.ts';
 import type { DoorMessage } from '../../server/src/app/parent.ts';
 import type { System } from '../src/systems/system.ts';
 
@@ -62,7 +63,7 @@ export function release(version: string, behaviour: Behaviour): string {
   const made = folder();
   writeFileSync(join(made, 'manage.js'), '');
   writeFileSync(join(made, 'package.json'), JSON.stringify({ version, type: 'module' }));
-  writeFileSync(join(made, 'server.js'), `import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+  writeFileSync(join(made, 'server.js'), `import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 const version = ${JSON.stringify(version)};
@@ -71,7 +72,9 @@ const data = process.argv[process.argv.indexOf('--data') + 1];
 const write = (text) => { const db = new DatabaseSync(join(data, 'toastable.db')); db.exec(${JSON.stringify(TABLES)}); db.prepare('INSERT INTO note VALUES (?)').run(text); db.close(); };
 // One that runs has tables.
 const running = () => { if (!existsSync(join(data, 'toastable.db'))) write(''); process.send({ type: 'running', url: 'http://localhost:1', setupCode: null }); };
-process.on('message', (message) => { if (message === 'stop') process.exit(0); });
+process.on('message', (message) => { if (message === 'stop') process.exit(0); if (message.type === 'notUpdated') writeFileSync(join(data, 'refused'), message.version + ': ' + message.reason); });
+// Somebody presses "Update": the file says which version.
+if (process.argv[2] === 'start') setInterval(() => { const wants = join(data, 'wants'); if (!existsSync(wants)) return; const wanted = readFileSync(wants, 'utf8'); rmSync(wants); if (wanted) process.send({ type: 'update', version: wanted }); }, 50);
 if (process.argv[2] === 'reset-password') {
   if (process.argv[3] !== 'zoe@example.org') { console.error('No account with this address needs that.'); process.exit(1); }
   console.log('Code for a new password, valid for one hour:\\nthe-secret-for-a-new-one');
@@ -114,7 +117,7 @@ export function madeUpSystem(place: Place, { starts = true, wellMs, kind = 'wind
     start: () => { if (starts) keepRunning(place, wellMs); },
   };
 }
-export function keepRunning(place: Place, wellMs = 200, patienceMs?: number): Promise<boolean> {
+export function keepRunning(place: Place, wellMs = 200, patienceMs?: number): Promise<Ending> {
   const end = new AbortController();
   const over = run(place, { wellMs, signal: end.signal, ...(patienceMs === undefined ? {} : { patienceMs }) });
   ends.push(() => { end.abort(); return over; });

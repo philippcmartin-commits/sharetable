@@ -14,8 +14,10 @@ export type Launch = (data: string, port?: number) => Promise<Launched>;
 
 /** Never the real network: a server for a test listens on this computer only, whatever its settings say. */
 const network = { everywhere: '127.0.0.1', hosts: () => ({ names: ['studio-pc', 'localhost'], addresses: ['192.168.7.7'] }) };
+/** Nor the real GitHub, though a new installation looks there for newer versions. */
+const NOBODY = { addresses: { api: 'https://nowhere.invalid', files: 'https://nowhere.invalid', web: { hosts: [] } } };
 /** In this process, from the source. The key as plain text: it belongs to invented data, and protecting it takes about a second. */
-export const fromSource = (appFolder: string, more: Partial<StartOptions> = {}): Launch => (data, port = 0) => start({ data, port, appFolder, network, key: { protection: null }, ...more });
+export const fromSource = (appFolder: string, more: Partial<StartOptions> = {}): Launch => (data, port = 0) => start({ data, port, appFolder, network, key: { protection: null }, updates: NOBODY, ...more });
 
 /** The way people start it: a program of its own, out of the folder that `tools/build/program.ts` made. */
 export const fromFolder = (program: string): Launch => async (data, wanted = 0) => {

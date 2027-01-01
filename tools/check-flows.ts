@@ -12,6 +12,7 @@ import { access } from './browser/flows/access.ts';
 import { admin } from './browser/flows/admin.ts';
 import { ai } from './browser/flows/ai.ts';
 import { api } from './browser/flows/api.ts';
+import { arrangingFields } from './browser/flows/arrangingFields.ts';
 import { automation } from './browser/flows/automation.ts';
 import { automationEdits } from './browser/flows/automationEdits.ts';
 import { automationInputs } from './browser/flows/automationInputs.ts';
@@ -32,6 +33,8 @@ import { errorReport } from './browser/flows/errorReport.ts';
 import { exporting } from './browser/flows/exporting.ts';
 import { cookiesBlocked } from './browser/flows/cookiesBlocked.ts';
 import { daily } from './browser/flows/daily.ts';
+import { dashboardDrag } from './browser/flows/dashboardDrag.ts';
+import { dashboardSteady } from './browser/flows/dashboardSteady.ts';
 import { defaults } from './browser/flows/defaults.ts';
 import { desktopApp } from './browser/flows/desktopApp.ts';
 import { extensionFrame } from './browser/flows/extensionFrame.ts';
@@ -71,6 +74,7 @@ import { interfaceRights } from './browser/flows/interfaceRights.ts';
 import { otherBrowser } from './browser/flows/otherBrowser.ts';
 import { overview } from './browser/flows/overview.ts';
 import { pageButtons } from './browser/flows/pageButtons.ts';
+import { pageButtonsAct } from './browser/flows/pageButtonsAct.ts';
 import { showingFields } from './browser/flows/showingFields.ts';
 import { phone } from './browser/flows/phone.ts';
 import { rights } from './browser/flows/rights.ts';
@@ -108,7 +112,8 @@ const FLOWS: Record<string, Flow> = {
   ai, api, backups, begin, firstSteps, editing, kept, keys, focus, links, together, rights, access, workspaceAccess,
   admin, logs, network, signing, snapshots, structure, fields, defaults, windows, writing, importing, exporting, helping, boards, formBuild, formLink, looks, viewLink, linkEditing, automation, automationEdits, automationInputs,
   automationMail, automationPhone, automationRuns, automationUses, automationWhole, scriptCode, scriptRuns, scriptSecrets, buttons,
-  interfaceBuild, interfaceEdits, pageButtons, showingFields, interfaceRights, interfaceReader, interfacePhone, interfaceForm, interfaceNews, shareInterface, phone, large,
+  interfaceBuild, interfaceEdits, dashboardDrag, dashboardSteady, arrangingFields, pageButtons, pageButtonsAct, showingFields, interfaceRights, interfaceReader, interfacePhone, interfaceForm, interfaceNews,
+  shareInterface, phone, large,
   movingAirtable, movingBaserow, movingFiles, movingZip,
   daily, overview, duplicating, clientDashboard, clientLink, extensionFrame, extensionKeys, extensionRights, extensionWrite,
   syncOneWay, syncBothWays, syncLinks, timeZones,

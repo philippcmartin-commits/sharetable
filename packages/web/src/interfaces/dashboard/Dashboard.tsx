@@ -21,10 +21,14 @@ export default function Dashboard({ page, config, isDraft, picking }: { page: Pa
       <PageHead name={page.name} description={isBehind ? '' : config.description} />
       {isBehind && spot.item !== null ? <Behind page={page} chart={chart} index={spot.item} isDraft={isDraft} /> : (
         <div className={pages['screen']}>
-          <div className={styles['scroll']}>
-            {config.items.length === 0 ? <Empty title={t('Nothing here yet')}><p>{t('This dashboard is still empty.')}</p></Empty>
-              : <div ref={picking?.grid} className={styles['grid']}>{config.items.map((item, index) => <ItemView key={`${index} ${item.kind}`} page={page} item={item} index={index} isDraft={isDraft} host={host} picking={picking}
-                isLast={index === config.items.length - 1} />)}</div>}
+          <div className={styles['scroll']} data-blank={(picking && config.items.length === 0) || undefined}>
+            {config.items.length === 0 && (picking ? picking.blank : <Empty title={t('Nothing here yet')}><p>{t('This dashboard is still empty.')}</p></Empty>)}
+            {(picking || config.items.length > 0) && (
+              <div ref={picking?.grid} className={styles['grid']}>
+                {config.items.map((item, index) => <ItemView key={`${index} ${item.kind}`} page={page} item={item} index={index} isDraft={isDraft} host={host} picking={picking} />)}
+                {picking?.placeholder}
+              </div>
+            )}
           </div>
           <div ref={setHost} className={styles['host']} />
         </div>

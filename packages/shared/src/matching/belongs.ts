@@ -8,6 +8,8 @@ const TYPED: ReadonlySet<string> = new Set(['text', 'longText', 'url', 'email', 
 /** These compare with the text of a cell, whatever it stands for. */
 const BY_TEXT: ReadonlySet<Operator> = new Set<Operator>(['contains', 'doesNotContain']);
 const isNamed = (value: unknown): boolean => isId('option', value) || isId('user', value) || isId('record', value);
+/** A fixed value for a field that has become a text since: nobody wants the ID of the option or the person as the text. */
+export const isIdAsText = (field: Field, value: unknown): boolean => TYPED.has(field.type) && isNamed(value);
 
 /**
  * Whether a condition was made for another kind of field: the name of an option after the text became a select field, its ID after the way back, an option that

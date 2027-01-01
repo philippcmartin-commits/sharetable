@@ -34,7 +34,7 @@ const NO_MAILS: Mails = { send: () => {}, ask: () => {} };
 
 /** `installedFor`: see `updates.ts`. `joinLink`: with this invite in it, see `../network/join.ts`. */
 export function accountHandlers(context: Accounts, installedFor: (asking: Pick<HandlerInput, 'actor' | 'door'>) => InstalledVersion | null = () => null, mails = NO_MAILS,
-  joinLink: (secret: string) => string | null = () => null): Pick<Handlers, Name> {
+  joinLink: (secret: string) => string | null = () => null, canLook = false): Pick<Handlers, Name> {
   const watched = (input: Pick<HandlerInput, 'auditItself' | 'auditWritten'>): Accounts => watchedAccounts(context, input);
   const secondsUntil = (time: string): number => Math.max(0, Math.floor((Date.parse(time) - context.clock().getTime()) / 1000));
   /** `secret` only goes into the cookie, never into the body. */
@@ -43,7 +43,7 @@ export function accountHandlers(context: Accounts, installedFor: (asking: Pick<H
     session.deviceSecret === undefined ? null : { secret: session.deviceSecret, maxAgeSeconds: accounts.DEVICE_KNOWN_FOR / 1000 },
   );
   return {
-    setupState: () => accounts.setupState(context),
+    setupState: () => accounts.setupState(context, canLook),
     setup: async (input) => opened(await accounts.setup(watched(input), { ...input.body, address: input.address, device: input.device })),
     signIn: async (input) => opened(await accounts.signIn(watched(input), {
       ...input.body, address: input.address, device: input.device, deviceSecret: input.deviceSecret, oldSecret: input.sessionSecret,

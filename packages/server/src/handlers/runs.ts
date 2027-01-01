@@ -34,7 +34,11 @@ export function runHandlers(context: BuildingContext & { automations: Automation
       sendToMe({ store, limits: context.limits() }, { baseId, runId, userId, path: input.body.path });
       mailsWait();
     },
-    clickButton: async (input) => ({ runId: await automations.click(gateFor(context, input), button(input), input.body.fieldId) }),
+    async clickButton(input) {
+      // The rights only after it, because loading a table takes a moment in which they can change.
+      await store.memory.ready(button(input).tableId);
+      return { runId: await automations.click(gateFor(context, input), button(input), input.body.fieldId) };
+    },
     readClick(input) {
       const { userId } = gateFor(context, input);
       return clickState(store.db, userId, button(input), pathId(input, 'runId'));

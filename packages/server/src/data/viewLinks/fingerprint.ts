@@ -49,7 +49,7 @@ export function everyoneRules(db: Database, baseId: Id<'base'>): EveryoneRules {
  * The whole digest: from a short one somebody could work out a harmless and a harmful formula that have the same.
  */
 export function fingerprintOf(schema: BaseSchema, whole: PageConfig, rules: EveryoneRules): string {
-  const page = withoutOpening(whole);
+  const page = withoutRows(withoutOpening(whole));
   return digestOf({ page, ...decidedBy(schema, fieldsNamed(page), sourcesIn(page).map(({ source }) => source.tableId), rules) });
 }
 /** What decides which records such a condition lets through, besides its own text. null: there is none, so all of them. */
@@ -75,6 +75,12 @@ function decidedBy(schema: BaseSchema, ids: readonly Id<'field'>[], tables: read
 }
 /** Strangers get no buttons. Those that start automations have always counted, and leaving them out now would close links for nothing. */
 const withoutOpening = (page: PageConfig): PageConfig => ('buttons' in page ? { ...page, buttons: page.buttons.filter(({ automationId }) => automationId) } : page);
+/** Which fields stand beside each other shows nobody more. A field in a row is among the fields too, where it counts. */
+function withoutRows(page: PageConfig): PageConfig {
+  const left = structuredClone(page);
+  for (const { source } of sourcesIn(left)) delete source.rows;
+  return left;
+}
 /** Wherever they stand in the settings, so a new kind of page needs nothing here. */
 const fieldsNamed = (page: PageConfig): Id<'field'>[] => [...new Set(JSON.stringify(page).match(/fld\w+/g))].flatMap((id) => (isId('field', id) ? [id] : []));
 

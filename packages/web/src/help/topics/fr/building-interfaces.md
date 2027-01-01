@@ -14,7 +14,9 @@ Chaque modification va dans un brouillon qui s’enregistre de lui-même et peut
 
 ## Sortes de pages
 
-Une nouvelle page commence par une question sur son usage, et la réponse donne une proposition. Les sortes : **liste** (grille, tableau kanban, calendrier, galerie), **enregistrement**, **tableau de bord**, **formulaire**, **vue d’ensemble** et **extension**, voir *Extensions*. Sur un tableau de bord, vous ajoutez des parties, les déplacez et changez leur taille ; les nombres et les graphiques sont calculés sur le serveur d’après les paramètres de la partie.
+Une nouvelle page commence par une question sur son usage, et la réponse donne une proposition. Les sortes : **liste** (grille, tableau kanban, calendrier, galerie), **enregistrement**, **tableau de bord**, **formulaire**, **vue d’ensemble** et **extension**, voir *Extensions*. **Page vide** est un tableau de bord où il n’y a encore rien.
+
+Comment mettre des éléments sur un tableau de bord et à leur place : *Disposer les pages*. Les nombres et les graphiques sont calculés sur le serveur.
 
 Un champ qu’une page utilise sans le montrer est nommé à côté, car un lecteur peut le deviner d’après l’ordre et les couleurs. Un champ ou une table supprimés ne cassent jamais une page : ce qui en a besoin est laissé de côté ou affiche une phrase, et un filtre qui a perdu un champ ne trouve rien — il ne s’élargit jamais.
 
@@ -22,4 +24,4 @@ Un champ qu’une page utilise sans le montrer est nommé à côté, car un lect
 
 **Partager** au-dessus de la page donne l’interface à d’autres, aussi à des clients qui voient seulement leurs propres enregistrements, et crée des liens pour des personnes sans compte. Voir *Partager une interface* et *Interfaces par lien*. Sous les pages, vous pouvez la voir comme quelqu’un qui l’a déjà, et lui donner une image.
 
-<!-- from 95a00a9d342f -->
+<!-- from a1257c493453 -->

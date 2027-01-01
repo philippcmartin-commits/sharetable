@@ -100,7 +100,12 @@ ${listed(PAGES)}
 - A button does one thing: {"id":"any name","label","automationId"} starts an automation with the trigger buttonClicked.
   {"id","label","address":{"formula","timeZone"}} opens an address; its fields have to be in "source.fields".
   {"id","label","pageId"} opens another page of the interface.
+  {"id","label","set":[{"fieldId","to":{"is":"value","value"}}]} changes the record; "to" may also be {"is":"now"}, {"is":"maker"} (whoever clicks) or null (empty). No links or files.
+  {"id","label","removes":true} moves it to the trash, {"id","label","copiesLink":true} copies its link.
+  Optional for all: "color", "asks":{"title","text","yes"} for a question before it, "showIf": a filter for the records it is there for. Fields in "set" and "showIf" have to be in "source.fields" ("shown": false is enough).
+- A button on a dashboard is the item {"kind":"button","title","width","height":"low","pageId","address"}: one of the two, the other null or "".
 - "showIf" of a field in "source.fields" is a filter: where a record is open, the field is only there while it is true. Its fields have to be in the list too. It protects nothing.
+- "rows" in "source" puts fields beside each other where a record is open: a list of rows, each with 1 to 4 IDs of "source.fields" and no field twice. Shown fields that it doesn't name follow below, each in a row of its own.
 - A dashboard has 12 columns.
 ${schema('page')}`;
 

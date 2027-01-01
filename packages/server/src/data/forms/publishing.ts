@@ -2,13 +2,14 @@ import { AppError, fieldsInFilter, phrase, READ_ONLY_TYPES } from '@toastable/sh
 import type { FormConfig, FormField, Id, Said } from '@toastable/shared';
 import type { Gate } from '../gate.ts';
 import type { Reading } from '../memory/stage.ts';
+import { checkedCell } from '../records/defaults.ts';
 import { refuseReadOnly } from '../records/request.ts';
 import { Sight } from '../records/sight.ts';
 import { isReadable, isReadableInFull, seesAllRecords } from '../structure/reach.ts';
 import { copyOf } from './copy.ts';
 import type { FormCopy } from './copy.ts';
 import type { FormPlace } from './find.ts';
-import { checkedCell, planOf } from './plan.ts';
+import { planOf } from './plan.ts';
 
 const UNSEEN_VALUE = phrase('The form fills in a person or a record that you cannot see');
 const refuse = (message: Said): never => { throw new AppError('notAllowed', message); };
@@ -41,7 +42,7 @@ export function lackingForForm(stage: Reading, gate: Gate, { tableId, form }: { 
       || seesWholeTable(stage, gate, field.options.tableId, [...fieldsInFilter(config.linkChoices), ...(config.linkShows ? [config.linkShows] : [])]);
   });
   if (!seesOffers) return phrase('The form offers records of a table that you cannot see completely, so you cannot publish it');
-  return seesFixedValues(stage, gate, form.fields) ? null : UNSEEN_VALUE;
+  return seesFixedValues(stage, gate, filledIn(form.fields)) ? null : UNSEEN_VALUE;
 }
 
 /** A field that is gone or that only the server fills gives nothing, so it needs nothing. */
@@ -58,14 +59,17 @@ function seesWholeTable({ schema }: Reading, gate: Gate, tableId: Id<'table'>, o
 }
 /** People and records that every answer will name. For whoever saves the form, too: they can't write into a record that they don't see. */
 export function needFixedValues(stage: Reading, gate: Gate, fields: readonly FormField[]): void {
-  if (!seesFixedValues(stage, gate, fields)) refuse(UNSEEN_VALUE);
+  if (!seesFixedValues(stage, gate, filledIn(fields))) refuse(UNSEEN_VALUE);
 }
-function seesFixedValues(stage: Reading, gate: Gate, fields: readonly FormField[]): boolean {
+interface FixedValue { fieldId: Id<'field'>; value: unknown }
+const filledIn = (fields: readonly FormField[]): FixedValue[] => fields.flatMap(({ asked, fieldId, defaultValue }) => (asked ? [] : [{ fieldId, value: defaultValue }]));
+/** Whether this person may know everybody and every record in it, because others will meet them through the page. */
+export function seesFixedValues(stage: Reading, gate: Gate, values: readonly FixedValue[]): boolean {
   const sight = new Sight(stage, gate);
-  return fields.every((config) => {
-    const field = config.asked ? undefined : stage.schema.fields.get(config.fieldId);
+  return values.every(({ fieldId, value }) => {
+    const field = stage.schema.fields.get(fieldId);
     if (field?.type !== 'singleUser' && field?.type !== 'multiUser' && field?.type !== 'link') return true;
-    const ids = [checkedCell(field, config.defaultValue) ?? []].flat().map(String);
+    const ids = [checkedCell(field, value) ?? []].flat().map(String);
     const isKnown = field.type === 'link'
       ? (id: string) => { const record = stage.record(field.options.tableId, id as Id<'record'>); return !record || sight.link(record); }
       : (id: string) => !stage.context.user(id as Id<'user'>) || gate.mayName(id as Id<'user'>, stage.schema.id);

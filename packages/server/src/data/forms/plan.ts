@@ -1,7 +1,7 @@
 import { AppError, READ_ONLY_TYPES, fieldsInFilter } from '@toastable/shared';
 import type { AnswerCells, Field, FilterGroup, FormConfig, FormField, Id, StoredCell } from '@toastable/shared';
 import { validateCell } from '../cells/validate.ts';
-import { defaultCell } from '../records/defaults.ts';
+import { checkedCell, defaultCell } from '../records/defaults.ts';
 import type { Gate } from '../gate.ts';
 import type { Reading } from '../memory/stage.ts';
 import { prepared } from '../memory/statements.ts';
@@ -98,11 +98,3 @@ function linkable(stage: Reading, field: Extract<Field, { type: 'link' }>): (id:
   return (id) => { const record = stage.record(field.options.tableId, id as Id<'record'>); return record !== undefined && isFree(record); };
 }
 const isPerson = ({ db }: Reading, id: string): boolean => prepared(db, "SELECT 1 FROM users WHERE id = ? AND status <> 'removed'").get(id) !== undefined;
-
-/** undefined: the value doesn't fit the field. */
-export function checkedCell(field: Field, value: unknown): StoredCell | undefined {
-  try { return validateCell(field, value); } catch (error) {
-    if (error instanceof AppError) return undefined;
-    throw error;
-  }
-}

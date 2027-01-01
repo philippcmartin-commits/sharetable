@@ -34,6 +34,14 @@ describe('a clicked button', () => {
     await clicks.click({ ...place, recordId: 'recB' as Id<'record'> });
     expect(sent).toEqual(['recA', 'recB']);
   });
+  it('is done at once when the server says there is nothing to wait for', async () => {
+    const read = vi.fn();
+    const clicks = new Clicks({ click: () => Promise.resolve(null), read }, () => {});
+    await clicks.click(place);
+    expect(clicks.shown.get().get('recA fldA')).toBe('done');
+    await vi.advanceTimersByTimeAsync(STAYS_MS);
+    expect([clicks.shown.get().get('recA fldA'), read.mock.calls.length]).toEqual([undefined, 0]);
+  });
   it('says when it is already running, without a message', async () => {
     const { clicks, seen, told } = open(new ApiError('alreadyRunning', 'This is still running'));
     await clicks.click(place);

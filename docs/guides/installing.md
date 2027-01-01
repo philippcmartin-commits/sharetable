@@ -90,9 +90,11 @@ The command is `Toastable.cmd` (`toastable` on Linux and Mac) in the folder of t
 
 ## Updating
 
-Unpack the new version and start its `install.cmd` with the same `--to` as before, or without if you never gave one. The database is copied first. If the new version doesn't start, the old one runs again with the old data, and you see the reason.
+**By a click.** In the admin area, on the page **This server**, under **Newer versions**, press **Update to version …**. Toastable downloads it from the project's page on GitHub, checks that it is signed by whoever makes Toastable, copies the database, and comes back after about half a minute. If the new version doesn't run, the one from before comes back with the data as it was. It works the same on Windows, Linux and Mac, and from version 0.8.0 on.
 
-**What’s new**, in the menu at your name, says what each version brought. Whether there is a newer one, Toastable can look up once a day: in the admin area, on the page **This server**, under **Newer versions**. It is off until somebody switches it on, and it never downloads or installs anything. The part is missing in a copy that doesn't know where the project lies.
+**By hand**, from any version: double-click the newer setup file. Or unpack the new version and start its `install.cmd` with the same `--to` as before, or without if you never gave one. The database is copied first. If the new version doesn't start, the old one runs again with the old data, and you see the reason.
+
+**What’s new**, in the menu at your name, says what each version brought. Whether there is a newer one, Toastable looks up once a day if you left that box ticked when you made the first account, or switch it on under **Newer versions**. Nothing is installed without a click. The part is missing in a copy that doesn't know where the project lies.
 
 ## Repairing
 

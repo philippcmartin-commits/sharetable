@@ -7,6 +7,7 @@ Copies of the whole installation while people work, and bringing one back (decis
 | `service.ts` | `Backups`: the round of every minute, the settings, one now, who gets warned, the pause after restoring |
 | `due.ts` | When a folder gets its next copy |
 | `warnings.ts` | What is wrong enough to tell somebody |
+| `browse.ts` | The disks and the names of folders, for whoever chooses one in the browser, and a new folder |
 | `places.ts` | Which folders may be chosen, and whether one is there |
 | `run.ts` | Starts a round in a thread of its own and stops it |
 | `thread.ts` | The thread. A built program needs it as a file of its own |

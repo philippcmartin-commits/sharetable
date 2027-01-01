@@ -55,6 +55,8 @@ TypeScript is run by leaving out the types, so there are no `enum`s, no `namespa
 | `TOASTABLE_KEY_FILE` | A file outside of the data folder with the key for secrets: 32 random bytes as Base64 |
 | `TOASTABLE_NO_PAUSE` | `install.cmd` doesn't wait for a key at the end |
 | `TOASTABLE_PARENT_LISTENS` | Set by `packages/setup` for the server it started. Not for you |
+| `TOASTABLE_BRINGS_UPDATES`, `TOASTABLE_LAST_UPDATE` | The same: where a downloaded version goes, and how the last update ended |
+| `TOASTABLE_KEPT` | Set by `packages/setup` for the one that keeps a newer version running, below itself (decision 040). Not for you |
 | `TOASTABLE_TEST_ONLY` | Set by tests. Never in use |
 
 ## When it doesn't work

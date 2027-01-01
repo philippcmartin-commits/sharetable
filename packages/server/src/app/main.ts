@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 import { COMMANDS } from './commands.ts';
 import { openDataFolder } from './dataFolder.ts';
 import type { KeyOptions } from './key/keyFile.ts';
-import { tellParent, whenParentStops } from './parent.ts';
+import { installerAbove, tellParent, whenParentStops } from './parent.ts';
 import { APP_FOLDER, VERSION } from './program.ts';
 import { restore } from './restore.ts';
 import { terminal } from './screen.ts';
@@ -71,7 +71,7 @@ function portFrom(text: string): number {
 async function serve(data: string, port: number): Promise<void> {
   tellParent({ type: 'arrived', at: null });
   const running = await start({
-    data, port, appFolder: APP_FOLDER, key: keyOptions(),
+    data, port, appFolder: APP_FOLDER, key: keyOptions(), updates: { installer: installerAbove() },
     onCopies: (copies) => { tellParent({ type: 'copies', copies }); },
     onDoor: (door) => { tellParent({ type: 'door', door }); }, onArrival: () => { tellParent({ type: 'arrived', at: new Date().toISOString() }); },
   });

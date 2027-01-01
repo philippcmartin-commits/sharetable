@@ -1,7 +1,9 @@
+import { AppError, phrase } from '@toastable/shared';
 import type { AccessService, Id, PageDraft, PageRouteName } from '@toastable/shared';
 import type { AutomationService } from '../automation/service.ts';
 import { pageClickState } from '../data/automations/clicks.ts';
 import { pageCode } from '../data/extensions/places.ts';
+import { act } from '../data/pages/acting.ts';
 import type { PageRequest } from '../data/pages/building.ts';
 import { buttonOn, needPublished } from '../data/pages/buttons.ts';
 import { pageChoices } from '../data/pages/choices.ts';
@@ -82,11 +84,18 @@ export function pageHandlers(context: PagesContext): Pick<Handlers, PageRouteNam
       return pageChoices({ ...asking(input), budget: context.reads.budget }, { ...place(input), draft: input.query.draft === '1', item, fieldId, search });
     },
     async clickPageButton(input) {
-      const request = asking(input);
       const { pageId } = place(input);
-      const { tableId, automationId } = buttonOn(request, { ...place(input), buttonId: input.params['buttonId'] ?? '' });
+      const look = () => { const request = asking(input); return { request, ...buttonOn(request, { ...place(input), buttonId: input.params['buttonId'] ?? '' }) }; };
+      const first = look();
+      await store.memory.ready(first.tableId);
+      // Again, because in that moment rights and the page can change. A page that is about another table by now is another page.
+      const { request, tableId, button } = look();
+      if (tableId !== first.tableId) throw new AppError('conflict', phrase('The page was changed at this moment. Try again'));
       const gate = request.gateAt({ via: 'page', pageId, draft: false });
-      return { runId: await context.automations.click(gate, { baseId: request.baseId, tableId, recordId: pathId(input, 'recordId') }, { pageId, automationId }) };
+      const recordId = pathId(input, 'recordId');
+      if (button.automationId) return { runId: await context.automations.click(gate, { baseId: request.baseId, tableId, recordId }, { pageId, buttonId: button.id, automationId: button.automationId }) };
+      act(store, gate, { tableId, recordId }, button);
+      return { runId: null };
     },
     readPageClick(input) {
       const { baseId, gate } = asking(input);

@@ -33,6 +33,7 @@ export const TOPICS = [
   { id: 'sync-links', title: t('Links in a synced table'), who: 'builders' },
   { id: 'forms', title: t('Forms'), who: 'builders' },
   { id: 'building-interfaces', title: t('Building interfaces'), who: 'builders' },
+  { id: 'arranging-pages', title: t('Arranging pages'), who: 'builders' },
   { id: 'sharing-interfaces', title: t('Sharing an interface'), who: 'builders' },
   { id: 'interface-links', title: t('Interfaces by link'), who: 'builders' },
   { id: 'looks', title: t('Colours, logos and pictures'), who: 'builders' },

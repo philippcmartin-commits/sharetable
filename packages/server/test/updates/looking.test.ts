@@ -19,7 +19,7 @@ async function looking(answer: Answer, more: Partial<{ project: typeof HOME | nu
   let answerNow = answer;
   const state = { on: true, paused: false, ms: Date.parse('2027-03-01T08:00:00Z'), kept: undefined as unknown };
   const made = (installed = '0.3.0', project = more.project === undefined ? HOME : more.project) => new Updates({
-    project, installed, addresses: { api: url, web: { hosts: [`127.0.0.1:${port}`], allowed: [{ host: '127.0.0.1', port }], resolve: () => Promise.reject(new Error('No name is looked up in a test')), ...more.addresses } },
+    project, installed, addresses: { api: url, files: url, web: { hosts: [`127.0.0.1:${port}`], allowed: [{ host: '127.0.0.1', port }], resolve: () => Promise.reject(new Error('No name is looked up in a test')), ...more.addresses } },
     clock: () => state.ms, isOn: () => state.on, isPaused: () => state.paused, read: () => state.kept, write: (value: KeptReleases) => { state.kept = JSON.parse(JSON.stringify(value)); },
   });
   return { seen, state, made, updates: made(), answers: (next: Answer) => { answerNow = next; } };
@@ -117,7 +117,7 @@ describe('looking for newer versions', () => {
       const { port, seen } = await web((_, response) => { sendJson(response, [release('9.0.0')]); }, certificate);
       let kept: KeptReleases | null = null;
       const updates = new Updates({
-        project: HOME, installed: '0.3.0', addresses: { api: `https://127.0.0.1:${port}`, web: { hosts: [`127.0.0.1:${port}`], allowed: [{ host: '127.0.0.1', port }], ca: certificate.cert } },
+        project: HOME, installed: '0.3.0', addresses: { api: `https://127.0.0.1:${port}`, files: '', web: { hosts: [`127.0.0.1:${port}`], allowed: [{ host: '127.0.0.1', port }], ca: certificate.cert } },
         clock: () => 0, isOn: () => true, isPaused: () => false, read: () => kept, write: (value) => { kept = value; },
       });
       return [possible(await updates.lookNow()).newer.length, seen.length];

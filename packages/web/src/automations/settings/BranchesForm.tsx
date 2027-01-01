@@ -3,6 +3,7 @@ import type { DraftBranch, DraftStep } from '@toastable/shared';
 import { Button } from '../../parts/Button.tsx';
 import { MenuButton } from '../../parts/Menu.tsx';
 import { TextField } from '../../parts/TextField.tsx';
+import { sayWithUndo } from '../../drafts/sayWithUndo.ts';
 import { say } from '../../parts/Toasts.tsx';
 import { StepConditions } from '../conditions/StepConditions.tsx';
 import { newBranch } from '../draft/newStep.ts';
@@ -25,7 +26,7 @@ export function BranchesForm({ step }: { step: Extract<DraftStep, { type: 'condi
   const move = (index: number, by: 1 | -1): void => { const branch = branches[index]; if (branch) change({ branches: branches.toSpliced(index, 1).toSpliced(index + by, 0, branch) }, 'order'); };
   const removeNow = (index: number, isForGood: boolean): void => {
     change({ branches: branches.toSpliced(index, 1) }, `remove-${Date.now()}`);
-    say(t('The case was removed, with its steps.'), isForGood ? {} : { action: { label: t('Undo'), run: () => { open.undo(); } } });
+    if (isForGood) say(t('The case was removed, with its steps.')); else sayWithUndo(t('The case was removed, with its steps.'), open);
   };
   const remove = (index: number): void => {
     const branch = branches[index];

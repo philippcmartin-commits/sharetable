@@ -21,6 +21,7 @@ Interfaces and their pages (decision 017): building, publishing, and what reader
 | `addresses.ts` | Buttons that open an address: names and IDs in their formulas, and what is wrong with one |
 | `choices.ts` | Records that a link field of a page offers |
 | `buttons.ts` | What a button of a page starts. The click itself is in `../automations/clicks.ts` |
+| `acting.ts` | What a button writes into a record, or deletes, exactly as published |
 
 ## Building
 
@@ -37,7 +38,7 @@ Interfaces and their pages (decision 017): building, publishing, and what reader
 
 ## Reading
 
-- A reader gets the settings cut to what they see: no condition, sort, group or colour on another field, no button that would do nothing, no link to a page that isn't published. The server goes on using all of it, so nothing gets wider.
+- A reader gets the settings cut to what they see: no condition, sort, group or colour on another field, no button that would do nothing, no such field in the `rows` of an open record, no link to a page that isn't published. The server goes on using all of it, so nothing gets wider.
 - What was deleted is left out in the answer, and a condition on it matches nothing. `problems` says in one sentence that something is missing.
 - Places on a dashboard are addresses, so a place that can't be shown becomes an empty text instead of moving the others.
 - Without the table in the base, a reader gets the name of the page instead of the name of the table.

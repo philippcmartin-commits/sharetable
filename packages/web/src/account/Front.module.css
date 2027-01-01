@@ -3,6 +3,8 @@
 .card h1 { font-size: var(--text-xl); }
 .card form { display: grid; gap: var(--s4); }
 .below { max-width: 24rem; color: var(--ink-soft); text-align: center; }
+.choice { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: var(--s2); }
+.choice small { display: block; color: var(--ink-soft); font-size: var(--text-s); }
 .small { color: var(--ink-soft); font-size: var(--text-s); }
 /* Nothing of the page behind it may shine through. */
 .cover { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--ground); color: var(--ink); overflow: auto; }

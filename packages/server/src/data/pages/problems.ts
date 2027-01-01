@@ -1,12 +1,13 @@
-import { fieldsInFilter, isLeftOver, leavesOf, phrase, READ_ONLY_TYPES } from '@toastable/shared';
-import type { FilterGroup, Id, PageConfig, PageProblem, Said } from '@toastable/shared';
+import { fieldsInFilter, isLeftOver, leavesOf, phrase, READ_ONLY_TYPES, safeAddress, takesDefault } from '@toastable/shared';
+import type { DashboardItem, FilterGroup, Id, PageButton, PageConfig, PageProblem, Said } from '@toastable/shared';
 import type { Database } from '../../db/open.ts';
 import type { Unsaid } from '../../language/said.ts';
 import { buttonState } from '../automations/clicks.ts';
 import { compareNeeds, NONE_CHOSEN } from '../extensions/needs.ts';
 import { usedVersion } from '../extensions/stored.ts';
-import { canStandBeside, checkedCell } from '../forms/index.ts';
+import { canStandBeside } from '../forms/index.ts';
 import type { BaseSchema } from '../memory/schema.ts';
+import { checkedCell, fitsWritten } from '../records/defaults.ts';
 import { filterProblem } from '../structure/settle.ts';
 import { addressProblem } from './addresses.ts';
 import { chartProblems, colorFits, layoutProblems, measureProblem } from './fits.ts';
@@ -63,8 +64,16 @@ function looks(page: PageConfig, { look }: Around): Unsaid<PageProblem>[] {
       case 'chart': return chartProblems(item, look);
       case 'number': { const problem = measureProblem(item.measure, look); return problem ? [problem] : []; }
       case 'text': return [];
+      case 'button': return leading(item);
     }
   })()));
+}
+
+function leading({ title, pageId, address }: Extract<DashboardItem, { kind: 'button' }>): Unsaid<PageProblem>[] {
+  if (title.trim() === '') return [{ path: ['title'], message: phrase('A button needs a text') }];
+  if (pageId !== null && address !== '') return [{ path: ['address'], message: phrase('A button opens a page or an address, not both') }];
+  if (pageId !== null || safeAddress(address) !== null) return [];
+  return [{ path: ['address'], message: address === '' ? phrase('Choose what the button opens') : phrase('The address has to begin with https://, http://, mailto: or tel:') }];
 }
 
 function leadsTo(page: PageConfig, { db, interfaceId }: Around): Unsaid<PageProblem>[] {
@@ -78,7 +87,9 @@ function leadsTo(page: PageConfig, { db, interfaceId }: Around): Unsaid<PageProb
     if (page.type === 'overview') return [];
     const opened = readConfig(other.draft);
     // A button leads to a page of any kind, and to one for records with its own record.
-    if (path[0] === 'buttons' && opened?.type !== 'record') return [];
+    if ((path[0] === 'buttons' || path.at(-1) === 'pageId') && opened?.type !== 'record') return [];
+    // Where no record is, there is none to open.
+    if (path[0] === 'items' && path.at(-1) === 'pageId') return [{ path, message: phrase('This page needs a record, and here is none') }];
     return opened?.type === 'record' && opened.source.tableId === tables.get(path[0] === 'buttons' ? 'source' : path.slice(0, -1).join()) ? [] : [{ path, message: phrase('This page does not show a record of the same table') }];
   });
 }
@@ -87,13 +98,26 @@ function buttons(page: PageConfig, { db, schema, look }: Around): Unsaid<PagePro
   if (page.type !== 'list' && page.type !== 'record') return [];
   const { tableId } = page.source;
   const seen = new Set<string>();
-  return page.buttons.flatMap(({ id, automationId, address }, index): Unsaid<PageProblem>[] => {
+  return page.buttons.flatMap(({ id, automationId, address, set }, index): Unsaid<PageProblem>[] => {
     const isTwice = seen.has(id);
     seen.add(id);
     if (isTwice) return [{ path: ['buttons', index, 'id'], message: phrase('Two buttons have the same ID') }];
     if (address) { const wrong = addressProblem(page, address.formula, look.seen); return wrong ? [{ ...wrong, path: ['buttons', index, 'address', 'formula', ...wrong.path] }] : []; }
+    if (set) return writing(db, set, look).map((problem) => ({ ...problem, path: ['buttons', index, 'set', ...problem.path] }));
     return !automationId || buttonState(db, schema.id, tableId, automationId) !== 'none' ? []
       : [{ path: ['buttons', index, 'automationId'], message: phrase('This automation was deleted, or its published version does not begin with a button in this table') }];
+  });
+}
+
+/** What a click writes has to be a value that the field can have. A field that is gone is told with the list of fields. */
+function writing(db: Database, set: NonNullable<PageButton['set']>, look: Look): Unsaid<PageProblem>[] {
+  if (set.length === 0) return [{ path: [], message: phrase('Choose which fields the button changes') }];
+  return set.flatMap(({ fieldId, to }, index): Unsaid<PageProblem>[] => {
+    const field = look.seen(fieldId);
+    if (!field) return [];
+    if (!takesDefault(field.type)) return [{ path: [index], message: phrase('A button cannot change this kind of field') }];
+    if (to?.is === 'value' && checkedCell(field, to.value) === null) return [{ path: [index], message: phrase('Choose what the button writes into the field') }];
+    return fitsWritten(db, field, to) ? [] : [{ path: [index], message: phrase('This does not fit the field any more. Choose again what the button writes') }];
   });
 }
 

@@ -50,7 +50,7 @@ If the person wants to do it themselves, `Toastable-Setup.exe` asks them everyth
    curl http://localhost:4300/api/v1/setup
    ```
 
-   **Expect:** `{"needed":true}`.
+   **Expect:** `{"needed":true}`, with `"canLook":true` behind it in a copy that knows where the project lies.
 4. Give the person the address with the code. They choose name and password.
    **Expect:** the same request says `{"needed":false}`. If they want to do it later, leave it and say so at the end.
 5. Tell them how to stop and start it: `Toastable.cmd stop` and `start` (`toastable` on Linux and Mac) in the folder of the program. And what is left for them: a folder and a password for backups in the admin area, before real data goes in. `docs/guides/installing.md` has the rest.

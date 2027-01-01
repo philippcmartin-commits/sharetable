@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PageConfig, PageSummary } from '@toastable/shared';
+import type { DashboardItem, PageConfig, PageSummary } from '@toastable/shared';
 import { changesFor } from '../../../src/interfaces/build/publish/changes.ts';
 import { givenBy, givenWords, givesChanges, overviewWords } from '../../../src/interfaces/build/publish/given.ts';
 import { base, chart, dashboard, listPage, number, source, text, when } from './invented.ts';
@@ -33,6 +33,14 @@ describe('what a page hands out', () => {
     expect(words(page)).toEqual(['They see Title of all records.', 'They can press “Send it” and “Done”. Each starts an automation with the record.']);
     expect(givesChanges(page)).toBe(true);
   });
+  it('what a button writes, and that it deletes', () => {
+    const page = listPage(source(['title', { fieldId: 'state', shown: false }]), { buttons: [
+      { id: 'a', label: 'Finish', set: [{ fieldId: 'state', to: { is: 'value', value: 'selDone' } }] }, { id: 'b', label: 'Drop', removes: true }] });
+    expect(words(page).join(' ')).toContain('They can press “Finish”. It writes what is set here into State, also if they can\'t change that otherwise.');
+    expect(words(page).join(' ')).toContain('They can delete the record with “Drop”, if their role allows that.');
+    for (const button of page.buttons) expect(givesChanges(listPage(source(['title']), { buttons: [button] }))).toBe(true);
+    expect(givesChanges(listPage(source(['title']), { buttons: [{ id: 'c', label: 'Copy', copiesLink: true }] }))).toBe(false);
+  });
   it('an overview: its text, and the ways to pages that are open', () => {
     const page = { type: 'overview', description: '', text: 'Hello', pageIds: ['a', 'b'] } as unknown as Extract<PageConfig, { type: 'overview' }>;
     const pages = [{ id: 'a', name: 'Jobs', building: { isPublished: true } }, { id: 'b', name: 'Closed', building: { isPublished: false } }, { id: 'c', name: 'Else' }] as unknown as PageSummary[];
@@ -46,6 +54,14 @@ describe('what a page hands out', () => {
 
 describe('what publishing changes', () => {
   const before = listPage(source(['title', 'notes'], { filter: when('title') }));
+  it('the order of a dashboard is no change of what stands in its lists', () => {
+    const list = (title: string, more: object): DashboardItem => ({ ...chart(source(['title', 'notes'], more)), title });
+    const [one, two] = [list('One', { rows: [['title', 'notes']], filter: when('title') }), list('Two', {})];
+    const elsewhere = 'In an open record the fields stand in another place.';
+    expect(changesFor(dashboard(one, two), dashboard(two, one), base)).toEqual(['Something else is different, such as the order, a text or a chart.']);
+    expect(changesFor(dashboard(one, two), dashboard(list('Two', { rows: [['notes', 'title']] }), one), base)).toEqual([elsewhere]);
+    expect(changesFor(dashboard(one, two), dashboard(two, list('One', { filter: when('title') })), base)).toEqual([elsewhere]);
+  });
   it('nothing', () => { expect(changesFor(before, structuredClone(before), base)).toEqual([]); });
   it('more to see and to do comes first', () => {
     expect(changesFor(before, listPage(source(['title', { fieldId: 'budget', editable: true }], { allowDelete: true })), base)).toEqual([

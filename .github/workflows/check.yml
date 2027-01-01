@@ -42,6 +42,9 @@ jobs:
       # Switches the start with the computer off and on while the server runs, and makes the icon on the desktop. Also with the real tasks of Windows.
       - run: node tools/build/tryDesktop.ts release
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+      # Updates itself by a click, as somebody's Toastable does, started by the real tasks of Windows, by systemd or by launchd.
+      - run: node tools/build/selfUpdateTrial.ts release --registered
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
       # Prepares this computer as a rented server, with Caddy in front.
       - run: node tools/build/tryServer.ts ${{ matrix.os == 'ubuntu-24.04-arm' && 'Toastable-Setup-arm64.run' || 'Toastable-Setup.run' }}
         if: ${{ !cancelled() && steps.release.outcome == 'success' && runner.os == 'Linux' }}
@@ -52,4 +55,5 @@ jobs:
             Toastable-Setup.exe
             Toastable.dmg
             Toastable-Setup*.run
+            Toastable-*.pack
           retention-days: 7

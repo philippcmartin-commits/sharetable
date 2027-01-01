@@ -9,6 +9,7 @@ import { followMoves } from '../moving/moves.ts';
 import { TablePage } from '../view/TablePage.tsx';
 import { Unsettled } from '../view/Unsettled.tsx';
 import { Loading } from '../parts/Loading.tsx';
+import { ClickAsked } from '../clicks/ClickAsked.tsx';
 import { ReportAsked } from '../reports/ReportAsked.tsx';
 import { FaultBoundary } from '../reports/FaultBoundary.tsx';
 import { followInbox } from '../state/inbox.ts';
@@ -92,6 +93,7 @@ export function Shell({ info, isCovered }: { info: SessionInfo; isCovered: boole
       <AskDelete />
       <SignOut />
       <ReportAsked />
+      <ClickAsked />
     </div>
   );
 }

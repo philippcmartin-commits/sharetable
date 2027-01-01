@@ -35,8 +35,11 @@ const PAGE: Readonly<Record<string, Config>> = {
 };
 const filledSource = (source: unknown): unknown => {
   if (!isObject(source)) return source;
-  const { fields } = source;
-  return { ...SOURCE, ...source, ...(Array.isArray(fields) ? { fields: fields.map((field: unknown) => (typeof field === 'string' ? { fieldId: field, editable: false } : isObject(field) ? { editable: false, ...field } : field)) } : {}) };
+  const { fields, rows } = source;
+  // A row with one field can be only its ID, like the field itself.
+  const placed = Array.isArray(rows) ? { rows: rows.map((row: unknown) => (typeof row === 'string' ? [row] : row)) } : {};
+  return { ...SOURCE, ...source, ...placed, ...(Array.isArray(fields) ? { fields: fields.map((field: unknown) => (
+    typeof field === 'string' ? { fieldId: field, editable: false } : isObject(field) ? { editable: false, ...field } : field)) } : {}) };
 };
 export function filledPage(sent: Config, before: Config | null = null): Config {
   const type = sent['type'] ?? before?.['type'];

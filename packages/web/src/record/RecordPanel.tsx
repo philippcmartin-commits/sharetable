@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useContext, useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { t } from '@toastable/shared';
-import type { BaseDescription, Id, ReadCell, TableDescription } from '@toastable/shared';
+import type { BaseDescription, Id, PageSource, ReadCell, TableDescription } from '@toastable/shared';
 import { isByLink } from '../api/linkDoor.ts';
 import { textOf } from '../fields/format.ts';
 import { itemsOf, lookOf } from '../fields/look.ts';
@@ -23,6 +23,7 @@ import type { Known, TableData } from '../table/TableData.ts';
 import { Comments } from '../comments/Comments.tsx';
 import { showsComments } from '../comments/rights.ts';
 import { UndoButtons } from '../view/UndoButtons.tsx';
+import { ArrangingContext } from './arranging.ts';
 import { LinkByHand } from './LinkByHand.tsx';
 import { HistoryList } from './HistoryList.tsx';
 import { RecordFields } from './RecordFields.tsx';
@@ -36,13 +37,14 @@ import styles from './RecordPanel.module.css';
 const PARTS: readonly { id: RecordPart; name: string }[] = [{ id: 'fields', name: t('Fields') }, { id: 'comments', name: t('Comments') }, { id: 'history', name: t('History') }];
 
 interface RecordPanelProps {
-  base: BaseDescription; table: TableDescription; shown: GridConfig['fields']; data: TableData; changes: Changes; recordId: Id<'record'>; /** In a base: whose conditions decide which fields are shown. */ viewId?: Id<'view'>;
+  base: BaseDescription; table: TableDescription; shown: GridConfig['fields'];
+  /** On a page: which fields stand beside each other. */ rows?: PageSource['rows']; data: TableData; changes: Changes; recordId: Id<'record'>; /** In a base: whose conditions decide which fields are shown. */ viewId?: Id<'view'>;
   onOpen: (recordId: Id<'record'>) => void; onClose: () => void;
   /** The list that it was opened from, if `data` is another one: a page of an interface can show its records on a page of their own. */ list?: TableData;
   /** Nothing around it takes a change back. */ hasUndo?: boolean; /** Stands above the record. */ news?: ReactNode;
   /** It is all there is on the page, and not beside a list. */ isWhole?: boolean;
 }
-export default function RecordPanel({ base, table, shown, data, changes, recordId, viewId, onOpen, onClose, list = data, hasUndo = false, news, isWhole = false }: RecordPanelProps) {
+export default function RecordPanel({ base, table, shown, rows, data, changes, recordId, viewId, onOpen, onClose, list = data, hasUndo = false, news, isWhole = false }: RecordPanelProps) {
   const { followed } = useStore(data.state);
   const { isWide: isWideByHand } = useStore(look);
   const isSmall = useMedia('(max-width: 699px)');
@@ -60,6 +62,8 @@ export default function RecordPanel({ base, table, shown, data, changes, recordI
     return () => { if (back instanceof HTMLElement && back.isConnected) back.focus({ preventScroll: true }); };
   }, []);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [recordId]);
+  const arranging = useContext(ArrangingContext);
+  useEffect(() => arranging?.opened(), [arranging]);
 
   const { record, isKept } = useKeptRecord(followed?.id === recordId ? followed.record : undefined, recordId);
   const [typed, setTyped] = useState<Typed | null>(null);
@@ -114,7 +118,8 @@ export default function RecordPanel({ base, table, shown, data, changes, recordI
       {news}
       {isKept && <p role="alert" className={styles['kept']}><Say text="<b>This record isn't here any more.</b> It was deleted, or you can't see it now. Copy what you still need." b={(words) => <strong>{words}</strong>} /></p>}
       {record ? <Parts key={recordId} base={base} table={hidden.size > 0 ? { ...table, fields: table.fields.filter(({ id }) => !hidden.has(id)) } : table} record={record} isWide={isWide} fields={(
-        <RecordFields base={base} table={table} shown={shown} hidden={hidden} onTyped={setTyped} record={record} mayChange={table.permissions.includes('record.update')} onLeave={() => { heading.current?.focus({ preventScroll: true }); }}
+        <RecordFields base={base} table={table} shown={shown} rows={rows} hidden={hidden} onTyped={setTyped} record={record} mayChange={table.permissions.includes('record.update')}
+          onLeave={() => { heading.current?.focus({ preventScroll: true }); }}
           onSave={(field, value, ifRevision) => { tell(saveCell(changes, recordId, field, value, ifRevision)); }} />
       )} /> : isError ? <Failed error={followed.error} onRetry={() => { data.follow(null); data.follow(recordId); }} />
         : record === null ? <Empty title={t('This record isn\'t here')}><p>{t('It was deleted, or you can\'t see it.')}</p></Empty> : <Loading />}

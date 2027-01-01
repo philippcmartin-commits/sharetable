@@ -1,5 +1,5 @@
 import { phrase } from '@toastable/shared';
-import type { Field, Id, PageConfig, PageProblem } from '@toastable/shared';
+import type { Field, Id, PageButton, PageConfig, PageProblem } from '@toastable/shared';
 import { fieldPlaces } from '../../formula/parse.ts';
 import { toShownFormula, toStoredFormula, typedPosition } from '../../formula/rename.ts';
 import { FormulaSyntaxError } from '../../formula/tokens.ts';
@@ -9,13 +9,12 @@ import type { BaseSchema } from '../memory/schema.ts';
 import { partsOf } from './parts.ts';
 
 type Seen = (id: Id<'field'>) => Field | undefined;
-type Button = Extract<PageConfig, { type: 'list' }>['buttons'][number];
 
 /** The formulas of the buttons that open an address, each through `change`. What is no formula yet, because somebody is still typing, stays as it is. */
 function withFormulas(page: PageConfig, change: (formula: string) => string): PageConfig {
   if (!('buttons' in page) || !page.buttons.some(({ address }) => address)) return page;
   const changed = (formula: string): string => { try { return change(formula); } catch (error) { if (error instanceof FormulaSyntaxError) return formula; throw error; } };
-  return { ...page, buttons: page.buttons.map((button): Button => (button.address ? { ...button, address: { ...button.address, formula: changed(button.address.formula) } } : button)) };
+  return { ...page, buttons: page.buttons.map((button): PageButton => (button.address ? { ...button, address: { ...button.address, formula: changed(button.address.formula) } } : button)) };
 }
 /** As it is stored: with the IDs of the fields, so that another name changes nothing. */
 export function storedAddresses(page: PageConfig, schema: BaseSchema, seen: Seen): PageConfig {

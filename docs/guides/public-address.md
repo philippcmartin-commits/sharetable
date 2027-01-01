@@ -26,13 +26,7 @@ At each new address you sign in at Cloudflare again, also if you did so before w
 
 ## If your domain is somewhere else
 
-A domain has one place where its entries are kept, its name servers. The free plan of Cloudflare works only if that place is Cloudflare. **Your website and your email depend on these entries**, so:
-
-1. Add the domain at Cloudflare. It looks up the entries it can find.
-2. Compare them one by one with the list at the company where the domain is now, above all those for the website (`A`, `CNAME`) and for email (`MX`, `TXT`). Add what is missing.
-3. Set entries of a website that runs elsewhere to "DNS only", so that nothing changes for it.
-4. If DNSSEC is on for the domain, switch it off first at the old place.
-5. Only then change the name servers at the company where you bought the domain. It can take a day until everybody sees it.
+A domain has one place where its entries are kept, its name servers. The free plan of Cloudflare works only if that place is Cloudflare. **Your website and your email depend on these entries**, so copy and compare them all before you switch. [Moving a domain to Cloudflare](moving-a-domain.md) goes through it step by step, with the way back.
 
 If you don't want to touch that domain, take a second one just for Toastable.
 

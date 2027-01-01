@@ -18,8 +18,8 @@ The screens for whoever manages users and settings. Every screen is loaded with 
 - `settingTexts.ts` label, unit, sentence, bounds and default per setting.
 - `auditTexts.ts` one sentence per audit action. `auditFailures.ts` the same for a try that failed.
 - `details.ts` flattens the details of an audit row into label and value.
-- `Server.tsx` how the server is doing: version, space, who is here, staying awake (`StayingAwake.tsx`). `NewerVersions.tsx` in it: whether a newer version is out, and the switch for looking.
-- `Backups.tsx` copies of everything: warnings, a copy right now with its progress (`BackupNow.tsx`), when, how many. `useBackups.ts` asks how they are. `BackupFolders.tsx` where they go and how they went, `BackupPassword.tsx`, `BackupPause.tsx` after one was restored, `backupTexts.ts` their words.
+- `Server.tsx` how the server is doing: version, space, who is here, staying awake (`StayingAwake.tsx`). `NewerVersions.tsx` in it: whether a newer version is out, and the switch for looking. `InstallUpdate.tsx`: the button that installs it, and how far that is.
+- `Backups.tsx` copies of everything: warnings, a copy right now with its progress (`BackupNow.tsx`), when, how many. `useBackups.ts` asks how they are. `BackupFolders.tsx` where they go and how they went, `FolderPicker.tsx` to choose a folder of the computer that Toastable runs on, `BackupPassword.tsx`, `BackupPause.tsx` after one was restored, `backupTexts.ts` their words.
 - `Network.tsx` who can reach the server, `NetworkOpen.tsx` the addresses, the link to join and the certificate for other devices, `useNetwork.ts` asks until the door is as wanted, `networkForm.ts` what the form sends and what is said about problems.
 - `Email.tsx` the mail server section and the log of deliveries.
 - `EmailSettings.tsx` the mail server form, saving, a test mail and turning emails off.

@@ -1,5 +1,5 @@
+import { buttonInField } from '@toastable/shared';
 import type { Condition, FilterGroup, Group, Id, TableDescription, ViewConfig, ViewDescription } from '@toastable/shared';
-import { pageButtonIn } from '../clicks/pageButtons.ts';
 import { isWritable } from '../fields/fieldTypes.ts';
 import type { ListAsk } from './TableData.ts';
 
@@ -44,7 +44,7 @@ function extraFields(config: ListConfig): (Id<'field'> | null)[] {
  * whatever is asked, so only what the reader adds is sent.
  */
 export function askFor(table: TableDescription, view: ViewDescription | null, config: ListConfig, visible: readonly Id<'field'>[], search: string): { ask: ListAsk; deciding: Set<string> } {
-  const exists = new Set(table.fields.map((field) => field.id).filter((id) => pageButtonIn(id) === null));
+  const exists = new Set(table.fields.map((field) => field.id).filter((id) => buttonInField(id) === null));
   const isOnPage = view !== null && !view.id.startsWith('viw');
   const saved = view?.config && view.config.type !== 'form' ? view.config : null;
   const hasView = view !== null && saved !== null && isSame(saved.filter, config.filter);

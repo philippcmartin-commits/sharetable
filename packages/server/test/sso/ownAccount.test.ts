@@ -117,6 +117,7 @@ describe('showing once more who one is', () => {
     const { who } = await s.person('Eve', { tied: EVE.sub });
     const secret = fromBase32((await must(who, 'POST', '/me/totp')).secret);
     const code = (steps = 0): string => totpCode(secret, stepAt(new Date(s.now())) + steps);
+    s.toNewCode();
     await must(who, 'PUT', '/me/totp', { code: code(-1) });
     s.forget();
     expect((await s.finish(who, { ...EVE, authTime: seconds(s) + 1 }, confirm)).code).toBe('secondFactorNeeded');

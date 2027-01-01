@@ -114,7 +114,9 @@ An AI that works on your computer finds its instructions in `docs/developers/set
 
 ## A newer version
 
-Double-click the newer `Toastable-Setup.exe`. It sees that Toastable is here. Your tables stay: they are copied first, and if the new version doesn't start, the old one comes back.
+In Toastable, open the admin area, then **This server**. Under **Newer versions** is the button **Update to version …** when there is one. Press it and wait about half a minute.
+
+If that button is missing, double-click the newer `Toastable-Setup.exe`. It sees that Toastable is here. Your tables stay: they are copied first, and if the new version doesn't start, the old one comes back.
 
 ## Getting rid of it
 

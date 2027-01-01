@@ -41,7 +41,8 @@ function rightsOf(actor: Extract<Actor, { kind: 'user' }>, gate: Gate, stage: Re
     for (const [linked, sight] of links) if (sight) tables.add(linked);
     for (const field of columns) tablesBehind(stage.schema, field, new Set(), fields);
     filters.push(...access.recordFilters ?? [], ...(access.doorFilter ? [access.doorFilter] : []), ...(access.doorShowing?.flatMap(({ filter }) => filter ?? []) ?? []), ...links.flatMap(([, sight]) => sight?.recordFilters ?? []));
-    return [id, [...access.permissions], columns.map((field) => [field.id, access.fields.get(field.id)]), access.recordFilters, access.doorFilter, links, access.doorSort, access.withoutComments, access.doorShowing];
+    return [id, [...access.permissions], columns.map((field) => [field.id, access.fields.get(field.id)]), access.recordFilters, access.doorFilter, links, access.doorSort, access.withoutComments, access.doorShowing,
+      access.doorActs ? [...access.doorActs.writes, access.doorActs.deletes] : null];
   });
   for (const id of filters.flatMap((filter) => [...fieldsInFilter(filter)])) {
     const field = stage?.schema.fields.get(id);

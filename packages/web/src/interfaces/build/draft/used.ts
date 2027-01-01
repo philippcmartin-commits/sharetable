@@ -1,12 +1,11 @@
-import { t } from '@toastable/shared';
-import type { DashboardItem, FilterGroup, Id, PageConfig, PageSource } from '@toastable/shared';
+import { hasRecords, rowsOf, t } from '@toastable/shared';
+import type { DashboardItem, FilterGroup, Id, ItemWithRecords, PageConfig, PageSource } from '@toastable/shared';
 import { conditionsIn } from '../../../table/viewConfig.ts';
 import { fieldsReadIn } from './addressFields.ts';
 
 type FieldId = Id<'field'>;
 type ListPage = Extract<PageConfig, { type: 'list' }>;
 export type ListItem = Extract<DashboardItem, { kind: 'list' }>;
-type ItemWithRecords = Exclude<DashboardItem, { kind: 'text' }>;
 /** A place of a page that shows records: the page itself, or an item of a dashboard. */
 export type Part = Extract<PageConfig, { type: 'list' | 'record' }> | ItemWithRecords;
 
@@ -15,7 +14,7 @@ interface Uses { seen: ReadonlyMap<FieldId, string>; unseen: ReadonlyMap<FieldId
 /** They stand in sentences like "needed for the groups". */
 export const USED_FOR = {
   groups: t('the groups'), stacks: t('the stacks'), cover: t('the picture on the cards'), calendar: t('the calendar'), conditions: t('the conditions'), order: t('the order'), colors: t('the colours'),
-  readers: t('the filters for readers'), numbers: t('the numbers'), addresses: t('the address of a button'), showing: t('showing other fields'),
+  readers: t('the filters for readers'), numbers: t('the numbers'), addresses: t('the address of a button'), showing: t('showing other fields'), written: t('what a button writes'), buttons: t('showing a button'),
 } as const;
 
 const inFilter = (filter: FilterGroup | null): FieldId[] => conditionsIn(filter).map(({ fieldId }) => fieldId);
@@ -44,6 +43,9 @@ export function usesOf(part: Part): Uses {
   if ('layout' in part) { seen.push(...inLayout(part.layout)); unseen.push(...inColor(part.color).map((id): [FieldId, string] => [id, USED_FOR.colors])); }
   if ('userFilters' in part) seen.push(...part.userFilters.map((id): [FieldId, string] => [id, USED_FOR.readers]));
   if ('buttons' in part) for (const { address } of part.buttons) if (address) unseen.push(...fieldsReadIn(part.source.tableId, address.formula).map((id): [FieldId, string] => [id, USED_FOR.addresses]));
+  if ('buttons' in part) for (const { set = [], showIf } of part.buttons) {
+    unseen.push(...set.map(({ fieldId }): [FieldId, string] => [fieldId, USED_FOR.written]), ...inFilter(showIf ?? null).map((id): [FieldId, string] => [id, USED_FOR.buttons]));
+  }
   if ('measure' in part) unseen.push([part.measure.fieldId, USED_FOR.numbers]);
   if ('groupBy' in part) unseen.push([part.groupBy, USED_FOR.groups], [part.splitBy, USED_FOR.colors]);
   return { seen: firstOf(seen), unseen: firstOf(unseen) };
@@ -58,19 +60,26 @@ function settledSource(part: Part): PageSource {
   const added = [...seen.keys(), ...[...unseen.keys()].filter((id) => !seen.has(id))].filter((id) => !listed.has(id))
     .map((fieldId) => ({ fieldId, editable: false, shown: seen.has(fieldId), linkChoices: null }));
   const isSame = added.length === 0 && known.length === source.fields.length && known.every((field, index) => field === source.fields[index]);
-  return isSame ? source : { ...source, fields: [...known, ...added] };
+  // What isn't shown has no place in an open record. When it is shown again it comes last, like everything new.
+  const { rows, ...rest } = source;
+  const placed = rowsOf(source, (id) => known.some(({ fieldId, shown }) => fieldId === id && shown));
+  if (isSame && rows?.flat().length === placed.rows?.flat().length) return source;
+  return { ...rest, ...placed, fields: [...known, ...added] };
 }
 const settledPart = <P extends Part>(part: P): P => { const source = settledSource(part); return source === part.source ? part : { ...part, source }; };
 export function settled(config: PageConfig): PageConfig {
   if (config.type === 'list' || config.type === 'record') return settledPart(config);
-  return config.type === 'dashboard' ? { ...config, items: config.items.map((item) => (item.kind === 'text' ? item : settledPart(item))) } : config;
+  if (config.type !== 'dashboard') return config;
+  const items = config.items.map((item) => (hasRecords(item) ? settledPart(item) : item));
+  // The same object if nothing had to change, so that a key which moves nothing is no step of undo.
+  return items.every((item, index) => item === config.items[index]) ? config : { ...config, items };
 }
 
 /** The part at this place. `item`: null for a page that is one part itself. */
 export function partAt(config: PageConfig, item: number | null): Part | null {
   if (config.type === 'list' || config.type === 'record') return item === null ? config : null;
   const found = config.type === 'dashboard' && item !== null ? config.items[item] : undefined;
-  return found && found.kind !== 'text' ? found : null;
+  return found && hasRecords(found) ? found : null;
 }
 /** With changes at this place. Nothing else can stand there than before. */
 export function withPart(config: PageConfig, item: number | null, changes: object): PageConfig {
@@ -88,6 +97,7 @@ export function withoutField<P extends Part>(part: P, id: FieldId): P {
     if ((layout.as === 'kanban' || layout.as === 'gallery') && layout.coverFieldId === id) next.layout = { ...layout, coverFieldId: null };
     if (layout.as === 'calendar' && layout.endFieldId === id) next.layout = { ...layout, endFieldId: null };
   }
+  if ('buttons' in next) next.buttons = next.buttons.map((one) => (one.set?.some(({ fieldId }) => fieldId === id) ? { ...one, set: one.set.filter(({ fieldId }) => fieldId !== id) } : one));
   if ('splitBy' in next && next.splitBy === id) next.splitBy = null;
   return next;
 }

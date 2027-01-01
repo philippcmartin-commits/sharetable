@@ -20,12 +20,12 @@ export function RecordWindow({ records, open, detail, isDraft, hasUndo = false, 
   return (
     <Suspense>
       {own ? <OnItsPage key={own.base.id} records={own} list={open} news={<PageNews of={detail} />} {...opened} />
-        : <RecordPanel base={records.base} table={records.table} shown={open.config.fields} data={open.data} changes={open.changes} hasUndo={hasUndo} {...opened} />}
+        : <RecordPanel base={records.base} table={records.table} shown={open.config.fields} rows={records.rows} data={open.data} changes={open.changes} hasUndo={hasUndo} {...opened} />}
     </Suspense>
   );
 }
 /** With the fields and rights of its own page, which can be others than those of the list. */
-function OnItsPage({ records: { base, table, config }, list, ...opened }: Opened & { records: PageTable; list: OpenTable; news: ReactNode }) {
+function OnItsPage({ records: { base, table, config, rows }, list, ...opened }: Opened & { records: PageTable; list: OpenTable; news: ReactNode }) {
   const store = useRecordStore(base.id, table.id);
-  return store && <RecordPanel base={base} table={table} shown={config.fields} data={store.data} changes={store.changes} list={list.data} hasUndo {...opened} />;
+  return store && <RecordPanel base={base} table={table} shown={config.fields} rows={rows} data={store.data} changes={store.changes} list={list.data} hasUndo {...opened} />;
 }

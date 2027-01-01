@@ -43,6 +43,7 @@ async function leaveOutAll(stage: Stage): Promise<void> {
   for (const field of await page.locator('input[type=password]').all()) await field.fill(PASSWORD);
   await page.locator('button[type=submit]').click();
   await isAt(page, 'Let others in');
+  assert.equal(await page.evaluate('fetch("/api/v1/updates").then((answer) => answer.json()).then(({ isOn }) => isOn)'), true, 'The box was ticked, so it looks for newer versions');
   assert(!page.url().includes(stage.site.setupCode ?? '#'), 'The setup code is still in the address');
   await says(page, 'Your account', 'Done');
   for (const [name, next] of [['Let others in', 'Stay awake'], ['Stay awake', 'Backups'], ['Backups', 'First workspace'], ['First workspace', 'Overview']] as const) {

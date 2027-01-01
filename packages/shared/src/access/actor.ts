@@ -74,6 +74,8 @@ export interface TableAccess {
    */
   doorShowing?: readonly { fieldId: Id<'field'>; filter: FilterGroup | null }[]; withholds?: true;
   /** Buttons of the page that open an address, worked out for each record that is sent. Missing: none, and in a draft nobody gets any. */ doorButtons?: readonly { id: string; formula: string; timeZone: string }[];
+  /** What buttons of the page do with a record, as far as this person may: these fields are written with what the page says, and only through a button. Missing: nothing. */
+  doorActs?: { writes: ReadonlySet<Id<'field'>>; deletes: boolean };
 }
 
 /**
