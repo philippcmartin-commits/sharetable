@@ -7,7 +7,7 @@ import { AppError, phrase } from '@toastable/shared';
 import type { Said } from '@toastable/shared';
 
 /** The one of Node's own code. The other one of Windows would turn the drive letter of a network drive into the address of its server. */
-const realPath = promisify(realpath);
+export const realPath = promisify(realpath);
 /** Two strokes at the start: another computer, or a way around the usual names of Windows. */
 const isElsewhere = (path: string): boolean => /^[\\/]{2}/.test(path);
 const isInside = (path: string, folder: string): boolean => { const way = relative(folder, path); return way === '' || (!/^\.\.([\\/]|$)/.test(way) && !isAbsolute(way)); };

@@ -75,7 +75,7 @@ Once, when the project becomes public: in the settings of the repository on GitH
    node tools/build/packs.ts --sums SHASUMS256.txt --tried <folder with the packs of the workflow> node-v26.9.0-linux-x64.tar.gz node-v26.9.0-linux-arm64.tar.gz node-v26.9.0-darwin-arm64.tar.gz
    ```
 
-   It says whether they are the same as those that the workflow has tried. **Never sign a pack that GitHub has built**: whoever gets into the account there could have changed it.
+   It says whether they are the same as those that the workflow has tried. The list is trusted because it comes from nodejs.org over HTTPS; its own signature isn't checked. **Never sign a pack that GitHub has built**: whoever gets into the account there could have changed it. `signRelease.ts` refuses packs that weren't made here.
 4. The signed file for all packs together, and the text for the release with the SHA-256 sums:
 
    ```bash

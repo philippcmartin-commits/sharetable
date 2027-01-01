@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util';
 import { packName, sha256Of } from '../../packages/server/src/updates/signed.ts';
 import { packed, unpack } from '../../packages/setup/src/arriving/pack.ts';
 import { readProject, root } from '../files.ts';
+import { noteMadeHere } from './madeHere.ts';
 import { buildProgram } from './program.ts';
 
 /** The program out of an archive that the makers of Node publish, if its SHA-256 stands in their list. */
@@ -49,6 +50,7 @@ if (import.meta.main) {
       writeFileSync(join(folder, 'node'), node, { mode: 0o755 });
       const [name, pack] = [packName(version, system), packed(folder)];
       writeFileSync(join(values.out, name), pack);
+      noteMadeHere(pack);
       const different = values.tried === undefined ? null : differences(pack, readFileSync(join(values.tried, name)));
       console.log(`${join(values.out, name)}${different === null ? '' : different.length === 0 ? ', the same as the one that was tried' : `, NOT the same as the one that was tried: ${different.join(', ')}`}`);
     } finally { rmSync(folder, { recursive: true, force: true }); }

@@ -3,6 +3,7 @@ import { basename, dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { RELEASE_FILE, keysIn, packName, readRelease, sha256Of } from '../../packages/server/src/updates/signed.ts';
 import { readProject } from '../files.ts';
+import { wasMadeHere } from './madeHere.ts';
 import { USUAL_KEY, openKey } from './signingKey.ts';
 
 /** The file that belongs to each release on GitHub, next to the packs it names (decision 040). `sign`: with the private key. */
@@ -18,7 +19,9 @@ if (import.meta.main) {
   const packs = files.map((file) => {
     const system = new RegExp(`^Toastable-${manifest.version.replaceAll('.', '\\.')}-([a-z0-9]+-[a-z0-9]+)\\.pack$`).exec(basename(file))?.[1];
     if (!system) throw new Error(`${file} is no pack of version ${manifest.version}`);
-    return { system, content: readFileSync(file) };
+    const content = readFileSync(file);
+    if (!wasMadeHere(content)) throw new Error(`${file} wasn't made on this computer. Packs from elsewhere are never signed. Make them with release.ts and packs.ts`);
+    return { system, content };
   });
   const [first] = files;
   if (first === undefined) { console.error('node tools/build/signRelease.ts <packs>: signs all packs of this version together'); process.exit(1); }

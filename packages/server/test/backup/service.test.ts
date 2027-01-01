@@ -16,7 +16,8 @@ const PROGRAM = join(import.meta.dirname, '../../../..');
 
 /** Ada has a folder for backups, and time only passes when a test says so. */
 async function site(more: { start?: Partial<StartOptions>; at?: string } = {}) {
-  const o = await office(more);
+  // Not the disk of whoever runs the tests: a full one would bring a warning of its own.
+  const o = await office({ ...more, start: { freeBytes: () => 1e12, ...more.start } });
   const target = folder();
   const { ada, must, running } = o;
   const read = (): Promise<BackupsAnswer> => must(ada, 'GET', '/backups');

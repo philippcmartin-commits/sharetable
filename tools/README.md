@@ -22,6 +22,7 @@ What checks, builds and tries Toastable. Start each with `node tools/<file>`; no
 |---|---|
 | `program.ts`, `licences.ts` | The program as it is installed, with the licence texts |
 | `release.ts` | What people download. Setup files: `windowsSetup.ts`, `unixSetup.ts` |
+| `madeHere.ts` | Which packs were made on this computer. Only those are signed |
 | `packs.ts` | The packs of other systems, made here out of the source and the Node of its makers, because nothing that GitHub has built is signed |
 | `signingKey.ts`, `signRelease.ts` | The key that releases are signed with, and the signed file of a release (decision 040) |
 | `selfUpdateTrial.ts` | Lets an installed Toastable update itself, twice and to one that doesn't run |

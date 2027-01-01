@@ -1,4 +1,4 @@
-import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, statfsSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statfsSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
@@ -9,7 +9,7 @@ import { keepRecords, lookAt, settingsFor } from './found.ts';
 import type { Answer } from './found.ts';
 import { Place, flushFolder, isVersion } from './place.ts';
 import type { Settings, State } from './place.ts';
-import { doesNotRun, flushAll, whyNotRunning } from './programFiles.ts';
+import { doesNotRun, flushAll, whyNotRunning, writeCommand } from './programFiles.ts';
 import { Refusal, messageOf } from './refusal.ts';
 import type { Trouble } from './refusal.ts';
 import { isSameCommand, isStillThere } from './systems/system.ts';
@@ -116,11 +116,16 @@ export const update = (job: Job, answer?: Answer): Promise<State> => alone(job.p
   const found = lookAt(job, asked.name);
   if (!found?.version) throw new Error('There is nothing to update');
   // As long as it runs, it decides that itself in a moment. If it can't run, this one takes its place.
-  if (place.trial && place.isRunning) throw new Refusal('notDecided', 'The last update isn\'t decided yet. Wait a moment until Toastable runs, and try again.');
-  keepRecords(job, settingsFor(place, found, asked), found.version);
-  const trials = new Trials(place);
-  trials.resume();
-  if (troubleWith(place) !== null) trials.back('The tables were damaged');
+  const isOpen = place.trial !== null;
+  const lock = isOpen ? place.lock() : null;
+  if (isOpen && !lock) throw new Refusal('notDecided', 'The last update isn\'t decided yet. Wait a moment until Toastable runs, and try again.');
+  // Nothing starts while the tables are put back.
+  try {
+    keepRecords(job, settingsFor(place, found, asked), found.version);
+    const trials = new Trials(place);
+    trials.resume();
+    if (troubleWith(place) !== null) trials.back('The tables were damaged');
+  } finally { lock?.release(); }
   return exchange(job);
 });
 async function exchange({ place, system, release, say, signOfLifeMs }: Job): Promise<State> {
@@ -188,16 +193,18 @@ export async function startAndWait({ place, system, signOfLifeMs = SIGN_OF_LIFE_
   if (lack !== null) throw lostTables(data, lack);
   const asked = Date.now();
   system.start(name, place.command, place.direct);
-  let hasLived = false;
+  let [hasLived, since] = [false, asked];
   for (;;) {
     await pause(LOOK_MS);
+    // The tables from before are being put back, and big ones take their time. The version from before gets its full time after that.
+    if (place.trial?.step === 'back' && place.isRunning) { since = Date.now(); continue; }
     const state = place.state;
     const isNew = state !== null && Date.parse(state.at) >= asked - 1;
     hasLived ||= isNew;
     if (isNew && state.lack !== undefined) throw lostTables(data, state.lack);
     if (!place.trial && isNew && state.phase === 'running') return state;
     if (!place.trial && isNew && state.phase === 'waiting') throw new Refusal('doesNotStart', `Toastable doesn't start: ${state.problem ?? ''}\nMore stands in ${place.log}`);
-    const waited = Date.now() - asked;
+    const waited = Date.now() - since;
     if ((hasLived || waited <= signOfLifeMs) && waited <= LONGEST_START_MS) continue;
     if (!place.trial) throw new Refusal('doesNotStart', `Toastable did not start. More stands in ${place.log}`);
     // The new version doesn't even come as far as to judge itself.
@@ -257,20 +264,6 @@ export function dropOlder(place: Place, keep: readonly string[]): void {
 export function needSpace(place: Place): void {
   const { bavail, bsize } = statfsSync(place.folder);
   if (bavail * bsize < LEAST_FREE) throw new Refusal('full', 'Less than 1 GB is free on this disk');
-}
-/** Windows has no such right. */
-const mayRun = (file: string): boolean => process.platform === 'win32' || (statSync(file).mode & 0o100) !== 0;
-/** true: something of it was missing or different. */
-export function writeCommand(place: Place, system: System, version: string): boolean {
-  const text = system.command(place.folder);
-  // Windows reads such a file while it runs, so it is only touched if it has to be.
-  const isCommandRight = existsSync(place.command) && readFileSync(place.command, 'utf8') === text && mayRun(place.command);
-  if (!isCommandRight) { writeFileSync(place.command, text, { mode: 0o755 }); if (process.platform !== 'win32') chmodSync(place.command, 0o755); }
-  const launcher = join(place.version(version), 'Toastable.exe');
-  if (!existsSync(launcher) || (existsSync(place.launcher) && readFileSync(launcher).equals(readFileSync(place.launcher)))) return !isCommandRight;
-  // It only runs for a moment. If this is the moment, the one from before does the same.
-  try { copyFileSync(launcher, place.launcher); } catch (error) { if (!existsSync(place.launcher)) throw error; }
-  return true;
 }
 /** Copies the new version beside the others, and tries whether its Node runs here at all. */
 function bring(place: Place, release: string, version: string): void {

@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
+import { noteMadeHere, wasMadeHere } from '../../../../tools/build/madeHere.ts';
 import { differences, nodeFrom } from '../../../../tools/build/packs.ts';
 import { sha256Of } from '../../../server/src/updates/signed.ts';
 import { packed } from '../../src/arriving/pack.ts';
@@ -18,6 +19,12 @@ test('takes Node only out of an archive that its makers have published, for this
   expect(() => nodeFrom(Buffer.concat([archive, Buffer.from('x')]), name, sums, 'linux-x64')).toThrow('isn\'t the one');
   expect(() => nodeFrom(archive, name.replace('v26', 'v24'), sums, 'linux-x64')).toThrow('has to be');
   expect(() => nodeFrom(archive, name, sums, 'linux-arm64')).toThrow('has to be');
+});
+test('knows which packs were made here, by their content', () => {
+  const list = join(folder(), 'dist', 'made-here.txt');
+  expect(wasMadeHere(Buffer.from('mine'), list)).toBe(false);
+  noteMadeHere(Buffer.from('mine'), list);
+  expect([wasMadeHere(Buffer.from('mine'), list), wasMadeHere(Buffer.from('of GitHub'), list)]).toEqual([true, false]);
 });
 test('says which files differ between two packs', () => {
   const pack = (files: Record<string, string>): Buffer => { const at = folder(); for (const [name, text] of Object.entries(files)) writeFileSync(join(at, name), text); return packed(at, 1); };

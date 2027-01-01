@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, parse, sep } from 'node:path';
 import { restore } from '../../../packages/server/src/app/restore.ts';
@@ -13,7 +13,8 @@ const PASSWORD = 'Invented words, 17 of them';
 export const backups: Flow = {
   name: 'a folder and a password for backups, one right now, a warning in the inbox, and going on with a restored one', records: 60,
   async run(stage) {
-    const home = mkdtempSync(join(tmpdir(), 'toastable-flow-'));
+    // A Mac has its temp folder behind a link, and links aren't in the list of folders.
+    const home = realpathSync.native(mkdtempSync(join(tmpdir(), 'toastable-flow-')));
     const target = join(home, 'copies');
     let restored: Awaited<ReturnType<typeof start>> | undefined;
     try {

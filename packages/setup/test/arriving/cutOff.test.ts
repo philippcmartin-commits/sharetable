@@ -1,11 +1,13 @@
-import { appendFileSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, chmodSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { bringDownloaded, downloadsOf } from '../../src/arriving/arrive.ts';
 import { keepNext, startKeeper } from '../../src/arriving/keepNext.ts';
 import { packed } from '../../src/arriving/pack.ts';
-import { choose, install, tryOut } from '../../src/install.ts';
+import { choose, install, startAndWait, tryOut } from '../../src/install.ts';
+import { flushAll } from '../../src/programFiles.ts';
 import { run } from '../../src/run.ts';
+import { whileStopped } from '../../src/serverCommand.ts';
 import { Trials } from '../../src/trial.ts';
 import { atEnd, madeUpSystem, newPlace, release, textOf } from '../world.ts';
 import type { Behaviour } from '../world.ts';
@@ -89,6 +91,45 @@ test('putting back big tables is never cut off, however long it says nothing', a
   expect(await over).toBe(0);
   expect([place.isRunning, place.state?.phase]).toEqual([false, 'stopped']);
 }, 60_000);
+
+test('if the new version has passed and then ends, it goes on as the new one', async () => {
+  const { place, data } = await two();
+  tryOut(place, '1.0.0', '1.1.0');
+  const starts: (string | null)[] = [];
+  const code = await keepNext(place, { signOfLifeMs: 100, start: (at) => {
+    starts.push(at.now);
+    at.current = '1.1.0';
+    if (starts.length === 2) at.trial = null;
+    return { ended: sleep(1200).then(() => 5), askToStop: () => {}, kill: () => { starts.push('killed'); } };
+  } });
+  expect([code, starts, place.current, textOf(data)]).toEqual([5, ['1.1.0', '1.1.0'], '1.1.0', '1.0.0;']);
+}, 60_000);
+
+test('a command that changes something waits until the update is decided', async () => {
+  const { place, system } = await two();
+  tryOut(place, '1.0.0', '1.1.0');
+  let hasWorked = false;
+  await expect(whileStopped({ place, system }, () => { hasWorked = true; })).rejects.toThrow('isn\'t decided yet');
+  expect([hasWorked, place.trial?.step]).toEqual([false, 'trying']);
+}, 60_000);
+
+test('whoever starts it by hand waits as long as big tables are being put back', async () => {
+  const { place, data, system } = await two();
+  tryOut(place, '1.0.0', '1.1.0');
+  const end = new AbortController();
+  let keeper: ReturnType<typeof startKeeper> | null = null;
+  system.start = () => { keeper = startKeeper(place, [process.execPath, join(import.meta.dirname, 'slowKeeper.ts'), place.folder, '4000', 'above']); };
+  atEnd(() => { end.abort(); keeper?.askToStop(); return keeper?.ended; });
+  const state = await startAndWait({ place, system, signOfLifeMs: 2500 });
+  expect([state.version, state.phase, place.trial, place.outcome?.reason]).toEqual(['1.0.0', 'running', null, 'The update was cut off']);
+  expect(textOf(data)).toBe('1.0.0;1.0.0;');
+}, 60_000);
+
+test('files that can only be read are put in place too', () => {
+  const made = release('1.1.0', 'good');
+  chmodSync(join(made, 'server.js'), 0o444);
+  expect(() => { flushAll(made); }).not.toThrow();
+});
 
 test('if the version before ends while it puts the tables back, it is started again, but not for ever', async () => {
   const { place } = await two();

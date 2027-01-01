@@ -1,10 +1,10 @@
 import { mkdirSync } from 'node:fs';
-import { opendir, realpath, stat } from 'node:fs/promises';
+import { opendir, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, parse, resolve } from 'node:path';
 import { AppError, phrase } from '@toastable/shared';
 import type { FolderList, FolderPlace } from '@toastable/shared';
-import { lookAt } from './places.ts';
+import { lookAt, realPath } from './places.ts';
 import type { Look } from './places.ts';
 
 /** Nobody reads a longer list, and whoever wants another folder can still type its path. */
@@ -57,7 +57,7 @@ async function placeIn(given: string): Promise<string> {
   if (/^[\\/]{2}/.test(given) || !isAbsolute(given) || (isWindows && !/^[A-Za-z]:[\\/]/.test(given))) throw new AppError('invalidValue', phrase('There is no such folder on the computer that Toastable runs on.'));
   const path = resolve(given);
   // A link in the way may lead to another computer all the same.
-  if (isWindows && /^[\\/]{2}/.test(await realpath(path).catch((error: unknown) => { throw refusal(error); }))) throw new AppError('invalidValue', phrase('A folder on another computer needs a drive letter. Connect it as a drive first.'));
+  if (isWindows && /^[\\/]{2}/.test(await realPath(path).catch((error: unknown) => { throw refusal(error); }))) throw new AppError('invalidValue', phrase('A folder on another computer needs a drive letter. Connect it as a drive first.'));
   return path;
 }
 function refusal(error: unknown, isNew = false): AppError {

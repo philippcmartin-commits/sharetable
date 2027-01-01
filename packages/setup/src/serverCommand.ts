@@ -3,10 +3,16 @@ import { join } from 'node:path';
 import { alone, startAndWait, stop } from './install.ts';
 import type { Job } from './install.ts';
 import type { Place } from './place.ts';
+import { Refusal } from './refusal.ts';
 import { lackOf, lostTables } from './tables.ts';
 
+/** If the version that is being tried goes back, so do its tables, and with them whatever was changed meanwhile. Nobody would hear of it. */
+function needDecided(place: Place): void {
+  if (place.trial) throw new Refusal('notDecided', 'The last update isn\'t decided yet. Start Toastable if it doesn\'t run, wait a moment, and try again.'); // no text
+}
 /** Some commands of the server need the data folder for themselves. Whoever works with Toastable is disconnected meanwhile. */
 export const whileStopped = <T>({ place, system }: Pick<Job, 'place' | 'system'>, work: () => T | Promise<T>): Promise<T> => alone(place, async () => {
+  needDecided(place);
   // Such a command would make new tables where there are none.
   const lack = lackOf(place);
   if (lack !== null) throw lostTables(place.settings.data, lack);
@@ -47,6 +53,7 @@ export const closeToInternet = async (place: Place): Promise<boolean> => (await 
 export async function leaveInternet(job: Pick<Job, 'place' | 'system'>): Promise<{ name: string; host: string; isNetworkBack: boolean } | null> {
   const { way } = job.place;
   if (way === null) return null;
+  needDecided(job.place);
   // The tunnel first: whatever fails after that, nobody comes in any more.
   await alone(job.place, () => { job.place.closeWay(); return Promise.resolve(); });
   return { name: way.name, host: way.host, isNetworkBack: await whileStopped(job, () => closeToInternet(job.place)) };

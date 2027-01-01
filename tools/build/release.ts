@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util';
 import { packName } from '../../packages/server/src/updates/signed.ts';
 import { packed } from '../../packages/setup/src/arriving/pack.ts';
 import { readProject, root } from '../files.ts';
+import { noteMadeHere } from './madeHere.ts';
 import { buildProgram, thisSystem } from './program.ts';
 import { buildLinuxSetup, buildMacImage, linuxSetupName } from './unixSetup.ts';
 import { buildLauncher, buildWindowsSetup } from './windowsSetup.ts';
@@ -51,7 +52,9 @@ function buildSetup(folder: string, version: string): string {
 /** What an installed Toastable downloads to update itself. `signRelease.ts` signs the packs of all systems together. */
 function buildPack(folder: string, version: string): string {
   const out = join(dirname(resolve(folder)), packName(version, thisSystem()));
-  writeFileSync(out, packed(join(folder, 'program')));
+  const pack = packed(join(folder, 'program'));
+  writeFileSync(out, pack);
+  noteMadeHere(pack);
   return out;
 }
 

@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { closeSync, cpSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs';
+import { chmodSync, closeSync, copyFileSync, cpSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { flushFolder } from './place.ts';
 import type { Place } from './place.ts';
 import { Refusal } from './refusal.ts';
+import type { System } from './systems/system.ts';
 
 /** Programs that look for viruses hold what is new for a moment, and a server that has just ended its own files. */
 const TRIES = 20;
@@ -22,13 +23,20 @@ export function whyNotRunning(node: string, folder: string, version: string): st
   const keeper = spawnSync(node, [join(folder, 'manage.js'), '--help'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 });
   return keeper.status === 0 ? null : (keeper.error?.message ?? keeper.stderr).trim().slice(-300);
 }
+/** Only Windows needs the right to write for it. Elsewhere that right does harm: Linux refuses it for a program that runs, and a Mac may no longer trust one. */
+const isWindows = process.platform === 'win32';
 /** Until this is done, a power cut can leave files with nothing in them, though their names are there. */
 export function flushAll(folder: string): void {
   flushFolder(folder);
   for (const one of readdirSync(folder, { recursive: true, withFileTypes: true })) {
     const path = join(one.parentPath, one.name);
     if (one.isDirectory()) { flushFolder(path); continue; }
-    const file = openSync(path, 'r+');
+    if (isWindows) {
+      // Copied from a disk that can only be read, they can't be written either.
+      const { mode } = statSync(path);
+      if ((mode & 0o200) === 0) chmodSync(path, mode | 0o200);
+    }
+    const file = openSync(path, isWindows ? 'r+' : 'r');
     try { fsyncSync(file); } finally { closeSync(file); }
   }
 }
@@ -91,4 +99,19 @@ async function move(from: string, to: string): Promise<void> {
     }
     await pause(BETWEEN_MS);
   }
+}
+
+/** Windows has no such right. */
+const mayRun = (file: string): boolean => process.platform === 'win32' || (statSync(file).mode & 0o100) !== 0;
+/** true: something of it was missing or different. */
+export function writeCommand(place: Place, system: System, version: string): boolean {
+  const text = system.command(place.folder);
+  // Windows reads such a file while it runs, so it is only touched if it has to be.
+  const isCommandRight = existsSync(place.command) && readFileSync(place.command, 'utf8') === text && mayRun(place.command);
+  if (!isCommandRight) { writeFileSync(place.command, text, { mode: 0o755 }); if (process.platform !== 'win32') chmodSync(place.command, 0o755); }
+  const launcher = join(place.version(version), 'Toastable.exe');
+  if (!existsSync(launcher) || (existsSync(place.launcher) && readFileSync(launcher).equals(readFileSync(place.launcher)))) return !isCommandRight;
+  // It only runs for a moment. If this is the moment, the one from before does the same.
+  try { copyFileSync(launcher, place.launcher); } catch (error) { if (!existsSync(place.launcher)) throw error; }
+  return true;
 }
