@@ -5,6 +5,9 @@ if (Number.parseInt(process.versions.node, 10) < 26) {
   console.error(`This is Node ${process.versions.node}. Put Node 26 first in PATH, see CLAUDE.md.`);
   process.exit(1);
 }
+/** `flows` or `rest`: only that part, for two computers at once. Without a word: everything. */
+const part = process.argv[2];
+if (part !== undefined && part !== 'flows' && part !== 'rest') throw new Error(`There is no part "${part}", only "flows" and "rest"`);
 /** The Node that runs this file. pnpm would start scripts with the one it was installed with. */
 const node = `"${process.execPath}"`;
 
@@ -42,7 +45,7 @@ function tell({ name, ok, output, ms }: Result): Result {
   if (name !== SHOWN_LIVE && (!ok || /^(size|borders|unused|docs|licences|holes|web):/.test(output))) console.log(output.trim().replace(/^/gm, '     '));
   return { name, ok, output, ms };
 }
-const results = await Promise.all(Object.entries(checks).map(async (one) => tell(await run(one))));
+const results = part === 'flows' ? [] : await Promise.all(Object.entries(checks).map(async (one) => tell(await run(one))));
 // Afterwards and alone, because a browser on a busy computer is late with everything.
-results.push(tell(await run(['flows', `${node} tools/check-flows.ts`])));
+if (part !== 'rest') results.push(tell(await run(['flows', `${node} tools/check-flows.ts`])));
 if (results.some((result) => !result.ok)) process.exitCode = 1;

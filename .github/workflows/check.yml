@@ -10,7 +10,12 @@ jobs:
   check:
     strategy:
       fail-fast: false
-      matrix: { os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-latest] }
+      # Parts that don't need each other, each on a computer of its own.
+      matrix:
+        os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        part: [tests, flows, install]
+        # Chrome is part of these computers, except for Linux on ARM.
+        exclude: [{ os: ubuntu-24.04-arm, part: flows }]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
@@ -18,20 +23,20 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
-        with: { node-version: 26 }
+        # The newest 26, and not the one that happens to lie on the computer: the program that is tried is the one that is published.
+        with: { node-version: 26, check-latest: true }
       # No scripts of packages: nothing here has to be compiled.
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      # Chrome is part of these computers, except for Linux on ARM.
-      - run: node tools/check-all.ts
-        if: matrix.os != 'ubuntu-24.04-arm'
-        timeout-minutes: 85
-      - run: node node_modules/vitest/vitest.mjs run
-        if: matrix.os == 'ubuntu-24.04-arm'
-      # The program as it is installed, with the newest Node 26. Also after a check that failed: whether it can be installed is a question of its own.
+      - run: node tools/check-all.ts rest
+        if: matrix.part == 'tests'
+      - run: node tools/check-all.ts flows
+        if: matrix.part == 'flows'
+      # The program as it is installed.
       - run: node tools/build/release.ts --out release
         id: release
-        if: ${{ !cancelled() }}
+        if: matrix.part == 'install'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: matrix.part == 'install'
         with: { name: "Toastable-${{ matrix.os }}", path: release, retention-days: 7 }
       # The one file to double-click, which the line above made beside the folder. Never tried on Mac and Linux before this runs.
       - run: node tools/build/trySetup.ts ${{ runner.os == 'Windows' && 'Toastable-Setup.exe' || runner.os == 'macOS' && 'Toastable.dmg' || matrix.os == 'ubuntu-24.04-arm' && 'Toastable-Setup-arm64.run' || 'Toastable-Setup.run' }}
@@ -49,6 +54,7 @@ jobs:
       - run: node tools/build/tryServer.ts ${{ matrix.os == 'ubuntu-24.04-arm' && 'Toastable-Setup-arm64.run' || 'Toastable-Setup.run' }}
         if: ${{ !cancelled() && steps.release.outcome == 'success' && runner.os == 'Linux' }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
         with:
           name: "Toastable-Setup-${{ matrix.os }}"
           path: |
