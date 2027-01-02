@@ -10,6 +10,8 @@ Hake **Sie sehen nur, was ihnen gehört** an, wenn mehrere Kunden dieselben Seit
 
 Für jede Tabelle legst du fest, was sie sehen: nur Datensätze, die zu einer Bedingung passen, keine oder alle. Eine Tabelle ohne Grenze ist offen, und das Fenster sagt es in Gelb. Auch Tabellen, von denen nur Namen in Verknüpfungen erscheinen, stehen in der Liste. Felder, die aus allen Datensätzen berechnet werden, sind genannt, denn eine Summe kann etwas über andere verraten. Links für alle kennen keine Gruppen, dort gelten die Grenzen nicht.
 
+Mit **Das Konto jetzt schon einrichten** ist das Konto sofort da, und sie wählen nur noch ein Passwort. **Zweiter Faktor für Kunden** auf der Seite **Einstellungen** verlangt von ihnen auch eine Authenticator-App.
+
 ## Zuerst ansehen
 
 **Aus ihrer Sicht ansehen** öffnet das Interface mit ihren Augen. Eingeladen ist noch niemand, und ändern kannst du nichts. **Stoppen** führt zurück zum Fenster, mit allem, was du eingegeben hast.
@@ -26,4 +28,4 @@ Wer bis dahin schon ein Konto hat, meldet sich an, und die Einladung gilt dafür
 
 Sie sehen Bild und Namen des Interfaces, aber keinen Namen einer Base oder eines Arbeitsbereichs. Das Bild wählst du unter **Name, Bild und Beschreibung**.
 
-<!-- from 28c04ef1d389 -->
+<!-- from 6e0f13b1a4c0 -->

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildProgram, thisSystem } from '../../build/program.ts';
 import { freePort } from '../launch.ts';
+import { roomy } from '../roomy.ts';
 import { fits, until } from '../stage.ts';
 import type { Flow } from '../stage.ts';
 import { visit } from './cookiesBlocked.ts';
@@ -28,7 +29,7 @@ export const otherBrowser: Flow = {
       const page = await stage.page({ width: 860, height: 820 });
       const title = (name: string, timeout = 25_000): Promise<void> => page.getByRole('heading', { level: 1, name }).waitFor({ timeout });
       const picture = async (name: string): Promise<void> => {
-        await fits(page);
+        await fits(page); await roomy(page);
         if (PICTURES === undefined) return;
         mkdirSync(PICTURES, { recursive: true });
         for (const colorScheme of ['light', 'dark'] as const) for (const width of [360, 860]) {

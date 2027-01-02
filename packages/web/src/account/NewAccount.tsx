@@ -58,9 +58,6 @@ export function Setup({ secret, purpose }: { secret: string; purpose: Purpose | 
 export function AcceptInvite({ secret }: { secret: string }) {
   const invite = useLoad(secret, () => call('inviteInfo', { body: { secret } }));
   const offer = useOffer();
-  const [name, setName] = useState('');
-  const [password, setPassword] = useState('');
-  const { busy, submit, error, errorAt } = useSubmit(async () => { await call('acceptInvite', { body: { secret, name, password } }); await done(); });
   if (invite.state === 'loading') return <Loading />;
   if (invite.state === 'failed') {
     // Only these answers are about the invite: it isn't there, or a part of the link is missing. All others are about the moment, and the invite may be fine.
@@ -70,16 +67,25 @@ export function AcceptInvite({ secret }: { secret: string }) {
     return <Front title={t("Your invite can't be opened now")}><Failed error={invite.error} onRetry={invite.reload} /></Front>;
   }
   if (invite.data.hasAccount) return <InviteForAccount secret={secret} email={invite.data.email} to={invite.data.to} offer={offer} />;
+  return <NewPerson secret={secret} invite={invite.data} offer={offer} />;
+}
+/** Makes the account, or chooses the password of one that was set up already. */
+function NewPerson({ secret, invite, offer }: { secret: string; invite: { email: string; to: string | null; name: string | null }; offer: ReturnType<typeof useOffer> }) {
+  const isThere = invite.name !== null;
+  const [name, setName] = useState(invite.name ?? '');
+  const [password, setPassword] = useState('');
+  const { busy, submit, error, errorAt } = useSubmit(async () => { await call('acceptInvite', { body: { secret, name, password } }); await done(); });
+  const title = invite.to !== null ? t('You are invited to “{name}”', { name: invite.to }) : isThere ? t('Your account is ready') : t('Create your account');
   return (
-    <Front title={invite.data.to === null ? t('Create your account') : t('You are invited to “{name}”', { name: invite.data.to })} below={invite.data.to === null ? undefined : t('Create your account, and it opens.')}>
+    <Front title={title} below={isThere ? t('Your account is set up already. Choose a password, and you are in.') : invite.to === null ? undefined : t('Create your account, and it opens.')}>
       <form onSubmit={(event) => { event.preventDefault(); submit(); }}>
-        <TextField label={t('Email')} type="email" autoComplete="username" readOnly value={invite.data.email} onChange={() => {}} />
-        <TextField label={t('Your name')} autoComplete="name" required autoFocus value={name} onChange={setName} error={errorAt('name')} />
+        <TextField label={t('Email')} type="email" autoComplete="username" readOnly value={invite.email} onChange={() => {}} />
+        <TextField label={t('Your name')} autoComplete="name" required autoFocus={!isThere} value={name} onChange={setName} error={errorAt('name')} />
         {offer?.passwordsOff !== true && (
           <>
-            <TextField label={t('Password')} type="password" autoComplete="new-password" required hint={PASSWORD_HINT} value={password} onChange={setPassword} error={errorAt('password')} />
+            <TextField label={t('Password')} type="password" autoComplete="new-password" required autoFocus={isThere} hint={PASSWORD_HINT} value={password} onChange={setPassword} error={errorAt('password')} />
             <FormError>{error}</FormError>
-            <Button look="main" type="submit" busy={busy} wide>{t('Create account')}</Button>
+            <Button look="main" type="submit" busy={busy} wide>{isThere ? t('Save password') : t('Create account')}</Button>
           </>
         )}
       </form>

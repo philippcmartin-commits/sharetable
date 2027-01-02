@@ -6,6 +6,7 @@ A window made of pages, served to a browser on this computer (decision 030). It 
 |---|---|
 | `server.ts` | The little server: who gets an answer, and when it ends |
 | `browser.ts` | Opens these pages in a window of Edge or Chrome without an address bar, and Toastable itself in a tab of the usual or a chosen browser |
+| `windowIcon.ts` | On Windows: starts what gives that window a sharp icon in the bar at the bottom of the screen |
 | `installed.ts` | The browsers we know, and which of them are on this computer |
 | `html.ts` | Makes pages. What isn't made by `h` is text and stays one |
 | `script.ts`, `style.ts` | What runs in a page, and how it looks |

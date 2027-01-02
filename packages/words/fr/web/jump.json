@@ -1,0 +1,20 @@
+{
+  "Base": "Base",
+  "Table": "Table",
+  "Interface": "Interface",
+  "View": "Vue",
+  "Page": "Page",
+  "Opened last": "Ouverts en dernier",
+  "All bases": "Toutes les bases",
+  "Jump to …": "Aller à …",
+  "Name of a base, a table, a view or an interface": "Nom d’une base, d’une table, d’une vue ou d’une interface",
+  "Loading…": "Chargement…",
+  "Nothing found": "Aucun résultat",
+  "Only bases can be found now, because the server didn’t answer.": "Seules les bases peuvent être trouvées pour l’instant, car le serveur n’a pas répondu.",
+  "All workspaces": "Tous les espaces de travail",
+  "Overview": "Vue d’ensemble",
+  "Your account": "Votre compte",
+  "Users and settings": "Personnes et paramètres",
+  "Help": "Aide",
+  "What’s new": "Nouveautés"
+}

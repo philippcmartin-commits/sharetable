@@ -23,6 +23,7 @@
   "Start the setup of the authenticator app again.": "Recommencez la configuration de l’application d’authentification.",
   "The code is not right. Check the clock of your phone and try the next one.": "Le code n’est pas correct. Vérifiez l’heure de votre téléphone et essayez le suivant.",
   "A second factor is required for everyone here.": "Un second facteur est obligatoire ici pour tout le monde.",
+  "Your account needs a second factor here.": "Votre compte a besoin ici d’un second facteur.",
   "This Toastable is on the internet, so whoever manages it needs a second factor.": "Ce Toastable est accessible sur Internet. Les personnes qui le gèrent ont donc besoin d’un second facteur.",
   "someone else": "quelqu’un d’autre",
   "A setting has a value that is not possible.": "Un paramètre a une valeur qui n’est pas possible.",

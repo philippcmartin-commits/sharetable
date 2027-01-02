@@ -23,6 +23,7 @@ import { sharing } from './0022-sharing.ts';
 import { looks } from './0023-looks.ts';
 import { changingByLink } from './0024-changing-by-link.ts';
 import { timeZones } from './0025-time-zones.ts';
+import { readyAccounts } from './0026-ready-accounts.ts';
 
 export interface Migration { version: number; name: string; sql: string }
 
@@ -53,4 +54,5 @@ export const migrations: readonly Migration[] = [
   { version: 23, name: 'looks', sql: looks },
   { version: 24, name: 'changingByLink', sql: changingByLink },
   { version: 25, name: 'timeZones', sql: timeZones },
+  { version: 26, name: 'readyAccounts', sql: readyAccounts },
 ];

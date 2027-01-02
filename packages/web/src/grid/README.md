@@ -10,6 +10,7 @@ Logic without a browser, tested:
 - `tsv.ts` cells as text for the clipboard.
 - `blockActions.ts` which cell gets which value when a block is pasted, filled or cleared.
 - `pasteValues.ts` what a pasted text means in a field: values of the same kind go over whole, text from outside is read as its whole column is written.
+- `copyRecordLink.ts` the address of a record, from that menu.
 - `cellMenu.ts` the menu of a cell and of a group, with everything that a click can do there.
 - `groupPath.ts` the groups around a group.
 - `summaryText.ts` names and texts of the summaries.

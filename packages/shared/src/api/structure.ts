@@ -16,6 +16,8 @@ export interface WorkspaceSummary {
     /** The person has interfaces of this base and nothing else. Everything about the base is closed but the list of its interfaces. */ onlyInterfaces?: true;
   }[];
 }
+/** Where somebody can jump to, with nothing but names. Views are left out: a base can have thousands. */
+export interface Destinations { bases: { id: Id<'base'>; tables: { id: Id<'table'>; name: string }[]; interfaces: { id: Id<'interface'>; name: string }[] }[] }
 export interface BaseDescription {
   id: Id<'base'>; name: string; look?: BaseLook; timeZone: string; workspaceId: Id<'workspace'>; permissions: ScopedPermission[]; tables: TableDescription[];
   /** Beside the tables. Missing: there are none, or the person has a role on single tables only. */ extensions?: ExtensionPlaceSummary[];

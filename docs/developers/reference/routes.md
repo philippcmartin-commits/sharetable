@@ -2,7 +2,7 @@
 
 # Routes
 
-307 routes. Every address begins with `/api/v1`. What a request and an answer look like stands in `packages/shared/src/api`; for the tables of one base, ask `readOpenApi`.
+308 routes. Every address begins with `/api/v1`. What a request and an answer look like stands in `packages/shared/src/api`; for the tables of one base, ask `readOpenApi`.
 
 "token": an API token may use it, for reading or writing. Without that word only a signed-in person can. "password again": the password was entered within the last ten minutes. "pages": also works through a page of an interface (decision 017).
 
@@ -27,7 +27,7 @@
 | `listOwnSessions` | GET `/me/sessions` | Where the own account is signed in | signed in: own account |  |
 | `endOwnSession` | DELETE `/me/sessions/:sessionId` | Sign out on another device | signed in: own account | audit log |
 | `listUsers` | GET `/users` | All users | users.manage |  |
-| `inviteUser` | POST `/users/invites` | Create an invite link, and send it | users.manage; also: nobody affected may have or get a right the user does not have | password again, audit log |
+| `inviteUser` | POST `/users/invites` | Create an invite link, and send it; with a name the account is there at once | users.manage; also: nobody affected may have or get a right the user does not have | password again, audit log |
 | `listInvites` | GET `/users/invites` | Invites that are still open | users.manage |  |
 | `sendInviteAgain` | POST `/users/invites/:inviteId/send` | Send an invite with a new link; the old one stops working | users.manage; also: nobody affected may have or get a right the user does not have | password again, audit log |
 | `removeInvite` | DELETE `/users/invites/:inviteId` | Withdraw an invite | users.manage; also: not the last Owner or user manager; leaving a group must not lift a restriction; adding, restoring or removing needs the rights of the person | audit log |
@@ -85,6 +85,7 @@
 | `grantInstallation` | PUT `/installation-permissions` | Let someone manage users or settings; only what the user has too | users.manage; also: nobody affected has or gets a right the user does not have | password again, audit log |
 | `revokeInstallation` | DELETE `/installation-permissions/:grantId` | Take it away; the last holder of each stays | users.manage; also: nobody affected has or gets a right the user does not have | password again, audit log |
 | `listWorkspaces` | GET `/workspaces` | Workspaces and bases the user can open | signed in: list is filtered by access | token: read |
+| `listDestinations` | GET `/destinations` | Names of the tables and interfaces in all bases the user can open, for jumping to them | signed in: list is filtered by access |  |
 | `createWorkspace` | POST `/workspaces` | Create a workspace; the creator becomes its Owner | users.manage | audit log |
 | `updateWorkspace` | PATCH `/workspaces/:workspaceId` | Rename | base.manage |  |
 | `removeWorkspace` | DELETE `/workspaces/:workspaceId` | Move to trash | access.manage | password again, audit log |

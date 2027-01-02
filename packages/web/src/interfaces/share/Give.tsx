@@ -7,6 +7,7 @@ import { ByMail } from '../../admin/ByMail.tsx';
 import { ClosedNote } from '../../admin/ClosedNote.tsx';
 import { madeFrom } from '../../admin/Invites.tsx';
 import { LinkDialog } from '../../admin/LinkDialog.tsx';
+import { SetUpNow } from '../../admin/SetUpNow.tsx';
 import { losesText } from '../../admin/signOutText.ts';
 import { call } from '../../api/call.ts';
 import { FilterFormContext, useFilterForm } from '../../filter/filterForm.ts';
@@ -28,7 +29,8 @@ import { usePlan } from './usePlan.ts';
 import styles from './Share.module.css';
 
 const GAPS: Readonly<Record<Gap, string>> = {
-  who: t('Say who it is for: a person from the list, or a whole email address.'), group: t('Give the group of this client a name.'), choice: t('Say for each table what this client sees.'),
+  who: t('Say who it is for: a person from the list, or a whole email address.'), name: t('Write the name of the person.'),
+  group: t('Give the group of this client a name.'), choice: t('Say for each table what this client sees.'),
   condition: t('A table still has no condition. Add one, or choose something else for it.'), stillOpen: t('One of the tables would be open although it looks limited. It says so there.'),
 };
 interface Props { inside: InterfaceSummary; base: BaseDescription; sharing: SharingAnswer; people: PeopleAnswer; roles: RoleSummary[]; onChanged: () => void; onBeside: (window: ReactNode) => void }
@@ -85,6 +87,7 @@ export function Give({ inside, base, sharing, people, roles, onChanged, onBeside
       <p className={styles['note']}>{roleWords(roles.find(({ id }) => id === draft.role))} {t('It counts only for this interface: they don\'t see the tables, and never more than its pages show.')}</p>
       {!inviting && <p className={styles['note']}>{sharing.mayInvite.length > 0 ? t('To invite somebody new by email, or to set up a client, ask one of those who manage people: {names}.', { names: list(sharing.mayInvite) })
         : t('Only somebody who manages people can invite somebody new or set up a client. At the moment nobody does.')}</p>}
+      {draft.who === NEW && <SetUpNow name={draft.name} onChange={(name) => { change({ name }); }} />}
       {draft.who === NEW && inviting?.canMail && <ByMail on={draft.byMail} onChange={(byMail) => { change({ byMail }); }} hint={t('In your language, with a line in the others. You see the link too.')} />}
       {inviting && chosen?.type !== 'group' && (
         <Check checked={draft.isClient} onChange={(isClient) => { change({ isClient }); }} hint={t('For clients and others from outside, when several of them use the same pages.')}>{t('They see only what is theirs')}</Check>
@@ -97,7 +100,7 @@ export function Give({ inside, base, sharing, people, roles, onChanged, onBeside
       <FormError>{gap ? GAPS[gap] : error ?? look.error ?? planError}</FormError>
       <div className={styles['buttons']}>
         <Button icon="eye" busy={look.busy} disabled={isWaiting || !hasPublished(inside)} onClick={look.submit}>{t('Look at it as they will')}</Button>
-        <Button look="main" busy={busy} disabled={isWaiting} onClick={submit}>{draft.who === NEW ? t('Invite them') : t('Give the role')}</Button>
+        <Button look="main" busy={busy} disabled={isWaiting} onClick={submit}>{draft.who !== NEW ? t('Give the role') : draft.name === null ? t('Invite them') : t('Set up the account')}</Button>
       </div>
     </section>
   );

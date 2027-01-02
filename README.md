@@ -80,7 +80,7 @@ The code is meant to be changed, by people and by coding agents:
 
 ## What is not there or not tried
 
-- **Used by people on Windows only.** On Linux and Mac, GitHub's computers install it, repair it, start it and run the tests. They also update it by a click. All of it passes for 0.8.0, on Linux also set up as a rented server. Docker was never tried.
+- **Used by people on Windows only.** On Linux and Mac, GitHub's computers install it, repair it, start it and run the tests. They also update it by a click. All of it passes for 0.9.0, on Linux also set up as a rented server. Docker was never tried.
 - Made for a team, not for thousands of people: tried with ten people at once and 50,000 records in a table. A table of 50,000 records works, but changing something that all of them show makes everyone wait for a few seconds.
 - Signing in with Microsoft, Google, Okta, Keycloak or Authentik is built and [described](docs/developers/sso.md), but nobody has tried it with a real one. No SAML.
 - No webhooks, no triggers from outside.

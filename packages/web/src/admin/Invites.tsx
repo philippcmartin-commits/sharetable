@@ -14,6 +14,7 @@ import { useSubmit } from '../parts/useSubmit.ts';
 import { ByMail, mailedText } from './ByMail.tsx';
 import { ClosedNote } from './ClosedNote.tsx';
 import type { MadeLink } from './LinkDialog.tsx';
+import { SetUpNow } from './SetUpNow.tsx';
 import styles from './Users.module.css';
 
 const when = new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeStyle: 'medium' });
@@ -47,7 +48,7 @@ export function Invites({ invites, groups, roles, canMail, onChanged, onMade, on
         {invites.map((invite) => (
           <li key={invite.id}>
             <div>
-              <strong>{invite.email}</strong>
+              <strong>{invite.account ? t('{name}, {email}', { name: invite.account.name, email: invite.email }) : invite.email}</strong>
               <span className={styles['small']}>
                 {[t('Works until {when}', { when: when.format(new Date(invite.expiresAt)) }), interfaceOf(invite), groupsOf(invite) && t('Groups: {names}', { names: groupsOf(invite) })].filter(Boolean).join(' · ')}
               </span>
@@ -67,8 +68,10 @@ export function Invites({ invites, groups, roles, canMail, onChanged, onMade, on
     </section>
   );
 }
-const Withdraw = ({ invite: { id, email }, onChanged, onClose }: { invite: InviteView; onChanged: () => void; onClose: () => void }) => (
-  <Sure title={t('Withdraw the invite for {email}?', { email })} button={t('Withdraw')} text={t('The link stops working. To invite them later, make a new link.')}
+const Withdraw = ({ invite: { id, email, account }, onChanged, onClose }: { invite: InviteView; onChanged: () => void; onClose: () => void }) => (
+  <Sure title={t('Withdraw the invite for {email}?', { email })} button={t('Withdraw')}
+    text={account ? t('The link stops working. The account stays: “New password link” in the list of users lets them in later.')
+      : t('The link stops working. To invite them later, make a new link.')}
     onYes={() => call('removeInvite', { params: { inviteId: id } }).then(() => {
       onChanged();
       say(t('The invite for {email} is withdrawn.', { email }));
@@ -78,20 +81,22 @@ const Withdraw = ({ invite: { id, email }, onChanged, onClose }: { invite: Invit
 /** `canJoin`: people can come from another computer. `onMade`: the invite is there. This dialog has done its work then, and the link shows instead of it. */
 export function InviteDialog({ groups, canMail, canJoin, onClose, onMade }: { groups: GroupView[]; canMail: boolean; canJoin: boolean; onClose: () => void; onMade: (link: MadeLink) => void }) {
   const [email, setEmail] = useState('');
+  const [name, setName] = useState<string | null>(null);
   const [byMail, setByMail] = useState(canMail);
   const [chosen, setChosen] = useState<ReadonlySet<Id<'group'>>>(new Set());
   const { busy, submit, error } = useSubmit(async () => {
-    onMade(madeFrom(await call('inviteUser', { body: { email, groupIds: [...chosen], byMail } }), email.trim(), byMail));
+    onMade(madeFrom(await call('inviteUser', { body: { email, ...(name === null ? {} : { name }), groupIds: [...chosen], byMail } }), email.trim(), byMail));
   });
   const toggle = (id: Id<'group'>, on: boolean): void => {
     setChosen((before) => { const next = new Set(before); if (on) next.add(id); else next.delete(id); return next; });
   };
   return (
     <Dialog title={t('Invite someone')} onClose={onClose} onSubmit={submit}
-      actions={<><Button onClick={onClose}>{t('Cancel')}</Button><Button look="main" type="submit" busy={busy} disabled={!email.includes('@')}>{t('Make the link')}</Button></>}>
+      actions={<><Button onClick={onClose}>{t('Cancel')}</Button><Button look="main" type="submit" busy={busy} disabled={!email.includes('@') || name?.trim() === ''}>{t('Make the link')}</Button></>}>
       {!canJoin && <ClosedNote />}
       <TextField label={t('Email')} type="email" required autoFocus autoComplete="off" value={email} onChange={setEmail}
         {...(canMail ? {} : { hint: t('They get a link. Nothing is sent by mail.') })} />
+      <SetUpNow name={name} onChange={setName} />
       {canMail && <ByMail on={byMail} onChange={setByMail} hint={t('In your language, with a line in the others. You see the link too.')} />}
       {groups.length > 0 && (
         <fieldset className={styles['choices']}>

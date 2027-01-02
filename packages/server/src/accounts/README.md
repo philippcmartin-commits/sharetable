@@ -19,6 +19,7 @@ Who someone is and whether they may come in: sign-in, sessions, second factor, i
 | `passwordRules.ts` | Refuses short and common passwords |
 | `commonWords.ts` | The words and keyboard runs for it |
 | `invites.ts` | Create, look at and accept |
+| `readyMade.ts` | Accounts that were set up for somebody, who then only chooses a password |
 | `takenInvites.ts` | An invite for somebody who has an account by now |
 | `sharing.ts` | Sharing an interface: with somebody who has an account, or by an invite, and the group of a client with its limits. All in one transaction |
 | `language.ts` | The language somebody chose, and the one to write to them in |

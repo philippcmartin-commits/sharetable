@@ -7,6 +7,7 @@ import type { MoveState } from '../../../packages/shared/src/index.ts';
 import { buildProgram, thisSystem } from '../../build/program.ts';
 import { Client } from '../client.ts';
 import { freePort } from '../launch.ts';
+import { roomy } from '../roomy.ts';
 import { fits, until } from '../stage.ts';
 import type { Flow } from '../stage.ts';
 import { guide } from './guidedSetup.ts';
@@ -33,7 +34,7 @@ export const desktopApp: Flow = {
       const title = (name: string, timeout = 30_000): Promise<void> => page.getByRole('heading', { level: 1, name, exact: true }).waitFor({ timeout });
       const go = async (path: string): Promise<void> => { await page.goto(new URL(path, page.url()).href); };
       const picture = async (name: string): Promise<void> => {
-        for (const width of [360, 860]) { await page.setViewportSize({ width, height: 820 }); await fits(page); }
+        for (const width of [360, 860]) { await page.setViewportSize({ width, height: 820 }); await fits(page); await roomy(page); }
         if (PICTURES === undefined) return;
         mkdirSync(PICTURES, { recursive: true });
         // Nobody who sees a picture needs the folders of this computer.

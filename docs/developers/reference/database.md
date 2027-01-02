@@ -2,12 +2,12 @@
 
 # Database
 
-94 tables after migration 25. Why a column is there stands as a comment in `packages/server/src/db/migrations`. How it is used: [data](../data.md).
+94 tables after migration 26. Why a column is there stands as a comment in `packages/server/src/db/migrations`. How it is used: [data](../data.md).
 
 | Table | Since | Columns |
 | --- | --- | --- |
 | `access_news` | 0019-accessNews | user_id, grant_id, id, by_id, at, read_at |
-| `account_links` | 0001-accounts | id, kind, secret_hash, email, user_id, group_ids, created_by, created_at, expires_at, used_at, mail_secret_hash, by_self, interface_id, role |
+| `account_links` | 0001-accounts | id, kind, secret_hash, email, user_id, group_ids, created_by, created_at, expires_at, used_at, mail_secret_hash, by_self, interface_id, role, account_id |
 | `ai_calls` | 0007-ai | token_id, day, calls |
 | `ai_connections` | 0007-ai | token_id, token_name, user_id, program, last_at |
 | `api_token_bases` | 0001-accounts | token_id, base_id |

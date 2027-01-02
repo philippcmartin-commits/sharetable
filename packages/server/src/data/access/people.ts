@@ -11,6 +11,8 @@ export function peopleQueries(sql: Statements) {
   return {
     /** null: no such user. */
     userStatus: (id: Id<'user'>): UserStatus | null => (sql.one('SELECT status FROM users WHERE id = ?', id)?.['status'] as UserStatus | undefined) ?? null,
+    /** Not for an account that was set up for somebody who hasn't come yet. */
+    canEnter: (id: Id<'user'>): boolean => sql.one("SELECT 1 AS found FROM users WHERE id = ?1 AND status = 'active' AND (password_hash <> '' OR EXISTS (SELECT 1 FROM sso_ties WHERE user_id = ?1))", id) !== undefined,
     activeUsers: (): Id<'user'>[] => ids(sql.all("SELECT id FROM users WHERE status = 'active' ORDER BY id")),
     /** With names, by name. Only for lists to choose from. */
     namedUsers: (): { id: Id<'user'>; name: string }[] => named(sql.all("SELECT id, name FROM users WHERE status = 'active' ORDER BY name COLLATE NOCASE, id")),

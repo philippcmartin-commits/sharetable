@@ -1,5 +1,6 @@
 import { AppError, newId } from '@toastable/shared';
 import type { BodyOf, Id, InvitesAnswer, NewLink, SharingAnswer } from '@toastable/shared';
+import type { UserRow } from '../data/accounts/users.ts';
 import { recorded } from './audit.ts';
 import { callerId, missing, timeAt } from './context.ts';
 import type { Accounts, Caller, UserActor } from './context.ts';
@@ -7,6 +8,7 @@ import { requireFreeName } from './groups.ts';
 import { addInvite, listInvites, openInvites } from './invites.ts';
 import { requirePermission, requireWithin } from './permissions.ts';
 import { endSessionsOf } from './sessions.ts';
+import { inviteToAccount, setUpAccount } from './readyMade.ts';
 import { normalEmail } from './signIn.ts';
 
 interface Place { baseId: Id<'base'>; interfaceId: Id<'interface'> }
@@ -21,7 +23,7 @@ export function readSharing(context: Accounts, caller: Caller, place: Place): Om
 
 /**
  * Gives an interface to one person, with an account or without one, in one transaction: the group and its limits, the role, and the invite.
- * null: the person has it now. Otherwise the link that brings them there.
+ * null: the person has it now. Otherwise the link that brings them there. With a name for an address without an account, the account is set up now.
  */
 export function shareInterface(context: Accounts, caller: Caller, place: Place, { to, role, client, open, byMail }: BodyOf<'shareInterface'>): NewLink | null {
   return recorded(context, { userId: callerId(caller), action: 'shareInterface', targetId: place.interfaceId, address: caller.address }, (note) => {
@@ -30,18 +32,23 @@ export function shareInterface(context: Accounts, caller: Caller, place: Place, 
     note({ ...('email' in to ? { email: normalEmail(to.email) } : { userId: to.userId }), role, ...(byMail ? { byMail } : {}) });
     // Before anything is looked up: whoever may not invite must not learn here who has an account.
     if ('email' in to || client) needInviting(context, caller);
-    const userId = 'email' in to ? ownerOf(context, normalEmail(to.email)) : to.userId;
+    let userId = 'email' in to ? ownerOf(context, normalEmail(to.email)) : to.userId;
     const groupId = client ? shareWithClients(context, actor, place, { role, client, open }) : null;
     if (client) note({ groupId, limits: client.limits.map((limit) => limit.tableId), open });
+    let madeNow: UserRow | null = null;
     if (userId === null) {
-      const email = normalEmail((to as { email: string }).email);
+      const { email: written, name } = to as { email: string; name?: string };
+      const email = normalEmail(written);
       if (openInvites(context, email).length > 0) throw new AppError('conflict', 'There is already an open invite for this address. Withdraw it first, or send it again.', { path: ['to'] });
-      const link = addInvite(context, actor, { email, groupIds: groupId ? [groupId] : [], interfaceId: place.interfaceId, role: groupId ? null : role, byMail });
-      note({ invited: true });
-      return link;
+      if (name !== undefined) { madeNow = setUpAccount(context, email, name); userId = madeNow.id; note({ userId }); }
+      else {
+        const link = addInvite(context, actor, { email, groupIds: groupId ? [groupId] : [], interfaceId: place.interfaceId, role: groupId ? null : role, byMail });
+        note({ invited: true });
+        return link;
+      }
     }
     if (groupId) join(context, actor, place, userId, groupId); else giveRole(context, actor, place, userId, role);
-    return null;
+    return madeNow && inviteToAccount(context, actor, madeNow, { interfaceId: place.interfaceId, byMail });
   });
 }
 

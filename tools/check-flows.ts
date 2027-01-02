@@ -25,6 +25,7 @@ import { backups } from './browser/flows/backups.ts';
 import { begin } from './browser/flows/begin.ts';
 import { boards } from './browser/flows/boards.ts';
 import { buttons } from './browser/flows/buttons.ts';
+import { clientAccount } from './browser/flows/clientAccount.ts';
 import { clientDashboard } from './browser/flows/clientDashboard.ts';
 import { clientLink } from './browser/flows/clientLink.ts';
 import { duplicating } from './browser/flows/duplicating.ts';
@@ -51,6 +52,7 @@ import { formLink } from './browser/flows/formLink.ts';
 import { guidedSetup } from './browser/flows/guidedSetup.ts';
 import { helping } from './browser/flows/helping.ts';
 import { importing } from './browser/flows/importing.ts';
+import { jumping } from './browser/flows/jumping.ts';
 import { kept } from './browser/flows/kept.ts';
 import { interfaceBuild } from './browser/flows/interfaceBuild.ts';
 import { interfaceEdits } from './browser/flows/interfaceEdits.ts';
@@ -116,7 +118,7 @@ const FLOWS: Record<string, Flow> = {
   interfaceBuild, interfaceEdits, dashboardDrag, dashboardSteady, arrangingFields, pageButtons, pageButtonsAct, showingFields, interfaceRights, interfaceReader, interfacePhone, interfaceForm, interfaceNews,
   shareInterface, phone, large,
   movingAirtable, movingBaserow, movingFiles, movingZip,
-  daily, newWhileOthers, overview, duplicating, clientDashboard, clientLink, extensionFrame, extensionKeys, extensionRights, extensionWrite,
+  daily, jumping, newWhileOthers, overview, duplicating, clientAccount, clientDashboard, clientLink, extensionFrame, extensionKeys, extensionRights, extensionWrite,
   syncOneWay, syncBothWays, syncLinks, timeZones,
   fieldDependencies, languages, tokens,
   whatsNew, sso, mailLinks, guidedSetup, cookiesBlocked, otherBrowser, errorReport, desktopApp,

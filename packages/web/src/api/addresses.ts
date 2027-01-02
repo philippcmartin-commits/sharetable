@@ -69,6 +69,7 @@ export const ADDRESSES: { readonly [N in RouteName]: `${(typeof ROUTES)[N]['meth
   grantInstallation: 'PUT /api/v1/installation-permissions',
   revokeInstallation: 'DELETE /api/v1/installation-permissions/:grantId',
   listWorkspaces: 'GET /api/v1/workspaces',
+  listDestinations: 'GET /api/v1/destinations',
   createWorkspace: 'POST /api/v1/workspaces',
   updateWorkspace: 'PATCH /api/v1/workspaces/:workspaceId',
   removeWorkspace: 'DELETE /api/v1/workspaces/:workspaceId',

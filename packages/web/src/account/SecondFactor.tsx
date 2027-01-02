@@ -63,7 +63,6 @@ export function SecondFactor({ info, onChanged }: { info: SessionInfo; onChanged
       ) : (
         <>
           <p>{t('No authenticator app is set up. A code from it is asked when you sign in.')}</p>
-          {info.mustSetUpTotp && <p className={styles['count']}>{t('An admin asks everyone here to set one up.')}</p>}
           <div className={styles['actions']}>
             <Button look="main" onClick={start} busy={busy === 'start'}>{t('Set up an authenticator app')}</Button>
           </div>

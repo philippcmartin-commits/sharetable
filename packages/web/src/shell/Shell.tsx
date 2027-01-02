@@ -13,12 +13,16 @@ import { ClickAsked } from '../clicks/ClickAsked.tsx';
 import { ReportAsked } from '../reports/ReportAsked.tsx';
 import { FaultBoundary } from '../reports/FaultBoundary.tsx';
 import { followInbox } from '../state/inbox.ts';
+import { Jump } from '../jump/Jump.tsx';
+import { isJumping, useJumpKey } from '../jump/jumping.ts';
+import { useKeepOpened } from '../jump/opened.ts';
 import { leaveInterfaces } from '../interfaces/askPage.ts';
 import { openInterfaces } from '../state/interfaces.ts';
 import { usePlace } from '../state/place.ts';
 import { setPlain, usePlain } from '../state/plain.ts';
 import type { Place } from '../state/place.ts';
 import { forgetPlaces, loadWorkspaces, openBase, useBase } from '../state/places.ts';
+import { useStore } from '../state/store.ts';
 import { Asked } from './Asked.tsx';
 import { answered, leaveBase } from './asked.ts';
 import { EmptyBase } from './EmptyBase.tsx';
@@ -60,6 +64,9 @@ export function Shell({ info, isCovered }: { info: SessionInfo; isCovered: boole
   const { isOver, show, hide } = sidebar;
   const isPlain = usePlain() && canBePlain(place);
   const isOpen = sidebar.isOpen && !isPlain;
+  const isAsking = useStore(isJumping);
+  useJumpKey();
+  useKeepOpened(info, place);
   useSidebarKey(() => { if (isPlain) setPlain(false); if (isOpen) hide(); else show(); });
   useEffect(() => { void loadWorkspaces(); return forgetPlaces; }, []);
   useEffect(() => forgetChanges, []);
@@ -90,6 +97,7 @@ export function Shell({ info, isCovered }: { info: SessionInfo; isCovered: boole
         </main>
       </div>
       <Asked />
+      {isAsking && <Jump info={info} />}
       <AskDelete />
       <SignOut />
       <ReportAsked />

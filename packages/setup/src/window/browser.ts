@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { homedir } from 'node:os';
 import { programOf, thisMachine } from './installed.ts';
 import type { BrowserName, Machine } from './installed.ts';
+import { keepIcon } from './windowIcon.ts';
 
 type Command = [program: string, ...args: string[]];
 const SIZE = '--window-size=860,820';
@@ -35,5 +36,5 @@ const start = ([program, ...args]: Command): Promise<boolean> => new Promise((do
   const browser = spawn(program, args, { cwd: homedir(), detached: true, stdio: 'ignore', windowsHide: false });
   browser.on('spawn', () => { done(true); }).on('error', () => { done(false); }).unref();
 });
-export function showWindow(url: string): void { void start(windowCommand(url)); }
+export function showWindow(url: string): void { void keepIcon().then(() => start(windowCommand(url))); }
 export const openTab = (url: string, browser: BrowserName | null): Promise<boolean> => start(tabCommand(url, browser));

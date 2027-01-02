@@ -3,7 +3,7 @@ import { cellMenu, groupMenu } from '../../src/grid/cellMenu.ts';
 import type { CellActions } from '../../src/grid/cellMenu.ts';
 
 const nothing = () => {};
-const actions: CellActions = { onEdit: nothing, link: 'https://example.com', onOpen: nothing, onComments: nothing, comments: 0, isChecked: false, onCheck: nothing, allChecked: false, onCheckAll: nothing, onAdd: nothing, onDuplicate: nothing, onDelete: nothing, count: 1, onColumnMenu: nothing };
+const actions: CellActions = { onEdit: nothing, link: 'https://example.com', onOpen: nothing, onCopyLink: null, onComments: nothing, comments: 0, isChecked: false, onCheck: nothing, allChecked: false, onCheckAll: nothing, onAdd: nothing, onDuplicate: nothing, onDelete: nothing, count: 1, onColumnMenu: nothing };
 const labels = (more: Partial<CellActions> = {}) => cellMenu({ ...actions, ...more }).map(({ label }) => label);
 
 it('offers everything that the pointer can do in a row', () => {

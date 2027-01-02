@@ -44,6 +44,22 @@ describe('what the base looks like for each person', () => {
     expect(list(single)).toEqual([[o.ws.id, [o.base.id], false]]);
     expect(list(o.user())).toEqual([]);
   });
+  it('names as destinations exactly what one could open', () => {
+    const o = office();
+    o.run("INSERT INTO interfaces (id, base_id, name, description, position, created_at) VALUES ('itfAAAAAAAAAAAAAA', ?, 'Board', '', 1, 'x')", o.base.id);
+    const single = o.person('viewer', { level: 'table', id: o.projects });
+    const guest = o.person('viewer', { level: 'interface', id: 'itfAAAAAAAAAAAAAA' });
+    const list = (who: Id<'user'>) => structure.listDestinations(o.context, o.as(who)).bases.map(({ id, tables, interfaces }) => [id, tables.map((one) => one.id).sort(), interfaces.map((one) => one.name)]);
+    const all = o.describeFor(o.owner).tables.map(({ id }) => id).sort();
+    expect(all.length).toBeGreaterThan(1);
+    expect(list(o.owner)).toEqual([[o.base.id, all, ['Board']]]);
+    // A role on the base alone opens no interface that isn't told to them elsewhere, and a role on an interface no table.
+    expect(list(single)).toEqual([[o.base.id, [o.projects], []]]);
+    expect(list(guest)).toEqual([[o.base.id, [], ['Board']]]);
+    expect(list(o.user())).toEqual([]);
+    o.run("UPDATE bases SET deleted_at = 'x' WHERE id = ?", o.base.id);
+    expect(list(o.owner)).toEqual([]);
+  });
   it('is not found by someone without any access, like one that does not exist', () => {
     const o = office();
     expect(() => o.describeFor(o.user())).toThrow(/does not exist, or/);

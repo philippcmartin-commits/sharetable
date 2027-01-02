@@ -5,13 +5,16 @@ import { callerId, missing } from './context.ts';
 import type { Accounts, Caller } from './context.ts';
 import { requirePermission, requireWithin } from './permissions.ts';
 import { endAccess } from './sessions.ts';
+import { isWaiting } from './readyMade.ts';
 import { normalEmail } from './signIn.ts';
 import { dropOwnTies } from './ways.ts';
 
 export function listUsers(context: Accounts, caller: Caller): UserView[] {
   requirePermission(context, caller, 'users.manage');
-  return context.data.users.list().flatMap(({ id, email, name, status, createdAt, totpSecretEncrypted }) =>
-    (status === 'removed' ? [] : [{ id, email, name, status, createdAt, secondFactor: totpSecretEncrypted !== null, groupIds: context.data.groups.ofUser(id) }]));
+  return context.data.users.list().flatMap((user) => {
+    const { id, email, name, status, createdAt, totpSecretEncrypted } = user;
+    return status === 'removed' ? [] : [{ id, email, name, status, createdAt, waits: isWaiting(context, user), secondFactor: totpSecretEncrypted !== null, groupIds: context.data.groups.ofUser(id) }];
+  });
 }
 
 /** Rename, suspend or restore. Suspending ends everything the person could still use; restoring needs all their rights. */

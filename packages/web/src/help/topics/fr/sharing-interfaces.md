@@ -10,6 +10,8 @@ Cochez **Elles voient seulement ce qui leur appartient** quand plusieurs clients
 
 Pour chaque table, vous indiquez ce qu’elles voient : seulement les enregistrements qui remplissent une condition, aucun, ou tous. Une table sans limite est ouverte, et la fenêtre le dit en jaune. Les tables dont seuls des noms apparaissent dans des liens figurent aussi dans la liste. Les champs calculés à partir de tous les enregistrements sont nommés, car un total peut révéler quelque chose sur d’autres. Les liens pour tout le monde ne connaissent pas de groupes, les limites n’y valent donc pas.
 
+Avec **Créer le compte dès maintenant**, le compte existe aussitôt et la personne choisit seulement un mot de passe. **Second facteur pour les clients**, sur la page **Paramètres**, lui demande aussi une application d’authentification.
+
 ## Regarder d’abord
 
 **Voir comme elles le verront** ouvre l’interface avec leurs yeux. Personne n’est encore invité, et vous ne pouvez rien changer. **Arrêter** ramène à la fenêtre, avec tout ce que vous avez entré.
@@ -26,4 +28,4 @@ Si la personne a déjà un compte à ce moment-là, elle se connecte, et l’inv
 
 Elles voient l’image et le nom de l’interface, mais aucun nom de base ou d’espace de travail. L’image se choisit sous **Nom, image et description**.
 
-<!-- from 28c04ef1d389 -->
+<!-- from 6e0f13b1a4c0 -->

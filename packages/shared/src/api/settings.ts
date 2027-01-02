@@ -6,7 +6,7 @@ const whole = (min: number, max: number) => z.int().min(min).max(max);
 
 /** Settings of the whole installation. Opening the network is not here. Updates neither: they are done on the server itself, and `askForUpdates` only says whether to look for them. */
 export const settingsSchema = z.strictObject({
-  requireSecondFactor: z.boolean(),
+  requireSecondFactor: z.boolean(), /** Of everybody who has nothing but interfaces, as clients do. */ secondFactorOutside: z.boolean(),
   sessionIdleMinutes: whole(5, 43_200), sessionMaxHours: whole(1, 8760),
   tokenRecordsPerHour: whole(0, 10_000_000), sessionRecordsPerHour: whole(1000, 10_000_000), pageWithoutExport: whole(10, 1000),
   uploadMaxMb: whole(1, 2000), storageMaxGb: whole(1, 10_000),
@@ -23,7 +23,7 @@ export const settingsSchema = z.strictObject({
 export type Settings = z.infer<typeof settingsSchema>;
 
 export const DEFAULT_SETTINGS: Settings = {
-  requireSecondFactor: false, sessionIdleMinutes: 12 * 60, sessionMaxHours: 30 * 24,
+  requireSecondFactor: false, secondFactorOutside: false, sessionIdleMinutes: 12 * 60, sessionMaxHours: 30 * 24,
   tokenRecordsPerHour: READ_LIMITS.tokenRecordsPerHour, sessionRecordsPerHour: READ_LIMITS.sessionRecordsPerHour, pageWithoutExport: READ_LIMITS.pageWithoutExport,
   uploadMaxMb: 100, storageMaxGb: 20, exportHours: 24, snapshotsKept: 14, trashDays: 30, historyDays: 365, runHistoryDays: 90,
   viewLinks: false, viewLinksMayChange: false, linkChangesPerLink: 1000, linkChangesPerAddress: 200, keepAwake: false, errorReports: true, askForUpdates: false,

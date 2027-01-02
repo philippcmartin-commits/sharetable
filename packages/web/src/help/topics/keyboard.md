@@ -17,6 +17,8 @@ On the head of a group, **Enter** opens and closes it, **Shift+Enter** makes a n
 
 In an open cell, **Enter** saves and goes down, **Shift+Enter** up, **Tab** right, **Escape** gives up. In a long text, **Ctrl+Enter** saves.
 
+**Ctrl+K** opens **Jump to …**: type a few letters of a base, a table, a view of the open base or an interface, choose with the arrows and press **Enter**. **Ctrl+Enter** opens it in a new tab.
+
 **Ctrl+B** closes and opens the sidebar. With **Only this page** in the menu of the sidebar, everything around a page or a table goes away, for example for a screen on the wall. **Show everything** at the bottom, **Ctrl+B** or **Escape** bring it back. The address then ends with `?plain=1`, so it can be kept.
 
 In the window of a record, **Escape** closes it; **Alt+Down** and **Alt+Up** go to the next and previous record. In the builders of automations and pages, **Ctrl+Z** and **Ctrl+Y** undo and redo.

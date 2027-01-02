@@ -6,14 +6,14 @@ import { createReader } from './reader.ts';
 import type { Reader } from './reader.ts';
 import { decidingGrants } from './role.ts';
 
-/** What nobody with an active account holds. A workspace in the trash counts: it can be restored and then needs an Owner. */
+/** What nobody holds who can sign in. A workspace in the trash counts: it can be restored and then needs an Owner. */
 function gaps(store: AccessStore): Set<Id<'workspace'> | InstallationPermission> {
   const reader = createReader(store);
   const found = new Set<Id<'workspace'> | InstallationPermission>();
   for (const id of store.workspaces()) if (!hasOwner(reader, id)) found.add(id);
   for (const permission of INSTALLATION_PERMISSIONS) {
     const holders = store.separateGrantsAt(null).filter((grant) => grant.permission === permission).flatMap((grant) => usersBehind(reader, grant.principal));
-    if (!holders.some((userId) => store.userStatus(userId) === 'active')) found.add(permission);
+    if (!holders.some((userId) => store.canEnter(userId))) found.add(permission);
   }
   return found;
 }
@@ -21,7 +21,7 @@ function gaps(store: AccessStore): Set<Id<'workspace'> | InstallationPermission>
 function hasOwner(reader: Reader, id: Id<'workspace'>): boolean {
   const scope = { level: 'workspace', id } as const;
   return reader.store.roleGrantsAt(scope).filter((grant) => grant.role === 'owner').flatMap((grant) => usersBehind(reader, grant.principal)).some((userId) =>
-    reader.store.userStatus(userId) === 'active' && decidingGrants(reader.person(userId), [scope], reader.role).some((grant) => grant.role === 'owner'));
+    reader.store.canEnter(userId) && decidingGrants(reader.person(userId), [scope], reader.role).some((grant) => grant.role === 'owner'));
 }
 
 /**

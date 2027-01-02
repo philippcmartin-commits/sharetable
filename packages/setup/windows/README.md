@@ -6,6 +6,7 @@ Two small programs in C#, because Node alone can't open a window without a black
 |---|---|
 | `Setup.cs` | `Toastable-Setup.exe`: carries the whole program, unpacks it, asks the questions of `../src/guide`, cleans up |
 | `Launcher.cs` | `Toastable.exe`: opens the app, asks for the administrator for the firewall, makes the links in the menu and on the desktop, says where the desktop is |
+| `WindowIcon.cs` | `Toastable.exe icon`: gives the window of the setup and the app its sharp icon, because browsers only draw 16 pixels |
 | `OurNode.cs` | Both: starts the Node beside them |
 | `Said.cs` | Both: the few sentences before there is a page, in three languages. Not in `packages/words`, which can't be read yet then |
 | `app.manifest` | Never as administrator, sharp on every screen |

@@ -17,6 +17,10 @@ export const SETTING_TEXTS: { [K in ListedSetting]: SettingText } = {
     kind: 'bool', label: t('Second factor for everyone'), unit: '', default: false,
     text: t('Everyone must set up an authenticator app.'),
   },
+  secondFactorOutside: {
+    kind: 'bool', label: t('Second factor for clients'), unit: '', default: false,
+    text: t('Everyone who has interfaces and nothing else must set up an authenticator app.'),
+  },
   sessionIdleMinutes: {
     kind: 'number', label: t('Idle session ends'), unit: t('minutes'), default: 720, min: 5, max: 43_200,
     text: t('A session that sits idle this long is signed out.'),
@@ -173,7 +177,7 @@ export const SETTING_TEXTS: { [K in ListedSetting]: SettingText } = {
 
 /** The order and headings of the form. */
 export const SETTING_GROUPS: readonly { title: string; keys: readonly ListedSetting[] }[] = [
-  { title: t('Signing in'), keys: ['requireSecondFactor', 'sessionIdleMinutes', 'sessionMaxHours'] },
+  { title: t('Signing in'), keys: ['requireSecondFactor', 'secondFactorOutside', 'sessionIdleMinutes', 'sessionMaxHours'] },
   { title: t('Reading limits'), keys: ['tokenRecordsPerHour', 'sessionRecordsPerHour', 'pageWithoutExport'] },
   { title: t('Files'), keys: ['uploadMaxMb', 'storageMaxGb'] },
   { title: t('The computer'), keys: ['keepAwake'] },

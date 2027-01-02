@@ -19,9 +19,11 @@ export interface SessionView { id: Id<'session'>; createdAt: string; lastUsedAt:
 /** The app sends it back with every change. A new session has a new one. */
 export interface CsrfToken { csrfToken: string }
 
-export interface UserView { id: Id<'user'>; email: string; name: string; status: 'active' | 'suspended'; createdAt: string; secondFactor: boolean; groupIds: Id<'group'>[] }
+export interface UserView { id: Id<'user'>; email: string; name: string; status: 'active' | 'suspended'; createdAt: string; secondFactor: boolean; groupIds: Id<'group'>[];
+  /** The account was set up for them, and they haven't come in yet. */ waits: boolean }
 export interface GroupView { id: Id<'group'>; name: string; createdAt: string; userIds: Id<'user'>[]; /** Send it back as `ifRevision`. */ revision: string }
-export interface InviteView { id: Id<'invite'>; email: string; groupIds: Id<'group'>[]; createdBy: Id<'user'> | null; expiresAt: string; /** null: it was not sent by mail. */ mail: LinkMailState | null;
+export interface InviteView { id: Id<'invite'>; email: string; /** That was set up for the person. Withdrawing the invite leaves it. */ account: { id: Id<'user'>; name: string } | null;
+  groupIds: Id<'group'>[]; createdBy: Id<'user'> | null; expiresAt: string; /** null: it was not sent by mail. */ mail: LinkMailState | null;
   /** Where the person lands, and the role they get there. null: they only get an account. */ interface: InvitedTo | null }
 /** `role` null: the group brings it. `name` null: whoever asks can't see it. */
 export interface InvitedTo { id: Id<'interface'>; baseId: Id<'base'>; name: string | null; role: string | null }

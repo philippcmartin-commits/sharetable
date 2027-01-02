@@ -33,7 +33,7 @@ import type { DeleteAnswer, DuplicateAnswer, HiddenFieldsAnswer, HistoryAnswer, 
 import type { RouteName } from './routes.ts';
 import type { AllowedAddresses, SecretSummary } from './scripts.ts';
 import type { Settings } from './settings.ts';
-import type { BaseDescription, CreatedTable, FieldUpdate, FormulaCheck, RestoreAnswer, SavedField, TrashedPlace, TrashItem, Warnings, WorkspaceSummary } from './structure.ts';
+import type { Destinations, BaseDescription, CreatedTable, FieldUpdate, FormulaCheck, RestoreAnswer, SavedField, TrashedPlace, TrashItem, Warnings, WorkspaceSummary } from './structure.ts';
 
 /** `{}`: it worked, and there is nothing to say. */
 type Done = Record<string, never>;
@@ -52,7 +52,8 @@ type Made<K extends 'workspace' | 'base' | 'view' | 'group' | 'grant' | 'rule' |
 interface Answers {
   setupState: { needed: boolean; /** Whether this copy knows where newer versions are. Only said as long as there is no admin. */ canLook?: true };
   setup: CsrfToken; signIn: CsrfToken; session: SessionInfo & CsrfToken; confirmPassword: CsrfToken; signOut: Done;
-  inviteInfo: { email: string; /** The interface it leads into, by name. */ to: string | null; /** Then only this account can take it. */ hasAccount: boolean };
+  inviteInfo: { email: string; /** The interface it leads into, by name. */ to: string | null; /** Then only this account can take it. */ hasAccount: boolean;
+    /** Of the account that was set up for them. Only a password is missing. */ name: string | null };
   acceptInvite: CsrfToken; takeInvite: Done; resetPassword: Done; askNewPassword: Done; changePassword: CsrfToken;
   startTotp: { secret: string; link: string }; finishTotp: CsrfToken & { recoveryCodes: string[] }; removeTotp: Done;
   chooseLanguage: Done; listOwnSessions: { sessions: SessionView[] }; endOwnSession: Done;
@@ -73,7 +74,7 @@ interface Answers {
   peopleInWorkspace: PeopleAnswer; peopleInBase: PeopleAnswer; startViewAs: Done; stopViewAs: Done; explainAccess: Explanation;
   listInstallationGrants: { permissions: InstallationGrantEntry[] }; grantInstallation: Made<'grant'>; revokeInstallation: Done;
 
-  listWorkspaces: { workspaces: WorkspaceSummary[] }; createWorkspace: Made<'workspace'>; updateWorkspace: Done; removeWorkspace: Done;
+  listWorkspaces: { workspaces: WorkspaceSummary[] }; createWorkspace: Made<'workspace'>; updateWorkspace: Done; removeWorkspace: Done; listDestinations: Destinations;
   listTrashedPlaces: { places: TrashedPlace[] }; restorePlace: Done;
   createBase: Made<'base'>; readBase: BaseDescription; readOpenApi: OpenApiDocument; updateBase: Done; removeBase: Done; uploadPicture: SavedPicture; readPicture: FileDownload;
   createTable: CreatedTable; updateTable: Warnings; duplicateTable: MoveState & Warnings; removeTable: Done;

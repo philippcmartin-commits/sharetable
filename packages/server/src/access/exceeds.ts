@@ -2,11 +2,12 @@ import type { AccessService, Id, InstallationPermission, RightsChange, Scope, Sc
 import { INSTALLATION_PERMISSIONS } from '@toastable/shared';
 import { affectedBy, grantedTo, placesWithGrants, principalOf } from './change.ts';
 import type { Side } from './change.ts';
-import { decide, grantRightsIn, rightsIn } from './decide.ts';
+import { decide, grantRightsIn, rightsAt, rightsIn } from './decide.ts';
 import type { GrantRights } from './decide.ts';
 import type { Reader } from './reader.ts';
 import { basesWithRuleChange, colleaguesAffected, watchedTables } from './ruleChange.ts';
 import { installationGrants } from './role.ts';
+import { accountOf } from './who.ts';
 import type { Who } from './who.ts';
 
 type Excess = ReturnType<AccessService['exceeds']>[number];
@@ -59,11 +60,11 @@ export function createMeasure(reader: Reader, actor: Who): (change: RightsChange
    * Where somebody who joins these groups could use a secret that the actor can't. Whoever manages access isn't let off: they may not use every secret either.
    * And whoever has no right to scripts there uses none, whatever is shared with them or was made by them.
    */
-  const closedSecrets = (groupIds: readonly Id<'group'>[]): Id<'base'>[] => {
-    if (groupIds.length === 0 || actor.fixed) return [];
+  const closedSecrets = (groupIds: readonly Id<'group'>[], sharedWith: Id<'user'> | null = null): Id<'base'>[] => {
+    if ((groupIds.length === 0 && !sharedWith) || actor.fixed) return [];
     const person = actor.nothing ? null : actor.person;
-    const key = groupIds.join();
-    const found = closed.get(key) ?? reader.store.basesOfSharedSecrets(groupIds, person?.userId ?? null, [...person?.groupIds ?? []])
+    const key = `${groupIds.join()} ${sharedWith ?? ''}`;
+    const found = closed.get(key) ?? reader.store.basesOfSharedSecrets(groupIds, person?.userId ?? null, [...person?.groupIds ?? []], sharedWith)
       .filter(({ id, isShared }) => !isShared || !byOwnRights.holds('script.edit', { level: 'base', id })).map(({ id }) => id);
     closed.set(key, found);
     return found;
@@ -114,6 +115,14 @@ export function createMeasure(reader: Reader, actor: Who): (change: RightsChange
     if (change.kind === 'membership') {
       const now = reader.person(change.userId).groupIds;
       for (const id of closedSecrets(change.groupIds.filter((one) => !now.has(one)))) note(gives, change.userId, { level: 'base', id }, 'secret');
+    }
+    // Whoever moves into an account that was set up gets its secrets and those of its groups, if it may use any there.
+    // Not asked for somebody who is in already: they notice a new password, and would otherwise never get one from an Owner outside of their group.
+    if (change.kind === 'account' && change.action === 'resetLink' && !reader.store.canEnter(change.userId)) {
+      const its = accountOf(reader, change.userId);
+      for (const id of closedSecrets([...reader.person(change.userId).groupIds], change.userId)) {
+        if (rightsAt(reader, its, { level: 'base', id })?.has('script.edit')) note(gives, change.userId, { level: 'base', id }, 'secret');
+      }
     }
     return { gives: [...gives.values()], takes: [...takes.values()] };
   };

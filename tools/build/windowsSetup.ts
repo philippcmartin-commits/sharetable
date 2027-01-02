@@ -37,7 +37,7 @@ function compile(wanted: Wanted): void {
 
 /** `Toastable.exe` for the start menu. It lies in the program, and installing puts it beside `Toastable.cmd`. */
 export function buildLauncher(program: string, version: string): void {
-  compile({ out: join(program, 'Toastable.exe'), title: 'Toastable', version, sources: ['Launcher.cs', 'OurNode.cs', 'Said.cs'], libraries: [] });
+  compile({ out: join(program, 'Toastable.exe'), title: 'Toastable', version, sources: ['Launcher.cs', 'WindowIcon.cs', 'OurNode.cs', 'Said.cs'], libraries: [] });
 }
 
 /** `Toastable-Setup.exe`: one file with the whole program in it. */

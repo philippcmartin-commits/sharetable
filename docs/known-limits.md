@@ -10,7 +10,7 @@ As of the first version. If you find that something here is no longer true, chan
 
 ## Never tried
 
-- **Linux and Mac by a person, Docker, a real rented server.** The GitHub workflow in `.github/workflows` runs on both systems. For 0.8.0 both pass everything, Linux also prepared as a rented server on GitHub's computer. The page of the workflow shows how it stands now. Nobody has worked with Toastable on these systems yet. On a Mac with an Intel processor scripts don't work, because `isolated-vm` has no ready-made file for it.
+- **Linux and Mac by a person, Docker, a real rented server.** The GitHub workflow in `.github/workflows` runs on both systems. For 0.9.0 both pass everything, Linux also prepared as a rented server on GitHub's computer. The page of the workflow shows how it stands now. Nobody has worked with Toastable on these systems yet. On a Mac with an Intel processor scripts don't work, because `isolated-vm` has no ready-made file for it.
 - **Real servers of Airtable and Baserow.** The imports were tried against imitations. How Airtable describes automations, and finer behaviour of its formulas, is partly guessed (`packages/server/src/moving/airtable/README.md`, `packages/server/src/moving/baserow/assumptions.ts`).
 - **The real Cloudflare.** The address on the internet was tried with a stand-in for its program.
 - **Updates by a click** in an installation that has run for long. They were tried with the real programs and a server that stands in for GitHub (`tools/build/selfUpdateTrial.ts`), on GitHub's Linux and Mac started by the system as for everybody else, and also with all programs ended in the middle, as in a power cut. A container and a Toastable that runs from the source have no button: there the image or the source is renewed.

@@ -34,7 +34,26 @@ Press **Look at it as they will**. You see the pages as this client will. Nobody
 
 ## 4. Send the link
 
-**Invite them** shows a link once. Send it to the client, or let Toastable mail it if a mail server is entered. It works once and for some days. The client chooses a password and is in the interface.
+**Invite them** shows a link once. Send it to the client, or let Toastable mail it if a mail server is entered. It works once and for seven days. The client chooses a password and is in the interface.
+
+**Or set up the account yourselves.** Tick **Set up the account for them now** and enter the name. The account is there at once, with its group and its limits, and you can choose the person in records. The link then only asks for a password. Until they have chosen one, the list of users says **Waits for a password**, and nobody can sign in to the account. If the link ran out, take **New password link** in the menu of the person.
+
+Nobody in your team chooses or learns the password of a client. That is on purpose: what somebody does with an account is then really theirs.
+
+## Ask for an authenticator app
+
+On the page **Settings** in the admin area:
+
+- **Second factor for clients** asks everyone who has interfaces and nothing else. Also those who are in already, with their next click.
+- **Second factor for everyone** asks your team too.
+
+They are led through it once: scan a code with an app such as the one they use for their bank or mail, enter six digits, keep the recovery codes. From then on they enter a code with each sign-in. Somebody lost the phone and the recovery codes? **Remove second factor** in the menu of the person, after you made sure who is asking.
+
+## Your team in a VPN, clients outside
+
+Toastable opens **one** way in at a time: your own network (also a VPN), or an address on the internet. Clients are not in your VPN, so as soon as they come, take [an address on the internet](public-address.md). Your team uses the same address, with or without the VPN. What each person sees depends on their account and not on where they come from, and whoever manages this Toastable needs a second factor there.
+
+Letting clients into the VPN instead is possible, but each of them has to install its program and the certificate.
 
 ## Another person, another client
 

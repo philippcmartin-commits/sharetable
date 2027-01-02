@@ -42,11 +42,11 @@ function installedPage({ found, plan }: NonNullable<ReturnType<typeof planFor>>,
     !isBroken ? null : note('warning', say(plan === 'none' && here !== null
       ? t('A part of it is missing, so it can’t run. This file is too old to repair it: open the setup file of version {here}.', { here })
       : lack !== null ? lostWords(lack) : t('A part of it is missing, so it can’t run. This file puts it back. Your tables stay as they are.'))),
-    plan !== 'update' ? null : form('update',
-      soft(t('Your tables stay. They are copied first, and if the new version doesn’t start, the old one comes back. Nobody can work with it for about a minute.')),
-      buttons(button(t('Update to version {mine}', { mine }), { isMain: true }))),
+    plan !== 'update' ? null : soft(t('Your tables stay. They are copied first, and if the new version doesn’t start, the old one comes back. Nobody can work with it for about a minute.')),
     plan === 'repair' && isBroken ? repair() : null,
-    asksForTables || isBroken ? null : form('open-here', buttons(button(t('Open it'), { isMain: plan !== 'update' }))),
+    plan !== 'update' && (asksForTables || isBroken) ? null : buttons(
+      plan !== 'update' ? null : form('update', button(t('Update to version {mine}', { mine }), { isMain: true })),
+      asksForTables || isBroken ? null : form('open-here', button(t('Open it'), { isMain: plan !== 'update' }))),
     plan === 'repair' && !isBroken ? repair() : null,
     choice('connect', t('Connect to another one'), t('Somebody else runs it, and you have a link from them.')),
   ].filter((part) => part !== null) };

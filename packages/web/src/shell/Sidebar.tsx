@@ -3,6 +3,7 @@ import { t } from '@toastable/shared';
 import type { BaseDescription, SessionInfo, WorkspaceSummary } from '@toastable/shared';
 import { Bell } from '../inbox/Bell.tsx';
 import mark from '../look/mark-small.svg';
+import { isJumping } from '../jump/jumping.ts';
 import { styleOf } from '../look/style.ts';
 import { BaseMark } from '../looks/BaseMark.tsx';
 import { focusPage } from '../parts/focusBack.ts';
@@ -40,6 +41,7 @@ export function Sidebar({ info, onHide }: { info: SessionInfo; onHide: () => voi
           : <strong className={styles['name']}>{/* no text */}Toastable</strong>}
         <IconButton icon="sidebar" label={t('Hide sidebar')} aria-keyshortcuts="Control+B" onClick={onHide} />
       </header>
+      {!isOutside && <button type="button" className={styles['jump']} aria-keyshortcuts="Control+K" onClick={() => { isJumping.set(true); }}><Icon name="search" /><span>{t('Jump to …')}</span><kbd>{t('Ctrl+K')}</kbd></button>}
       <div className={styles['middle']}>{place.page === 'base' && base.data ? <BaseTree base={base.data} place={place} /> : place.page === 'interface' ? <InterfaceTree place={place} /> : <Workspaces />}</div>
       <Person info={info} />
     </nav>

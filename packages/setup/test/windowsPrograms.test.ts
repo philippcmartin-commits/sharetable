@@ -8,6 +8,7 @@ import { Place } from '../src/place.ts';
 import { runProgram } from '../src/systems/run.ts';
 import type { Run } from '../src/systems/run.ts';
 import { windowsComputer } from '../src/systems/windowsComputer.ts';
+import { keepIcon } from '../src/window/windowIcon.ts';
 import { folder } from './world.ts';
 
 /** In place of the real Node, which would make every file here 100 MB: writes down how it was started, and does what the file `do` beside it says. */
@@ -63,6 +64,24 @@ function world() {
   const seen = () => { const [at = '', given = '', left = '', rights = '', told = ''] = readFileSync(note, 'utf8').split('\n'); return { at, given: given.split('\u0001'), left, told, rights: rights.split('|').filter((line) => /:\(/.test(line)) }; };
   return { here, temp, note, env, seen, rehearsal };
 }
+
+describe.runIf(isWindows)('Toastable.exe icon', () => {
+  // Whether a window really gets it can only be seen with a window, and tests open none.
+  it('is ready at once, and ends with the program that started it', async () => {
+    const keeper = spawn(join(built, 'Toastable.exe'), ['icon'], { stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
+    let said = '';
+    keeper.stdout.on('data', (part: Buffer) => { said += String(part); });
+    const ended = new Promise((done) => { keeper.on('exit', done); });
+    await until(() => said !== '');
+    expect([said.trim(), keeper.exitCode]).toEqual(['ready', null]);
+    keeper.stdin.end();
+    expect(await ended).toBe(0);
+  });
+  it('is not waited for where it is missing or not needed', async () => {
+    await keepIcon(join(built, 'nothing.exe'), 'win32');
+    await keepIcon(join(built, 'Toastable.exe'), 'linux');
+  });
+});
 
 describe.runIf(isWindows)('Toastable-Setup.exe', () => {
   it('unpacks into a folder of its own that only this account can open, starts, and cleans up', () => {

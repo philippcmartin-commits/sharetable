@@ -34,6 +34,7 @@ export function structureHandlers(context: StructureParts): Pick<Handlers, Exclu
   const field = (input: Input) => ({ ...table(input), fieldId: pathId(input, 'fieldId') });
   return {
     listWorkspaces: (input) => ({ workspaces: structure.listWorkspaces(context, builder(input)) }),
+    listDestinations: (input) => structure.listDestinations(context, builder(input)),
     createWorkspace: (input) => structure.createWorkspace(context, builder(input), input.body.name),
     updateWorkspace(input) { structure.updateWorkspace(context, builder(input), pathId(input, 'workspaceId'), input.body.name); },
     removeWorkspace(input) { structure.removeWorkspace(context, builder(input), pathId(input, 'workspaceId')); },

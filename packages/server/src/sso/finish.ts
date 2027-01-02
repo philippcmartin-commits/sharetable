@@ -4,6 +4,7 @@ import { writeAudit } from '../accounts/audit.ts';
 import { timeAt } from '../accounts/context.ts';
 import type { Accounts } from '../accounts/context.ts';
 import { accountFromInvite, inviteById, openInviteFor } from '../accounts/invites.ts';
+import { isWaiting, moveIn } from '../accounts/readyMade.ts';
 import { hashSecret } from '../accounts/secrets.ts';
 import { useCode } from '../accounts/secondFactor.ts';
 import { endSessionsOf, lookAtSession, openSession, renewSession, requireOwn } from '../accounts/sessions.ts';
@@ -87,10 +88,10 @@ function invite(way: Way): Finished | Refusal {
   const { accounts, start } = way;
   let link;
   try { link = inviteById(accounts, start.inviteId as Id<'invite'>); } catch (error) { if (error instanceof AppError) return { reason: 'invite', error }; throw error; }
-  if (accounts.data.users.byEmail(link.email)) return inviteForAccount(way, link);
+  if (!link.userId && accounts.data.users.byEmail(link.email)) return inviteForAccount(way, link);
   const taken = freeForNew(way);
   if (taken) return taken;
-  const { userId, details } = accountFromInvite(accounts, link, { name: start.name ?? link.email, passwordHash: '' });
+  const { userId, details } = link.userId ? moveIn(accounts, link, { name: start.name, passwordHash: null }) : accountFromInvite(accounts, link, { name: start.name ?? link.email, passwordHash: '' });
   connect(way, userId, 'invite');
   return letIn(way, userId, details);
 }
@@ -167,6 +168,10 @@ function freeForNew({ accounts, provider, proven }: Way, own?: Id<'user'>): Refu
   return null;
 }
 function connect({ accounts, provider, proven, input }: Way, userId: Id<'user'>, via: TieWay): void {
+  // An account that was set up has its person now. Otherwise the link would work again once the provider is gone.
+  accounts.data.links.dropInvitesInto(userId);
+  const user = accounts.data.users.byId(userId);
+  if (user && isWaiting(accounts, user)) accounts.data.links.dropResetsFor(userId);
   accounts.data.sso.ties.add({ id: newId('tie'), providerId: provider.id, subject: proven.subject, userId, email: proven.email?.slice(0, 254) ?? null, via, createdAt: timeAt(accounts.clock()) });
   writeAudit(accounts, { userId, action: 'addTie', targetId: userId, address: input.address, details: { result: 'done', provider: provider.name, via } });
 }

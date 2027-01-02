@@ -6,11 +6,11 @@ export type Choice = '' | 'some' | 'none' | 'all';
 export interface Limit { sees: Choice; filter: FilterGroup | null }
 /** What is entered in the window. */
 export interface Draft {
-  /** `NEW`, or an option of a person or group. */ who: string; email: string; byMail: boolean; role: Sent['role'];
+  /** `NEW`, or an option of a person or group. */ who: string; email: string; /** Of the account that is set up now. null: they make it themselves. */ name: string | null; byMail: boolean; role: Sent['role'];
   isClient: boolean; /** '': a new one, called `groupName`. */ groupId: string; groupName: string; limits: Record<string, Limit>;
 }
 export const NEW = 'new';
-export const EMPTY: Draft = { who: NEW, email: '', byMail: true, role: 'viewer', isClient: false, groupId: '', groupName: '', limits: {} };
+export const EMPTY: Draft = { who: NEW, email: '', name: null, byMail: true, role: 'viewer', isClient: false, groupId: '', groupName: '', limits: {} };
 type Plan = BodyOf<'planSharing'>;
 type Sent = BodyOf<'shareInterface'>;
 
@@ -27,10 +27,11 @@ export function planOf(draft: Draft, placeholder: string): Plan {
   });
   return { role: draft.role, client: { group: draft.groupId ? { id: draft.groupId as Id<'group'> } : { name: draft.groupName.trim() || placeholder }, limits } };
 }
-export type Gap = 'who' | 'group' | 'choice' | 'condition' | 'stillOpen';
+export type Gap = 'who' | 'name' | 'group' | 'choice' | 'condition' | 'stillOpen';
 /** What is still missing before it can be shared. A table for which "some" or "none" was chosen but that is open all the same counts: nobody may take it for limited. */
 export function gapOf(draft: Draft, tables: readonly CoveredTable[] | null): Gap | null {
   if (draft.who === NEW ? !draft.email.includes('@') : !grantPrincipalFromOption(draft.who)) return 'who';
+  if (draft.who === NEW && draft.name?.trim() === '') return 'name';
   if (!draft.isClient) return null;
   if (!draft.groupId && !draft.groupName.trim()) return 'group';
   if (!tables) return 'choice';
@@ -46,7 +47,7 @@ export function shareBody(draft: Draft, tables: readonly CoveredTable[] | null, 
   const chosen = draft.who === NEW ? null : grantPrincipalFromOption(draft.who);
   if (chosen?.type === 'group' || gapOf(draft, tables) !== null) return null;
   const open = draft.isClient ? (tables ?? []).filter(({ tableId }) => limitOf(draft, tableId).sees === 'all').map(({ tableId }) => tableId) : [];
-  return { ...planOf(draft, ''), to: chosen ? { userId: chosen.id } : { email: draft.email.trim() }, byMail: chosen === null && canMail && draft.byMail, open };
+  return { ...planOf(draft, ''), to: chosen ? { userId: chosen.id } : { email: draft.email.trim(), ...(draft.name === null ? {} : { name: draft.name.trim() }) }, byMail: chosen === null && canMail && draft.byMail, open };
 }
 /** A group that has the interface already keeps its role: that of the draft would be refused. */
 export function withGroup(draft: Draft, groupId: string, { grants }: Pick<SharingAnswer, 'grants'>): Draft {

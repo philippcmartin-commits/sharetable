@@ -46,6 +46,17 @@ What it doesn't ask about stands in [known limits](../known-limits.md).
 
 "Look at it as they will" makes no account, group, invite or rule. The session remembers the plan, and the access layer works with it as if it were real: same code, same answers. It reads only, is limited to this base, needs the rights that sharing needs, and is written to the audit log with IDs only. What was entered waits in the tab, and the window opens again afterwards.
 
+## Accounts that the team sets up (2027-01-01)
+
+With a name beside the address, the account is made at once and gets role, group and limits like any other. It has no password, and no password opens an empty one. The invite leads to it (`account_links.account_id`) and brings nothing else, so nothing is given twice. `packages/server/src/accounts/readyMade.ts` has all of it.
+
+- **The team never chooses the password.** One that two people know proves nothing about who did something, and it would have to travel.
+- **The link counts like one for a new password:** it opens whatever the account has by now. So whoever made it is measured against that each time it is used. If the account got more than they have, the link is closed.
+- **With the link any provider works**, as with an ordinary invite. Without the link, one that signs people in by their address opens the account like any other. That includes a provider whose addresses an admin trusts although it doesn't confirm them: who switches that on says so for all accounts.
+- The link is over for good as soon as the person came in another way, or the account was suspended or removed. An older link for a password is over once the person has moved in. Withdrawing it leaves the account, which then waits for a link for a new password.
+
+**A second factor for clients alone** (`secondFactorOutside`) is asked of everyone who has no rights on a workspace, base or table by now and no permission for the installation. It isn't tied to groups: a group is easily forgotten, and this can't be. Off at first, because nobody may be surprised by it after an update.
+
 ## Where they land
 
 Whoever has exactly one interface and no base gets it at once after signing in and after accepting. The list is replaced and not added to the history, so "back" never leads to an empty page. With more than one the list stays.

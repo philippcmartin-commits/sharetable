@@ -47,6 +47,7 @@ export function removeTotp(context: Accounts, own: Own): void {
     requireOwn(context, own);
     const need = needsSecondFactor(context, own.userId);
     if (need === 'everyone') throw new AppError('conflict', 'A second factor is required for everyone here.');
+    if (need === 'outside') throw new AppError('conflict', 'Your account needs a second factor here.');
     if (need === 'internet') throw new AppError('conflict', 'This Toastable is on the internet, so whoever manages it needs a second factor.');
     context.data.secondFactor.turnOff(own.userId);
     context.data.sessions.removeOfUser(own.userId, own.sessionId);

@@ -50,6 +50,19 @@ It allows other devices to reach this one port, only in networks that Windows ca
 
 If you rename the computer, make a new certificate in the admin area and install it on the devices again. A new address in the network needs nothing.
 
+## Through a private network (VPN), step by step
+
+For a team in several places, without an address on the internet. Here with Tailscale; others work alike.
+
+1. Install its program on the computer that runs Toastable and on the other device, and sign in on both to the same network. Somebody from outside is invited there, or you share this one computer with them.
+2. In Toastable, open **Network** and choose "Own certificate", as above. If it is chosen already, there is nothing to do: the new address, `https://100.…`, shows up by itself after a moment, and the certificate gets it too.
+3. Invite the person and send the link. It knows all addresses, also this one, and the app tries them in turn. On a phone, open the address from the page **Network** and install the certificate once.
+4. Try it with the Wi-Fi of the phone switched off. Only then is it certain that the way leads through the VPN.
+
+**If nothing opens:** Windows may take the connection of the VPN for a public network, and the rule above lets in only private ones. `Get-NetConnectionProfile` shows it.
+
+Look at the terms of the service before you use it for work: free plans are often only for private use.
+
 ## From outside
 
 Don't forward a port of your router to Toastable. Better:

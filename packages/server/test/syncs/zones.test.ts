@@ -146,7 +146,7 @@ it('an installation from before shows the right times at the next start, also th
   await h.work.restart(() => {
     const db = new DatabaseSync(join(h.work.folder, 'toastable.db'));
     db.prepare("UPDATE fields SET options = json_set(options, '$.timeZone', null) WHERE id IN (?, ?)").run(...copies as [string, string]);
-    db.exec('ALTER TABLE sync_fields DROP COLUMN time_zone; PRAGMA user_version = 24;');
+    db.exec('ALTER TABLE sync_fields DROP COLUMN time_zone; DROP INDEX account_links_account; ALTER TABLE account_links DROP COLUMN account_id; PRAGMA user_version = 24;');
     db.close();
   });
   await h.settled();

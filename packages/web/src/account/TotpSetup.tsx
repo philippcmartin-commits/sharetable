@@ -28,6 +28,7 @@ export function TotpSetup({ secret, link, replacing, onCancel, onFinished }: {
       <div className={styles['qr']}>
         <QrCode text={link} label={t('QR code for your authenticator app')} otherwise={t('The QR code is too large. Type the key below in your app instead.')} />
       </div>
+      <p className={styles['here']}><a href={link}>{t('The app is on this device: open it there')}</a></p>
       <p className={styles['key']}><span>{t('Key')}</span> <code>{groupSecret(secret)}</code></p>
       <div className={styles['form']}>
         <TextField label={t('Code')} hint={t('The six digits from your authenticator app.')} autoComplete="one-time-code"

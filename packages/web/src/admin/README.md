@@ -12,6 +12,7 @@ The screens for whoever manages users and settings. Every screen is loaded with 
 - `Audit.tsx` the log, newest first, with filters for who and what.
 - `olderPages.ts` "Show older" for both logs: one page at a time, and nothing from an earlier filter.
 - `signOutText.ts` who will be signed out by a change of roles, rights or groups. It stands in every dialog that makes one, also in `access`, where only whoever loses something is signed out (`losesText`).
+- `SetUpNow.tsx` the choice to set up the account of somebody new right away.
 - `ByMail.tsx` the choice to send a link by email, and how that went. `NewPasswordDialog.tsx` a link for a new password, where it can be sent.
 - `LinkDialog.tsx` shows a secret invite or password link this once, with a copy button. `ClosedNote.tsx` says while inviting that nobody can come from another computer yet.
 - `permissionTexts.ts` a label and one sentence per permission.

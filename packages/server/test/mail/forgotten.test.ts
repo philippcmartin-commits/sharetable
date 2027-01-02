@@ -102,12 +102,14 @@ describe('who gets none', () => {
   });
   it('each of the four powers is enough alone, also if a role ever had one without the others', async () => {
     const o = await linkOffice();
-    const none = { users: false, settings: false, owner: false, access: false };
+    const none = { users: false, settings: false, owner: false, access: false, inside: false };
     const user = o.accounts.data.users.byId(o.benId);
     if (!user) throw new Error('Ben is gone');
     const way = (powers: object) => forgottenWay({ ...o.accounts, powers: () => ({ ...none, ...powers }) }, user);
     expect(way({})).toBe('link');
-    for (const power of Object.keys(none)) expect(way({ [power]: true }), power).toBe('askAdmin');
+    // More than interfaces alone is no power.
+    expect(way({ inside: true })).toBe('link');
+    for (const power of ['users', 'settings', 'owner', 'access']) expect(way({ [power]: true }), power).toBe('askAdmin');
   });
   it.each(Object.keys(POWERS))('a link from before ends for whoever now %s', async (what) => {
     const o = await linkOffice();

@@ -30,6 +30,7 @@ import { cellMenu, groupMenu } from './cellMenu.ts';
 import { CheckedBar } from './CheckedBar.tsx';
 import { columnsBetween, columnsOf } from './columns.ts';
 import type { GridConfig } from './columns.ts';
+import { linkCopier } from './copyRecordLink.ts';
 import { GridFooter } from './GridFooter.tsx';
 import { GridHeader } from './GridHeader.tsx';
 import type { HeaderActions } from './GridHeader.tsx';
@@ -128,7 +129,8 @@ export function Grid({ base, table, data, changes, config, isSearched = false, h
     const value = field && record.fields[field.id] as ReadCell | undefined;
     const count = checked.count > 0 && checked.has(record.id) ? checked.count : 1;
     setMenu({ at, label: t('Record'), items: cellMenu({
-      onOpen: () => { openRecord(place); }, onComments: hasComments ? () => { openComments(place); } : null, comments: record.comments, onAdd: mayCreate ? () => { add(null); } : null, count,
+      onOpen: () => { openRecord(place); }, onCopyLink: linkCopier(table, record.id as Id<'record'>),
+      onComments: hasComments ? () => { openComments(place); } : null, comments: record.comments, onAdd: mayCreate ? () => { add(null); } : null, count,
       isChecked: checked.has(record.id), onCheck: () => { checked.toggle(place, false); }, allChecked: checked.isAll, onCheckAll: checked.toggleAll,
       why: { edit: field && whyFixed(table, field.id), add: whyNoNew(table), remove: whyNoDelete(table) },
       // After the menu has given the focus back.

@@ -7,6 +7,7 @@ import type { Case } from './matrix.ts';
 const field = (name: string) => ({ name, type: 'text', options: {} });
 const cases: Record<StructureRouteName, Case> = {
   listWorkspaces: { expected: own({ reads: true, tokens: true }), request: () => ['/workspaces'], forInterfaces: `${MARK} Work` },
+  listDestinations: { expected: own({ reads: true }), request: () => ['/destinations'] },
   createWorkspace: { alone: true, expected: installation('users'), request: () => ['/workspaces', { name: 'New' }] },
   updateWorkspace: { expected: inWorkspace(), request: (t) => [`/workspaces/${t.workspace}`, { name: 'New' }] },
   removeWorkspace: { expected: inWorkspace(), request: (t) => [`/workspaces/${t.workspace}`] },

@@ -13,8 +13,9 @@ import { basePlace } from '../state/place.ts';
 import type { Place } from '../state/place.ts';
 import { tell } from '../parts/Toasts.tsx';
 import { movePlace } from '../structure/actions.ts';
+import { baseParts } from '../structure/baseParts.ts';
 import { newTableMenu, tableMenu, viewMenu } from '../structure/placeMenus.ts';
-import { LOCKED, may, mayChangeView, mayOpenScriptsMenu, mayUseSnapshots } from '../structure/rights.ts';
+import { LOCKED, may, mayChangeView } from '../structure/rights.ts';
 import { SignAt } from '../syncs/SignAt.tsx';
 import { tableSign } from '../syncs/signs.ts';
 import { askAbout } from './asked.ts';
@@ -33,7 +34,6 @@ export function BaseTree({ base, place }: { base: BaseDescription; place: Extrac
   const openTable = place.part === 'tables' ? base.tables.find((table) => table.id === place.tableId) ?? base.tables[0] : undefined;
   const dragTable = useDragOrder(base.tables.map(({ id }) => id), (id, before) => { tell(movePlace(base.id, id, before)); });
   const dragView = useDragOrder((openTable?.views ?? []).map(({ id }) => id), (id, before) => { tell(movePlace(base.id, id, before)); });
-  const at = (part: 'automations' | 'trash' | 'access' | 'api' | 'snapshots' | 'syncs') => ({ to: basePlace(base.id, { part }), current: place.part === part, className: styles['entry'] });
   return (
     <>
       <div className={own['places']}>
@@ -80,12 +80,7 @@ export function BaseTree({ base, place }: { base: BaseDescription; place: Extrac
         )}
       </div>
       <ul className={styles['list']} aria-label={t('This base')}>
-        {(may(base, 'automation.edit') || mayOpenScriptsMenu(base)) && <li><Go {...at('automations')}><Icon name="bolt" /><span>{t('Automations')}</span></Go></li>}
-        {base.permissions.includes('access.manage') && <li><Go {...at('access')}><Icon name="shield" /><span>{t('Access')}</span></Go></li>}
-        {may(base, 'access.manage') && <li><Go {...at('syncs')}><Icon name="repeat" /><span>{t('Syncs')}</span></Go></li>}
-        <li><Go {...at('api')}><Icon name="code" /><span>{t('API')}</span></Go></li>
-        {mayUseSnapshots(base) && <li><Go {...at('snapshots')}><Icon name="history" /><span>{t('Snapshots')}</span></Go></li>}
-        <li><Go {...at('trash')}><Icon name="trash" /><span>{t('Trash')}</span></Go></li>
+        {baseParts(base).map(({ part, icon, label }) => <li key={part}><Go to={basePlace(base.id, { part })} current={place.part === part} className={styles['entry']}><Icon name={icon} /><span>{label}</span></Go></li>)}
       </ul>
     </>
   );

@@ -2,6 +2,7 @@
 .card { display: grid; gap: var(--s4); width: min(24rem, 100%); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--round-l); background: var(--surface); }
 .card h1 { font-size: var(--text-xl); }
 .card form { display: grid; gap: var(--s4); }
+.steps { display: grid; gap: var(--s2); }
 .below { max-width: 24rem; color: var(--ink-soft); text-align: center; }
 .choice { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: var(--s2); }
 .choice small { display: block; color: var(--ink-soft); font-size: var(--text-s); }

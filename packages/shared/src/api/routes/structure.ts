@@ -21,6 +21,7 @@ const table = '/api/v1/bases/:baseId/tables/:tableId';
 
 export const structureRoutes = {
   listWorkspaces: { method: 'GET', path: '/api/v1/workspaces', summary: 'Workspaces and bases the user can open', guard: { kind: 'signedIn', why: 'list is filtered by access' }, tokens: 'read' },
+  listDestinations: { method: 'GET', path: '/api/v1/destinations', summary: 'Names of the tables and interfaces in all bases the user can open, for jumping to them', guard: { kind: 'signedIn', why: 'list is filtered by access' } },
   createWorkspace: {
     method: 'POST', path: '/api/v1/workspaces', summary: 'Create a workspace; the creator becomes its Owner',
     guard: { kind: 'permission', permissions: ['users.manage'], scope: 'installation' }, audit: 'createWorkspace', body: z.strictObject({ name }),

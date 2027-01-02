@@ -34,3 +34,6 @@
   flex-wrap: wrap;
   gap: var(--s2);
 }
+/* A phone can't scan its own screen. */
+.here { display: none; }
+@media (pointer: coarse) { .here { display: block; } }

@@ -60,8 +60,10 @@ export const accountRoutes = {
 
   listUsers: { method: 'GET', path: '/api/v1/users', summary: 'All users', guard: manage },
   inviteUser: {
-    method: 'POST', path: '/api/v1/users/invites', summary: 'Create an invite link, and send it',
-    guard: manageWithin, confirm: true, audit: 'invite', body: z.strictObject({ email, groupIds: z.array(idSchema('group')).max(100).default([]), byMail }),
+    method: 'POST', path: '/api/v1/users/invites', summary: 'Create an invite link, and send it; with a name the account is there at once',
+    guard: manageWithin, confirm: true, audit: 'invite', body: z.strictObject({
+      email, /** The account is set up now, and the person only chooses a password. */ name: name.optional(), groupIds: z.array(idSchema('group')).max(100).default([]), byMail,
+    }),
   },
   listInvites: { method: 'GET', path: '/api/v1/users/invites', summary: 'Invites that are still open', guard: manage },
   sendInviteAgain: { method: 'POST', path: '/api/v1/users/invites/:inviteId/send', summary: 'Send an invite with a new link; the old one stops working', guard: manageWithin, confirm: true, audit: 'invite' },

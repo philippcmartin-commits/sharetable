@@ -28,6 +28,7 @@ import webImporting from '../fr/web/importing.json' with { type: 'json' };
 import webInbox from '../fr/web/inbox.json' with { type: 'json' };
 import webInterfaces from '../fr/web/interfaces.json' with { type: 'json' };
 import webJoin from '../fr/web/join.json' with { type: 'json' };
+import webJump from '../fr/web/jump.json' with { type: 'json' };
 import webLook from '../fr/web/look.json' with { type: 'json' };
 import webLooks from '../fr/web/looks.json' with { type: 'json' };
 import webMain from '../fr/web/main.json' with { type: 'json' };
@@ -76,6 +77,7 @@ const words: Words = {
   ...webInbox,
   ...webInterfaces,
   ...webJoin,
+  ...webJump,
   ...webLook,
   ...webLooks,
   ...webMain,

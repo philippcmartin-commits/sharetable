@@ -15,7 +15,7 @@ describe('somebody new', () => {
   it('gets the account and the role with one link, and finds the interface and nothing else', async () => {
     const secret = await a.invite(to('Cleo@example.com', 'commenter'));
     expect((await read()).inviting?.invites).toEqual([expect.objectContaining({ email: 'cleo@example.com', groupIds: [], interface: { id: a.portal, baseId: a.base, name: 'Portal', role: 'commenter' } })]);
-    expect((await a.look(secret)).body).toEqual({ email: 'cleo@example.com', to: 'Portal', hasAccount: false });
+    expect((await a.look(secret)).body).toEqual({ email: 'cleo@example.com', to: 'Portal', hasAccount: false, name: null });
     expect((await a.accept('Cleo', secret)).status).toBe(200);
     expect(await roleOf('Cleo')).toEqual(['commenter']);
     expect((await a.as('Cleo').send('GET', '/workspaces')).body.workspaces).toEqual([{ id: a.workspaceId, name: '', permissions: [], bases: [{ id: a.base, name: '', onlyInterfaces: true }] }]);

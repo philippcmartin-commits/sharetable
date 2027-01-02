@@ -93,7 +93,7 @@ export function Users() {
                   <td>{user.email}</td>
                   <td>{groupsOf(user) || t('None|groups')}</td>
                   <td>{user.secondFactor ? t('On') : t('Off')}</td>
-                  <td data-status={user.status}>{user.status === 'suspended' ? t('Suspended') : t('Active')}</td>
+                  <td data-status={user.status}>{user.status === 'suspended' ? t('Suspended') : user.waits ? t('Waits for a password') : t('Active')}</td>
                   <td><MenuButton label={t('More about {name}', { name: user.name })} items={items(user)} /></td>
                 </tr>
               ))}

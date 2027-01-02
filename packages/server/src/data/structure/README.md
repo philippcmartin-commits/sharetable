@@ -20,6 +20,7 @@ Workspaces, bases, tables, fields and views: making, changing, showing, trash. E
 | `views.ts` | Views: making, changing, removing |
 | `storedViews.ts` | A view as the database has it, and who may know of it |
 | `order.ts` | Another order of tables, views, interfaces and pages, and the place right after something |
+| `destinations.ts` | The names of all tables and interfaces that somebody may open, in all bases, for jumping to them |
 | `describe.ts` | Bases, tables, fields and views as one person may see them. Bases of which they only have interfaces are in the list with their name alone |
 | `shownAs.ts` | A field for somebody who gets its values but may not know where they come from: lookups on pages, numbers and charts |
 | `uses.ts` | `readUses`: what would stop working if this was deleted. For a field it asks `../dependencies` |

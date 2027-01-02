@@ -15,6 +15,7 @@ Everything about the own account.
 - `SecondFactor.tsx` sets up, replaces or turns off an authenticator app.
 - `Notifications.tsx` the own notification levels, per-base levels and email choices.
 - `NotificationsChoices.ts` the level labels, options and time zones for notifications.
+- `NeedsApp.tsx` stands in place of the app while an account needs an authenticator app and has none.
 - `TotpSetup.tsx` shows the QR code and key while setting up, and checks one code.
 - `RecoveryCodes.tsx` shows recovery codes once, with copy and file download.
 - `Sessions.tsx` lists where the account is signed in and signs out another device.

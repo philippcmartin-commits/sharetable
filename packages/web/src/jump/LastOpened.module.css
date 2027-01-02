@@ -1,0 +1,15 @@
+.last { display: grid; gap: var(--s2); }
+/* As high as what comes, so that nothing jumps. */
+.waiting { height: 5.375rem; }
+.last h2 { font-size: var(--text-l); }
+.last ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s2); }
+.last a {
+  display: flex; align-items: center; gap: var(--s3); min-height: 3.5rem; padding: var(--s2) var(--s4);
+  border: 1px solid var(--line); border-radius: var(--round-l); background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.last a:hover { border-color: var(--line-control); }
+.last svg { flex: none; color: var(--ink-soft); }
+.last span { display: grid; min-width: 0; }
+.last :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.last b { font-weight: 500; }
+.last small { color: var(--ink-soft); font-size: var(--text-s); }

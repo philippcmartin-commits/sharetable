@@ -17,8 +17,10 @@ Sur l’en-tête d’un groupe, **Entrée** l’ouvre et le ferme, **Maj+Entrée
 
 Dans une cellule ouverte, **Entrée** enregistre et descend, **Maj+Entrée** remonte, **Tab** va à droite, **Échap** abandonne. Dans un texte long, **Ctrl+Entrée** enregistre.
 
+**Ctrl+K** ouvre **Aller à …** : tapez quelques lettres d’une base, d’une table, d’une vue de la base ouverte ou d’une interface, choisissez avec les flèches et appuyez sur **Entrée**. **Ctrl+Entrée** l’ouvre dans un nouvel onglet.
+
 **Ctrl+B** ferme et ouvre la barre latérale. Avec **Seulement cette page**, dans le menu de la barre latérale, tout ce qui entoure une page ou une table disparaît, par exemple pour un écran au mur. **Tout afficher** en bas, **Ctrl+B** ou **Échap** le font revenir. L’adresse se termine alors par `?plain=1` et peut donc être gardée.
 
 Dans la fenêtre d’un enregistrement, **Échap** la ferme ; **Alt+Bas** et **Alt+Haut** vont à l’enregistrement suivant et au précédent. Quand vous construisez des automatisations et des pages, **Ctrl+Z** et **Ctrl+Y** annulent et rétablissent.
 
-<!-- from 447b2554ab71 -->
+<!-- from 7da35825b140 -->

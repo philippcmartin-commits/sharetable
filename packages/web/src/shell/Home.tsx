@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import { t } from '@toastable/shared';
 import type { Id, WorkspaceSummary } from '@toastable/shared';
 import { call } from '../api/call.ts';
+import { LastOpened } from '../jump/LastOpened.tsx';
 import { BaseMark } from '../looks/BaseMark.tsx';
 import { Button } from '../parts/Button.tsx';
 import { Icon } from '../parts/Icon.tsx';
@@ -45,6 +46,7 @@ export function Home() {
         </div>
       </header>
       {data.length === 0 && <Empty title={t('Nothing here yet')}><p>{emptyText}</p></Empty>}
+      {!isGuest && data.flatMap(({ bases }) => bases).length > 1 && <LastOpened workspaces={data} />}
       {data.map((workspace) => <Workspace key={workspace.id} workspace={workspace} ask={setAsking} />)}
       {asking && <Ask asking={asking} onClose={() => { setAsking(null); }} />}
       {trashOpen && <PlacesTrash onClose={() => { setTrashOpen(false); }} />}

@@ -19,7 +19,7 @@ const invited = async (body: object = to(), by = 'ada'): Promise<void> => { secr
 describe('an invite for somebody who has an account by now', () => {
   it('says so, makes no second account, and gives the role to the one that is there', async () => {
     await invited();
-    expect((await a.look(secret)).body).toEqual({ email: 'cleo@example.com', to: 'Portal', hasAccount: true });
+    expect((await a.look(secret)).body).toEqual({ email: 'cleo@example.com', to: 'Portal', hasAccount: true, name: null });
     expect((await a.accept('Second', secret)).status).toBe(404);
     expect([roles(), isOpen()]).toEqual([[], true]);
     expect((await take()).status).toBe(200);

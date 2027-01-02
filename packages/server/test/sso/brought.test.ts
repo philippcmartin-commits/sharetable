@@ -92,7 +92,7 @@ describe('an address that only the admin trusts, and the provider does not confi
     const secret = await s.share({});
     const { who } = await enter(s, unproven);
     expect([await whoIs(who), has(s)]).toEqual(['eve@example.com', NOTHING]);
-    expect((await browser(s.url).send('POST', '/invites/look', { secret })).body).toEqual({ email: 'eve@example.com', to: 'Portal', hasAccount: true });
+    expect((await browser(s.url).send('POST', '/invites/look', { secret })).body).toEqual({ email: 'eve@example.com', to: 'Portal', hasAccount: true, name: null });
     const again = browser(s.url);
     const reply = await s.finish(again, unproven, '/invites/accept-with-provider', { providerId: s.providerId, secret, name: 'Eve' });
     expect([reply.status, reply.body.did, await whoIs(again)]).toEqual([200, 'invite', 'eve@example.com']);
@@ -108,6 +108,42 @@ describe('an address that only the admin trusts, and the provider does not confi
     expect((await who.send('POST', '/invites/take', { secret })).status).toBe(200);
     expect(has(s)).toEqual({ roles: [], groups: ['Acme'], used: [true] });
     expect((await who.send('POST', '/invites/take', { secret })).status).toBe(404);
+  });
+});
+
+describe('an account that was set up for somebody', () => {
+  it('opens with a provider that confirms the address, also without the link, which is over then', async () => {
+    const s = await portal();
+    const secret = await s.share({ ...s.client, to: { email: EVE.email, name: 'Eve Stone' } });
+    const id = s.db.prepare("SELECT id FROM users WHERE email = 'eve@example.com'").get()?.['id'];
+    const { secret: reset } = await must(s.ada, 'POST', `/users/${id}/reset`, { byMail: false });
+    const { who } = await enter(s);
+    expect(await whoIs(who)).toBe('eve@example.com');
+    expect(has(s)).toMatchObject({ roles: [], groups: ['Acme'] });
+    expect((await browser(s.url).send('POST', '/password/reset', { secret: reset, password: 'another long password' })).status).toBe(404);
+    expect((await browser(s.url).send('POST', '/invites/look', { secret })).status).toBe(404);
+  });
+  it('opens with its link and any provider, like an ordinary invite, also if that gives no account by an address', async () => {
+    const s = await portal({ byAddress: false, domains: [], makesAccounts: false });
+    const secret = await s.share({ ...s.client, to: { email: EVE.email, name: 'Eve Stone' } });
+    const who = browser(s.url);
+    const reply = await s.finish(who, { sub: 'eve-private', email: 'eve@elsewhere.example', email_verified: false }, '/invites/accept-with-provider', { providerId: s.providerId, secret, name: 'Eve S.' });
+    expect([reply.status, await whoIs(who), has(s)]).toEqual([200, 'eve@example.com', { roles: [], groups: ['Acme'], used: [true] }]);
+    expect(s.db.prepare("SELECT name FROM users WHERE email = 'eve@example.com'").get()?.['name']).toBe('Eve S.');
+    expect(s.audit('acceptInvite')).toMatchObject([{ result: 'done', wasSetUp: true }]);
+  });
+  it('keeps its link dead when the provider that opened it is gone', async () => {
+    const s = await portal();
+    const secret = await s.share({ to: { email: EVE.email, name: 'Eve Stone' } });
+    await enter(s);
+    s.db.exec('DELETE FROM sso_ties');
+    expect((await browser(s.url).send('POST', '/invites/look', { secret })).status).toBe(404);
+  });
+  it('stays closed to a provider that doesn’t confirm it', async () => {
+    const s = await portal();
+    await s.share({ to: { email: EVE.email, name: 'Eve Stone' } });
+    const reply = await s.finish(browser(s.url), { ...EVE, email_verified: false });
+    expect(reply.status).not.toBe(200);
   });
 });
 

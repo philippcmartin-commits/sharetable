@@ -12,7 +12,7 @@ describe('invites', () => {
     const group = createGroup(w.accounts, w.admin.caller, 'Editors').id;
     const { secret } = inviteUser(w.accounts, w.admin.caller, { email: 'Cleo@Example.com', groupIds: [group, group] });
     expect(JSON.stringify(w.db.prepare('SELECT * FROM account_links').all())).not.toContain(secret);
-    expect(inviteInfo(w.accounts, secret)).toEqual({ email: 'cleo@example.com', to: null, hasAccount: false });
+    expect(inviteInfo(w.accounts, secret)).toEqual({ email: 'cleo@example.com', to: null, hasAccount: false, name: null });
     const results = await Promise.allSettled([accept(w, secret), accept(w, secret)]);
     expect(results.map((one) => one.status).sort()).toEqual(['fulfilled', 'rejected']);
     const session = results.flatMap((one) => (one.status === 'fulfilled' ? [one.value] : []))[0];

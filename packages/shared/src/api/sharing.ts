@@ -25,7 +25,8 @@ export const sharePlanSchema = z.strictObject({ role, client: clientSchema.optio
 
 const email = z.email().max(254).transform((value) => value.toLowerCase());
 export const shareSchema = sharePlanSchema.extend({
-  to: z.union([z.strictObject({ email }), z.strictObject({ userId: idSchema('user') })]),
+  /** `name`: the account is set up now, and the person only chooses a password. */
+  to: z.union([z.strictObject({ email, name: nameSchema(120).optional() }), z.strictObject({ userId: idSchema('user') })]),
   /** Also to the address, if there is an invite. */ byMail: z.boolean().default(false),
   /** Tables that the client may see whole. One that is open and not named here is refused, so that nobody takes it for limited. */ open: openTablesSchema,
 });

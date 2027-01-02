@@ -20,9 +20,11 @@ export function currentSettings(context: Pick<Accounts, 'data'>): Settings {
 /** Whoever has one of these can open the whole installation to others. */
 export const isManager = (context: Accounts, userId: Id<'user'>): boolean => (['settings.manage', 'users.manage'] as const)
   .some((right) => context.access.can({ kind: 'user', userId, sessionId: newId('session') }, right, null).allowed);
-/** Why a password alone isn't enough. `internet`: anybody can try passwords there, so it isn't for those who manage this Toastable. */
-export function needsSecondFactor(context: Accounts, userId: Id<'user'>): 'everyone' | 'internet' | null {
-  if (currentSettings(context).requireSecondFactor) return 'everyone';
+/** Why a password alone isn't enough. `outside`: asked of whoever has nothing but interfaces, as clients do. `internet`: anybody can try passwords there, so it isn't for those who manage this Toastable. */
+export function needsSecondFactor(context: Accounts, userId: Id<'user'>): 'everyone' | 'outside' | 'internet' | null {
+  const { requireSecondFactor, secondFactorOutside } = currentSettings(context);
+  if (requireSecondFactor) return 'everyone';
+  if (secondFactorOutside && !context.powers(userId).inside) return 'outside';
   return context.data.installation.isOnInternet() && isManager(context, userId) ? 'internet' : null;
 }
 

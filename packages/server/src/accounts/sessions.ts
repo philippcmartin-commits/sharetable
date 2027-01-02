@@ -103,14 +103,15 @@ export function endSessionsOf(context: Pick<Accounts, 'data'>, userIds: Iterable
 }
 
 /**
- * Everything that lets someone in through this account, now or later: sessions, API tokens, known browsers, reset links for it, and the invites
- * and reset links its owner made for others. Deleted, not only ignored: a stolen token must not work again after the account is restored.
+ * Everything that lets someone in through this account, now or later: sessions, API tokens, known browsers, reset links and invites that lead into it, and the
+ * invites and reset links its owner made for others. Deleted, not only ignored: a stolen token must not work again after the account is restored.
  */
 export function endAccess(context: Pick<Accounts, 'data'>, userId: Id<'user'>, exceptSessionId?: Id<'session'>): void {
   context.data.sessions.removeOfUser(userId, exceptSessionId);
   context.data.tokens.removeOfUser(userId);
   context.data.devices.removeOfUser(userId);
   context.data.links.dropResetsFor(userId);
+  context.data.links.dropInvitesInto(userId);
   context.data.links.dropMadeBy(userId);
 }
 

@@ -12,6 +12,7 @@ import { fingerprintOf, makeAuthority, makeServerCertificate } from '../../../pa
 import { writeJoinLink } from '../../../packages/shared/src/api/joinLink.ts';
 import { buildProgram, thisSystem } from '../../build/program.ts';
 import { freePort } from '../launch.ts';
+import { roomy } from '../roomy.ts';
 import { fits, until } from '../stage.ts';
 import type { Flow } from '../stage.ts';
 
@@ -107,6 +108,7 @@ export const guidedSetup: Flow = {
       assert.equal(await page.getByLabel('Its address').inputValue(), `http://localhost:${port}`);
       assert(!(await page.content()).includes('/setup'), 'The code stands in the window');
       await fits(page);
+      await roomy(page);
       await page.getByRole('button', { name: 'Done' }).click();
       await title('You can close this window');
       assert.equal(await first.ended(), 0);

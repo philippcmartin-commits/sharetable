@@ -14,6 +14,7 @@ using System.Text.RegularExpressions;
 ///   firewall-open | firewall-close PORT [--show]     a rule for one port. --show only says what would run
 ///   link FILE.lnk                                    a link to this program
 ///   desktop                                          says where the desktop of this account is
+///   icon                                             gives our window its sharp icon, until its input ends
 /// </summary>
 static class Launcher {
   const int Refused = 2;
@@ -27,6 +28,7 @@ static class Launcher {
       if (first == "firewall-open" || first == "firewall-close") return Firewall(first == "firewall-open", given);
       if (first == "link" && given.Length == 2) { MenuLink.Make(given[1], Application); return 0; }
       if (first == "desktop" && given.Length == 1) { SayDesktop(); return 0; }
+      if (first == "icon" && given.Length == 1) return WindowIcon.Keep();
       if (given.Length > 1 || (first != "" && first != "remove" && !first.StartsWith("toastable:", StringComparison.OrdinalIgnoreCase))) return 1;
       return Open(first);
     } catch (Exception error) {

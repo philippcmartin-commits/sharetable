@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { t } from '@toastable/shared';
 import { ConfirmPassword } from '../account/ConfirmPassword.tsx';
 import { AcceptInvite, ResetPassword, Setup } from '../account/NewAccount.tsx';
+import { NeedsApp } from '../account/NeedsApp.tsx';
 import { NothingKept } from '../account/NothingKept.tsx';
 import { SignIn } from '../account/SignIn.tsx';
 import { SignInAgain } from '../account/SignInAgain.tsx';
@@ -59,6 +60,8 @@ function Screen({ note, onReset }: { note: string; onReset: () => void }) {
       return <Setup key={secret} secret={secret} purpose={purpose} />;
     }
     case 'signedOut': return <SignIn note={note} />;
-    case 'signedIn': case 'ended': return <Shell key={session.info.user.id} info={session.info} isCovered={session.state === 'ended'} />;
+    case 'signedIn': case 'ended':
+      if (session.info.mustSetUpTotp) return <NeedsApp key={session.info.user.id} />;
+      return <Shell key={session.info.user.id} info={session.info} isCovered={session.state === 'ended'} />;
   }
 }
