@@ -21,6 +21,7 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 
 ### Fixed
 
+- What is typed right after "New record" always arrives. On a slow connection it could get lost when somebody else changed the table in the same moment.
 - Whoever has to set up an authenticator app is led to it right after signing in. Until now they saw only an error.
 - The pages of the setup and of the Toastable app have even room between buttons, boxes and texts. Some touched each other.
 - The logo of the setup and of the Toastable app is sharp in the bar at the bottom of the screen on Windows. The browser had enlarged a tiny one.

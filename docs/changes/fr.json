@@ -1,4 +1,5 @@
 {
+  "What is typed right after \"New record\" always arrives. On a slow connection it could get lost when somebody else changed the table in the same moment.": "Ce que vous tapez juste après « Nouvel enregistrement » arrive toujours. Avec une connexion lente, cela pouvait se perdre si quelqu’un d’autre modifiait la table au même moment.",
   "Jump anywhere with Ctrl+K: type a few letters of a base, a table, a view or an interface, and press Enter.": "Allez partout avec Ctrl+K : tapez quelques lettres d’une base, d’une table, d’une vue ou d’une interface, puis Entrée.",
   "The first page shows what you opened last.": "La première page montre ce que vous avez ouvert en dernier.",
   "Set up the account of a client for them: you enter name and address, and they only choose a password with a link. The account is there at once and can be chosen in records.": "Créez le compte d’un client à sa place : vous entrez le nom et l’adresse, et la personne choisit seulement un mot de passe avec un lien. Le compte existe aussitôt et peut être choisi dans les enregistrements.",

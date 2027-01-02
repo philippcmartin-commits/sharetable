@@ -29,25 +29,26 @@ export function useNewRecords(tools: Tools) {
   // Only when the chosen cell is another one. A new list alone moves the records first and the selection after them.
   useEffect(() => { list.fresh.at(active && (list.at(active.place)?.id ?? null), 'chosen'); }, [active, list]);
 
-  /** Goes to a record that was just made. null: it isn't on the screen, and the person has been told why. */
-  const goTo = async (id: string, column: number): Promise<Spot | null> => {
+  /** Goes to a record that was just made. false: it isn't on the screen, and the person has been told why. */
+  const goTo = async (id: string, column: number): Promise<boolean> => {
     const { data, letGo, stayWith, select } = latest.current;
     letGo();
     data.fresh.made(id, 'chosen');
     await data.reopen(id as Id<'record'>);
     const place = data.placeOf(id);
-    if (place === null) { say(data.state.get().isOutdated ? t('The record was created.') : t('The record was created, but the filter of this view hides it.')); return null; }
+    if (place === null) { say(data.state.get().isOutdated ? t('The record was created.') : t('The record was created, but the filter of this view hides it.')); return false; }
     stayWith(id);
     select(only({ place, column }));
     requestAnimationFrame(() => { latest.current.show({ place, column }); });
-    return { place, column };
+    return true;
   };
   return {
     ahead,
     add(into: ListGroup | null): void {
       ahead.wait();
-      let isPlaced = false;
       const { table, data, changes, config, block, isEditing, focus } = latest.current;
+      // Otherwise a change of somebody else can ask for the next list while the one with the new record is on its way. That one never arrives then, and what was typed had no place to go.
+      const release = data.hold();
       // At once, because the button that was clicked would swallow what is typed until the record is here, and take a space for another click.
       if (!isEditing) focus();
       const { head } = data.state.get();
@@ -56,16 +57,14 @@ export function useNewRecords(tools: Tools) {
         const [created] = await changes.create([defaultsFor(table, config, values)]);
         if (!created) { say(t('The record was created, but the filter of this view hides it.')); return; }
         if (latest.current.isEditing) { data.refresh(); say(t('The record was created.')); return; }
-        const spot = await goTo(created.id, 0);
-        if (!spot) return;
-        isPlaced = true;
-        requestAnimationFrame(() => {
-          const typed = ahead.take();
-          const [first] = latest.current.columns;
-          // At once, so that the next key is for the editor.
-          if (first && isWritable(first.field)) flushSync(() => { latest.current.begin(spot, typed); });
-        });
-      }).finally(() => { if (!isPlaced) ahead.take(); });
+        if (!await goTo(created.id, 0)) return;
+        await new Promise((resolve) => { requestAnimationFrame(resolve); });
+        const [first] = latest.current.columns;
+        // By the record and not by the place it had: another view or search may have been chosen in this moment.
+        const place = data.placeOf(created.id);
+        // At once, so that the next key is for the editor.
+        if (place !== null && first && isWritable(first.field)) flushSync(() => { latest.current.begin({ place, column: 0 }, ahead.take()); });
+      }).finally(() => { ahead.take(); release(); });
     },
     /** `column`: where the selection goes on in the copy. */
     async duplicate(ids: readonly string[], column = 0): Promise<boolean> {
