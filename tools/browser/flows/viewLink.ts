@@ -224,13 +224,15 @@ async function close(stage: Stage, own: Page, address: string, { page, pictures 
   const enter = async (password: string): Promise<void> => { await page.getByLabel('Password').fill(password); await page.getByRole('button', { name: 'Open', exact: true }).click(); };
   await enter('not this one');
   await page.getByRole('alert').waitFor();
+  // With the new password, every address of a picture from before is void.
+  const before = pictures.length;
   await enter(PASSWORD);
   await page.getByText('Aardvark, changed meanwhile').first().waitFor();
   // Who knows it once doesn't have to type it again in this tab.
   await page.reload();
   await page.getByText('Aardvark, changed meanwhile').first().waitFor();
 
-  const picture = await until(() => Promise.resolve(pictures.at(-1)), (one) => one !== undefined, 'A picture');
+  const picture = await until(() => Promise.resolve(pictures.slice(before).at(-1)), (one) => one !== undefined, 'A picture with the new password');
   assert.equal((await fetch(picture ?? '')).status, 200);
   await own.getByRole('button', { name: 'Switch off For Harbour & Sons' }).click();
   await own.getByText('Switched off', { exact: true }).waitFor();

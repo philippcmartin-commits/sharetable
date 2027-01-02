@@ -34,9 +34,12 @@ export const timeZones: Flow = {
     await until(() => zoneOf(early.tableId), (now) => now === 'America/New_York', 'The copy that was there follows');
 
     // Beside the time that is written stands its zone, and the settings of the field say which one counts.
-    // It is far to the right, and only what can be seen is drawn.
+    // It is far to the right, and only what can be seen is drawn. Keys that come faster than the page draws would go past it.
     await cell(ada, 0, 0).click();
-    for (let right = 0; right < 30 && await ada.getByRole('columnheader', { name: 'Meeting' }).count() === 0; right += 1) await ada.keyboard.press('ArrowRight');
+    for (let right = 0; right < 30 && await ada.getByRole('columnheader', { name: 'Meeting' }).count() === 0; right += 1) {
+      await ada.keyboard.press('ArrowRight');
+      await ada.evaluate('new Promise((done) => { requestAnimationFrame(() => { requestAnimationFrame(done); }); })');
+    }
     await ada.getByRole('columnheader', { name: 'Meeting' }).click({ button: 'right' });
     await ada.getByRole('menuitem', { name: 'Change field', exact: true }).click();
     const change = ada.getByRole('dialog', { name: 'Change "Meeting"' });

@@ -4,10 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { root } from '../files.ts';
 
-/*
- * Never tried on a Mac or on Linux: written without such a computer at hand, for the workflow on GitHub. Only the script of the `.run` was started, on Windows with
- * the shell of Git and a made-up program.
- */
+/* Written without a Mac or a Linux at hand. The workflow on GitHub builds and tries both; no person has used them there yet. */
 
 /** What somebody set for their own work with Node could load other code or switch off a check here. */
 const OWN_NODE = 'unset NODE_OPTIONS NODE_PATH NODE_EXTRA_CA_CERTS NODE_TLS_REJECT_UNAUTHORIZED OPENSSL_CONF';
