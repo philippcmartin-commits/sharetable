@@ -140,7 +140,8 @@ async function newInSearch(stage: Stage): Promise<void> {
   const count = Number(await page.getByRole('grid').getAttribute('aria-rowcount')) - 1;
   await page.getByRole('button', { name: 'New record' }).first().click();
   await rows(page, count + 1);
-  await page.getByText('It goes out of sight when you choose another one.').or(page.locator('[data-editor]')).first().waitFor();
+  // Before the cell is open, Tab does nothing, and the text would stay in it.
+  await page.locator('[data-editor]').first().waitFor();
   await page.keyboard.type('Something else');
   await page.keyboard.press('Tab');
   await shows(cell(page, count, 0), 'Something else');

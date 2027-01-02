@@ -33,6 +33,7 @@ import { errorReport } from './browser/flows/errorReport.ts';
 import { exporting } from './browser/flows/exporting.ts';
 import { cookiesBlocked } from './browser/flows/cookiesBlocked.ts';
 import { daily } from './browser/flows/daily.ts';
+import { newWhileOthers } from './browser/flows/newWhileOthers.ts';
 import { dashboardDrag } from './browser/flows/dashboardDrag.ts';
 import { dashboardSteady } from './browser/flows/dashboardSteady.ts';
 import { defaults } from './browser/flows/defaults.ts';
@@ -115,7 +116,7 @@ const FLOWS: Record<string, Flow> = {
   interfaceBuild, interfaceEdits, dashboardDrag, dashboardSteady, arrangingFields, pageButtons, pageButtonsAct, showingFields, interfaceRights, interfaceReader, interfacePhone, interfaceForm, interfaceNews,
   shareInterface, phone, large,
   movingAirtable, movingBaserow, movingFiles, movingZip,
-  daily, overview, duplicating, clientDashboard, clientLink, extensionFrame, extensionKeys, extensionRights, extensionWrite,
+  daily, newWhileOthers, overview, duplicating, clientDashboard, clientLink, extensionFrame, extensionKeys, extensionRights, extensionWrite,
   syncOneWay, syncBothWays, syncLinks, timeZones,
   fieldDependencies, languages, tokens,
   whatsNew, sso, mailLinks, guidedSetup, cookiesBlocked, otherBrowser, errorReport, desktopApp,
