@@ -1,7 +1,6 @@
 # What is new
 
 For people who use Toastable and for those who run it. The page "What's new" in the app shows this file, so write it in plain words, without names of files.
-
 Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this order: `### New`, `### Changed`, `### Fixed`, `### Security`. Each line begins with `- `. "(step 11)" at its end: it brings this step of the database. How versions are numbered: `docs/decisions/023-versions-and-own-changes.md`.
 
 ## Not released yet
@@ -13,6 +12,10 @@ Each version: `## 0.2.0 (2027-01-15)`, below it only these headings, in this ord
 - Toastable updates itself when you press a button. In the admin area, on the page "This server", choose "Update to version …". It downloads the version from the project's page on GitHub, copies the database, and comes back after about half a minute. If the new version doesn't run, the one from before comes back with all data. This works on Windows, Linux and Mac, and begins with the update after this one.
 - Whoever makes the first account can choose right there to hear about newer versions.
 - Folders for backups can be chosen from a list, with the disks of the computer and how much is free on them, and a new one can be made there. Until now the path had to be typed.
+
+### Fixed
+
+- Toastable starts quickly on Windows computers with many add-ons for PowerShell, too. There it took up to 20 seconds longer for each step, and the setup sometimes said that it doesn't start.
 
 ### Security
 

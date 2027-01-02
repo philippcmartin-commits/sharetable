@@ -49,7 +49,10 @@ export class Awake {
 }
 
 /** Asks twice, because the second answer is what the first one has set. The state belongs to the thread, so all of it is one script. 2147483649: stay awake until told otherwise, the screen may go off. */
+// The module is named with its path. Otherwise PowerShell looks for it among all of the computer, which can take 20 seconds.
 const WINDOWS = `$ErrorActionPreference = 'Stop'
+$PSModuleAutoLoadingPreference = 'None'
+Import-Module ($PSHOME + '\\Modules\\Microsoft.PowerShell.Utility\\Microsoft.PowerShell.Utility.psd1')
 Add-Type -Namespace Toastable -Name Power -MemberDefinition ('[System.Runtime.InteropServices.DllImport({0}kernel32.dll{0})] public static extern uint SetThreadExecutionState(uint flags);' -f [char]34)
 [void][Toastable.Power]::SetThreadExecutionState(2147483649)
 if ([Toastable.Power]::SetThreadExecutionState(2147483649) -ne 2147483649) { exit 1 }

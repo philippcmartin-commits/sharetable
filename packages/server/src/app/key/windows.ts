@@ -14,11 +14,13 @@ const NOT_WORKING = 'Windows protects it with PowerShell, and that did not work 
 const OTHER_ACCOUNT = 'Windows opens it only for the account and on the computer it was made with. Start Toastable with that account. '
   + 'On another computer, or if an admin has reset the password of the Windows account, the key has to come from a backup.';
 
+/* `Add-Type` would be shorter, but to find that command PowerShell looks through all modules of the computer: 20 seconds at each call where there are many. With 'None' it never looks. */
 /* The key comes and goes as Base64 through pipes. Nothing of it is on the command line, where every program of the account could read it. */
 const script = (work: string): string => `
 $ErrorActionPreference = 'Stop'
+$PSModuleAutoLoadingPreference = 'None'
 try {
-  Add-Type -AssemblyName System.Security
+  [void][Reflection.Assembly]::Load('System.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a')
   $purpose = [Text.Encoding]::UTF8.GetBytes('${PURPOSE}')
   $user = [Security.Cryptography.DataProtectionScope]::CurrentUser
   $given = [Convert]::FromBase64String([Console]::In.ReadToEnd().Trim())
